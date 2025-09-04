@@ -1,0 +1,17 @@
+<HDLoop>
+<script>
+	var iColumns = tab_probation.rows.length;
+	var obj1,obj2;
+	add_tr(tab_probation,
+		'<select NAME="PROBATIONATYPE_'+(iColumns-1)+'" style="width:100%" ><option value="正常期">正常期<option value="延长期">延长期</select>',
+		'<INPUT TYPE="text" NAME="PROBATIONLENGTH_'+(iColumns-1)+'" maxlength="2" style="width:100%" value="<HDPrint Value=<#LENGTH# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="PROBATIONSTARTDATE_'+(iColumns-1)+'" maxlength="10" style="width:100%" value="<HDPrint Value=#STARTDATE# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="PROBATIONENDDATE_'+(iColumns-1)+'" maxlength="10" style="width:100%" value="<HDPrint Value=#ENDDATE# Replace=#DBField2Input#>">',
+		'<select NAME="PROBATIONRESULT_'+(iColumns-1)+'" style="width:100%" ><option value="">--请选择--<option value="合格">合格<option value="延长试用期">延长试用期<option value="不合格">不合格</select>');
+	obj1=eval('frmEmp.PROBATIONATYPE_'+(iColumns-1));
+	obj1.value = "<HDPrint Value=#ATYPE# Replace=#DBField2Js#>";
+	obj2=eval('frmEmp.PROBATIONRESULT_'+(iColumns-1));
+	obj2.value = "<HDPrint Value=#RESULT# Replace=#DBField2Js#>";
+
+</script>
+</HDLoop>

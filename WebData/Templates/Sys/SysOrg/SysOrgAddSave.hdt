@@ -1,0 +1,6 @@
+<script>
+  alert('成功新增根组织[<HDPrint Value=#txtCode# Replace=#DBField2Js#>]<HDPrint Value=#txtName# Replace=#DBField2Js#>!');
+  location.replace('##HDNet_AppName##/__ExplainModule?Url=SysOrgTree&UsrGid=<HDPrint Value=#UsrGid#>&OrgGid=<HDPrint Value=#OrgGid#>&OrgLayerCode=<HDPrint Value=#LayerCode#>');
+
+  if(window.opener != null) opener.location.reload();
+</script>

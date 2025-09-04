@@ -1,0 +1,191 @@
+<script Language="JavaScript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<script>
+window.name='explorer';
+</script>
+
+<HEAD>
+	<TITLE>##param4##--文件管理器</TITLE>
+	<META HTTP-EQUIV="Pragma" CONTENT="no-cache">
+	<meta http-equiv="Content-Type" content="text/html;charset=gb2312">
+	<LINK rel="stylesheet" href="##GetWebRootPath(/Css/style.css)##">
+</HEAD>
+<BODY TOPMARGIN=0 LEFTMARGIN=0 SCROLL=NO>
+
+
+<TABLE width=100% border=0 height=100% cellpadding=0 cellspacing=0>
+<col style="width:30%">
+<col style="width:70%">
+
+  <tr height="22" style="background-color:#0C5099">
+    <td align="left"><font color="white">&nbsp;&nbsp;##param3##：欢迎使用文件管理器！</font></a></td>
+    <td align="right" nowrap>
+      <a href="##HDNet_AppName##/Main?UsrGid=##param2##" target="_top">
+      <img src="##GetWebRootPath(/Images/App/Home.gif)##" border="0" alt="首页" title="首页" align="absmiddle">
+      <font color="white">首页</font></a>&nbsp;&nbsp;
+      <a href="##HDNet_AppName##/Help?UsrGid=##param2##" target="_blank">
+      <img src="##GetWebRootPath(/Images/App/Help.gif)##" border="0" alt="帮助" title="帮助" align="absmiddle">
+      <font color="white">帮助</font></a>&nbsp;&nbsp;
+      <a href="javascript:window.open('##HDNet_AppName##/Ver?UsrGid=##param2##','Version','height=425,width=450,status=no,toolbar=no,menubar=no,location=no,resizable=no');void('')">
+      <img src="##GetWebRootPath(/Images/App/about.gif)##" border="0" alt="帮助" title="帮助" align="absmiddle">
+      <font color="white">关于</font></a>&nbsp;&nbsp;
+      <a href="##HDNet_AppName##/Logout?UsrGid=##param2##" target="_top">
+      <img src="##GetWebRootPath(/Images/App/Logout.gif)##" border="0" alt="" align="absmiddle">
+      <font color="white">注销</font></a>
+    </td>
+    <td>&nbsp;</td>
+  </tr>
+<tr>
+	<td background="##GetWebRootPath(/Images/App/Main.gif)##" height="8" colspan="3"></td>
+</tr>
+<TR>
+	<TD style="border-right: solid 1px black;padding:4px">
+		<IFRAME SRC="##HDNet_AppName##/ftexplorertreeview?##param1##" width=100%  height=100% NAME="treeview" frameborder=0 ></IFRAME>&nbsp;
+	</TD>
+	<TD style="padding:4px">
+		<IFRAME SRC="##HDNet_AppName##/ftexplorerfilelist?##param1##" width=100%  height=100% NAME="filelist" frameborder=0></IFRAME>&nbsp;
+	</TD>
+</TR>
+</TABLE>
+<input type="hidden" id="clipboard">
+
+
+<SCRIPT LANGUAGE="JavaScript">
+function chkSearch()
+{
+	if (!isValidDateTime(frmFileSearch.Date1.value))
+	{
+			return false;
+	}
+	if (!isValidDateTime(frmFileSearch.Date2.value))
+	{
+			return false;
+	}
+	frmFileSearch.btnSearch.disabled= true;
+	frmSearchResult.document.write('正在查询，请等待……');
+	frmFileSearch.submit();
+	return true;
+}
+</SCRIPT>
+
+<div id="divSearch" style="position:absolute;left=200;top=45;width:550;height:500;display:none">
+<TABLE border=1 bgcolor=white width=100% height=100% bordercolor=#0C5099 cellpadding=0 cellspacing=0>
+<form name="frmFileSearch" method="POST" action="##HDNet_AppName##/FTSearch?UsrGid=##param2##" target="frmSearchResult">
+<col style="width:25%; padding-left:0px">
+<col style="width:25%; padding-left:0px">
+<col style="width:25%; padding-left:0px">
+<col style="width:25%; padding-left:0px">
+<TR height=22>
+	<TD colspan=3 bgcolor=#0C5099><FONT COLOR="white">&nbsp;<B>文件搜索</B></FONT></TD>
+	<TD bgcolor=#0C5099 align=right><input type="button" name="SearchClose" value="×" class="NormalSbt" style="padding-left:1px;height:16;width:16" onclick="document.all.frmSearchResult.src='about:blank';document.all.Filename.value='';document.all.Date1.value='';document.all.Date2.value='';document.all.divSearch.style.display='none'"></TD>
+</TR>
+<TR height=80>
+	<TD colspan=4>
+		&nbsp;文件名称　　　　<INPUT TYPE="text" NAME="Filename" maxlength=128>　　　<select name="Atype"><option value="">目录和文件</option><option value=1>仅文件</option><option value=0>仅目录</option></select><BR>
+		&nbsp;搜索路径　　　　<input type="text" readonly NAME="Dirname" VALUE=""><INPUT TYPE="hidden" name="Dirid" value=""><BR>
+		&nbsp;文件日期从　　　<INPUT TYPE="text" NAME="Date1" maxlength=16>　到　<INPUT TYPE="text" NAME="Date2" maxlength=16>　　　<input type="button" class="NormalSbt" value="开始搜索" name="btnSearch" onclick="return chkSearch()"><BR>
+	</TD>
+</TR>
+<TR height=22>
+	<TD colspan=4 bgcolor=#0C5099><FONT COLOR="white">&nbsp;搜索结果</FONT></TD>
+</tr>
+<TR>
+	<TD colspan=4><IFRAME SRC="about:blank" width=100%  height=100% NAME="frmSearchResult" frameborder=0></IFRAME></TD>
+</TR>
+</form>
+</TABLE>
+</div>
+
+<div id="divUpload" style="position:absolute;left=300;top=45;width:250;height:130;display:none">
+<TABLE bgcolor=white width=100% height=100% cellpadding=0 cellspacing=0 style="border:2px solid #0C5099">
+<form name="frmUpload" method="POST" action="##HDNet_AppName##/ftexplorerupload?UsrGid=##param2##" target="_blank">
+<col style="width:80%; padding:4px">
+<col style="width:20%; padding:4px">
+<TR height=22>
+	<TD bgcolor=#0C5099 style="padding:0px"><FONT COLOR="white">&nbsp;<B>上传文件</B></FONT></TD>
+	<TD bgcolor=#0C5099 align=right style="padding:0px"><input type="button" name="SearchClose1" value="×" class="Normalsbt" style="padding-left:1px;height:16;width:16" onclick="document.all.divUpload.style.display='none'"></TD>
+</TR>
+<TR height=80>
+	<TD colspan=2>
+		<SELECT NAME="selFileList" size=8 style="width:100%" ondblclick="DelClick(this)" multiple>
+		</Select>
+	</TD>
+</TR>
+<TR>
+	<TD colspan=2 style="padding:0px">
+		<iframe FRAMEBORDER=0 SCROLLING=NO  NAME="frmFtUpload" src="about:blank" height=28></iframe>
+	</TD>
+</TR>
+<TR>
+	<TD colspan=2 align=center><INPUT TYPE="button" value=" 确定 " class="Normalsbt" onclick="return sb()"></TD>
+</TR>
+
+</form>
+</TABLE>
+</div>
+
+<SCRIPT LANGUAGE="JavaScript">
+var FileUploadAction;
+FileUploadAction = frmUpload.action;
+
+function DelClick(obj)
+{
+	if (obj.selectedIndex >= 0) 
+		obj.remove(obj.selectedIndex);	
+}
+
+
+function AddAttach(sFileName)
+{
+	if (sFileName == '') return false;
+
+	if (sFileName.indexOf('%') >= 0 || sFileName.indexOf('&') >= 0 || sFileName.indexOf('\\') >= 0 || sFileName.indexOf('/') >= 0 || sFileName.indexOf(':') >= 0 || sFileName.indexOf('*') >= 0 || sFileName.indexOf('?') >= 0 || sFileName.indexOf('"') >= 0 || sFileName.indexOf('<') >= 0 || sFileName.indexOf('>') >= 0 || sFileName.indexOf('|') >= 0)
+	{
+		alert('名称不能包含非法字符【 % & \\ / : * ? " < > |】');
+		return false;
+	}
+
+	var oOption=document.createElement("OPTION");
+	oOption.text=sFileName
+	oOption.value=sFileName
+
+	for (j=0; j < document.all.selFileList.length; j++)
+	{
+		if (document.all.selFileList.options[j].value == oOption.value)
+		{
+			alert('已经存在该附件！');
+			return false
+		}
+	}
+	document.all.selFileList.add(oOption);
+}
+
+function sb()
+{
+	var s='';
+
+	if (document.all.selFileList.length < 1) 
+	{
+		document.all.frmFtUpload.src = 'about:blank';
+		document.all.divUpload.style.display='none';
+		return false;
+	}
+
+	//合并文件名称
+	for (i = 0; i < document.all.selFileList.length; i++) 
+		s += document.all.selFileList.options[i].value + '|';
+
+	//合并文件名称
+	for (i = document.all.selFileList.length - 1; i >= 0; i--) 
+				document.all.selFileList.remove(i);
+
+	frmUpload.action += '&filelist=' + s;
+
+	frmUpload.submit();
+	document.all.divUpload.style.display='none';
+	frmUpload.action = FileUploadAction;
+
+}
+</SCRIPT>
+
+</BODY>
+</HTML>

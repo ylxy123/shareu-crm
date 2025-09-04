@@ -1,0 +1,43 @@
+[Permission]
+
+
+Default1=IsHaveSubRT
+DefaultValue1=0
+
+[Master]
+
+
+[Detail]
+SQLForCondition1=select name OrgName, layercode OrgLayerCode from Org where EntGid = __ENTGID__ and Gid = '^^OrgGid^^'
+
+
+
+[Where]
+
+
+
+
+[OrderBy]
+
+
+
+
+[GroupBy]
+
+[AddtionalSQL]
+SQL1=delete from ORG_EX where EntGid = __ENTGID__ and OrgLayerCode like ##OrgLayerCode## || '%'
+
+LoopSQL1=insert into ORG_EX (EntGid, OrgGid, OrgLayerCode, UsrGidEx, RTID) select __ENTGID__, ##OrgGid##, ##OrgLayerCode##, ##%UsrGidEx%##, ##%RTID1%##||##%RTID2%##||##%RTID3%##||##%RTID4%##||##%RTID4%## from dual where ##IsHaveSubRT## = '0'
+
+LoopSQL2=insert into ORG_EX (EntGid, OrgGid, OrgLayerCode, UsrGidEx, RTID) select __ENTGID__, Gid, LayerCode, ##%UsrGidEx%##, ##%RTID1%##||##%RTID2%##||##%RTID3%##||##%RTID4%##||##%RTID5%## from Org where EntGid = __ENTGID__ and layercode like ##OrgLayerCode## || '%' and ##IsHaveSubRT## = '1'
+
+
+
+[Title]
+Text1=组织权限分配设置保存
+
+ChangePage=1
+PageKind=2
+
+Log=成功对组织[^^OrgName^^]进行操作权限分配。
+

@@ -1,0 +1,4 @@
+<!--组件选择条-->
+<HDLoop>
+  <input type="image" src="##GetWebRootPath(<HDPrint value=#EShow#>)##" onclick="return add_useRecord('<HDPrint value=#ECode#>', '<HDPrint value=#EName#>', '<HDPrint value=#Evalue# Replace=#None#>', '##GetWebRootPath(<HDPrint value=#EShow#>)##', '<HDPrint value=#DefaultLength#>', '<HDPrint value=#DefaultAtype#>', '<HDPrint value=#Atype#>')" alt="<HDPrint value=#EName#>">&nbsp;&nbsp;&nbsp;&nbsp;
+</HDLoop>

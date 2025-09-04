@@ -1,0 +1,76 @@
+[Permission]
+SQL=
+Remind=ÏµÍ³³ö´í
+
+
+
+[Master]
+SQL=
+Count=
+Insert=
+Update=
+
+[Detail]
+SQL1=
+Count=
+Insert=
+Update=
+Delete=
+
+[Where]
+
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+SQl=
+
+
+LoopSQL1=insert into hr_workxp(ENTGID,GID,LINE,COMPANY,STARTDATE,ENDDATE,POSITION,PROVE_PERSON,PHONE,MEMO) values(__ENTGID__,##NewUserGid##,(select count(*) from hr_workxp)+1,##%WORKXPCOMPANY%##,to_date(##%WORKXPSTARTDATE%##,'yyyy.mm.dd'),to_date(##%WORKXPENDDATE%##,'yyyy.mm.dd'),##%WORKXPPOSITION%##,##%WORKXPPROVEPERSON%##,##%WORKXPPHONE%##,##%WORKXPMEMO%##)
+LoopSQL2=insert into hr_educationxp(ENTGID,GID,LINE,CREATEDATE,LASTUPDDATE,SCHOOL,TYPE,STARTDATE,ENDDATE,MAJOR,CERTIFICATION,PROVE_PERSON,PHONE,MEMO) values(__ENTGID__,##NewUserGid##,(select count(*) from hr_educationxp)+1,Sysdate,Sysdate,##%EDUCATIONXPSCHOOL%##,##%EDUCATIONXPTYPE%##,to_date(##%EDUCATIONXPSTARTDATE%##,'yyyy.mm.dd'),to_date(##%EDUCATIONXPENDDATE%##,'yyyy.mm.dd'),##%EDUCATIONXPMAJOR%##,##%EDUCATIONXPCERTIFICATION%##,##%EDUCATIONXPPROVEPERSON%##,##%EDUCATIONXPPHONE%##,##%EDUCATIONXPDURATION%##)
+LoopSQL3=insert into HR_FAMILY(ENTGID,GID,LINE,CREATEDATE,LASTUPDDATE,NAME,EDUCATION,BIRTHYEAR,BIRTHDAY,RELATION,WORK_UNIT,POSITION,PHONE,IDCARD,MARRIEDDATE) values(__ENTGID__,##NewUserGid##,(select count(*) from HR_FAMILY)+1,Sysdate,Sysdate,##%NAME%##, ##%EDUCATION%##,##%BIRTHYEAR%##,to_date(##%BIRTHDAY%##,'yyyy.mm.dd'),##%RELATION%##,##%UNIT%##,##%POSITION%##,##%PHONE%##,##%IDCARD%##,to_date(##%MARRIEDDATE%##,'yyyy.mm.dd'))
+LoopSQL4=insert into HR_train(ENTGID,GID,LINE,CREATEDATE,LASTUPDDATE,COURSE,TRAINORGAN,TRAINBTIME,TRAINETIME,TEACHERNAME,RESULT,COST,COSTSOURCE,MEMO) values(__ENTGID__,##NewUserGid##,(select count(*) from HR_train)+1,Sysdate,Sysdate,##%TRAINCOURSE%##,##%TRAINORGAN%##,to_date(##%TRAINTRAINBTIME%##,'yyyy.mm.dd'),to_date(##%TRAINTRAINETIME%##,'yyyy.mm.dd'),##%TRAINTEACHERNAME%##,##%TRAINRESULT%##,##%TRAINCOST1%##,##%TRAINCOSTSOURCE%##,##%TRAINMEMO%##)
+LoopSQL5=insert into HR_vacation(ENTGID,GID,LINE,CREATEDATE,LASTUPDDATE,TYPE,STARTDATE,ENDDATE,TOTALDATE,WORKTRAN,MEMO) values(__ENTGID__,##NewUserGid##,(select count(*) from HR_vacation)+1,Sysdate,Sysdate,##%VACATIONTYPE%##,to_date(##%VACATIONSTARTTIME%##,'yyyy.mm.dd'),to_date(##%VACATIONENDTIME%##,'yyyy.mm.dd'),##%VACATIONTOTALTIME%##,##%VACATIONWORKTRAN%##,##%VACATIONMEMO%##)
+LoopSQL6=insert into HR_reward(ENTGID,GID,LINE,CREATEDATE,LASTUPDDATE,REWARDDATE,TYPE,COST,MEMO) values(__ENTGID__,##NewUserGid##,(select count(*) from HR_reward)+1,Sysdate,Sysdate,to_date(##%REWARDATIME%##,'yyyy.mm.dd'),##%REWARDTYPE%##,##%REWARDCOST%##,##%REWARDMEMO%##)
+LoopSQL7=insert into HR_contract(ENTGID,GID,LINE,CREATEDATE,LASTUPDDATE,TYPE,COMPANY,STARTDATE,ENDDATE,PROBATION,ENDDATE2,DOCADDRESS,MEMO) values(__ENTGID__,##NewUserGid##,(select count(*) from HR_contract)+1,Sysdate,Sysdate,##%CONTRACTTYPE%##,##%CONTRACTCOMPANY%##,to_date(##%CONTRACTSTARTDATE%##,'yyyy.mm.dd'),to_date(##%CONTRACTENDDATE1%##,'yyyy.mm.dd'),##%CONTRACTPROBATION%##,to_date(##%CONTRACTENDDATE2%##,'yyyy.mm.dd'),##%CONTRACTDOCADDRESS%##,##%CONTRACTMEMO%##)
+LoopSQL8=insert into HR_sijin(ENTGID,GID,LINE,CREATEDATE,LASTUPDDATE,BASE_MONEY,PERSON,COMPANY,STARTDATE,ENDDATE,MEMO) values(__ENTGID__,##NewUserGid##,(select count(*) from HR_sijin)+1,Sysdate,Sysdate,##%SIJINBASEMONEY%##,##%SIJINPERSON%##,##%SIJINCOMPANY%##,##%SIJINSTARTDATE%##,##%SIJINENDDATE%##,##%SIJINMEMO%##)
+LoopSQL9=insert into HR_salary(ENTGID,GID,LINE,CREATEDATE,LASTUPDDATE,SALARY1,ADJUST,ADJUSTDATE,SALARY2,MEMO) values(__ENTGID__,##NewUserGid##,(select count(*) from HR_salary)+1,Sysdate,Sysdate,##%SALARYSALARY1%##,##%SALARYADJUST1%##,to_date(##%SALARYADJUSTDATE%##,'yyyy.mm.dd'),##%SALARYSALARY2%##,##%SALARYMEMO%##)
+LoopSQL10=insert into HR_probation(ENTGID,GID,LINE,CREATEDATE,LASTUPDDATE,ATYPE,LENGTH,STARTDATE,ENDDATE,RESULT) values(__ENTGID__,##NewUserGid##,(select count(*) from HR_probation)+1,Sysdate,Sysdate,##%PROBATIONATYPE%##,##%PROBATIONLENGTH%##,to_date(##%PROBATIONSTARTDATE%##,'yyyy.mm.dd'),to_date(##%PROBATIONENDDATE%##,'yyyy.mm.dd'),##%PROBATIONRESULT%##)
+LoopSQL11=insert into hr_transfer(ENTGID,GID,LINE,CREATEDATE,LASTUPDDATE,TransferType,TransferStat,STAT1,STAT2,DEPTGID1,DEPTGID2,POSITIONLEVEL1,POSITIONLEVEL2,POSITION1,POSITION2,LeaveReason,WorkTran,REASON,MEMO) values(__ENTGID__,##NewUserGid##,(select count(*) from hr_transfer)+1,Sysdate,Sysdate,##%TRANSFERTYPE%##,##%TRANSFERSTATE%##,##%TRANSFERSTAT1%##,##%TRANSFERSTAT2%##,##%TRANSFERDEPTGID1%##,##%TRANSFERDEPTGID2%##,##%TRANSFERPOSITIONLEVEL1%##,##%TRANSFERPOSITIONLEVEL2%##,##%TRANSFERPOSITION1%##,##%TRANSFERPOSITION2%##,##%TRANSFERLEAVEREASON%##,##%TRANSFERWORKTRAN%##,##%TRANSFERREASON%##,##%TRANSFERMEMO%##)
+
+
+
+
+
+
+
+
+
+
+[Title]
+Text1=
+Text2=
+Text3=
+Text4=
+Text5=
+log=
+ChangePage=0
+PageKind=0
+
+
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=

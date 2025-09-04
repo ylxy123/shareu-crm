@@ -1,0 +1,13 @@
+<SCRIPT LANGUAGE="JavaScript">
+  alert('成功删除客户信息[<HDPrint Value = #CustName# >]基本信息!');
+  if ('<HDPrint value=#flag# Replace=#DBField2Js#>' == '10')
+  {
+    location.replace('##HDNet_AppName##/__ExplainModule?Url=GH_CustomerList&UsrGid=<HDPrint Value=#UsrGid#>');
+  }
+  else
+  {
+    location.replace('##HDNet_AppName##/__ExplainModule?Url=CustomerMList&UsrGid=<HDPrint Value=#UsrGid#>');
+  }
+  if(window.opener != null) 
+    opener.location.reload();
+</SCRIPT>

@@ -1,0 +1,6 @@
+<SCRIPT LANGUAGE="JavaScript">
+alert('成功删除点菜式报表申请单, 单号：<HDPrint Value=#Num# Replace=#DBField2Js#>！');
+if (window.opener != null)
+  window.opener.location.reload();
+window.close();
+</SCRIPT>

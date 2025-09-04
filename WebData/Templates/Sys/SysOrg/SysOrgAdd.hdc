@@ -1,0 +1,33 @@
+[Permission]
+SQL=
+
+[Master]
+SQL=select ID, Name from org_root_sort order by id
+Count=select 1 from dual
+
+[Detail]
+SQL=
+
+
+LoopSQL1=select id, name from org_sort
+LoopHDT1=Templates\Sys\SysOrg\SysOrgInfo\OrgSort.hdt
+LoopVAR1=OrgSort
+
+
+[Where]
+1=
+
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[Title]
+Text1=系统-根组织信息新增

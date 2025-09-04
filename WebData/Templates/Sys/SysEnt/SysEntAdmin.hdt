@@ -1,0 +1,110 @@
+<script src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+
+<form name="frmSysEntAdmin" method="post" action="##HDNet_AppName##/__ExplainModule?Url=SysEntAdminSave&UsrGid=<HDPrint Value=#UsrGid#>">
+<table class="NewTb" cellpadding="0" cellspacing="1">
+  <col width="100" style="padding-left:4px">
+  <col style="padding-left:4px">
+  <col width="100" style="padding-left:4px">
+  <col style="padding-left:4px">
+  <tr class="NewTr1">
+    <td colspan=4><B>企业管理员</B></td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd2">企业代码：</td>
+    <td class="NewTd3"><HDPrint Value=#entcode1#><input type=hidden name="entcode" value="<HDPrint Value=#entcode1# Replace=#DBField2Input#>"></td>
+    <td class="NewTd2">企业名称：</td>
+    <td class="NewTd3"><HDPrint Value=#entname#></td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd2">管理员代码：</td>
+    <td class="NewTd3"><HDPrint Value=#usrcode#></td>
+    <td class="NewTd2">登录密码：</td>
+    <td class="NewTd3"><input type="password" name="psdPassword" maxlength="16"><font color="red">*默认为'123456'</font></td>
+  </tr>
+  <tr class="NewTr3" style="display:''">
+    <td class="NewTd2">使用令牌：</td>
+    <td class="NewTd3" colspan="3"><input type="checkbox" name="chkIsUse" value="10" <HDIF Equal(<HDPrint Value=#ISUSE# Replace=#DBField2Input#>, 10)>checked</HDIF> onclick="UseToken()"></td>
+  </tr>
+  <tr class="NewTr3" id="token" style="display:'none'">
+    <td class="NewTd2">令牌序列号：</td>
+    <td class="NewTd3"><input type="text" name="txtTokenSn" value="<HDPrint Value=#sn# Replace=#DBField2Input#>" size="12" maxlength="8" ></td>
+    <td class="NewTd2">令牌Pin码：</td>
+    <td class="NewTd3"><input type="text" name="txtTokenPin" size="12" maxlength="6" value="<HDPrint Value=#pin# Replace=#DBField2Input#>" ><font color="red">*默认为'123456'<font></td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd2">是否停用：</td>
+    <td class="NewTd3">
+    <input type="checkbox" name="chkStoped" value="10" <HDIF Equal(<HDPrint Value=#stoped# Replace=#DBField2Input#>, 10)>checked</HDIF>>
+    </td>
+    <td class="NewTd2">是否锁定：</td>
+    <td class="NewTd3"><input type="checkbox" name="chkLocked" value="10" <HDIF Equal(<HDPrint Value=#Locked# Replace=#DBField2Input#>, 10)>checked</HDIF>></td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd2">开始日期：</td>
+    <td class="NewTd3"><HDPrint Value=#limitbdate#></td>
+    <td class="NewTd2">截止日期：</td>
+    <td class="NewTd3"><HDPrint Value=#limitedate#></td>
+  </tr>
+  <tr class="NewTr1">
+    <td colspan=4>
+      <input type="hidden" name="Gid" value="<HDPrint Value=#Gid# Replace=#DBField2Input#>">
+      <input type="hidden" name="AdminGid" value="<HDPrint Value=#AdminGid# Replace=#DBField2Input#>">
+      <input type="submit" name="sbtEntAdd" value="&nbsp;保存&nbsp;" class="NormalSbt" onclick="return CheckSubmit()">&nbsp;&nbsp;
+      <input type="reset" value="&nbsp;重置&nbsp;" class="NormalSbt">&nbsp;&nbsp;
+      <input TYPE="button" value="&nbsp;返回&nbsp;" class="NormalSbt" onclick="history.back()"></td>
+  </tr>
+</table>
+</form>
+<script>
+function CheckSubmit()
+{
+  if (frmSysEntAdmin.chkIsUse.checked == true)
+  {
+    if (frmSysEntAdmin.txtTokenSn.value=='')
+    {
+      alert('请填写用户使用的令牌序列号！');
+      frmSysEntAdmin.txtTokenSn.focus();
+      return false;
+    }
+  }
+  if (frmSysEntAdmin.psdPassword.value != '')
+  {
+    if (frmSysEntAdmin.psdPassword.value.length < 6)
+    {
+      alert('密码长度不能小于6位！');
+      frmSysEntAdmin.psdPassword.focus();
+      return false;
+    }
+  }
+  return true;
+}
+
+function UseToken()
+{
+  if (frmSysEntAdmin.chkIsUse.checked == true)
+  {
+    token.style.display = '';
+    document.all.txtTokenSn.value="<HDPrint Value=#sn# Replace=#DBField2Js#>";
+    document.all.txtTokenPin.value="<HDPrint Value=#pin# Replace=#DBField2Js#>";
+  }
+  else
+  {
+    token.style.display = 'none';
+    document.all.txtTokenSn.value="";
+    document.all.txtTokenPin.value="";
+  }
+}
+
+if (frmSysEntAdmin.chkIsUse.checked==true)
+{
+  token.style.display = '';
+    document.all.txtTokenSn.value="<HDPrint Value=#sn# Replace=#DBField2Js#>";
+    document.all.txtTokenPin.value="<HDPrint Value=#pin# Replace=#DBField2Js#>";
+}
+else 
+{
+  token.style.display = 'none';
+    document.all.txtTokenSn.value="";
+    document.all.txtTokenPin.value="";
+}
+</script>

@@ -1,0 +1,64 @@
+<form name="frmSysUsrRtRtUsrList" method="post" action="##HDNet_AppName##/__ExplainModule?URL=SysUsrRtRtUsrList&UsrGid=<HDPrint Value=#UsrGid#>">
+<table class="ListTb" cellspacing="1" cellpadding="1" width="100%">
+<tr class="listtr2" height=5> 
+  <td colspan="9" style="padding-left:8px">权限用户查询</td>
+</tr>
+<table>
+<table cellspacing="1" cellpadding="1" width="100%" height="600">
+<tr>
+  <td valign=top style="width:40%">
+    <table class="ListTb" cellpadding="0" cellspacing="1">
+      <col style="padding-left:4px" width="18%">
+      <col style="padding-left:4px" width="32%">
+      <col style="padding-left:4px" width="18%">
+      <col style="padding-left:4px" width="32%">
+      <tr class="ListTr3">
+        <td >权限分类</td>
+        <td ><input name="txtAType" maxlength="16" style="width:80"></td>
+        <td >权限名称</td>
+        <td ><input name="txtName" maxlength=16 style="width:80"></td>
+      </tr>
+      <tr class="ListTr1">
+        <td colspan=4 align=right>
+          <input type="submit" value=" 查询 " class="NormalSbt">
+          <input type="reset" value=" 默认 " class="NormalSbt">
+        </td>
+      </tr>
+    </table>
+    <br>
+    <script language="JavaScript">
+      document.all.txtName.value = '<HDPrint Value=#txtName# Replace=#DBField2Js#>';
+      document.all.txtAType.value = '<HDPrint Value=#txtAType# Replace=#DBField2Js#>';
+    </script>
+    <HDPageBar>
+    <table class="ListTb" cellpadding="0" cellspacing="1">
+      <col width="50%" style="padding-left:4px">
+      <col width="50%" style="padding-left:4px">
+      <tr class="ListTr1">
+        <td>权限分类</td>
+        <td>权限名称</td>
+      </tr>
+    </table>
+    <table class="ListTb" cellpadding="0" cellspacing="1">
+      <col width="50%" style="padding-left:4px">
+      <col width="50%" style="padding-left:4px">
+      <HDLoop>
+      <tr class="ListTr3">
+        <td><HDPrint Value=#RTAtype#></td>
+        <td><a href="##HDNet_AppName##/__ExplainModule?url=SysUsrRtRtUsrDtl&UsrGid=<HDPrint Value=#UsrGid#>&ShowDetail=1&RTName=<HDPrint value=#RTName# Replace=#None#>&RTAtype=<HDPrint Value=#RTName# Replace=#None#>" target="IFrameList"><HDPrint Value=#RTName#></a></td>
+      </tr>
+      </HDLoop>
+    </table>
+  </td>
+  <td valign=top id="IframeReSize" style="height:498; width:60%" height=498>
+      <iframe src="##HDNet_AppName##/__ExplainModule?URL=SysUsrRtRtUsrDtl&UsrGid=<HDPrint Value=#UsrGid#>" style="width:100%; height=100%" name="IFrameList" frameborder=0 scrolling=no></iframe>
+  </td>
+</tr>
+</table>
+</form>
+
+<FieldSet style="Font-Family:Tahoma;Font-Size:9pt;">
+<Legend><font color=red>特别提醒</font></Legend>
+  <li>点击权限名称链接，查看该权限被哪些用户所拥有。</li>
+  <li>红色表示该权限被用户组中的用户所拥有。</li>
+</FieldSet>

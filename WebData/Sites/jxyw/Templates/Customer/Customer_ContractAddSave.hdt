@@ -1,0 +1,4 @@
+<SCRIPT LANGUAGE="JavaScript">
+  alert('成功新增客户合同信息！');
+  location.replace('##HDNet_AppName##/__ExplainModule?Url=Customer_ContractList&UsrGid=<HDPrint Value=#UsrGid#>&CustGid=<HDPrint Value=#CustGid#>');
+</SCRIPT>

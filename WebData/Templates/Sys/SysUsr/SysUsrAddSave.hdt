@@ -1,0 +1,8 @@
+<script>
+if('<HDPrint Value=#RemainUsrAdd# Replace=#DBField2Js#>' >= 0)
+  alert('成功新增用户[<HDPrint Value=#txtUsrCode# Replace=#DBField2Js#>]!');
+else
+  alert('由于可登陆的用户数已经超过了您的企业被授权的范围，因此该用户不能正常登录系统。');
+  location.replace('##HDNet_AppName##/__ExplainModule?Url=SysUsrDtl&UsrGid=<HDPrint Value=#UsrGid#>&Gid=<HDPrint Value=#Gid#>');
+  if(window.opener != null) opener.location.reload();
+</script>

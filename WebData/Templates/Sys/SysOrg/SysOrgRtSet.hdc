@@ -1,0 +1,44 @@
+[Permission]
+SQL=
+ 
+[Master]
+SQL=select b.name UsrNameEx, a.UsrGidEX, substr(a.RTID, 1, 1) RTID1, substr(a.RTID, 2, 1) RTID2, substr(a.RTID, 3, 1) RTID3, substr(a.RTID, 4, 1) RTID4, substr(a.RTID, 5, 1) RTID5 from ORG_EX a, v_Usr b where a.EntGid = __ENTGID__ and b.EntGid = __ENTGID__ and a.UsrGidEX = b.Gid and a.OrgGid = '^^OrgGid^^'
+
+Count=select Count(*) from ORG_EX a, v_Usr b where a.EntGid = __ENTGID__ and b.EntGid = __ENTGID__ and a.UsrGidEX = b.Gid and a.OrgGid = '^^OrgGid^^'
+
+
+
+[Detail]
+SQL1=select Gid OrgGid, Code OrgCode, Name OrgName from Org where EntGid = __ENTGID__ and Gid = '^^OrgGid^^'
+
+
+
+
+[Where]
+
+
+
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+
+
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+
+
+[Title]
+Text1=组织权限分配设置
+
+
+ChangePage=1
+PageKind=2
+
+

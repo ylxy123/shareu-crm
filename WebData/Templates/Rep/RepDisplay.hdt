@@ -1,0 +1,151 @@
+<form name="frmRep" method="Post" action="##HDNet_AppName##/__ExplainModule?Url=RepAddSave&UsrGid=<HDPrint Value=#UsrGid#>">
+<table class=newtb cellspacing="1" cellpadding="0">
+	<col style="padding-left:4px;width:30%" valign="top">
+	<col style="padding-left:4px;width:70%">
+	<tr class=listtr1>
+		<td colspan=10>
+			报表管理-新增报表	
+			<input type="hidden" name="HDTempPath" value="<HDPrint Value=#NewGid#>">
+		</td>
+	</tr>
+	<tr>
+		<td class=newtd1>报表名称 <FONT COLOR="red">*</FONT></td>
+		<td class=newtd3><INPUT TYPE="text" NAME="Name" maxlength=16 style="width:100%"></td>
+	</tr>
+	<tr>
+		<td class=newtd1>报表分类 <FONT COLOR="red">*</FONT></td>
+		<td class=newtd3><INPUT TYPE="text" NAME="Classify" maxlength=16 style="width:100%"></td>
+	</tr>
+	<tr>
+		<td class=newtd1>控制文件 <FONT COLOR="red">*</FONT></td>
+		<td class=newtd3>
+			<TABLE border=0 cellspacing="0" cellpadding="0">
+			<col style="padding-left:0px;width:200">
+			<col style="padding-left:0px;width:100">
+			<col style="padding-left:0px">
+			<TR>
+				<TD><input type="txt" name="HDCFileName" value="" Readonly style="width:200"></TD>
+				<TD><iframe id="ifrmHDC" FRAMEBORDER=0 SCROLLING=NO src="" height=28></iframe></TD>
+				<TD><input type="button" value=" 还原" onclick="document.all.HDCFileName.value = ''"></TD>
+			</TR>
+			</TABLE>
+		</td>
+	</tr>
+	<tr>
+		<td class=newtd1>显示文件 <FONT COLOR="red">*</FONT></td>
+		<td class=newtd3>
+			<TABLE border=0  cellspacing="0" cellpadding="0">
+			<col style="padding-left:0px;width:200">
+			<col style="padding-left:0px;width:100">
+			<col style="padding-left:0px">
+			<TR>
+				<TD><input type="txt" name="HDTFileName" value="" Readonly style="width:200"></TD>
+				<TD><iframe id="ifrmHDT" FRAMEBORDER=0 SCROLLING=NO src="" height=28></iframe></TD>
+				<TD><input type="button" value=" 还原" onclick="document.all.HDTFileName.value = ''"></TD>
+			</TR>
+			</TABLE>
+		</td>
+	</tr>
+	<tr>
+		<td class=newtd1>备注信息&nbsp;&nbsp;</td>
+		<td class=newtd3>
+			<TEXTAREA NAME="Memo" ROWS="5" style="width:100%"></TEXTAREA>
+		</td>
+	</tr>
+	<tr class="listtr1">
+		<td colspan=10>
+			<select name="selFileList" style="display:none" multiple></select>
+			<INPUT TYPE="submit" value=" 保存 " class=NormalSbt onclick="return check()">
+			<INPUT TYPE="button" value=" 关闭 " onclick="window.close()" class=NormalSbt>
+		</td>
+	</tr>
+</table>
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+document.all.ifrmHDC.src = '/bin/FileUpload.dll?UploadPath=<HDPrint Value=#NewGid#>&CallBackFun=AddHDCAttach';
+document.all.ifrmHDT.src = '/bin/FileUpload.dll?UploadPath=<HDPrint Value=#NewGid#>&CallBackFun=AddHDTAttach';
+
+function AddHDCAttach(sFileName)
+{
+	if (sFileName == '') return false;
+
+
+	document.all.HDCFileName.value = sFileName;
+}
+
+function AddHDTAttach(sFileName)
+{
+	if (sFileName == '') return false;
+
+
+	document.all.HDTFileName.value = sFileName;
+}
+
+function check()
+{
+	var sExacName;
+
+	if (document.all.Name.value == '')
+	{
+		alert('请填写报表名称！');
+		document.all.Name.focus();
+		return false;
+	}
+	if (document.all.Classify.value == '')
+	{
+		alert('请填写报表分类！');
+		document.all.Classify.focus();
+		return false;
+	}
+	if (document.all.HDCFileName.value == '')
+	{
+		alert('请上传报表的控制文件！');
+		document.all.HDCFileName.focus();
+		return false;
+	}
+	sExacName = document.all.HDCFileName.value.substr(document.all.HDCFileName.value.lastIndexOf('.'), 10);
+	if (sExacName.toUpperCase() != '.HDC')
+	{
+		alert('报表的控制文件名称不合法！');
+		return false;
+	}
+
+	if (document.all.HDTFileName.value == '')
+	{
+		alert('请上传报表的显示文件！');
+		document.all.HDTFileName.focus();
+		return false;
+	}
+	sExacName = document.all.HDTFileName.value.substr(document.all.HDTFileName.value.lastIndexOf('.'), 10);
+	if (sExacName.toUpperCase() != '.HDT')
+	{
+		alert('报表的显示文件名称不合法！');
+		return false;
+	}
+	if (document.all.Memo.value.length > 50000)
+	{
+		alert('报表的备注过长，请控制在500字以内！');
+		document.all.Memo.focus();
+		return false;
+	}
+
+	//增加控制文件信息
+	var oOption = document.createElement("OPTION");
+	oOption.text = document.all.HDCFileName.value;
+	oOption.value = document.all.HDCFileName.value;
+	document.all.selFileList.add(oOption);
+
+	//增加显示文件信息
+	var oOption = document.createElement("OPTION");
+	oOption.text = document.all.HDTFileName.value;
+	oOption.value = document.all.HDTFileName.value;
+	document.all.selFileList.add(oOption);
+	
+	//合并附件文件名称
+	for (i = 0; i < document.all.selFileList.length; i++) {
+		document.all.selFileList.options(i).selected = true;
+	}
+}
+
+</SCRIPT>

@@ -1,0 +1,8 @@
+<script>
+  alert('成功修改企业[<HDPrint Value=#txtCode1# Replace=#DBField2Js#>]权限!');
+  location.replace('##HDNet_AppName##/__ExplainModule?Url=SysEntDtl&UsrGid=<HDPrint Value=#UsrGid#>&Gid=<HDPrint Value=#Gid#>');
+  if (window.opener != null)
+  {
+    window.opener.location.reload();
+  }
+</script>

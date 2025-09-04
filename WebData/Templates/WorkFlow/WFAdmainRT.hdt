@@ -1,0 +1,194 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/DataInterface.js)##"></script>
+
+
+  <INPUT TYPE="hidden" name="DataInterface_Title" value="用户导入列表">
+
+  <!--在实际应用中应该加密-->
+  <INPUT TYPE="hidden" name="DataInterface_Sql" value="select gid,code,name,atype from v_usr where EntGid = '<HDPrint Value=#EntGid#>'">
+  <INPUT TYPE="hidden" name="DataInterface_CountSql" value="select count(*) from v_usr where EntGid = '<HDPrint Value=#EntGid#>'">
+  <INPUT TYPE="hidden" name="DataInterface_OrderSql" value="order by SortID, atype,code,name">
+  <!--在实际应用中应该加密-->
+  <INPUT TYPE="hidden" name="DataInterface_UsrGid" value="<HDPrint Value=#UsrGid#>">
+  <INPUT TYPE="hidden" name="DataInterface_AppName" value="##HDNet_AppName##">
+
+
+  <INPUT TYPE="hidden" name="DataInterface_Cols" value="2^用户代码^left^100">
+  <INPUT TYPE="hidden" name="DataInterface_Cols" value="3^用户姓名^left^100">
+  <INPUT TYPE="hidden" name="DataInterface_Cols" value="4^类型^left^100">
+
+  <INPUT TYPE="hidden" name="DataInterface_Search" value="code^用户代码^1">
+  <INPUT TYPE="hidden" name="DataInterface_Search" value="name^用户姓名^1">
+  <input type="hidden" name="DataInterface_Search_Sql" value="">
+  <input type="hidden" name="DataInterface_Search_Cols" value="">
+
+  <INPUT TYPE="hidden" name="DataInterface_FieldTo" value="">
+  <INPUT TYPE="hidden" name="DataInterface_FieldBy" value="1^2^3">
+  <INPUT TYPE="hidden" name="DataInterface_CallBckFunc" value="CallBckFunc">
+  <INPUT TYPE="hidden" name="DataInterface_Close" value="false">
+
+<form name="frmWFAdmain" method="Post" action="">
+
+<table class="newtb" cellpadding="0" cellspacing="1" border="0" width="100%">
+  <col width="15%">
+  <col width="35%">
+  <col width="15%">
+  <col width="35%">
+  <tr>
+    <td colspan=8 class="newtd1"><B>设置工作流程模型权限</B></td>
+  </tr>
+  <tr>
+    <td class="newtd2">名称</td>
+    <td class="newtd3"><HDPrint Value=#name#></td>
+    <td class="newtd2">分类</td>
+    <td class="newtd3"><HDPrint Value=#classify#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">状态</td>
+    <td class="newtd3">
+      <HDIF Equal(<HDPrint Value=#stat#>, 0)>未发布</HDIF>
+      <HDIF Equal(<HDPrint Value=#stat#>, 2)>暂停服务</HDIF>
+      <HDIF Equal(<HDPrint Value=#stat#>, 3)>服务中</HDIF>
+      <HDIF Equal(<HDPrint Value=#stat#>, 5)>已作废</HDIF>
+    </td>
+    <td class="newtd2">版本</td>
+    <td class="newtd3"><HDPrint Value=#version#></td>
+  </tr>
+</table>
+<BR>
+<table class=newtb cellspacing="1" cellpadding="0" id="tb_RT">
+  <col style="padding:4px;width:20%" valign=top>
+  <col style="padding:4px;width:80%" valign=top>
+  <tr>
+    <td class=newtd2>
+      用户/组织信息
+      <a href="javascript:DataInterface()">选择对象</A>
+    </td>
+    <td class=newtd2>权限设置</td>
+  </tr>
+  <HDLoop>
+    <tr>
+      <td class=newtd2>
+        <input type="hidden" name="UsrGidEx_1" value="<HDPrint Value=#UsrGidEx#>">
+        [<HDPrint Value=#usrcode#>] <HDPrint Value=#usrname#>
+      </td>
+      <td class=newtd3>
+        监视权限
+          <SELECT NAME="rtid1_1" style="width:50">
+            <option value="0"  <HDIF Equal(<HDPrint Value=#rtid1#>,0)>selected</HDIF>>无</option>
+            <option value="1"  <HDIF Equal(<HDPrint Value=#rtid1#>,1)>selected</HDIF>>有</option>
+          </SELECT>
+        　　
+        作废权限
+          <SELECT NAME="rtid2_1" style="width:50">
+            <option value="0"  <HDIF Equal(<HDPrint Value=#rtid2#>,0)>selected</HDIF>>无</option>
+            <option value="1"  <HDIF Equal(<HDPrint Value=#rtid2#>,1)>selected</HDIF>>有</option>
+          </SELECT>
+        　　
+        变更权限
+          <SELECT NAME="rtid3_1" style="width:50">
+            <option value="0"  <HDIF Equal(<HDPrint Value=#rtid3#>,0)>selected</HDIF>>无</option>
+            <option value="1"  <HDIF Equal(<HDPrint Value=#rtid3#>,1)>selected</HDIF>>有</option>
+          </SELECT>
+       
+         模型设置权限 
+          <SELECT NAME="rtid4_1" style="width:50;">
+            <option value="0"  <HDIF Equal(<HDPrint Value=#rtid4#>,0)>selected</HDIF>>无</option>
+            <option value="1"  <HDIF Equal(<HDPrint Value=#rtid4#>,1)>selected</HDIF>>有</option>
+          </SELECT>
+      </td>
+    </tr>
+  </HDLoop>
+</table>
+<BR>
+<table class=newtb cellspacing="1" cellpadding="0">
+  <tr>
+    <td class= newtd1>
+      <INPUT TYPE="button" name="btnRTSave" value=" 保存 " onclick="return check()" class=normalsbt>
+      <INPUT TYPE="button" value=" 关闭 " class=normalsbt onclick="window.close()">
+    </td>
+  </tr>
+</table>
+
+<SCRIPT LANGUAGE="JavaScript">
+function CallBckFunc(sUsrGid, sUsrCode, sUsrName)
+{
+  var obj, tr, str;
+
+  if (document.all.UsrGidEx_1 != null)
+  {
+    if (document.all.UsrGidEx_1.length == null )
+    {
+      if (document.all.UsrGidEx_1.value == sUsrGid) 
+      {
+        alert('您增加的用户/组织信息已经存在，不能重复添加。');
+        return false;
+      }
+    }
+    else
+    {
+      for (i = 0; i < document.all.UsrGidEx_1.length; i++)
+        if (document.all.UsrGidEx_1[i].value == sUsrGid) 
+        {
+          alert('您增加的用户/组织信息已经存在，不能重复添加。');
+          return false;
+        }
+    }
+  }
+
+  str1 = '<input type="hidden" name="UsrGidEx_1" value="' + sUsrGid + '">'
+    + '[' + sUsrCode + '] ' + sUsrName + '';
+
+  str2 = '监视权限\n'
+    + '<SELECT NAME="rtid1_1" style="width:50">'
+    + '<option value="0">无</option>'
+    + '<option value="1" selected>有</option>'
+    + '</SELECT>\n'
+    + '　　&nbsp;&nbsp;'
+    + '作废权限\n'
+    + '<SELECT NAME="rtid2_1" style="width:50">'
+    + '<option value="0">无</option>'
+    + '<option value="1" selected>有</option>'
+    + '</SELECT>\n'
+    + '　　&nbsp;'
+    + '变更权限\n'
+    + '<SELECT NAME="rtid3_1" style="width:50;">'
+    + '<option value="0">无</option>'
+    + '<option value="1" selected>有</option>'
+    + '</SELECT>\n'
+    + '　　&nbsp;'
+
+    + '模型设置权限\n'
+    + '<SELECT NAME="rtid4_1" style="width:50">'
+    + '<option value="0">无</option>'
+    + '<option value="1" selected>有</option>'
+    + '</SELECT>\n';
+
+  obj = document.all.tb_RT;
+  tr = obj.insertRow();
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin', str1);
+  td.className = 'newtd2';
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin', str2);
+  td.className = 'newtd3';
+  tr.id = 'tr_' + sUsrGid ;
+  
+}
+
+
+
+function check()
+{
+  if (event.srcElement.name == 'btnRTSave')
+  {
+    frmWFAdmain.action='##HDNet_AppName##/__ExplainModule?Url=WFAdmainRTSave&UsrGid=<HDPrint Value=#UsrGid#>&modelgid=<HDPrint Value=#modelgid#>';
+    frmWFAdmain.target='_self';
+    frmWFAdmain.submit();
+    frmWFAdmain.action='';
+    frmWFAdmain.target='_self';
+    return true;
+  }
+}
+
+</SCRIPT>

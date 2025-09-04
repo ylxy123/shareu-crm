@@ -1,0 +1,14 @@
+<HDLoop>
+<script>
+  var iColumns = tab_contract.rows.length;
+  add_tr(tab_contract,
+    '<INPUT TYPE="text" NAME="CONTRACTTYPE_'+(iColumns-1)+'" maxlength="10" maxlength="32" size=10 value="<HDPrint Value=#TYPE# Replace=#DBField2Input#>">',
+    '<INPUT TYPE="text" NAME="CONTRACTCOMPANY_'+(iColumns-1)+'" maxlength="32" maxlength="32" size=16 value="<HDPrint Value=#COMPANY# Replace=#DBField2Input#>">',
+    '<INPUT TYPE="text" NAME="CONTRACTSTARTDATE_'+(iColumns-1)+'" maxlength="10" maxlength="10" size=10 value="<HDPrint Value=#STARTDATE# Replace=#DBField2Input#>">',
+    '<INPUT TYPE="text" NAME="CONTRACTENDDATE1_'+(iColumns-1)+'" maxlength="10" maxlength="10" size=10 value="<HDPrint Value=#ENDDATE# Replace=#DBField2Input#>">',
+    '<INPUT TYPE="text" NAME="CONTRACTPROBATION_'+(iColumns-1)+'" maxlength="3" maxlength="10" size=10 value="<HDPrint Value=#PROBATION# Replace=#DBField2Input#>">',
+    '<INPUT TYPE="text" NAME="CONTRACTENDDATE2_'+(iColumns-1)+'" maxlength="32" maxlength="10" size=12 value="<HDPrint Value=#ENDDATE2# Replace=#DBField2Input#>">',
+    '<INPUT TYPE="text" NAME="CONTRACTDOCADDRESS_'+(iColumns-1)+'" maxlength="32" size=24 value="<HDPrint Value=#DOCADDRESS# Replace=#DBField2Input#>">',
+    '<INPUT TYPE="text" NAME="CONTRACTMEMO_'+(iColumns-1)+'" maxlength="32"  size=15 value="<HDPrint Value=#MEMO# Replace=#DBField2Input#>">');
+</script>
+</HDLoop>

@@ -1,0 +1,6 @@
+21:28:07	系统错误:【配置信息错误.
+URL=YW_ContractApply_T4Save
+HDC=Templates\WorkFlow\Form\YW_ContractApply\YW_ContractApply_T4Save.hdc
+HDT=Templates\WorkFlow\Form\YW_ContractApply\YW_ContractApply_T4Save.hdt
+Step=】。对应Sql：select * from WF_YW_ContractApply where EntGid='20000000000000000000000000000001' and FlowGid='3B771A5577054D75800526A2112AAB84'
+

@@ -1,0 +1,32 @@
+[Permission]
+SQL1=
+Remind1=
+
+[Master]
+SQL=select b.code UsrCode, b.name UsrName, b.stoped Stoped from org_usr a, usr b where a.entgid = __ENTGID__ and b.entgid = __ENTGID__ and a.orggid = ##OrgGid## and a.usrgid = b.gid and b.stoped in (^^Stoped^^)
+
+Count=select 1 from org_usr a, usr b where a.entgid = __ENTGID__ and b.entgid = __ENTGID__ and a.orggid = ##OrgGid## and a.usrgid = b.gid and b.stoped in (^^Stoped^^)
+
+[Detail]
+
+
+[Where]
+1=
+
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=b.stoped desc, b.code
+
+[GroupBy]
+
+[Title]
+Text1=系统-组织信息明细组织拥有的用户
+
+PageKind=2
+ChangePage=0

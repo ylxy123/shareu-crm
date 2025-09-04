@@ -1,0 +1,54 @@
+[Permission]
+SQL=
+
+[Master]
+SQL=Select a.gid gid,a.code code,a.name name,a.stat stat,a.deptgid deptgid,c.name deptname,d.WorkType WorkType,b.SalaryAtype SalaryAtype from Hr_Emp a, Hr_Salary_Emp b, Dept c,HR_Salary_WorkType d Where a.EntGid = __ENTGID__  And c.EntGid = __ENTGID__ and b.EntGid(+) = __ENTGID__ and d.EntGid(+)=__ENTGID__ and b.WorkTypeGid=d.gid(+) and a.Gid = b.Gid(+) and a.DeptGid = c.Gid and a.Stat in (0,1) 
+Count=Select count(*) from Hr_Emp a, Hr_Salary_Emp b, Dept c,HR_Salary_WorkType d Where a.EntGid = __ENTGID__  And c.EntGid = __ENTGID__ and b.EntGid(+) = __ENTGID__ and d.EntGid(+)=__ENTGID__ and b.WorkTypeGid=d.gid(+) and a.Gid = b.Gid(+) and a.DeptGid = c.Gid  and a.Stat in (0,1)
+
+[Detail]
+SQL=
+Count=
+Insert=
+Update=
+Delete=
+
+
+[Where]
+1=and (a.Code like lower('%' ||##txtCodeName##|| '%') Or a.Name like lower('%' ||##txtCodeName##|| '%') )
+2=and a.Stat = ##txtStat##
+3=and (c.Code2 like lower('%' ||##txtDept##|| '%') Or c.Name like lower('%' ||##txtDept##|| '%'))
+4=and nvl(b.SalaryAtype, 0) in (^^txtSalaryAtype^^)
+5=
+6=
+7= 
+
+[DefaultWhere]
+DefaultWhere= and b.SalaryAtype = 1
+
+[OrderBy]
+1= 
+
+[DefaultOrderBy]
+DefaultOrderBy=code
+
+[GroupBy]
+
+[LoopSQL]
+
+
+[Title]
+ChangePage=1
+Log=
+PageKind=0
+Text1=
+Text2=
+Text3=
+Text4=
+Text5=
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=

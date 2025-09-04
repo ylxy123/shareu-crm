@@ -1,0 +1,188 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<SCRIPT LANGUAGE="JavaScript">
+var sGroupGid;
+</SCRIPT>
+
+<form name="frmBBS" method="Post" action="">
+<table class="listtb" cellspacing="0" cellpadding="0">
+	<col style="padding-left:0px;width:1" valign=top>
+	<col style="padding-left:4px;width:150" valign=top>
+	<col style="padding-left:4px;" valign=top>
+	<col style="padding-left:4px;width:180" valign=top>
+	<col style="padding-left:4px;width:180" valign=top>
+	<tr class="listtr1">
+		<td colspan=10><B>论坛管理——分类设置</B></td>
+	</tr>
+</table>
+<BR>
+
+<table class="listtb" cellspacing="1" cellpadding="0">
+	<col style="padding-left:0px;width:1" valign=top>
+	<col style="padding-left:4px;width:150" valign=top>
+	<col style="padding-left:4px;" valign=top>
+	<col style="padding-left:4px;width:180" valign=top>
+	<col style="padding-left:4px;width:180" valign=top>
+	<tr class="listtr1">
+		<td colspan=2><B>论坛组</B></td>
+		<td><B>论坛分类</B></td>
+		<td><B>分类设置</B></td>
+		<td><B>操作</B></td>
+	</tr>
+
+	<HDLoop>
+	<SCRIPT LANGUAGE="JavaScript">
+		if (sGroupGid != '<HDPrint Value=#GroupGid#>')
+		{
+			document.write('<tr>'
+				+ '<td class="newtd2"><INPUT TYPE="radio" NAME="GroupGid" value="<HDPrint Value=#GroupGid#>" style="background:transparent"></td>'
+				+ '<td class="newtd2" colspan=3><!-- [<HDPrint Value=#GroupGid#>]<BR> --><B><HDPrint Value=#GroupName#></B></td>'
+				+ '<td class="newtd2"><A HREF="##HDNet_AppName##/__ExplainModule?Url=BBSAdminSortAdd&UsrGid=<HDPrint Value=#UsrGid#>&GroupGid=<HDPrint Value=#GroupGid#>" target=_blank>[新增论坛分类]</A></td>'
+				+ '</tr>');
+			if ('<HDPrint Value=#SortGid#>' != '#')
+			{
+				document.write('<tr>'
+					+ '<td class="newtd3"></td>'
+					+ '<td class="newtd3"></td>'
+					+ '<td class="newtd3"><!-- [<HDPrint Value=#SortGid#>]<BR> --><B><HDPrint Value=#SortName#></B></td>'
+					+ '<td class="newtd3">'
+					+ '<HDIF Equal(<HDPrint Value=#Display#>,1)>显示:<font color=red><B>√</B></font>　　</HDIF>'
+					+ '<HDIF Equal(<HDPrint Value=#Display#>,0)>显示:<font color=red><B>X</B></font>　　</HDIF>'
+					+ '<HDIF Equal(<HDPrint Value=#Stat#>,1)>权限:<font color=red><B>√</B></font>　　</HDIF>'
+					+ '<HDIF Equal(<HDPrint Value=#Stat#>,0)>权限:<font color=red><B>X</B></font>　　</HDIF>'
+					+ '<HDIF Equal(<HDPrint Value=#Anonymous#>,1)>匿名:<font color=red><B>√</B></font>　　</HDIF>'
+					+ '<HDIF Equal(<HDPrint Value=#Anonymous#>,0)>匿名:<font color=red><B>X</B></font>　　</HDIF>'
+					+ '</td>'
+					+ '<td class="newtd3"><A HREF="##HDNet_AppName##/__ExplainModule?Url=BBSAdminSortMod&UsrGid=<HDPrint Value=#UsrGid#>&SortGid=<HDPrint Value=#SortGid#>&GroupGid=<HDPrint Value=#GroupGid#>" target=_blank>[修改]</A> <A HREF="##HDNet_AppName##/__ExplainModule?Url=BBSAdminSortDel&UsrGid=<HDPrint Value=#UsrGid#>&SortGid=<HDPrint Value=#SortGid#>" target=_self>[删除]</A> <A HREF="##HDNet_AppName##/__ExplainModule?Url=BBSAdminRT1&UsrGid=<HDPrint Value=#UsrGid#>&SortGid=<HDPrint Value=#SortGid#>" target=_blank>[权限]</A> <A HREF="##HDNet_AppName##/__ExplainModule?Url=BBSAdminTrans&UsrGid=<HDPrint Value=#UsrGid#>&SortGid=<HDPrint Value=#SortGid#>" target=_blank>[文章转移]</A></td>'
+					+ '</tr>');
+			}
+			sGroupGid = '<HDPrint Value=#GroupGid#>';
+		}
+		else
+		{
+			document.write('<tr>'
+				+ '<td class="newtd3"></td>'
+				+ '<td class="newtd3"></td>'
+				+ '<td class="newtd3"><!-- [<HDPrint Value=#SortGid#>]<BR> --><B><HDPrint Value=#SortName#></B></td>'
+				+ '<td class="newtd3">'
+				+ '<HDIF Equal(<HDPrint Value=#Display#>,1)>显示:<font color=red><B>√</B></font>　　</HDIF>'
+				+ '<HDIF Equal(<HDPrint Value=#Display#>,0)>显示:<font color=red><B>X</B></font>　　</HDIF>'
+				+ '<HDIF Equal(<HDPrint Value=#Stat#>,1)>权限:<font color=red><B>√</B></font>　　</HDIF>'
+				+ '<HDIF Equal(<HDPrint Value=#Stat#>,0)>权限:<font color=red><B>X</B></font>　　</HDIF>'
+				+ '<HDIF Equal(<HDPrint Value=#Anonymous#>,1)>匿名:<font color=red><B>√</B></font>　　</HDIF>'
+				+ '<HDIF Equal(<HDPrint Value=#Anonymous#>,0)>匿名:<font color=red><B>X</B></font>　　</HDIF>'
+				+ '</td>'
+				+ '<td class="newtd3"><A HREF="##HDNet_AppName##/__ExplainModule?Url=BBSAdminSortMod&UsrGid=<HDPrint Value=#UsrGid#>&SortGid=<HDPrint Value=#SortGid#>&GroupGid=<HDPrint Value=#GroupGid#>" target=_blank>[修改]</A> <A HREF="##HDNet_AppName##/__ExplainModule?Url=BBSAdminSortDel&UsrGid=<HDPrint Value=#UsrGid#>&SortGid=<HDPrint Value=#SortGid#>" target=_self>[删除]</A> <A HREF="##HDNet_AppName##/__ExplainModule?Url=BBSAdminRT1&UsrGid=<HDPrint Value=#UsrGid#>&SortGid=<HDPrint Value=#SortGid#>" target=_blank>[权限]</A> <A HREF="##HDNet_AppName##/__ExplainModule?Url=BBSAdminTrans&UsrGid=<HDPrint Value=#UsrGid#>&SortGid=<HDPrint Value=#SortGid#>" target=_blank>[文章转移]</A></td>'
+				+ '</tr>');
+		}
+
+	</SCRIPT>
+	</HDLoop>
+
+	<tr>
+		<td class="listtr1" colspan=10>
+
+			<INPUT TYPE="button" name="btnAddGroup" value="新增论坛组" onclick="return check()" class=normalsbt>
+			<INPUT TYPE="button" name="btnModGroup" value="修改论坛组" onclick="return check()" class=normalsbt>
+			<INPUT TYPE="button" name="btnDelGroup" value="删除论坛组" onclick="return check()" class=normalsbt>
+			<INPUT TYPE="button" name="btnRT" value="设置分类权限" onclick="return check()" class=normalsbt>
+		</td>
+	</tr>
+</table>
+
+<SCRIPT LANGUAGE="JavaScript">
+function check()
+{
+	var flag = false;
+
+	if (event.srcElement.name == 'btnAddGroup')
+	{
+		frmBBS.action='##HDNet_AppName##/__ExplainModule?Url=BBSAdminGroupAdd&UsrGid=<HDPrint Value=#UsrGid#>';
+		frmBBS.target='_blank';
+		frmBBS.submit();
+		frmBBS.action='';
+		frmBBS.target='_self';
+		return true;
+	}
+
+	if (event.srcElement.name == 'btnModGroup')
+	{
+		if (frmBBS.GroupGid==null)
+		{
+			alert('请选择一个论坛组！');
+			return false;
+		}
+		if (frmBBS.GroupGid.length==null)
+		{
+			if (!frmBBS.GroupGid.checked)
+			{
+				alert('请选择一个论坛组！');
+				return false;
+			}
+			flag = true;
+		}
+		else
+		{
+			for (i = 0; i<frmBBS.GroupGid.length;i++)
+				if (frmBBS.GroupGid[i].checked) flag = true;
+			if (! flag)
+			{
+				alert('请选择一个论坛组！');
+				return false;
+			}
+		}
+
+		frmBBS.action='##HDNet_AppName##/__ExplainModule?Url=BBSAdminGroupMod&UsrGid=<HDPrint Value=#UsrGid#>';
+		frmBBS.target='_blank';
+		frmBBS.submit();
+		frmBBS.action='';
+		frmBBS.target='_self';
+		return true;
+	}
+
+	if (event.srcElement.name == 'btnDelGroup')
+	{
+		if (frmBBS.GroupGid==null)
+		{
+			alert('请选择一个论坛组！');
+			return false;
+		}
+		if (frmBBS.GroupGid.length==null)
+		{
+			if (!frmBBS.GroupGid.checked)
+			{
+				alert('请选择一个论坛组！');
+				return false;
+			}
+			flag = true;
+		}
+		else
+		{
+			for (i = 0; i<frmBBS.GroupGid.length;i++)
+				if (frmBBS.GroupGid[i].checked) flag = true;
+			if (! flag)
+			{
+				alert('请选择一个论坛组！');
+				return false;
+			}
+		}
+
+		frmBBS.action='##HDNet_AppName##/__ExplainModule?Url=BBSAdminGroupDel&UsrGid=<HDPrint Value=#UsrGid#>';
+		frmBBS.submit();
+		frmBBS.action='';
+		frmBBS.target='_self';
+		return true;
+	}
+
+	if (event.srcElement.name == 'btnRT')
+	{
+		frmBBS.action='##HDNet_AppName##/__ExplainModule?Url=BBSAdminRT&UsrGid=<HDPrint Value=#UsrGid#>';
+		frmBBS.target='_blank';
+		frmBBS.submit();
+		frmBBS.action='';
+		frmBBS.target='_self';
+		return true;
+	}
+
+}
+
+</SCRIPT>

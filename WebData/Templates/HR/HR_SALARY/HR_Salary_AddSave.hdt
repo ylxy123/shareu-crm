@@ -1,0 +1,4 @@
+<script>alert("薪资发放成功！");</script>
+<script>location.replace("##HDNet_AppName##/__ExplainModule?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Text#>&url=HR_Salary_DtlList&GID=<HDPrint Value=#NewGid#>");
+</script>
+

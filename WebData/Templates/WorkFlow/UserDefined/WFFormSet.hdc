@@ -1,0 +1,76 @@
+[Permission]
+SQL1=select 1 from Wf_model where EntGid = __ENTGID__ and ModelGid = '^^modelgid^^'
+Remind1=没有找到您指定的工作流程模型。<script>alert('没有找到您指定的工作流程模型。');window.close()</script>
+
+[Master]
+SQL=select a.*, b.ECode ECodePrint, b.EName ENamePrint, b.Evalue EvaluePrint, b.EShow EShowPrint, b.Atype AtypePrint, nvl(c.isfilled, 0) isfilledvalue, nvl(c.isdisplay, 0) isdisplayvalue, decode(c.isfilled, 1, 'checked', '') isfilledcheck, decode(c.isdisplay, 1, 'checked', '') isdisplaycheck from TempFlowPage a, ElementHtml b, FlowDisPlay c where a.EntGid = __ENTGID__ and c.EntGid(+) = __ENTGID__ and a.Ecode = b.Ecode and a.Gid = c.TempFlowGid(+) and a.ModelGid = ##modelgid## and c.ModelGid(+) = ##modelgid## and c.taskdefgid(+) = ##taskdefgid## and a.IsUsed = 1
+Count=select count(*) from dual
+
+[Detail]
+;得到各步骤任务定义
+SQL1=select taskdefgid, Code TaskCode, Name TaskName, Note TaskNote, IsStart, decode(IsStart, 1, '是', 0, '否') IsStartPrint, IsEnd, decode(IsEnd, 1, '是', 0, '否') IsEndPrint, IsMcf, decode(IsMcf, 1, '是', 0, '否') IsMcfPrint from WF_Task_Define where EntGid = __ENTGID__ and ModelGid = ##modelgid## and TaskDefgid = ##taskdefgid##
+
+;得到模型代码，名称
+SQL2=select code ModelCode, name ModelName from Wf_model where EntGid = __ENTGID__ and ModelGid = ##modelgid##
+
+;得到该自定义流程的步骤总数
+SQL3=select Count(*) TaskCount from wf_task_define where entgid = __ENTGID__ and modelgid = ##modelgid##
+
+;得到下一步骤的模型代码及模型名称
+SQL4=select a.code NextTaskCode, a.name NextTaskName from wf_task_define a, wf_task_define_condition b where a.EntGid = __ENTGID__ and b.EntGid = __ENTGID__ and a.TaskDefGid = b.ToTaskDef and a.modelgid = ##modelgid## and b.modelgid = ##modelgid## and b.fromtaskdef = ##taskdefgid##
+
+;得到该流程所有步骤
+LoopSQL1=select ModelGid, TaskDefGid, Code from WF_Task_Define where EntGid = __ENTGID__ and ModelGid = ##ModelGid## and IsEnd <> 1 order by Code
+LoopHDT1=Templates\WorkFlow\UserDefined\WFTaskList.hdt
+LoopVAR1=TaskList
+
+
+;得到流程页面交互区信息
+;LoopSQL1=select * from FlowRun where EntGid = __ENTGID__ and ModelGid = ##modelgid## and TaskDefGid = ##taskdefgid##
+;LoopHDT1=Templates\WorkFlow\UserDefined\WFMutualList.hdt
+;LoopVAR1=MutualList
+
+;得到该步骤下一步的流程
+;LoopSQL2=select a.code, a.name, decode(b.totaskdef, '', 0, 1) flag from wf_task_define a, wf_task_define_condition b where a.EntGid = __ENTGID__ and b.EntGid(+) = __ENTGID__ and a.TaskDefGid = b.ToTaskDef(+) and a.modelgid = ##modelgid## and b.modelgid(+) = ##modelgid## and b.fromtaskdef(+) = ##taskdefgid##
+;LoopHDT2=Templates\WorkFlow\UserDefined\WFNextStep.hdt
+;LoopVAR2=NextStep
+
+[Where]
+
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+1=a.line
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+
+[AddtionalSQL]
+SQl=
+SQL1=
+SQL2=
+
+
+[Title]
+Text1=流程页面设置
+Text2=
+Text3=
+Text4=
+Text5=
+log=
+ChangePage=0
+PageKind=0
+
+
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=

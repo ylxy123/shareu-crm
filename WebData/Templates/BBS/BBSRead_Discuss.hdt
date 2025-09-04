@@ -1,0 +1,31 @@
+	<tr>
+		<td class=newtd1>
+			##param1##<BR>##param2## 楼<BR><BR>
+			<HDIF Equal(##param3##,##param4##)>
+			[<A HREF="##HDNet_AppName##/__ExplainModule?Url=BBSMod&UsrGid=##param3##&Gid=##param5##" target="_blank">编辑</a>]
+			</HDIF>
+			<HDIF Equal(##param9##, 1)>
+			[<A HREF="javascript:void('')" name="aStat3" onclick="return check('##param5##')">作废</A>]
+			</HDIF>
+		</td>
+		<td >
+			<table width="100%" height="100%" cellspacing=0 cellpadding=1>
+				<col style="padding:2px;padding-left:6px" valign=top>
+				<TR><TD class=newtd2>发表时间：##param6##</TD></TR>
+				<TR><TD class=newtd3 style="height:60" id="td_##param5##">##param7##</TD></TR>
+				<TR><TD height=1>##param8##</TD></TR>
+			</TABLE>
+		</td>
+	</tr>
+	<!-- 
+	1.姓名
+	2.楼层
+	3.用户Gid
+	4.当前用户Gid
+	5.帖子Gid
+	6.发表时间
+	7.内容
+	8.附件
+	9.是否能够作废
+	-->
+

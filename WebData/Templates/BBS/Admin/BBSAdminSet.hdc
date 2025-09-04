@@ -1,0 +1,70 @@
+[Permission]
+SQL1=select 1 from BBS where EntGid=##EntGid## and Gid=##DiscussGid## 
+Remind1=没有找到您要设置的论坛文章。
+
+SQL6=select 1 from BBS where EntGid=##EntGid## and Gid=##DiscussGid## and Stat = 3 and not(##Stat## = '0' and ##UpStat## = '0' and ##SpStat## = '0')
+Remind6=您要设置的论坛文章已经被作废，不能再行设置。
+
+[Master]
+SQL=
+Count=
+
+[Detail]
+;得到主帖的Gid
+SQLForCondition1=select discuss maingid from bbs where EntGid = __ENTGID__ and Gid = ##DiscussGid##
+
+[Where]
+1= 
+2= 
+3= 
+4= 
+5= 
+6= 
+7= 
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+SQL1=update BBS set Stat = nvl(##Stat##, Stat), UpStat = nvl(##UpStat##, UpStat), SpStat = nvl(##SpStat##, SpStat) where EntGid=##EntGid## and Gid=##DiscussGid## 
+
+;不管删除、恢复还是置顶，都拿最后一个有效帖子的回复人去更新主帖中的最后回复人
+SQL2=update BBS set (LastUpddate, ReplyName) = (select LastUpddate, UsrName from bbs where EntGid = __ENTGID__ and Discuss = ##maingid## and Layer = (select max(Layer) from bbs where EntGid = __ENTGID__ and Discuss = ##maingid## and Stat <> 3)) where EntGid = __ENTGID__ and Gid = ##maingid## and ##Stat## in ('0', '3') and exists  (select UsrName from bbs where EntGid = __ENTGID__ and Discuss = ##maingid## and Layer = (select max(Layer) from bbs where EntGid = __ENTGID__ and Discuss = ##maingid## and Stat <> 3))
+
+;当没有有效帖子后，更新主帖中的最后回复人为空
+SQL3=update BBS set LastUpddate = CreateDate, ReplyName = '' where EntGid = __ENTGID__ and Gid = ##maingid## and (select count(*) from BBS where EntGid = __ENTGID__ and Discuss = ##maingid## and Stat <> '3') = 1 and ##Stat## in ('0', '3')
+
+[Title]
+Text1=设置论坛文章属性
+Text2=
+Text3=
+Text4=
+Text5=
+
+FieldToFile1=Content
+FieldToFilePath1=BBS
+
+ChangePage=0
+PageKind=0
+
+Log=管理员成功设置论坛文章属性：##DiscussGid##
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=
+URL6=
+URL7=
+URL8=
+URL9=
+URL10=

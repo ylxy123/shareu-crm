@@ -1,0 +1,6 @@
+<SCRIPT LANGUAGE="JavaScript">
+alert('成功修改报表《<HDPrint Value=#Name# Replace=#DBField2Js#>》！');
+if (window.opener != null)
+  window.opener.location.reload();
+window.close();
+</SCRIPT>

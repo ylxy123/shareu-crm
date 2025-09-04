@@ -1,0 +1,6 @@
+<HDLoop>
+  datatemp = datatemp + '<tr class="listtr3">'
+                      + '<td><HDPrint value=#name#></td>'
+                      + '<td><span style="display:<HDPrint value=#rtid1#>">主考评经理&nbsp;&nbsp;&nbsp;</span><span style="display:<HDPrint value=#rtid2#>">其他经理&nbsp;&nbsp;&nbsp;</span><span style="display:<HDPrint value=#rtid3#>">查看自评表&nbsp;&nbsp;&nbsp;</span><span style="display:<HDPrint value=#rtid4#>">查看考评表&nbsp;&nbsp;&nbsp;</span></td>'
+                      + '</tr>';
+</HDLoop>

@@ -1,0 +1,4 @@
+<SCRIPT LANGUAGE="JavaScript">
+  alert('成功设置基金金额！');
+  location.replace('##HDNet_AppName##/__ExplainModule?Url=UbankSet&UsrGid=<HDPrint Value=#UsrGid#>');
+</SCRIPT>

@@ -1,0 +1,78 @@
+[Permission]
+SQL1=select 1 from dual where exists (select e.gid from dept e, hr_rt f, v_org_usr g where e.EntGid = __ENTGID__ and f.EntGid = __ENTGID__ and g.EntGid = __ENTGID__ and f.usrgidex = g.ORGGID and g.usrgid = ##UsrGid## and e.gid = '^^DEPTGID^^' and f.rtid = 2 and ((f.atype = 0 and f.dept = e.Gid) or (f.atype = 1 and f.dept <> e.Gid and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')) or (f.atype = 2 and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')))) and not exists (select e.gid from dept e, hr_rt f, v_org_usr g where e.EntGid = __ENTGID__ and f.EntGid = __ENTGID__ and g.EntGid = __ENTGID__ and f.usrgidex = g.ORGGID and g.usrgid = ##UsrGid## and e.gid = '^^DEPTGID^^' and f.rtid = 0 and ((f.atype = 0 and f.dept = e.Gid) or (f.atype = 1 and f.dept <> e.Gid and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')) or (f.atype = 2 and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')))) 
+Remind1=对不起，您没有将该员工重新录用的权限!<SCRIPT LANGUAGE="JavaScript">alert('对不起，您没有将该员工重新录用的权限!'); window.close();</SCRIPT>
+
+
+SQL6=select 1 from usr where entgid=__ENTGID__ and code = ##CurEmpCode## and gid <> ##EmpUsrGid##
+Remind6=该用户代码[^^CurEmpCode^^]已经被占用，请输入其它代码!<SCRIPT LANGUAGE="JavaScript">alert('该用户代码[^^CurEmpCode^^]已经被占用，请输入其它代码!'); window.close();</SCRIPT>
+
+
+LIMIT6=GID
+LIMITDesc6=StringSize[,0]
+LIMITRemind6=没有通过正常途径使用本功能！
+
+default1=isUse
+defaultValue1=
+
+
+[Master]
+
+
+[Detail]
+SQLForCondition1=select code, name, UsrGid EmpUsrGid from Hr_Emp where EntGid = __ENTGID__ and gid = ##GID##
+
+
+[Where]
+
+
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+;若启用原先的用户
+SQL1=update Usr set Code = ##CurEmpCode##, stoped = '20' where EntGid = __ENTGID__ and gid = ##EmpUsrGid## and ##isUse## = '1' and ##EmpUsrGid## is not null
+
+;若启用原先的用户, 将其插入别名表
+SQL2=insert into usr_alias(entgid, gid, code) select __ENTGID__, ##EmpUsrGid##, ##CurEmpCode## from dual where ##isUse## = '1' and ##EmpUsrGid## is not null and not exists (select 1 from usr_alias where EntGid = __ENTGID__ and gid = ##EmpUsrGid##)
+
+;若员工已导出，同时修改hr_emp表中用户代码
+SQL3=update hr_emp set UsrCode = ##CurEmpCode## where EntGid = __ENTGID__ and gid = ##Gid## and ##isUse## = '1' and ##EmpUsrGid## is not null
+
+;若原先的用户弃用,将原先的则删除原先用户的相关信息
+SQL4=delete from Usr where EntGid = __ENTGID__ and Gid = ##EmpUsrGid## and (select logintimes from Usr where EntGid = __ENTGID__ and Gid = ##EmpUsrGid##) = 0 and ##isUse## = '0' and ##EmpUsrGid## is not null
+SQL5=update Usr set code = 'del_' || ##CurEmpCode## , stoped = '20', LASTUPDDATE = sysdate where EntGid = __ENTGID__ and gid = ##EmpUsrGid## and ##isUse## = '0' and ##EmpUsrGid## is not null and (select logintimes from Usr where EntGid = __ENTGID__ and Gid = ##EmpUsrGid##) > 0
+SQL6=delete from usr_alias where EntGid = __ENTGID__ and gid = ##EmpUsrGid## and ##isUse## = '0' and ##EmpUsrGid## is not null
+SQL7=delete from Org_Usr where EntGid = __ENTGID__ and UsrGid = ##EmpUsrGid## and ##isUse## = '0' and ##EmpUsrGid## is not null
+SQL8=delete from usr_authmode where EntGid = __ENTGID__ and UsrGid = ##EmpUsrGid## and ##isUse## = '0' and ##EmpUsrGid## is not null
+SQL9=delete from usr_rt where EntGid = __ENTGID__ and UsrGid = ##EmpUsrGid## and ##isUse## = '0' and ##EmpUsrGid## is not null
+SQL10=delete from usr_usr where (ENTGidMAIN = __ENTGID__ and UsrGidMAIN = ##EmpUsrGid##) or (ENTGidBY = __ENTGID__ and UsrGidBY = ##EmpUsrGid##) and ##isUse## = '0' and ##EmpUsrGid## is not null
+SQL11=delete from ssn where UsrGid = ##EmpUsrGid## and ##isUse## = '0' and ##EmpUsrGid## is not null
+
+;若原先的用户弃用,更新人力资源中UsrGid、UsrCode为空：
+SQL12=Update hr_emp set UsrGid = '', UsrCode = '' where EntGid = __ENTGID__ and Gid = ##GID## and ##isUse## = '0' and ##EmpUsrGid## is not null
+
+;考虑到原先系统中，可能存在用户是离职的，且部门信息也存在的情况
+SQL13=delete from Org_Usr where ##EmpUsrGid## is not null and EntGid = __ENTGID__ and UsrGid = ##EmpUsrGid##  and Orggid in (select gid from dept where EntGid = __ENTGID__) and ##isUse## = '1'
+
+;将该用户插入到该部门以及其所有上级部门中 
+SQL14= insert into org_usr (entgid, orggid, usrgid) select __ENTGID__, gid, ##EmpUsrGid## from dept where ##EmpUsrGid## is not null and entgid = __ENTGID__ and length(code1) <= length((select code1 from dept where entgid = __ENTGID__ and gid = ##DEPTGID##)) and (select code1 from dept where entgid = __ENTGID__ and gid = ##DEPTGID##) like code1 || '%' and ##isUse## = '1'
+
+SQL15=update hr_emp set Code = ##CurEmpCode##, stat = ##STAT## where EntGid = __ENTGID__ and gid = ##Gid##
+
+
+[Title]
+Text1=人力资源离职员工重新录用保存
+
+log=成功重新录用员工[^^CurEmpCode^^].
+
+ChangePage=0
+PageKind=0

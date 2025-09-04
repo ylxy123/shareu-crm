@@ -1,0 +1,8 @@
+<HDLoop>
+DataIndex[i] = new Array(
+  '<HDPrint Value=#FlowGid# Replace=#None#>',
+  '<HDPrint Value=#STime# Replace=#None#>',
+  '<HDPrint Value=#ETime# Replace=#None#>'
+);
+i++;
+</HDLoop>

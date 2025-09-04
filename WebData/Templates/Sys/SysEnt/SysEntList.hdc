@@ -1,0 +1,38 @@
+[Permission]
+SQL=
+
+[Master]
+SQL=select gid, hdcode, code, name, stat, shortname, url, limitCount, limitEDate, createDate from ent where 1=1
+Count=select count(1) from ent where 1=1
+
+[Detail]
+SQL=
+
+
+[Where]
+1=and lower(code) like '%' || lower(##txtCode##) || '%'
+2=and lower(name) like '%' || lower(##txtName##) || '%'
+3=and lower(hdcode) like '%' || lower(##txtHDCode##) || '%'
+4=and ^^selStat^^
+
+[DefaultWhere]
+DefaultWhere=and stat = 10
+
+[OrderBy]
+1=##selOrderBy##
+
+[DefaultOrderBy]
+DefaultOrderBy=createDate desc
+
+[GroupBy]
+
+[Title]
+Text1=系统-企业信息查询列表
+
+
+[Link]
+URL1=sysentadd
+URL2=sysentmod
+URL3=sysentrtmod
+URL4=sysentdel
+URL5=sysentadmin

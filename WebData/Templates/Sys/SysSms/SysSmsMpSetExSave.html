@@ -1,0 +1,11 @@
+<SCRIPT LANGUAGE="JavaScript">
+	if ('##param3##' == '10')
+	{
+		alert('设置成功，该用户的短信服务已经启用。');
+	}
+	else
+	{
+		alert('该用户的手机号码：##param2##，已经设置成功！');
+	}
+	location.replace('##HDNet_AppName##/SysSmsMpSetEx?UsrGid=##param1##&hdUsrGid=##param5##');
+</SCRIPT>

@@ -1,0 +1,6 @@
+<SCRIPT LANGUAGE="JavaScript">
+  alert('成功作废合同：[<HDPrint Value=#ConCode#>]!');
+  location.replace('##HDNet_AppName##/__ExplainModule?Url=ContractMList&UsrGid=<HDPrint Value=#UsrGid#>');
+  if(window.opener != null) 
+    opener.location.reload();
+</SCRIPT>

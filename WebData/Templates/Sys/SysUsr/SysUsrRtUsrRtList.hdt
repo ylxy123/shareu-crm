@@ -1,0 +1,80 @@
+<form name="frmSysUsrRtUsrRtList" method="post" action="##HDNet_AppName##/__ExplainModule?URL=SysUsrRtUsrRtList&UsrGid=<HDPrint Value=#UsrGid#>">
+<table class="ListTb" cellspacing="1" cellpadding="1" width="100%">
+<tr height=25 class="Searchtr2"> 
+  <td colspan="2" style="padding-left:4px">用户权限查询</td>
+</tr>
+<table>
+<table cellspacing="1" cellpadding="1" width="100%" height="600">
+<tr>
+  <td valign=top style="width:40%">
+  <table class="ListTb" width="100%" border=0 cellpadding="0" cellspacing="1">
+    <col style="padding-left:4px" width="10%">
+    <col style="padding-left:4px" width="20%">
+    <col style="padding-left:4px" width="10%">
+    <col style="padding-left:4px" width="20%">
+    <col style="padding-left:4px" width="10%">
+    <col style="padding-left:4px" width="30%">
+    <tr class="listtr3">
+      <td >代码</td>
+      <td ><input name="txtCode" maxlength=16 style="width:60"></td>
+      <td >姓名</td>
+      <td ><input name="txtName" maxlength="16" style="width:60"></td>
+      <td >排序</td>
+      <td > 
+        <select name="selOrder" style="width:80">
+          <option value="Code">用户代码顺序</option>
+          <option value="Code desc">用户代码逆序</option>
+          <option value="Name">用户姓名顺序</option>
+          <option value="Name desc">用户姓名逆序</option>
+        </select>
+      </td>
+    </tr>
+    <tr class="listtr1">
+      <td colspan="6" align=right class="SearchTd">
+        <input type="submit" value=" 查询 " class="NormalSbt">
+        <input type="reset" value=" 默认 " class="NormalSbt">
+      </td>
+    </tr>
+  </table>
+  <br>
+  <script language=javascript>
+    document.all.txtCode.value = '<HDPrint Value=#txtCode# Replace=#DBField2Js#>';
+    document.all.txtName.value = '<HDPrint Value=#txtName# Replace=#DBField2Js#>';
+    if ('<HDPrint value=#selOrder# Replace=#DBField2Js#>' != '')
+      document.all.selOrder.value = '<HDPrint value=#selOrder# Replace=#DBField2Js#>';
+    else
+      document.all.selOrder.value = 'Code';
+  </script>
+
+    <HDPageBar>
+    <table class="ListTb" cellpadding="0" cellspacing="1">
+      <col width="50%" style="padding-left:4px">
+      <col width="50%" style="padding-left:4px">
+      <tr class="ListTr1">
+        <td>用户代码</td>
+        <td>用户姓名</td>
+      </tr>
+    </table>
+    <table class="ListTb" cellpadding="0" cellspacing="1">
+      <col width="50%" style="padding-left:4px">
+      <col width="50%" style="padding-left:4px">
+      <HDLoop>
+      <tr class="ListTr3">
+        <td><a href="##HDNet_AppName##/__ExplainModule?url=SysUsrRtUsrRtDtl&UsrGid=<HDPrint Value=#UsrGid#>&ShowDetail=1&UserGid=<HDPrint value=#UserGid#>" target="IFrameList"><HDPrint Value=#Code#></a></td>
+        <td><HDPrint Value=#Name#></td>
+      </tr>
+      </HDLoop>
+    </table>
+  </td>
+  <td valign=top id="IframeReSize" style="height:498; width:60%" height=498>
+    <iframe src="##HDNet_AppName##/__ExplainModule?URL=SysUsrRtUsrRtDtl&UsrGid=<HDPrint Value=#UsrGid#>" style="width:100%; height=100%" name="IFrameList" frameborder=0 scrolling=no></iframe>
+  </td>
+</tr>
+</table>
+</form>
+
+<FieldSet style="Font-Family:Tahoma;Font-Size:9pt;">
+<Legend><font color=red>特别提醒</font></Legend>
+  <li>点击用户代码链接，查看该用户所拥有的权限。</li>
+  <li>红色表示用户从其所属组织继承的权限。</li>
+</FieldSet>

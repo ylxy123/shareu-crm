@@ -1,0 +1,2 @@
+<script>alert("成功完成<HDPrint Value=#YEAR# Replace=#DBField2Js#>年<HDPrint Value=#MONTH# Replace=#DBField2Js#>月的薪资发放！");</script>
+<script>location.replace("##HDNet_AppName##/__ExplainModule?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Js#>&url=HR_Salary_List");</script>

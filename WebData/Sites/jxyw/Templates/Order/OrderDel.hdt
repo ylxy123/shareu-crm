@@ -1,0 +1,5 @@
+<SCRIPT LANGUAGE="JavaScript">
+  alert('成功作废订单[<HDPrint Value = #Num# >]!');
+  if(window.opener != null) 
+    opener.location.reload();
+</SCRIPT>

@@ -1,0 +1,9 @@
+<SCRIPT LANGUAGE="JavaScript">
+  <HDLoop>
+    if (document.all.td_Attach_<HDPrint Value=#Gid# Replace=#DBField2Js#> != null)
+    {
+      document.all.td_Attach_<HDPrint Value=#Gid# Replace=#DBField2Js#>.innerHTML = document.all.td_Attach_<HDPrint Value=#Gid# Replace=#DBField2Js#>.innerHTML
+      + '<A HREF="<HDPrint Value=#Url# Replace=#DBField2Js#>" target="_blank"><HDPrint Value=#Title# Replace=#DBField2Js#> (<HDPrint Value=#AttachSize# Replace=#DBField2Js#>b)</A>; ';
+    }
+  </HDLoop>
+</SCRIPT>

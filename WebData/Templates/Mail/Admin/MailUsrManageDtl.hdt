@@ -1,0 +1,72 @@
+<script>
+function btnSubmit(object)
+{	//提交的不同页面
+	if (event.srcElement.name=="btnDel")
+	{
+			if (!confirm("注意：本项操作不能还原。\n您确定永久删除这条信件吗？")) return false;
+
+			object.hdMailID.value = object.hdMailID.value + ' ';
+			object.method="post";
+			object.target="_self";
+			object.action="##HDNet_AppName##/MailUsrManageDel?UsrGid=<HDPrint Value=#UsrGid#>";
+			object.submit();
+	}
+  return true;
+}
+</script>
+<form name="frmLetterMod" method="post" action="">
+<table class="NewTb1" width="700" align="center" cellpadding="0" cellspacing="1">
+	<tr class="NewTr1">
+		<td colspan="4">信件信息</td>
+	</tr>
+	<tr > 
+		<td nowrap class="newtd1" width="15%">标题</td>
+		<td colspan=3 class=newtd3>&nbsp;<HDIF Equal(<HDPrint Value=#stat#>,4)>[<font color="red">已撤回</font>]</HDIF>&nbsp;<HDPrint Value=#title# Replace=#DBField2Text#></td>
+	</tr>
+  <HDIF Equal(<HDPrint Value=#stat#>,4)>
+  <tr > 
+		<td nowrap class="newtd1" width="15%">撤回时间</td>
+		<td colspan=3 class=newtd3>&nbsp;<HDPrint Value=#lastupddate#></td>
+	</tr>
+  </HDIF>
+	<tr >
+		<td nowrap class=newtd1 width="15%" >发送时间</td>
+    <td width="35%" class=newtd3>&nbsp;<HDPrint Value=#SenderTime#></td>
+		<td nowrap class=newtd1 width="15%" >级别</td>
+    <td class=newtd3>&nbsp;<HDIF Equal(<HDPrint Value=#alevel#>,5)>普通</HDIF><HDIF Equal(<HDPrint Value=#alevel#>,10)>重要</HDIF></td>
+	</tr>
+	<tr height=100 >
+		<td class=newtd1 width="15%">收件人</td>
+		<td width="35%" class=newtd3>&nbsp;<HDPrint Value=#ReceiverInf# Replace=#None#></td>
+		<td class=newtd1 width="15%">发件人</td>
+		<td class=newtd3>&nbsp;<HDPrint Value=#sendername# Replace=#None#>[<HDPrint Value=#sendercode# Replace=#None#>]</td>
+	</tr>
+	<tr height=100 >
+		<td class=newtd1 valign="top" width="15%">附件</td>
+		<td width="35%" class=newtd3 colspan=3>&nbsp;<HDPrint Value=#AttachInf# Replace=#None#></td>
+	</tr>
+	<tr >
+		<td class=newtd1 width="15%">信<br>件<br>内<br>容</td>
+		<td colspan=3  width="85%" valign=top class=newtd3>&nbsp;<HDPrint Value=#content# Replace=#DBField2Text#>
+		</td>
+	</tr>
+</table>
+<table style="border:0" class="NewTb1" width="700" align="center" cellpadding="0" cellspacing="0">
+<tr class=listtr2><td>&nbsp收件人情况列表</td></tr>
+<tr height=301>
+	<td>
+		<IFRAME id="DOCSendUserList" FRAMEBORDER=NO width="100%" height="100%" src="##HDNet_AppName##/__ExplainModule?url=MailSendUsrList&UsrGid=<HDPrint Value=#UsrGid#>&MailGid=<HDPrint Value=#Gid#>&sStat=<HDPrint Value=#stat#>" SCROLLING="auto"></IFRAME>
+	</td>
+</tr>
+</table>
+<table style="border:0" class="NewTb1" width="700" align="center" cellpadding="0" cellspacing="0">
+<tr class="newtr1">
+	<td>
+    <input type="hidden" name="hdMailID" value=" '<HDPrint Value=#Gid# Replace=#DBField2Input#>'">
+    <input type="hidden" name="hdUsrGid" value="<HDPrint Value=#SenderGid# Replace=#DBField2Input#>">
+    <INPUT TYPE="button" NAME="btnDel" value="&nbsp;永久删除&nbsp;" class="NormalSbt" onclick="btnSubmit(this.form)" style="display:<HDIF Equal(<HDPrint Value=#chkRtID1#>, 1)>''</HDIF><HDIF Equal(<HDPrint Value=#chkRtID1#>, 0)>'none'</HDIF>">
+    <input type="button" value="关闭" onclick="window.close();" class="NormalSbt">
+	</td>
+</tr>
+</table>
+</form>

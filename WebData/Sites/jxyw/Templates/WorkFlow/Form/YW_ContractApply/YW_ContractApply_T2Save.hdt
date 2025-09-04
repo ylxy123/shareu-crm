@@ -1,0 +1,5 @@
+<SCRIPT LANGUAGE="JavaScript">
+  alert('财务审批合同申领单提交成功！');
+  if (window.opener != null) window.opener.location.reload();
+  window.close();
+</SCRIPT>

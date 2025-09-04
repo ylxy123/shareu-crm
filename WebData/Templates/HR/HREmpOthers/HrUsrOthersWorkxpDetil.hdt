@@ -1,0 +1,15 @@
+<HDLoop>
+<script>
+  var iColumns = tab_workxp.rows.length;
+  add_tr(tab_workxp,
+    '<INPUT TYPE="text" NAME="WORKXPCOMPANY_'+(iColumns-1)+'" maxlength="32" size=16 value="<HDPrint Value=#COMPANY# Replace=#DBField2Input#>">',
+    '<INPUT TYPE="text" NAME="WORKXPSTARTDATE_'+(iColumns-1)+'" maxlength="10" size=10 value="<HDPrint Value=#STARTDATE# Replace=#DBField2Input#>">',
+    '<INPUT TYPE="text" NAME="WORKXPENDDATE_'+(iColumns-1)+'" maxlength="10" size=10 value="<HDPrint Value=#ENDDATE# Replace=#DBField2Input#>">',
+    '<INPUT TYPE="text" NAME="WORKXPPOSITION_'+(iColumns-1)+'" maxlength="32" size=10 value="<HDPrint Value=#POSITION# Replace=#DBField2Input#>">',
+    '<INPUT TYPE="text" NAME="WORKXPPROVEPERSON_'+(iColumns-1)+'" maxlength="32" size=15 value="<HDPrint Value=#PROVE_PERSON# Replace=#DBField2Input#>">',
+    '<INPUT TYPE="text" NAME="WORKXPPHONE_'+(iColumns-1)+'" maxlength="32" size=15 value="<HDPrint Value=#PHONE# Replace=#DBField2Input#>">',
+    '<INPUT TYPE="text" NAME="WORKXPMEMO_'+(iColumns-1)+'" maxlength="32" size=20 value="<HDPrint Value=#MEMO# Replace=#DBField2Input#>">');
+
+</Script>
+
+</HDLoop>

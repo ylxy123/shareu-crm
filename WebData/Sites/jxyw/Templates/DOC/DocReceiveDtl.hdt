@@ -1,0 +1,65 @@
+<form name="frmDocMod" method="post" action="##HDNet_AppName##/__ExplainModule?url=DocAdd&UsrGid=<HDPrint Value=#UsrGid#>">
+<table class="NewTb" cellpadding="0" cellspacing="1" align="center" >
+	<tr style="height:22;background-color:#76A7DF;text-align:center;">
+		<td class="newtd1" colspan="4"><FONT class="title"><HDPrint Value=#title# Replace=#DBField2Text#></font>
+		<BR>分类：<HDPrint Value=#sortname# Replace=#DBField2Text#>&nbsp;&nbsp;&nbsp;&nbsp;发布日期：<HDPrint Value=#Createdate# Replace=#DBField2Text#>
+		<input type="hidden" name="DocSortGid" value="<HDPrint Value=#DocSortGid#>">
+		<input type="hidden" name="hdDocID" value="<HDPrint Value=#hdDocID# Replace=#DBField2Input#>"></td>
+	</tr>
+	<tr height="100">
+		<td colspan=4  width="85%" valign=top class=newtd3 style="padding:8px">&nbsp;<HDPrint Value=#content# Replace=#None#>
+		</td>
+	</tr>
+
+	<tr height=100 >
+	<td  class=newtd1 valign="top" width="15%">附件
+	</td>
+		<td  width="35%" class=newtd3 colspan=3>&nbsp;<HDPrint Value=#DocAttachList# Replace=#None#></td>
+	</tr>
+	<tr >
+		<td class=newtd1 width="15%" valign=top>
+			相关链接<Br>
+		</td>
+		<td colspan=3 width="85%" class=newtd3 >
+			<Table id="tabLink" cellpadding=0 cellspacing=0 width=100%>
+			<script>
+				var i = 1;
+			</script>
+			<HDLoop>
+				<script>
+					document.write('<Tr>');
+					document.write('<Td><a href="<HDPrint Value=#url# Replace=#DBField2Text#>" target="_blank"><HDPrint Value=#title# Replace=#DBField2Text#></a></Td>');
+					document.write('</Tr>');
+					i = i + 1;
+				</script>
+			</HDLoop>
+			</Table>
+		</td>
+	</tr>
+
+	<tr>
+		<td nowrap class=newtd1 width="15%">有效日期</td>
+		<td width="35%" class=newtd3> <HDPrint Value=#expiredate# Replace=#DBField2Text#></FONT>
+		</td>
+		<td nowrap class=newtd1 width="15%" >级别</td>
+		<td width="35%" class=newtd3><HDIF Equal(<HDPrint Value=#alevel#>, 5)>普通</HDIF><HDIF Equal(<HDPrint Value=#alevel#>, 10)>重要</HDIF></td>
+	</tr>
+	<tr height=100 >
+		<td class=newtd1 valign="top" width="15%">发布人</td>
+		<td class=newtd3 valign="top" width="35%" ><HDPrint Value=#SenderName# Replace=#DBField2Text#></td>
+    <td nowrap class=newtd1 width="15%" >状态</td>
+		<td width="35%" class=newtd3>
+      <HDIF EqualLess(<HDPrint Value=#timeout#>, 0)><font color="red">已过期</font></HDIF>
+      <HDIF EqualLess(0, <HDPrint Value=#timeout#>)><HDIF Equal(<HDPrint Value=#readtime#>,未阅读)><font color="blue">未阅读</HDIF></HDIF>
+      <HDIF EqualLess(0, <HDPrint Value=#timeout#>)><HDIF EqualNot(<HDPrint Value=#readtime#>,未阅读)><font color="gray">已阅读：<HDPrint Value=#readtime# Replace=#DBField2Text#></HDIF></HDIF>
+    </td>
+	</tr>
+	
+	<tr class="NewTr1">
+		<td colspan="4">
+		<input type="button" value="&nbsp;关闭&nbsp;" onclick="window.close();" class="NormalSbt">
+		</td>
+	</tr>
+</table>
+<INPUT TYPE="hidden" NAME="hdTempFilePath" value="">
+</form>

@@ -1,0 +1,45 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+
+<form name="frmDo" method="Post" action="">
+  <table class="Newtb" cellpadding="0" cellspacing="1" align="center" >
+    <col width="13%" style="padding-left:4px">
+    <col width="20%" style="padding-left:4px">
+    <col width="13%" style="padding-left:4px">
+    <col width="20%" style="padding-left:4px">
+    <col width="14%" style="padding-left:4px">
+    <col width="20%" style="padding-left:4px">
+    <tr><td class="newtd2" colspan="6"><B>客户合同基本信息</B></td></tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2"> 合同编号 </td>
+      <td class="newtd3" ><HDPrint value=#ConCode#>&nbsp;</td>
+      <td nowrap class="newtd2"> 合同名称 </td>
+      <td class="newtd3"><HDPrint value=#ConName#>&nbsp;</td>
+      <td nowrap class="newtd2"> 合同状态</td>
+      <td class="newtd3"><font color="<HDPrint Value=#StatColor#>"><HDPrint value=#ConStat#></font>&nbsp;</td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2"> 签订人 </td>
+      <td class="newtd3" ><HDPrint value=#SignUsrName#>&nbsp;</td>
+      <td nowrap class="newtd2"> 签订日期 </td>
+      <td class="newtd3" ><HDPrint value=#SignDate#></td>
+      <td nowrap class="newtd2"> 协议金额</td>
+      <td class="newtd3"><HDPrint value=#ConPrice#></td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2"> 开始日期 </td>
+      <td class="newtd3" ><HDPrint value=#BDate#></td>
+      <td nowrap class="newtd2"> 截止日期 </td>
+      <td class="newtd3" colspan="3"><HDPrint value=#EDate#></td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2"> 相关附件 </td>
+      <td class="newtd3" colspan="5"><HDPrint value=#AttachList# Replace=#None#>&nbsp;</td>
+    </tr>
+    <tr class="listtr1">
+      <td colspan="13" align="center">
+        <INPUT TYPE="button" value=" 刷新 " onclick="location.reload()" class="NormalSbt">
+        <INPUT TYPE="button" value=" 返回 " onclick="history.back()" class="NormalSbt">
+      </td>
+    </tr>
+  </table>
+</form>

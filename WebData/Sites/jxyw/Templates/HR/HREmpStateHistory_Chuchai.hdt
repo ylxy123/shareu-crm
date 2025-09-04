@@ -1,0 +1,13 @@
+<HDLoop>
+Chuchai[i] = new Array(
+  '<HDPrint Value=#ChuchaiFlowGid# Replace=#None#>',
+  '<HDPrint Value=#ChuchaiSTime# Replace=#None#>',
+  '<HDPrint Value=#ChuchaiETime# Replace=#None#>',
+  '<HDPrint Value=#ChuchaiPlace# Replace=#None#>',
+  '<HDPrint Value=#ChuchaiCustomer# Replace=#None#>',
+  '<HDPrint Value=#ChuchaiDay# Replace=#None#>',
+  '<HDPrint Value=#ChuchaiApproverSign# Replace=#None#>',
+  '<HDPrint Value=#CustomerSign# Replace=#None#>'
+);
+i++;
+</HDLoop>

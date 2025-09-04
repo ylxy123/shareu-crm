@@ -1,0 +1,291 @@
+<script language="JavaScript" src="##GetWebRootPath(/Scripts/Common.js)##"></Script>
+
+<form name="frmQueryEmp" method="POST" action="">
+  <table class="searchtb" cellpadding="0" cellspacing="0">
+    <colgroup>
+      <col style="padding-left:4px" width="8%">
+      <col style="padding-left:4px" width="17%">
+      <col style="padding-left:4px" width="8%">
+      <col style="padding-left:4px" width="17%">
+      <col style="padding-left:4px" width="8%">
+      <col style="padding-left:4px" width="17%">
+      <col style="padding-left:4px" width="8%">
+      <col style="padding-left:4px" width="17%">
+    </colgroup>
+    <tr class=searchtr2>
+      <td colspan="8" >&nbsp;人力资源 - <HDPrint Value=#NAME#>员工查询</td>
+    </tr>
+    <tr>
+      <td>&nbsp;工号</td>
+      <td><input name="txtCODE" maxlength=32 style="width:120"></td>
+      <td>&nbsp;员工姓名</td>
+      <td><input  name="txtNAME" maxlength=32 style="width:120"></td>
+      <td>&nbsp;所属部门</td>
+      <td><input name="txtDEPT" maxlength=32 style="width:120"></td>
+      <td>&nbsp;职务</td>
+      <td><input name="txtPOSITION" maxlength=16 style="width:120"></td>
+    </tr>
+    <tr>
+      <td>&nbsp;导出状态</td>
+      <td>
+        <select name="selExport" style="width:120">
+          <option value="">--请选择--</option>
+          <option value="a.UsrGid is not null" style="color:blue">已导出</option>
+          <option value="a.UsrGid is null" style="color:red">未导出</option>
+        </select>
+      </td>
+      <td>&nbsp;状态</td>
+      <td>
+       <select name="selStat" style="width:120">
+          <option value="">--请选择--</option>
+          <option value="0,1,6,7,9" style="color:blue" selected>在职</option>
+          <option value="0" style="color:blue">　--未转正</option>
+          <option value="1">　--已转正</option>
+          <option value="6" style="color:gray">　--实习</option>
+          <option value="7" style="color:gray">　--学生</option>
+          <option value="9" style="color:gray">　--其它</option>
+          <option value="2,3,4,5,8" style="color:red">非在职</option>
+          <option value="2" style="color:red">　--已退休</option>
+          <option value="3" style="color:red">　--已离职</option>
+          <option value="4" style="color:red">　--已辞退</option>
+          <option value="8" style="color:gray">　--下岗</option>
+        </select>
+      </td>
+      <td>&nbsp;联系方式</td>
+      <td>
+        <input name="txtPHONE" maxlength=32 style="width:120">&nbsp;&nbsp;
+      </td>
+      <td>&nbsp;排序方式</td>
+      <td>
+          <select name="txtORDERBY" style="width:120">
+          <option value="">--请选择--</option>
+          <option value="a.iorder, b.code1 ,b.code2" selected>排序顺序</option>
+          <option value="a.iorder desc, b.code1 ,b.code2">排序逆序</option>
+          <option value="a.code, b.code1 ,b.code2">工号顺序</option>
+          <option value="a.code desc, b.code1 ,b.code2">工号逆序</option>
+          <option value="a.name , b.code1 ,b.code2 ">姓名</option>
+          <option value="a.position , b.code1 ,b.code2 ">职务</option>
+          <option value="a.DEPTGID, b.code1 ,b.code2 ">部门</option>
+          <option value="a.stat , b.code1 ,b.code2 ">状态</option>
+        </select>
+      </td>
+    </tr>
+    <tr class="searchtr2" style="height:20px; line-height:20px;">
+      <td colspan="8" align="right" style="height:20px; line-height:20px;">
+        <input type="submit" name="btnRunQuery" value=" 查询 " class="NormalSbt">
+        <input type="reset" name="btnReset" value=" 默认 " class="NormalSbt">
+        <input type="button" name="btnDownLoad" value="根据条件下载" class="NormalSbt" onclick="return CheckSubmit()">
+      </td>
+    </tr>
+  </table>
+  <SCRIPT LANGUAGE="JavaScript">
+    //保留查询条件
+    document.all.txtNAME.value = '<HDPrint Value=#txtNAME# Replace=#DBField2Js#>';
+    document.all.txtCODE.value = '<HDPrint Value=#txtCODE# Replace=#DBField2Js#>';
+    document.all.txtDEPT.value = '<HDPrint Value=#txtDEPT# Replace=#DBField2Js#>';
+    document.all.txtPHONE.value = '<HDPrint Value=#txtPHONE# Replace=#DBField2Js#>';
+    document.all.txtPOSITION.value = '<HDPrint Value=#txtPOSITION# Replace=#DBField2Js#>';
+
+    if('<HDPrint Value=#txtORDERBY# Replace=#DBField2Js#>' != '')
+      document.all.txtORDERBY.value = '<HDPrint Value=#txtORDERBY# Replace=#DBField2Js#>';
+    else 
+      document.all.txtORDERBY.value = 'a.iorder, b.code1 ,b.code2';
+
+    if('<HDPrint Value=#selStat# Replace=#DBField2Js#>' != '')
+      document.all.selStat.value = '<HDPrint Value=#selStat# Replace=#DBField2Js#>';
+   
+    if('<HDPrint Value=#selExport# Replace=#DBField2Js#>' != '')
+      document.all.selExport.value = '<HDPrint Value=#selExport# Replace=#DBField2Js#>';
+  </SCRIPT>
+
+  <HDPageBar>
+  <table class="listtb" cellpadding="0" cellspacing="1">
+    <colgroup>
+      <col width="3%">
+      <col width="12%" style="padding-left:6px;padding-right:4px">
+      <col width="8%"  style="padding-left:6px;padding-right:4px">
+      <col width="16%" style="padding-left:6px;padding-right:4px">
+      <col width="10%" style="padding-left=6px;padding-right:4px">
+      <col width="7%"  style="padding-left:6px;padding-right:4px">
+      <col width="7%"  style="padding-left:6px;padding-right:4px">
+      <col width="12%" style="padding-left=6px;padding-right:4px">
+      <col width="16%" style="padding-left=6px;padding-right:4px">
+      <col width="18%" style="padding-left:6px;padding-right:4px">
+    </colgroup>
+    <tr class=listtr1>
+      <td colspan="2">工号</td>
+      <td>姓名</td>
+      <td>部门</td>
+      <td>职务</td>
+      <td nowrap>状态</td>
+      <td nowrap>导出</td>
+      <td>手机</td>
+      <td>身份证号</td>
+      <td>最高学历</td>
+    </tr>
+    <HDLoop>
+      <tr class="listtr3">
+        <td align=center>
+          <INPUT TYPE="radio" NAME="hdGid" value="<HDPrint Value=#gid#>">
+          <input type="hidden" name="Dept" value="<HDPrint Value=#Dept#>">
+          <input type="hidden" name="sCode" value="<HDPrint Value=#CODE#>">
+        </td>
+        <td>
+          <a href="##HDNet_AppName##/__ExplainModule?Url=HrEmpDetail&UsrGid=<HDPrint Value=#UsrGid#>&GID=<HDPrint Value=#GID#>&DEPTGID=<HDPrint Value=#Dept#>" target ="_blank"><HDPrint Value=#CODE#></a>
+        </td>
+        <td><HDPrint Value=#name#></td>
+        <td><HDPrint Value=#deptname#></td>
+        <td><HDPrint Value=#POSITION#></td>
+        <td>
+          <HDIF Equal(<HDPrint Value=#STAT#>, 0)><font color="blue">未转正</font></HDIF>
+          <HDIF Equal(<HDPrint Value=#STAT#>, 1)>已转正</HDIF>
+          <HDIF Equal(<HDPrint Value=#STAT#>, 2)><font color="red">已退休</font></HDIF>
+          <HDIF Equal(<HDPrint Value=#STAT#>, 3)><font color="red">已离职</font></HDIF>
+          <HDIF Equal(<HDPrint Value=#STAT#>, 4)><font color="red">已辞退</font></HDIF>
+          <HDIF Equal(<HDPrint Value=#STAT#>, 5)><font color="red">已死亡</font></HDIF>
+          <HDIF Equal(<HDPrint Value=#STAT#>, 6)><font color="gray">实习</font></HDIF>
+          <HDIF Equal(<HDPrint Value=#STAT#>, 7)><font color="gray">学生</font></HDIF>
+          <HDIF Equal(<HDPrint Value=#STAT#>, 8)><font color="gray">下岗</font></HDIF>
+          <HDIF Equal(<HDPrint Value=#STAT#>, 9)><font color="gray">其它</font></HDIF>
+        </td>
+        <td align="center"><HDPrint Value=#ExportToUsr# Replace=#None#></td>
+        <td><HDPrint Value=#MOBILEPHONE#></td>
+        <td><HDPrint Value=#IDCard#></td>
+        <td>&nbsp;</td> 
+      </tr>
+    </HDLoop>
+    <tr class="ListTr1">
+      <td align="center" colspan="10">
+          <INPUT TYPE="hidden" name="Rep_Download" value="">
+          <INPUT TYPE="hidden" name="WriteLog">
+          <INPUT TYPE="hidden" name="RemainUsrAdd" Value="<HDPrint Value=#RemainUsrAdd#>">
+          <HDIF Equal(<HDPrint Value=#chkRtID4#>, 1)>
+            <input type="button" class="NormalSbt" value=" 导出为用户 " onclick="Input_(frmQueryEmp)">
+          </HDIF>
+          <HDIF Equal(<HDPrint Value=#chkRtID1#>, 1)>
+            <input type="button" class="NormalSbt" value=" 新增 " onclick="Add()">
+          </HDIF>
+          <HDIF Equal(<HDPrint Value=#chkRtID2#>, 1)>
+            <input type="button" class="NormalSbt" value=" 修改 " onclick="return Edit(frmQueryEmp)" >
+          </HDIF>
+          <HDIF Equal(<HDPrint Value=#chkRtID3#>, 1)>
+            <input type="button" class="NormalSbt" value=" 删除 " onclick="Del(frmQueryEmp)">
+          </HDIF>
+          <input type="button" class="NormalSbt" value=" 刷新 " onclick="window.location.reload()">
+      </td>
+    </tr>
+  </table>
+</form>
+
+<!--  脚本加载  -->
+<script language="JavaScript">
+  function Add()
+  {
+    frmQueryEmp.action='##HDNet_AppName##/__ExplainModule?Url=HrEmpAdd&UsrGid=<HDPrint Value=#UsrGid#>&DEPTGID=<HDPrint Value=#DEPTGID#>';
+    frmQueryEmp.target ='_blank';
+    frmQueryEmp.submit();
+    frmQueryEmp.action = '';
+    frmQueryEmp.target ='_self';
+    return true;
+  }
+
+  function Edit(object)
+  {
+    var pvalue = '';
+    var sDeptGid = '';
+    for(i = 0; i < object.length; i++)
+    {
+      if (object[i].name == 'hdGid' && object[i].checked == true)
+      {
+        sDeptGid=object[i+1].value;
+        pvalue = object[i].value;
+      }
+    }
+    if (pvalue == '')
+    {
+      alert('请选择一个用户！');
+      return false;
+    }
+
+    frmQueryEmp.action='##HDNet_AppName##/__ExplainModule?Url=HrEmpMod&UsrGid=<HDPrint Value=#UsrGid#>&DEPTGID='+sDeptGid+'&GID='+ pvalue +'&isClose=1';
+    frmQueryEmp.target ='_blank';
+    frmQueryEmp.submit();
+    frmQueryEmp.action = '';
+    frmQueryEmp.target = '_self';
+  }
+
+  function Input_(object)
+  {
+    var pvalue=''
+    var sDeptGid = '';
+    var sUsrCode = '';
+    for(i = 0; i < object.length; i++)
+    {
+      if (object[i].name == 'hdGid' && object[i].checked == true)
+      {
+        sDeptGid = object[i+1].value;
+        sUsrCode = object[i+2].value;
+        pvalue = object[i].value;
+      }
+    } 
+    if (pvalue == '')
+    {
+      alert('请选择一个用户！');
+      return false;
+    }
+
+    //判断是否已超过企业最大授权用户数，若是则提示。
+    if(document.all.RemainUsrAdd.value < 0)
+    {
+      document.all.WriteLog.value = '成功导出用户[' + sUsrCode + ']基本信息, 但是由于用户数限制该用户目前已经停用！';
+    }
+    else
+      document.all.WriteLog.value = '成功导出用户[' + sUsrCode + ']基本信息!';
+
+    frmQueryEmp.action = '##HDNet_AppName##/__ExplainModule?Url=HrToUsr&UsrGid=<HDPrint Value=#UsrGid#>&RemainUsrAdd=<HDPrint Value=#RemainUsrAdd# Replace=#DBField2Js#>&GID='+ pvalue +'&DEPTGID='+sDeptGid+'';
+    frmQueryEmp.target  = '_blank';
+    frmQueryEmp.submit();
+    frmQueryEmp.target = '';
+    frmQueryEmp.action = '_self';
+  }
+
+  function Del(object)
+  {
+    var pvalue=''
+    var sDeptGid = '';
+    for(i = 0; i < object.length; i++)
+    {
+      if (object[i].name == 'hdGid' && object[i].checked == true)
+      {
+        sDeptGid=object[i+1].value;
+        pvalue = object[i].value;
+      }
+    } 
+    if (pvalue == '')
+    {
+      alert('请选择一个用户！');
+      return false;
+    }
+
+    if (!confirm('你确定要删除选中的用户？')) return false;
+    frmQueryEmp.action='##HDNet_AppName##/__ExplainModule?Url=HrEmpDel&UsrGid=<HDPrint Value=#UsrGid#>&GID='+ pvalue +'&DEPTGID='+sDeptGid+'';
+    frmQueryEmp.target ='_blank';
+    frmQueryEmp.submit();
+    frmQueryEmp.action = '_self';
+  }
+
+  function CheckSubmit()
+  {
+    if (event.srcElement.name == 'btnDownLoad')
+    {
+      document.all.Rep_Download.value = '1';
+      frmQueryEmp.action = '##HDNet_AppName##/__ExplainModule?URL=HrEmpDown&UsrGid=<HDPrint Value=#UsrGid#>&DEPTGID=<HDPrint Value=#DEPTGID#>';
+      frmQueryEmp.target = '_blank';
+      frmQueryEmp.submit();
+      frmQueryEmp.action = '';
+      frmQueryEmp.target = '_self';
+      document.all.Rep_Download.value = '';
+      return true;
+    }
+  }
+</script>

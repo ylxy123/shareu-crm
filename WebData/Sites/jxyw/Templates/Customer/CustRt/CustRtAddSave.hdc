@@ -1,0 +1,30 @@
+[Permission]
+SQL=
+Remind=
+
+[Master]
+
+
+[Detail]
+SQLForCondition1=select Name UsrName from V_Usr where Entgid=__ENTGID__  and Gid = ##USRGIDEX##
+
+[OrderBy]
+
+
+
+[GroupBy]
+
+[AddtionalSQL]
+
+LoopSQL1=insert into  YW_CustRt(EntGid, UsrGidEx, DeptGid) values (__ENTGID__, ##USRGIDEX##, ##%DeptGid%##)
+
+[Title]
+Text1=客户权限管理新增保存
+
+log=成功新增用户[^^UsrName^^]客户权限
+
+ChangePage=0
+PageKind=2
+
+
+

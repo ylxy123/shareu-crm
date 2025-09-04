@@ -1,0 +1,194 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<style>
+A.style1:link    {
+    text-decoration: none;
+    font-weight: bold;
+}
+A.style1:visited {
+    text-decoration: none;
+    font-weight: bold;
+}
+
+A.style2:link    {
+    text-decoration: none;
+    color: #666666;
+    font-weight: normal;
+}
+A.style2:visited {
+    text-decoration: none;
+    color: #666666;
+    font-weight: normal;
+}
+A.style2:hover {
+    text-decoration: none;
+    font-weight: bold;
+}
+</style>
+<SCRIPT LANGUAGE="JavaScript">
+function ImgFix()
+{
+  if (event.srcElement.clientWidth >600) event.srcElement.style.width = 600;
+}
+</SCRIPT>
+
+<form name="frmProcess" method="Post" action="" style='keypreview:True'>
+<HDIF Equal(<HDPrint Value=#Atype# Replace=#None#>,20)>
+<table border="0" cellpadding="0" cellspacing="0">
+  <tr>
+    <td height="10"><a name="top"></a></td>
+  </tr>
+  <tr>
+    <td align="center" width="80" style="background-color:#EEEEEE;">
+      <a href="javascript:void(0);" class="style1" onclick="#">过程</a>
+    </td>
+
+    <td width="10" align="center" style="background-color:#EEEEEE;">|</td>
+
+    <td align="center" width="80" style="background-color:#EEEEEE;">
+      <a href="javascript:void(0);" class="style2" onclick="#">验收</a>
+    </td>
+  </tr>
+  <tr>
+    <td height="10"></td>
+  </tr>
+</table>
+</HDIF>
+
+<table class="newtb" cellpadding="0" cellspacing="1" width='100%' id="table_process" border="0" style="display:">
+  <col style="padding:4px;width:100" valign="top">
+  <col style="padding-left:0px;">
+  <HDLoop>
+  <tr>
+    <td class="newtd1">
+      <HDPrint Value=#FillUsrName#><BR>
+      <DIV STYLE="display:inline"></DIV><br>
+      <A HREF="##HDNet_AppName##/__ExplainModule?Url=Order_ProcessMod&UsrGid=<HDPrint Value=#UsrGid#>&Gid=<HDPrint Value=#Gid#>&OrderGid=<HDPrint Value=#OrderGid#>" target="_self" style="display:<HDPrint Value=#sDisp#>">[编辑]</a> 
+      <A HREF="##HDNet_AppName##/__ExplainModule?Url=Order_ProcessDel&UsrGid=<HDPrint Value=#UsrGid#>&Gid=<HDPrint Value=#Gid#>&OrderGid=<HDPrint Value=#OrderGid#>" style="display:<HDPrint Value=#sDisp#>" onclick= "return Del()" >[删除]</a>
+    </td>
+    <td>
+      <table width="100%" height="100%" cellspacing="0" cellpadding="1">
+        <col style="padding:2px;padding-left:6px" valign="top">
+        <TR><TD class="newtd2">发表时间：<HDPrint Value=#CreateDate#>
+        </TD></TR>
+        <TR><TD class="newtd3" style="height:60" id="td_<HDPrint Value=#Gid#>"><HDPrint Value=#Content# Replace=#Text2HTML#></TD></TR>
+        <TR><TD height="1" id="td_Attach_<HDPrint Value=#Gid#>"></TD></TR>
+      </table>
+    </td>
+  </tr>
+  </HDLoop>
+  <HDPrint Value=#Order_Picture# Replace=#None#>
+  <HDPrint Value=#Order_Attach# Replace=#None#>
+</table>
+<HDIF EqualNot(<HDPrint Value=#selftag# Replace=#None#>,1)>
+<br>
+<table class="newtb" cellspacing="1" cellpadding="0" id="tb_Back">
+  <col style="padding:4px;width:100" valign="top">
+  <col style="padding-left:0px;">
+  <col style="padding:4px;width:210" valign="top">
+  <tr>
+    <td class="newtd1"><B>回复</B></td>
+    <td class="newtd1"><B>内容</B>&nbsp;<font color="gray">(内容字数不能大于2000)</font></td>
+    <td class="newtd1"><B>附件</B></td>
+  </tr>
+  <tr>
+    <td class="newtd2" id="sreturn">
+      您可以发布<br>客户过程记录
+    </td>
+    <td class="newtd1"><TEXTAREA NAME="Content" ROWS="8" style="width:100%"></TEXTAREA></td>
+    <td class="newtd3">
+      <SELECT NAME="selFileList" size="6" style="width:200" ondblclick="DelClick(this)" multiple>
+      </SELECT>
+      <input type="hidden" name="HDTempPath" value="<HDPrint Value=#NewGid#>">
+      <iframe FRAMEBORDER="0" SCROLLING="NO" src="/bin/FileUpload.dll?UploadPath=<HDPrint Value=#NewGid#>&CallBackFun=AddAttach" height="28" width="210"></iframe>
+    </td>
+  </tr>
+  <tr>
+    <td class="newtd1" colspan="7">
+      <INPUT TYPE="hidden" name="OrderGid" value="<HDPrint Value=#Gid# Replace=#DBField2Input#>">
+      <INPUT TYPE="hidden" name="Atype" value="<HDPrint Value=#Atype# Replace=#DBField2Input#>">
+      <HDIF Equal(<HDPrint Value=#chkRtID1#>, 1)></HDIF>
+      <INPUT TYPE="button" name="btnReadSave" value=" 回复 " onclick="return check()" class="normalsbt">
+      <INPUT TYPE="button" value=" 刷新 " onclick="location.reload()" class="NormalSbt">
+    </td>
+  </tr>
+</table>
+</HDIF>
+
+<SCRIPT LANGUAGE="JavaScript">
+  var sProcess=document.all.table_process.rows.length;
+  var iRowsg = sProcess;
+  for (i=0; i<sProcess ;i++ )
+  {
+    document.all.table_process.rows[i].cells[0].children[1].innerText = iRowsg +'层  ';
+    iRowsg --;
+  }
+</SCRIPT>
+</FORM>
+<SCRIPT LANGUAGE="JavaScript">
+
+window.onload=function()
+{
+  if(window.top != window.self)
+  {
+    window.parent.document.getElementById(self.name).height = document.body.scrollHeight + 5;
+    window.parent.document.all("table_iframe").style.height = document.body.scrollHeight + 10;
+    window.parent.parent.document.getElementById("iframe_resume").style.height = document.body.scrollHeight + 120;
+  }
+}
+//删除确认
+function Del()
+{
+  if (!confirm("确认删除这条记录？")) return false; 
+}
+
+function AddAttach(sFileName)
+{
+  if (sFileName == '') return false;
+
+  var oOption=document.createElement("OPTION");
+  oOption.text=sFileName
+  oOption.value=sFileName
+
+  for (j=0; j < document.all.selFileList.length; j++)
+  {
+    if (document.all.selFileList.options[j].value == oOption.value)
+    {
+      alert('已经存在该附件！');
+      return false
+    }
+  }
+  document.all.selFileList.add(oOption);
+}
+
+function check()
+{
+  if (event.srcElement.name == 'btnReadSave')
+  {
+    if (frmProcess.Content.value == '')
+    {
+      alert('回复内容必须填写！');
+      frmProcess.Content.focus();
+      return false;
+    }
+
+    if (frmProcess.Content.value.length > 2000)
+    {
+      alert('回复内容字数不能大于2000！');
+      frmProcess.Content.focus();
+      return false;
+    }
+
+
+    //合并文件名称
+    for (i = 0; i < frmProcess.selFileList.length; i++) 
+      frmProcess.selFileList.options[j].selected = true;
+
+    frmProcess.action='##HDNet_AppName##/__ExplainModule?Url=Order_ProcessSave&UsrGid=<HDPrint Value=#UsrGid#>';
+    frmProcess.target='_self';
+    frmProcess.submit();
+    frmProcess.action='';
+    frmProcess.target='_self';
+    return true;
+  }
+}
+</script>

@@ -1,0 +1,39 @@
+[Permission]
+SQL6=select 1 from YW_Wage_Dtl where EntGid = ##EntGid## and Gid = ##WageSGid## and Stat = 20
+Remind6=<script>alert('由于当前工资记录为已确认，无需再确认该工资记录！')</script><script>history.back();</script>由于当前工资记录为已确认，无需再确认该工资记录！
+
+[Master]
+
+[Detail]
+SQLForCondition1=select * from YW_Wage_Dtl where EntGid = ##EntGid## and Gid = ##WageSGid##
+
+[Where]
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+SQL1=update YW_Wage_Dtl set Stat = 20, CheckDate = sysdate where EntGid = ##EntGid## and Gid = ##WageSGid##
+
+[Title]
+Text1=确认工资信息
+Text2=
+Text3=
+Text4=
+Text5=
+Log=成功确认工资信息：^^AUsrName^^[^^Year^^^^Month^^]
+
+PageKind=0
+
+[Link]
+URL1=
+URL2=
+

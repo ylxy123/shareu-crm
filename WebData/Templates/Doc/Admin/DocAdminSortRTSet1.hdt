@@ -1,0 +1,162 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/DataInterface.js)##"></script>
+<script>
+
+function GetSingle(aNo,obj2)
+{
+  //return true;
+  //保证被选择对象只被选择一次
+  //OBJ1,OBJ2的内容同上
+  var t;
+  for (t=0;t<obj2.length ;t++ )
+  {
+   s=obj2(t).name;    
+   if (s=='') continue;
+   if ((s.substr(0,6)=='usrgid')&& (obj2(t).value== aNo))
+      {  
+        alert('请不要重复选择！');
+        return false;
+      }
+  }
+  
+  return true;
+}
+
+//新增权限
+function Send2OW(aNo,sCode,sName) 
+{
+if (GetSingle(aNo,frmDocAdminSortRTSet))
+  {
+   var tr,td,h;
+   h = document.all.tb_Task.rows.length-5;
+   h = h + 1;
+   tr = tb_Task.insertRow();
+   td = tr.insertCell();
+   td.insertAdjacentHTML('afterbegin','['+sCode+']'+sName+'<input type="hidden" name="usrgid_' + h + '" value="'+aNo+'"> <input type="hidden" name="SortGid_' + h + '" Value="<HDPrint Value=#sortgid# Replace=#DBField2Input#>"> <input type="hidden" name="RtID_' + h + '" value="000">');
+   td.className="Newtd2";
+
+   td = tr.insertCell();
+   td.insertAdjacentHTML('afterbegin','发表权限　<input type="checkbox" Value="<HDPrint Value=#gid# Replace=#DBField2Input#>" onclick="getRtID(' + h +', 1)" <HDIF Equal(<HDPrint Value=#rtid1#>, 1)>checked</HDIF>>　　　阅读权限　<input type="checkbox" Value="<HDPrint Value=#gid# Replace=#DBField2Input#>" onclick="getRtID(' + h + ', 2) "<HDIF Equal(<HDPrint Value=#rtid2#>, 1)>checked</HDIF>>　　　必须阅读　<input type="checkbox" value="<HDPrint Value=#gid# Replace=#DBField2Input#>" onclick="getRtID(' + h + ', 3) "<HDIF Equal(<HDPrint Value=#rtid3#>, 1)>checked</HDIF>>');
+   td.className="newtd3";
+ }
+
+}
+
+//组合权限
+function getRtID(sNo, sSite)
+{
+  var obj1;
+  var value1, value2,value3,sAll;
+  obj1 = eval('frmDocAdminSortRTSet.RtID_' + sNo);
+  value1 = obj1.value.substr(0,1);
+  value2 = obj1.value.substr(1,1);
+  value3 = obj1.value.substr(2,1);
+   if (sSite == '1') 
+   {
+     if (value1 =='1')
+     value1='0' 
+     else
+     value1='1';
+   }
+    if (sSite == '2') 
+   {
+     if (value2 =='1') 
+     value2='0'
+     else
+     value2='1';
+   }
+    if (sSite == '3') 
+   {
+    if (value3 =='1') 
+    value3='0'
+    else
+    value3='1';
+   }
+     sAll=value1+value2+value3;
+     obj1.value=sAll;
+}
+
+function chkSumit()
+{
+  window.document.frmDocAdminSortRTSet.action="##HDNet_AppName##/__ExplainModule?url=DocAdminSortRTSet1Save&UsrGid=<HDPrint Value=#UsrGid#>";
+  window.document.frmDocAdminSortRTSet.submit();
+}
+</script>
+<form name="frmDataInterface_1">
+  <input type="hidden" name="DataInterface_Title" value="对象导入列表">
+  <!--在实际应用中sql语句应该加密-->
+  <input type="hidden" name="DataInterface_Sql" value="select gid, code, name , atype from v_usr where entgid='<HDPrint Value=#EntGid#>'">
+  <input type="hidden" name="DataInterface_CountSql" value="select count(*) from v_usr where entgid='<HDPrint Value=#EntGid#>'">
+  <input type="hidden" name="DataInterface_OrderSql" value=" order by v_Usr.SortID, v_Usr.Code ">
+  <input type="hidden" name="DataInterface_UsrGid" value="<HDPrint Value=#UsrGid#>">
+  <input type="hidden" name="DataInterface_AppName" value="##HDNet_AppName##">
+  <!--在实际应用中sql语句应该加密-->
+  <input type="hidden" name="DataInterface_Cols" value="2^对象代码^left^300">
+  <input type="hidden" name="DataInterface_Cols" value="3^对象名称^left^150">
+  <input type="hidden" name="DataInterface_Cols" value="4^对象类型^left^150">
+  <input type="hidden" name="DataInterface_FieldTo" value="">
+  <input type="hidden" name="DataInterface_FieldBy" value="1^2^3">
+  <input type="hidden" name="DataInterface_CallBckFunc" value="Send2OW">
+  <input type="hidden" name="DataInterface_Close" value="false">
+  
+  <input type="hidden" name="DataInterface_Search" value="code^代码^1">
+  <input type="hidden" name="DataInterface_Search" value="name^名称^1">
+  <input type="hidden" name="DataInterface_Search" value="">
+  <input type="hidden" name="DataInterface_Search_Sql" value="">
+  <input type="hidden" name="DataInterface_Search_Cols" value="">
+</form>
+
+<form name="frmDocAdminSortRTSet" method="Post" action="">
+<table class=Newtb cellpadding="0" cellspacing="1" align="center" id="tb_Task">
+  <col style="padding:4px;width:20%" valign=top>
+  <col style="padding:4px;width:80%" valign=top>
+  <tr class=Newtd1>
+    <td colspan=2 ><B>公告管理——分类权限设置</B></td>
+  </tr>
+  <tr>
+    <td class=Newtd2>设置公告分类</td>
+    <td class=Newtd3><HDPrint Value=#sortname#>　　【<FONT COLOR="blue"><HDPrint Value=#DISPLAY#></FONT>】  </td>
+  </tr>
+  <tr>
+    <td class=newtd2>设置说明</td>
+    <td class=newtd3>
+本页公告分类权限的设置功能是以某个可设置公告分类为主体，设置哪些用户(组织)对这个可设置公告分类有操作的权限。<BR>
+      可设置公告分类：网站上需要权限保护的公告分类。<BR>
+      用户(组织)：网站上有效的用户，以及用户组、部门等组织。<BR>
+    </td>
+  <tr>
+    <td class=Newtd3 colspan=2>&nbsp;</td>
+  </tr>
+ <tr>
+    <td class=newtd2>
+      用户/组织信息
+      <a href="javascript:DataInterface()">选择对象</A>
+    </td>
+    <td class=newtd2>权限设置</td>
+  </tr>
+  <script>
+   var i = 1;
+  </script>
+<HDLoop>
+  <script>
+  document.write('<tr height="30">');
+  document.write('<td class="Newtd2">[<HDPrint Value=#code# Replace=#DBField2Text#>] <HDPrint Value=#usrname# Replace=#DBField2Text#> <input type="hidden" name="usrgid_' + i + '" value="<HDPrint Value=#usrgidex# Replace=#DBField2Text#>"><input type="hidden" name="SortGid_' + i + '" Value="<HDPrint Value=#gid# Replace=#DBField2Input#>"> <input type="hidden" name="RtID_' + i + '" value="<HDPrint Value=#rtid#>"></td>');
+  document.write('<td class="newtd3">发表权限　<input type="checkbox" Value="<HDPrint Value=#gid# Replace=#DBField2Input#>" onclick="getRtID(' + i +', 1)" <HDIF Equal(<HDPrint Value=#rtid1#>, 1)>checked</HDIF>>　　　阅读权限　<input type="checkbox" Value="<HDPrint Value=#gid# Replace=#DBField2Input#>" onclick="getRtID(' + i + ', 2) "<HDIF Equal(<HDPrint Value=#rtid2#>, 1)>checked</HDIF>>　　　必须阅读　<input type="checkbox" value="<HDPrint Value=#gid# Replace=#DBField2Input#>" onclick="getRtID(' + i + ', 3) "<HDIF Equal(<HDPrint Value=#rtid3#>, 1)>checked</HDIF>></td>');
+  document.write('</tr>');
+  i++;
+  </Script>
+</HDLoop>
+</table>
+<BR>
+
+<table class=newtb cellspacing="1" cellpadding="0">
+  <tr>
+    <td class= newtd1>
+      <INPUT TYPE="hidden" NAME="SortName" value="<HDPrint Value=#SortName# Replace=#DBField2Input#>">
+      <INPUT TYPE="hidden" NAME="SortGid" value="<HDPrint Value=#SortGid# Replace=#DBField2Input#>">
+      <INPUT TYPE="button" value="&nbsp;保存&nbsp;" class="NormalSbt" onclick="chkSumit()">
+      <INPUT TYPE="button" value="&nbsp;关闭&nbsp;" class="NormalSbt" onclick="window.close()">
+      <INPUT TYPE="reset" value="&nbsp;还原&nbsp;" class="NormalSbt" >
+    </td>
+  </tr>
+</table>
+</form>

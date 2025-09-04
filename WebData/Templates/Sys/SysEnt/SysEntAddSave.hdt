@@ -1,0 +1,8 @@
+<script>
+if (window.top.opener != null)
+{
+window.top.opener.location.reload();
+}
+alert('成功新增企业[<HDPrint Value=#txtCode# Replace=#DBField2Js#>]!');
+location.replace('##HDNet_AppName##/__ExplainModule?Url=SysEntDtl&UsrGid=<HDPrint Value=#UsrGid#>&Gid=<HDPrint Value=#NewGid1#>');
+</script>

@@ -1,0 +1,37 @@
+[Permission]
+SQL1=select 1 from usr where EntGid = __ENTGID__ and Gid = '^^Gid^^' and Stat = '10'
+Remind1=您所指定的用户信息不存在！<SCRIPT LANGUAGE="JavaScript">alert('您所指定的用户信息不存在！'); window.close(); </SCRIPT>
+
+[Master]
+
+[Detail]
+
+
+[Where]
+
+
+[AddtionalSQL]
+SQL1=delete from org_usr where EntGid = __ENTGID__ and UsrGid = ##Gid##
+
+SQL2=insert into org_usr select __ENTGID__, gid, ##Gid## from org where EntGid = __ENTGID__ and Gid in (^^hdOrgGid^^)
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[Title]
+Text1=系统-用户组织修改保存
+
+Log=成功修改用户[^^Code^^]组织信息
+
+[Interface]
+;用户组织修改时，删除当前企业UsrMenu下该用户的INF文件。
+Name1=DeleteFile(^^WebDataRoot^^Files\^^EntCode^^\UsrMenu\^^Gid^^.inf)
+

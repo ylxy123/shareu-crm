@@ -1,0 +1,8 @@
+11:39:52	系统错误:【您指定的合同核销单没有找到。<script>alert('您指定的合同核销单没有找到。');window.close()</script>】。对应Sql：select 1 from WF_YW_ContractCheck where EntGid = '20000000000000000000000000000001' and FlowGid = '12405C33896145E18F2E5A5E7C38CAA6'
+
+12:04:51	系统错误:【<script>alert('您没有选择正确的客户信息！')</script><script>history.back();</script>您没有选择正确的客户信息！】。对应Sql：select 1 from YW_Customer where EntGid = '20000000000000000000000000000001' and Gid = ''
+
+13:17:40	系统错误:【ORA-00904: "A"."SIGNDATE": 标识符无效; in ChangePage;  in ParseMaster】。对应Sql：select a.Gid CustGid, a.CustName, a.LinkName, a.Telephone, a.AMUsrName, b.ConGid, b.ConCode, b.ConName, b.SignUsrName, b.DeUsrName, b.DeStat, b.PStat, b.SignDate, b.ConPrice, b.BDate, b.EDate from YW_Customer a, YW_Customer_Con b Where a.EntGid = '20000000000000000000000000000001' and b.EntGid = '20000000000000000000000000000001' and a.Gid = b.CustGid and a.Stat = 40 and b.DeStat <> '已完成' Order By a.SignDate desc
+
+14:04:41	系统错误:【ORA-00911: 无效字符;  in ParseDetailSQL;  in ParseDetail】。对应Sql：select * from YW_Customer_Con_ATTACH where EntGid = '20000000000000000000000000000001' and CustGid = ##CustGid## and ConGid = 'AEE55AE4C988404698C6AF9FFA81D974'
+

@@ -1,0 +1,14 @@
+21:05:14	系统错误:【<script>alert('由于当前合同状态为已签单，无法修改该合同！')</script><script>history.back();</script>由于当前合同状态为已签单，无法修改该合同！】。对应Sql：select 1 from YW_Contract where EntGid = '20000000000000000000000000000001' and Gid = '7B504D17C3534BDAAAE411086B321088' and Stat = '已签单'
+
+21:08:04	系统错误:【不能使用空的文件名！;  in GetWebDataRootPath】。对应Sql：select a.* from YW_Contract a Where a.EntGid = '20000000000000000000000000000001' Order By a.ApplyDate desc
+
+21:15:54	系统错误:【ORA-00900: 无效 SQL 语句; in ParseAddtionalSQL; in ParseAddtional】。对应Sql：upd1ate YW_Customer_Con set ConStat = '已作废' where EntGid = '20000000000000000000000000000001' and CustGid = '' and ConGid = '7B504D17C3534BDAAAE411086B321088'
+
+21:34:26	系统错误:【<script>alert('由于当前客户合同状态为已作废，无需再作废该合同！')</script><script>history.back();</script>由于当前客户合同状态为已作废，无需再作废该合同！】。对应Sql：select 1 from YW_Customer_Con where EntGid = '20000000000000000000000000000001' and ConGid = '7B504D17C3534BDAAAE411086B321088' and ConStat = '已作废'
+
+21:41:03	系统错误:【ORA-00904: "CONSTAT": 标识符无效】。对应Sql：select 1 from YW_Contract where EntGid = '20000000000000000000000000000001' and ConGid = '7B504D17C3534BDAAAE411086B321088' and ConStat = '已签单'
+
+21:42:01	系统错误:【ORA-00904: "CONGID": 标识符无效】。对应Sql：select 1 from YW_Contract where EntGid = '20000000000000000000000000000001' and ConGid = '7B504D17C3534BDAAAE411086B321088' and Stat = '已签单'
+
+21:43:08	系统错误:【<script>alert('由于当前合同状态为已签单，无法作废该合同！')</script><script>history.back();</script>由于当前合同状态为已签单，无法作废该合同！】。对应Sql：select 1 from YW_Contract where EntGid = '20000000000000000000000000000001' and Gid = '7B504D17C3534BDAAAE411086B321088' and Stat = '已签单'
+

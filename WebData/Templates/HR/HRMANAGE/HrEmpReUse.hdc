@@ -1,0 +1,51 @@
+[Permission]
+SQL1=select 1 from hr_emp where entgid=__ENTGID__ and gid = '^^GID^^'
+Remind1=您要修改的员工信息不存在！<SCRIPT LANGUAGE="JavaScript">alert('您要修改的员工信息不存在！'); window.close();</SCRIPT>
+
+SQL2=select 1 from dual where exists (select e.gid from dept e, hr_rt f, v_org_usr g where e.EntGid = __ENTGID__ and f.EntGid = __ENTGID__ and g.EntGid = __ENTGID__ and f.usrgidex = g.ORGGID and g.usrgid = ##UsrGid## and e.gid = '^^DEPTGID^^' and f.rtid = 2 and ((f.atype = 0 and f.dept = e.Gid) or (f.atype = 1 and f.dept <> e.Gid and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')) or (f.atype = 2 and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')))) and not exists (select e.gid from dept e, hr_rt f, v_org_usr g where e.EntGid = __ENTGID__ and f.EntGid = __ENTGID__ and g.EntGid = __ENTGID__ and f.usrgidex = g.ORGGID and g.usrgid = ##UsrGid## and e.gid = '^^DEPTGID^^' and f.rtid = 0 and ((f.atype = 0 and f.dept = e.Gid) or (f.atype = 1 and f.dept <> e.Gid and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')) or (f.atype = 2 and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')))) 
+Remind2=对不起，您没有修改该员工状态的权限!<SCRIPT LANGUAGE="JavaScript">alert('对不起，您没有修改该员工状态的权限!'); window.close();</SCRIPT>
+
+
+[Master]
+SQL=
+Count=
+
+[Detail]
+SQLForCondition1=SELECT decode(a.stat, 0, '未转正', 1, '已转正', 2, '已退休', 3, '已离职', 4, '已辞退', 5, '已死亡', 6, '实习', 7, '协保', 8, '下岗', 9 ,'其它') StatDisplay, a.UsrGid sUsrGid, replace(a.code, 'lev_', '') CurEmpCode, A.*, B.NAME DEPTNAME FROM HR_EMP A, ORG_DEPT B WHERE a.EntGid = __ENTGID__ and b.EntGid = __ENTGID__ and B.GID = A.DEPTGID and A.GID = ##GID##
+
+;员工用户信息
+SQL2=select code sUsrCode, Name sUsrName, decode(STOPED, 10, '已停用', 20, '正常') sStoped from usr where EntGid = __ENTGID__ and gid = ##sUsrGid##
+
+;查找当前系统中该工号是否已被使用
+SQL3=select code UsedCode from hr_emp where EntGid = __ENTGID__ and code = replace(##code##, 'lev_', '') and gid <> ##GID##
+
+
+[Where]
+
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+SQl=
+SQL1=
+SQL2=
+
+
+[Title]
+Text1=员工状态修改
+
+ChangePage=0
+PageKind=0
+
+
+[Ajax]
+Detail1=select 1 HAVE from hr_emp where entgid=__ENTGID__ and lower(code) = lower('^^sCode^^') and stat in (0,1)

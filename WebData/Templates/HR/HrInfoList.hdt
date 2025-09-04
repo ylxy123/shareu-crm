@@ -1,0 +1,147 @@
+<script language="JavaScript" src="##GetWebRootPath(/Scripts/Common.js)##"></Script>
+<form name="frmQueryEmp" method="POST" action="">
+  <table class="searchtb" cellpadding="0" cellspacing="0">
+    <colgroup>
+      <col style="padding-left:4px" width="8%">
+      <col style="padding-left:4px" width="17%">
+      <col style="padding-left:4px" width="8%">
+      <col style="padding-left:4px" width="17%">
+      <col style="padding-left:4px" width="8%">
+      <col style="padding-left:4px" width="17%">
+      <col style="padding-left:4px" width="8%">
+      <col style="padding-left:4px" width="17%">
+    </colgroup>
+    <tr class=searchtr2>
+      <td colspan="8" >&nbsp;人力资源 - <HDPrint Value=#NAME#>员工查询</td>
+    </tr>
+    <tr>
+      <td>&nbsp;工号</td>
+      <td><input name="txtCODE" maxlength=32 style="width:120"></td>
+      <td>&nbsp;员工姓名</td>
+      <td><input  name="txtNAME" maxlength=32 style="width:120"></td>
+      <td>&nbsp;所属部门</td>
+      <td><input name="txtDEPT" maxlength=32 style="width:120"></td>
+    </tr>
+    <tr>
+      <td>&nbsp;职务</td>
+      <td><input name="txtPOSITION" maxlength=16 style="width:120"></td>
+      <td>&nbsp;排序方式</td>
+      <td>
+          <select name="txtORDERBY" style="width:120">
+          <option value="">--请选择--</option>
+          <option value="a.code, b.code1 ,b.code2" selected>工号顺序</option>
+          <option value="a.code desc, b.code1 ,b.code2">工号逆序</option>
+          <option value="a.name , b.code1 ,b.code2 ">姓名</option>
+          <option value="a.position , b.code1 ,b.code2 ">职务</option>
+          <option value="a.DEPTGID, b.code1 ,b.code2 ">部门</option>
+          <option value="a.stat , b.code1 ,b.code2 ">状态</option>
+        </select>
+      </td>
+      <td>&nbsp;状态</td>
+      <td>
+       <select name="selStat" style="width:120">
+          <option value="">--请选择--</option>
+          <option value="0" style="color:blue">未转正</option>
+          <option value="1">已转正</option>
+          <option value="6">实习</option>
+          <option value="7">协保</option>
+          <option value="8">下岗</option>
+          <option value="9">其它</option>
+        </select>
+      </td>
+    </tr>
+    <tr>
+      <td>&nbsp;联系方式</td>
+      <td colspan="5">
+        <input name="txtPHONE" maxlength=32 style="width:120">&nbsp;&nbsp;
+        (包括手机、公司电话及Email查询)
+      </td>
+    </tr>
+    <tr class=searchtr2>
+      <td colspan="6" align="right">
+        <INPUT TYPE="hidden" name="Rep_Download" value="">
+        <input type="submit" name="btnRunQuery" value=" 查询 " class="NormalSbt">
+        <input type="reset" name="btnReset" value=" 默认 " class="NormalSbt">
+        <input type="button" name="btnDownLoad" value="根据条件下载" class="NormalSbt" onclick="return CheckSubmit()">
+      </td>
+    </tr>
+  </table>
+  <br>
+  <script language="JavaScript">
+    //保留查询条件
+    document.all.txtNAME.value = '<HDPrint Value=#txtNAME# Replace=#DBField2Js#>';
+    document.all.txtCODE.value = '<HDPrint Value=#txtCODE# Replace=#DBField2Js#>';
+    document.all.txtDEPT.value = '<HDPrint Value=#txtDEPT# Replace=#DBField2Js#>';
+    document.all.txtPHONE.value = '<HDPrint Value=#txtPHONE# Replace=#DBField2Js#>';
+    document.all.txtPOSITION.value = '<HDPrint Value=#txtPOSITION# Replace=#DBField2Js#>';
+
+    if('<HDPrint Value=#txtORDERBY# Replace=#DBField2Js#>' != '')
+      document.all.txtORDERBY.value = '<HDPrint Value=#txtORDERBY# Replace=#DBField2Js#>';
+    else 
+      document.all.txtORDERBY.value = 'a.code, b.code1 ,b.code2';
+
+    if('<HDPrint Value=#selStat# Replace=#DBField2Js#>' != '')
+      document.all.selStat.value = '<HDPrint Value=#selStat# Replace=#DBField2Js#>';
+  </script>
+  <HDPageBar>
+  <table class="listtb" cellpadding="0" cellspacing="1">
+    <colgroup>
+      <col width="12%" style="padding-left:6px;padding-right:4px">
+      <col width="8%"  style="padding-left:6px;padding-right:4px">
+      <col width="16" style="padding-left:6px;padding-right:4px">
+      <col width="12" style="padding-left=6px;padding-right:4px">
+      <col width="7%"  style="padding-left:6px;padding-right:4px">
+      <col width="14%" style="padding-left=6px;padding-right:4px">
+      <col width="14%" style="padding-left=6px;padding-right:4px">
+      <col width="22%" style="padding-left:6px;padding-right:4px">
+    </colgroup>
+    <tr class=listtr1>
+      <td>工号</td>
+      <td>姓名</td>
+      <td>部门</td>
+      <td>职务</td>
+      <td>状态</td>
+      <td>手机</td>
+      <td>公司电话</td>
+      <td>EMAIL</td>
+    </tr>
+    <HDLoop>
+      <tr class="listtr3">
+        <td>
+          <a href="##HDNet_AppName##/__ExplainModule?Url=HrInfoDtl&UsrGid=<HDPrint Value=#UsrGid#>&GID=<HDPrint Value=#GID#>&DEPTGID=<HDPrint Value=#Dept#>" target ="_blank"><HDPrint Value=#CODE#></a>
+        </td>
+        <td><HDPrint Value=#name#></td>
+        <td><HDPrint Value=#deptname#></td>
+        <td><HDPrint Value=#POSITION#></td>
+        <td>
+          <HDIF Equal(<HDPrint Value=#STAT#>, 0)><font color=blue>未转正</font></HDIF>
+          <HDIF Equal(<HDPrint Value=#STAT#>, 1)>已转正</HDIF>
+          <HDIF Equal(<HDPrint Value=#STAT#>, 6)>实习</HDIF>
+          <HDIF Equal(<HDPrint Value=#STAT#>, 7)>协保</HDIF>
+          <HDIF Equal(<HDPrint Value=#STAT#>, 8)>下岗</HDIF>
+          <HDIF Equal(<HDPrint Value=#STAT#>, 9)>其它</HDIF>
+        </td>
+        <td><HDPrint Value=#MOBILEPHONE#></td>
+        <td><HDPrint Value=#PHONE#></td> 
+        <td><A HREF="mailto:<HDPrint Value=#EMAIL#>"><HDPrint Value=#EMAIL#></A></td>
+      </tr>
+    </HDLoop>
+  </table>
+</form>
+
+<script language="JavaScript">
+  function CheckSubmit()
+  {
+    if (event.srcElement.name == 'btnDownLoad')
+    {
+      document.all.Rep_Download.value = '1';
+      frmQueryEmp.action = '##HDNet_AppName##/__ExplainModule?URL=HrInfoDown&UsrGid=<HDPrint Value=#UsrGid#>&DEPTGID=<HDPrint Value=#DEPTGID#>';
+      frmQueryEmp.target = '_blank';
+      frmQueryEmp.submit();
+      frmQueryEmp.action = '';
+      frmQueryEmp.target = '_self';
+      document.all.Rep_Download.value = '';
+      return true;
+    }
+  }
+</script>

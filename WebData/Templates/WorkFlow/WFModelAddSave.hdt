@@ -1,0 +1,4 @@
+<script>
+  alert("新增工作流<HDPrint Value=#name# Replace=#DBField2Js#>成功！");
+  location.replace("##HDNet_AppName##/__ExplainModule?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Js#>&modelgid=<HDPrint Value=#NewGid# Replace=#DBField2Js#>&url=WFModelMod");
+</script>;

@@ -1,0 +1,6 @@
+<SCRIPT LANGUAGE="JavaScript">
+  alert('成功修改工资信息！');
+  if(window.opener != null) 
+    opener.location.reload();
+  window.close();
+</SCRIPT>

@@ -1,0 +1,10 @@
+<script language="javascript">
+alert('成功删除企业[<HDPrint Value=#name# Replace=#DBField2Js#>],Gid:[<HDPrint Value=#Gid# Replace=#DBField2Js#>]');
+if (<HDPrint Value=#flag# Replace=#DBField2Js#>==1)
+{
+  if(window.opener != null) window.opener.location.reload();
+  window.close();
+}
+if (<HDPrint Value=#flag# Replace=#DBField2Js#>==0)
+  history.back();
+</script>

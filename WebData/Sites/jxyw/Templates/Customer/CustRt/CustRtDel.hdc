@@ -1,0 +1,33 @@
+[Permission]
+SQL1=select 1 from YW_CustRt where Entgid=__ENTGID__  and UsrGidEx = '^^Gid^^'
+Remind1=该用户（用户组）信息不存在，不能对其进行操作！<SCRIPT LANGUAGE="JavaScript">alert('该用户（用户组）信息不存在，不能对其进行操作！'); window.close();</SCRIPT>
+
+[Master]
+
+[Detail]
+SQLForCondition1=select Name UsrName from V_Usr where Entgid=__ENTGID__  and Gid = ##GID##
+
+[OrderBy]
+
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+SQL1=delete from YW_CustRt a where a.entgid=__ENTGID__ and a.UsrGidEx = ##GID## and deptgid = '^^DeptGid^^' and '^^flag^^' = '0'
+
+SQL2=delete from YW_CustRt a where a.entgid=__ENTGID__ and a.UsrGidEx = ##GID## and '^^flag^^' = '1'
+
+
+[Title]
+Text1=客户权限管理删除
+
+
+log=成功删除用户：[^^UsrName^^]客户权限
+
+ChangePage=0
+PageKind=0
+
+

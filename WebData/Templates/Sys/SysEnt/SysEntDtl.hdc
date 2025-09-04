@@ -1,0 +1,45 @@
+[Permission]
+SQL1=select 1 from Ent where Gid =##Gid## 
+Remind1=您所指定的企业信息不存在！<script language="JavaScript">alert('您所指定的企业信息不存在！'); history.back();</script>
+
+[Master]
+
+[Detail]
+SQL1=select Code, Name, to_char(LimitBDate,'yyyy.mm.dd hh24:mi') LimitBDate, to_char(LimitEDate,'yyyy.mm.dd hh24:mi') LimitEDate,LimitSpace/1024/1024/1024 LimitSpace, UseSpace/1024/1024/1024 UseSpace, Url EntUrl, a.* from Ent a where Gid = ##Gid## 
+SQL2=select IsUse, MultiAssign from Ent_AuthMode where EntGid = ##Gid## and  atype = '10'
+
+SQL3=select a.name AdminName from usr a , org_usr b ,org c where a.EntGid = ##Gid## and b.EntGid = ##Gid## and c.EntGid = ##Gid## and a.gid = b.usrgid and b.orggid = c.gid and c.code = 'Admin_Grp' 
+
+LoopSQL1=select atype, name,  min(aorder) from rt where  alevel <> '20' and alevel > '10' group by name, atype order by min(aorder)
+LoopHDT1=Templates\Sys\SysEnt\SysEntInfo\EntRtID.hdt
+LoopVAR1=EntRtID
+
+LoopSQL2=select distinct a.Atype RTAtype, a.Name RTName from rt a, ent_rt b where a.id=b.rtid and b.entgid=##Gid## 
+LoopHDT2=Templates\Sys\SysEnt\SysEntInfo\EntSelectedRt.hdt
+LoopVAR2=EntSelectedRt
+
+[Where]
+1=
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[Title]
+Text1=系统-企业信息明细
+
+PageKind=0
+ChangePage=0
+
+[Link]
+URL1=sysentmod
+URL2=sysentrtmod
+URL3=sysentadmin
+URL4=sysentdel

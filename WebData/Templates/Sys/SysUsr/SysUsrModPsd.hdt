@@ -1,0 +1,90 @@
+<form name="frmSysUsrModPsd" method="post" action="">
+<table class="NewTb" cellpadding="0" cellspacing="1" align="center">
+  <col style="padding-left:4px; width:15%">
+  <col style="padding-left:4px; width:35%">
+  <col style="padding-left:4px; width:15%">
+  <col style="padding-left:4px; width:35%">
+  <tr class="NewTr1">
+    <td colspan=4>修改用户密码</td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd2">用户代码：</td>
+    <td class="NewTd3"><HDPrint Value=#Code#></td>
+    <td class="NewTd2">用户姓名：</td>
+    <td class="NewTd3"><HDPrint Value=#Name#></td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd2">联系电话：</td>
+    <td class="NewTd3"><HDPrint Value=#Phone#></td>
+    <td class="NewTd2">电子邮件：</td>
+    <td class="NewTd3"><A HREF="mailto:<HDPrint Value=#EMail#>"><HDPrint Value=#EMail#></A></td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd2">用户是否停用：</td>
+    <td colspan=3 class="NewTd3"><HDPrint Value=#stoped#></td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd2">用户是否锁定：</td>
+    <td colspan=3 class="NewTd3"><HDPrint Value=#locked#></td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd2">用户登录次数：</td>
+    <td class="NewTd3"><HDPrint Value=#logintimes#>&nbsp;次</td>
+    <td class="NewTd2">最后登录时间：</td>
+    <td class="NewTd3"><HDPrint Value=#lastlogindate#></td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd2">登录起始时间：</td>
+    <td class="NewTd3"><HDPrint Value=#limitbdate#></td>
+    <td class="NewTd2">登录截止时间：</td>
+    <td class="NewTd3"><HDPrint Value=#limitedate#></td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd3" colspan=4>&nbsp;</td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd2" NOWRAP>用户登录密码：</td>
+    <td class="NewTd3" colspan=3>
+      <INPUT TYPE="password" name="psdPassword" maxlength="32" value="123456">
+      <FONT COLOR="red">*&nbsp;默认为123456，密码长度必须 >=6 位</FONT>
+    </td>
+  </tr>
+  <tr class="NewTr1">
+    <td colspan="4">
+      <input type="hidden" name="Gid" value="<HDPrint Value=#Gid# Replace=#DBField2Input#>">
+      <input TYPE="hidden" Name="Code" value="<HDPrint Value=#Code# Replace=#DBField2Input#>">
+      <input type="submit" value=" 保存 " name="btnSave" class="NormalSbt" onclick="return CheckSubmit()">
+      <input TYPE="reset" value=" 重置 " class="NormalSbt">
+      <HDIF Equal(<HDPrint Value=#IsReturn#>, 1)><input TYPE="button" value=" 返回 " class="NormalSbt" onclick="history.back()"></HDIF>
+      <HDIF Equal(<HDPrint Value=#IsReturn#>, 0)><input TYPE="button" value=" 关闭 " class="NormalSbt" onclick="window.close()"></HDIF>
+    </td>
+  </tr>
+</table>
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+if('<HDPrint Value=#PASSWORD# Replace=DBField2Js>' == '')
+  document.all.psdPassword.value = '123456';
+
+function CheckSubmit()
+{
+  if(document.frmSysUsrModPsd.psdPassword.value == '')
+  {
+    alert('请输入该用户的密码!');
+    return false;
+  }
+  if (document.frmSysUsrModPsd.psdPassword.value.length < 6)
+  {
+    alert('密码必须大于等于6位！');
+    document.frmSysUsrModPsd.psdPassword.focus();
+    return false;
+  }
+  else if (event.srcElement.name == 'btnSave')
+  {
+  frmSysUsrModPsd.method='post';
+  frmSysUsrModPsd.target='_self';
+  frmSysUsrModPsd.action = '##HDNet_AppName##/__ExplainModule?Url=SysUsrModPsdSave&UsrGid=<HDPrint Value=#UsrGid#>';
+  frmSysUsrModPsd.submit();
+  }
+}
+</SCRIPT>

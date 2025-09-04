@@ -1,0 +1,44 @@
+[Permission]
+SQL=
+ 
+[Master]
+SQL=select rownum Line, c.code DeptCode, c.name DeptName, b.name, b.code UsrCodeEx, a.dept DeptGid, a.atype iAtype, decode(a.atype, '0', '仅该部门', '1', '仅该部门的下属部门', '2', '该部门及下属部门') atype, a.rtid RTID, a.usrgidex ,d.count from HR_RT a, V_USR b, org_dept c, (select count(*) count,r.EntGid,r.usrgidex from HR_RT r group by r.EntGid, r.usrgidex) d where a.ENTGID = __ENTGID__ and b.entgid = __ENTGID__ and c.entgid = __ENTGID__ and d.entgid = __ENTGID__ and c.gid = a.dept and a.usrgidex = b.GID and a.usrgidex = d.usrgidex
+
+Count=select count(*) from HR_RT a, V_USR b, org_dept c, (select count(*) count,r.EntGid,r.usrgidex from HR_RT r group by r.EntGid, r.usrgidex) d where a.ENTGID = __ENTGID__ and b.entgid = __ENTGID__ and c.entgid = __ENTGID__ and d.entgid = __ENTGID__ and c.gid = a.dept and a.usrgidex = b.GID and a.usrgidex = d.usrgidex
+
+[Detail]
+
+[Where]
+1= and lower(b.name) like '%' || lower(##txtName##) || '%'
+2= and lower(b.code) like '%' || lower(##txtCode##) || '%'
+3= and b.atype in (##USRATYPE##)
+
+
+
+
+[DefaultWhere]
+DefaultWhere=and b.atype in('用户','用户组')
+
+[OrderBy]
+1=##selOrderBy##
+
+
+[DefaultOrderBy]
+DefaultOrderBy=b.code, c.code
+
+[GroupBy]
+
+[AddtionalSQL]
+
+
+[Title]
+Text1=人力资源权限管理列表
+
+ChangePage=0
+PageKind=0
+
+
+[Link]
+URL1=HrRTAdd
+URL2=HrRTMod
+URL3=HrRTDel

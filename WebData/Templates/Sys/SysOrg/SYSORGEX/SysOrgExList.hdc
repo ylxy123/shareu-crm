@@ -1,0 +1,38 @@
+[Permission]
+SQL=
+
+
+
+[Master]
+SQL=Select distinct a.Gid OrgGid, a.code OrgCode, a.name OrgName, decode(b.AType, 10, '无关系', 20, '继承', 30, '包含') AType, decode(a.rootsortid, 1000, '用户组织', 2000, '部门组织', 3000, '职务组织', 4000, '短信组织') OrgID, decode(a.SortID, 1001, '用户组', 2001, '部门', 3001, '职务', 4001, '短信组') SortID, a.layercode LayerCode from Org a, Org_Rt_Relation b, ORG_EX c, v_org_usr d where a.EntGid = __ENTGID__ and b.EntGid(+) = __ENTGID__ and c.EntGid = __ENTGID__ and d.EntGid = __ENTGID__ and a.Gid = b.OrgGid(+) and a.gid = c.orggid and c.UsrGidEx = d.OrgGid and d.UsrGid = __USRGID__ and (a.isroot = 10 or substr(c.orglayercode, 0, length(c.orglayercode) - 4) not in (select e.orglayercode from ORG_EX e, v_org_usr f where e.UsrGidEx = f.OrgGid and f.USRGID = __USRGID__))
+
+Count=select count(distinct(a.Gid)) from Org a, Org_Rt_Relation b, ORG_EX c, v_org_usr d where a.EntGid = __ENTGID__ and b.EntGid(+) = __ENTGID__ and c.EntGid = __ENTGID__ and d.EntGid = __ENTGID__ and a.Gid = b.OrgGid(+) and a.gid = c.orggid and c.UsrGidEx = d.OrgGid and d.UsrGid = __USRGID__ and (a.isroot = 10 or substr(c.orglayercode, 0, length(c.orglayercode) - 4) not in (select e.orglayercode from ORG_EX e, v_org_usr f where e.UsrGidEx = f.OrgGid and f.USRGID = __USRGID__))
+
+
+
+
+[Detail]
+SQL=
+
+
+[Where]
+1=and lower(a.code) like '%' || lower(##txtCode##) || '%'
+2=and lower(a.name) like '%' || lower(##txtName##) || '%'
+
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+1=##selOrderBy##
+
+[DefaultOrderBy]
+DefaultOrderBy=a.code
+
+[GroupBy]
+
+[Title]
+Text1=系统-组织信息查询扩展列表
+
+
+

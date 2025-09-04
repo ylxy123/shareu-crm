@@ -1,0 +1,34 @@
+[Permission]
+SQL=
+ 
+[Master]
+SQL=select gid, name, type, code1 LayerCode, (select COUNT(*) from Dept where EntGid = __ENTGID__ and CODE1 like a.code1||'%' and code1 <> a.code1) ChildCount from DEPT a WHERE EntGid = __ENTGID__ and code1 like ##hqcode1##||'%'
+Count=select 1 from dual
+
+
+[Detail]
+SQLForCondition1=select gid hqGid, code1 hqcode1, type hdtype from dept where EntGid = __ENTGID__ and length(code1) <= 4 order by code1
+
+
+[Where]
+
+
+
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+
+
+[DefaultOrderBy]
+DefaultOrderBy=code1
+
+
+[AddtionalSQL]
+
+
+[Title]
+Text1=公司部门结构显示
+ChangePage=0
+PageKind=2

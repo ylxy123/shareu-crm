@@ -1,0 +1,106 @@
+<script src="##GetWebRootPath(/Scripts/CheckEmail.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/DataInterface.js)##"></script>
+
+<form name="frmSysUsrInfMod" method="post" action="##HDNet_AppName##/__ExplainModule?Url=SysUsrModInfSave&UsrGid=<HDPrint Value=#UsrGid#>&Gid=<HDPrint Value=#ugid#>">
+<table class="NewTb" cellpadding="0" cellspacing="1" align="center">
+  <col style="padding-left:4px; width:15%">
+  <col style="padding-left:4px; width:35%">
+  <col style="padding-left:4px; width:15%">
+  <col style="padding-left:4px; width:35%">
+  <tr class="NewTr1">
+    <td colspan=4 align="center"><B>用户信息修改</B></td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd2">用户代码：</td>
+    <td class="NewTd3"><HDPrint Value=#code#></td>
+    <td class="NewTd2">用户姓名：</td>
+    <td class="NewTd3">
+      <input type="text" name="txtName" maxlength="16" value="<HDPrint Value=#name# Replace=#DBField2Input#>"><font color="red"> *用户姓名必填</font>
+    </td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd2">联系电话：</td>
+    <td class="NewTd3"><input type="text" name="txtPhone" maxlength="16" value="<HDPrint Value=#phone# Replace=#DBField2Input#>"></td>
+    <td class="NewTd2">电子邮件：</td>
+    <td class="NewTd3"><input type="text" name="txtEmail" maxlength="32" value="<HDPrint Value=#email# Replace=#DBField2Input#>"></td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd2">用户是否停用：</td>
+    <td class="NewTd3" colspan=3>
+      <input type="checkbox" name="chkStoped" maxlength="32" value="10" <HDIF Equal(<HDPrint Value=#stoped#>, 10)>checked</HDIF>>
+      打钩表示用户停用，用户无法登录并且在其他应用中也不能使用
+    </td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd2">用户是否锁定：</td>
+    <td class="NewTd3" colspan=3>
+      <input type="checkbox" name="chkLocked" maxlength="32" value="10" <HDIF Equal(<HDPrint Value=#locked#>, 10)>checked</HDIF>>
+      打钩表示用户锁定，用户在解锁前不能登录系统
+    </td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd2">登录起始时间：</td>
+    <td class="NewTd3"><HDPrint Value=#limitbdate#></td>
+    <td class="NewTd2">登录截止</td>
+    <td class="NewTd3"><HDPrint Value=#limitedate#></td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd2">会话有效期：</td>
+    <td class="NewTd3" colspan=3>
+      <select name="txtSessionExpire" style="width:120">
+        <option value="0.5" <HDIF Equal(<HDPrint Value=#sessionexpire#>, 0.5)>selected</HDIF>>0.5小时</option>
+        <option value="1" <HDIF Equal(<HDPrint Value=#sessionexpire#>, 1)>selected</HDIF>>1小时</option>
+        <option value="2" <HDIF Equal(<HDPrint Value=#sessionexpire#>, 2)>selected</HDIF>>2小时</option>
+        <option value="4" <HDIF Equal(<HDPrint Value=#sessionexpire#>, 4)>selected</HDIF>>4小时</option>
+        <option value="8" <HDIF Equal(<HDPrint Value=#sessionexpire#>, 8)>selected</HDIF>>8小时</option>
+        <option value="12" <HDIF Equal(<HDPrint Value=#sessionexpire#>, 12)>selected</HDIF>>12小时</option>
+        <option value="24" <HDIF Equal(<HDPrint Value=#sessionexpire#>, 24)>selected</HDIF>>24小时</option>
+      </select>
+    </td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd2">备注：</td>
+    <td class="NewTd3" colspan=3><input type="text" name="txtMemo" value="<HDPrint Value=#memo# Replace=#DBField2Input#>" maxlength="64" size="64"></td>
+  </tr>
+  <tr>
+    <td class="newtd2">签名图片</td>
+    <td class="newtd3" colspan=3>
+      <img src="" id="empimg" width="200" height="80">
+      <script>
+          if ('<HDPrint Value=#SignPicture# Replace=#DBField2Js#>' == '')
+            document.all.empimg.src = "##GetWebRootPath(/images/default.gif)##?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Js#>"; 
+          else 
+            document.all.empimg.src = "<HDPrint Value=#SignPicture# Replace=#DBField2Js#>?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Js#>";
+      </script>
+    <br>
+    </td>
+  </tr>
+  <tr class="NewTr1">
+    <td colspan="4">
+      <INPUT TYPE="hidden" name="Gid" Value="<HDPrint Value=#ugid# Replace=#DBField2Input#>">
+      <INPUT TYPE="hidden" name="Code" Value="<HDPrint Value=#code# Replace=#DBField2Input#>">
+      <input type="submit" name="sbtUsrAdd" value=" 保存 " class="NormalSbt" onclick="return CheckSubmit()">
+      <input type="reset" name="rstUsrAdd" value=" 重置 " class="NormalSbt">
+      <HDIF Equal(<HDPrint Value=#IsReturn#>, 1)><input TYPE="button" value=" 返回 " class="NormalSbt" onclick="history.back()"></HDIF>
+      <HDIF Equal(<HDPrint Value=#IsReturn#>, 0)><input TYPE="button" value=" 关闭 " class="NormalSbt" onclick="window.close()"></HDIF>
+    </td>
+  </tr>
+</table>
+<script language="JavaScript">
+function CheckSubmit()
+{
+  if (frmSysUsrInfMod.txtName.value == '') 
+  {
+    alert('用户名称不能为空！');
+    frmSysUsrInfMod.txtName.focus();
+    return false;
+  }
+
+  if (!CheckEMail(frmSysUsrInfMod.txtEmail)) 
+  {
+    alert('电子邮件格式不正确，请输入正确的邮件格式!');
+    frmSysUsrInfMod.txtEmail.focus();
+    return false;
+  }
+}
+</script>

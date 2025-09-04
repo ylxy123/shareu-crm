@@ -1,0 +1,35 @@
+[Permission]
+SQL=
+
+[Master]
+SQL=Select a.Gid OrgGid, a.code OrgCode, a.name OrgName, decode(d.AType, 10, '无关系', 20, '继承', 30, '包含') AType, decode(a.rootsortid, 1000, '用户组织', 2000, '部门组织', 3000, '职务组织', 4000, '短信组织') OrgID, decode(a.SortID, 1001, '用户组', 2001, '部门', 3001, '职务', 4001, '短信组') SortID, a.layercode LayerCode from Org a, Org_Root_Sort b, Org_Sort c, Org_Rt_Relation d where a.EntGid = __ENTGID__ and d.EntGid = __ENTGID__ and a.IsRoot = 10 and a.RootSortID = b.ID and a.SortID = c.ID and a.Gid = d.OrgGid
+
+Count=select count(1) from Org a, Org_Root_Sort b, Org_Sort c, Org_Rt_Relation d where a.Entgid = __ENTGID__ and d.EntGid = __ENTGID__ and a.IsRoot = 10 and a.RootSortID = b.ID and a.SortID = c.ID and a.Gid = d.OrgGid
+
+[Detail]
+SQL=
+
+
+[Where]
+1=and lower(a.code) like '%' || lower(##txtCode##) || '%' 
+2=and lower(a.name) like '%' || lower(##txtName##) || '%'
+
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=##selOrderBy##
+
+[DefaultOrderBy]
+DefaultOrderBy=a.RootSortID, a.Code
+
+[GroupBy]
+
+[Title]
+Text1=系统-根组织信息查询列表
+
+
+[Link]
+URL1=sysorgadd
+URL2=sysorgdel

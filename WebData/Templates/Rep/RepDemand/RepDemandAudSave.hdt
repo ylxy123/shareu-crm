@@ -1,0 +1,6 @@
+<SCRIPT LANGUAGE="JavaScript">
+alert('成功审批报点菜式表申请！审批人：<HDPrint Value=#CurUsrName# Replace=#DBField2Js#>');
+if (window.opener != null)
+  window.opener.location.reload();
+window.close();
+</SCRIPT>

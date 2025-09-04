@@ -1,0 +1,65 @@
+[Permission]
+SQL1=select 1 from doc a, doc_sort b where a.entgid=b.entgid and a.entgid=__ENTGID__ and (b.gid in (select distinct sortgid from doc_rt c where c.entgid=__ENTGID__ and (substr(nvl(c.rtid,'000'),2,1) = '1'or substr(nvl(c.rtid,'000'),3,1) = '1' ) and c.usrgidex in (select orggid from v_org_usr where usrgid=__USRGID__))) and b.display='1' and b.gid=a.sortgid and b.stat='1'and a.stat in (2,6) and  a.gid=##hdDocID## 
+Remind1=您没有权限访问此功能，请与系统管理员联系。
+
+
+LIMIT1=hdDocID
+LIMITDesc1=StringSize[,0]
+LIMITRemind1=您没有选择要编辑的公告！
+
+
+[Master]
+SQL=select replace(replace(url,' ','%20'), '&nbsp;', '%20') url, title from doc_attach where entgid=__ENTGID__ and gid=##hdDocID## and atype=1
+Count=select count(*) from doc_attach where entgid=__ENTGID__ and gid=##hdDocID## and atype=1
+
+[Detail]
+;SQL=select decode(d.readtime ,null,'未阅读',to_char(d.readtime, 'yyyy.mm.dd.hh24:mi:ss')) readtime,a.gid gid, a.sendername sendername, a.stat stat, to_char(a.createdate,'yyyy.mm.dd.hh24:mi:ss') createdate, to_char(a.expiredate, 'yyyy.mm.dd') expiredate, (to_date(to_char(a.expiredate,'yyyy.mm.dd'),'yyyy.mm.dd') - to_date(to_char(sysdate,'yyyy.mm.dd'),'yyyy.mm.dd')) timeout, a.attachcount attachcount, a.title title, a.read read, a.content content, a.object object, a.alevel alevel, b.sortname sortname from doc a, doc_sort b,doc_rt c,doc_read d where a.entgid=b.entgid and a.entgid=c.entgid and a.entgid=d.entgid(+) and a.gid=d.gid(+) and c.sortgid=a.sortgid and (substr(nvl(c.rtid,'000'),2,1) = '1'or substr(nvl(c.rtid,'000'),3,1) = '1' ) and a.entgid=__ENTGID__ and (b.gid in (select sortgid from doc_rt where entgid=__ENTGID__ and usrgidex in (select orggid from v_org_usr where usrgid=__USRGID__))) and b.display='1' and b.gid=a.sortgid and b.stat='1'and a.stat in (2,6) and a.gid=##hdDocID##
+SQL1=select a.gid gid, a.sendername sendername, a.stat stat, to_char(a.createdate, 'yyyy.mm.dd.hh24:mi:ss') createdate, to_char(a.expiredate, 'yyyy.mm.dd') expiredate, (to_date(to_char(a.expiredate, 'yyyy.mm.dd'), 'yyyy.mm.dd') - to_date(to_char(sysdate, 'yyyy.mm.dd'), 'yyyy.mm.dd')) timeout, a.attachcount attachcount, a.title title, a.read read, a.content content, a.object object, a.alevel alevel, b.sortname sortname from doc a, doc_sort b where a.entgid = b.entgid and a.entgid = __ENTGID__ and (b.gid in (select sortgid from doc_rt where entgid = __ENTGID__ and (substr(nvl(rtid, '000'), 2, 1) = '1' or substr(nvl(rtid, '000'), 3, 1) = '1') and usrgidex in (select orggid from v_org_usr where usrgid = __USRGID__))) and b.display = '1' and b.gid = a.sortgid and b.stat = '1' and a.stat in (2, 6) and a.gid = ##hdDocID##
+SQL2=select decode(readtime, null, '未阅读', to_char(readtime, 'yyyy.mm.dd.hh24:mi:ss')) readtime from doc_read where entgid = __ENTGID__ and gid = ##hdDocID## and usrgid = __USRGID__
+
+LoopSQL2=select title, replace(replace(url,' ','%20'), '&nbsp;', '%20') url from doc_attach where entgid=__ENTGID__ and gid=##hdDocID## and atype=0
+LoopHDT2=Templates\Doc\Option_Attach_1.hdt
+LoopVAR2=DocAttachList
+
+[Where]
+
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+
+
+[DefaultOrderBy]
+
+
+[GroupBy]
+
+[AddtionalSQL]
+;SQL1=update doc_read set readtime=sysdate where entgid=__ENTGID__ and usrgid=(select usrgid from v_org_usr where entgid=__ENTGID__ and orggid in (select usrgidex from doc_rt where entgid=__ENTGID__ and sortgid=(select sortgid from doc where entgid=__ENTGID__ and gid=##hdDocID##) and substr(nvl(rtid,'000'),1,1) = '1')) and usrgid=__USRGID__ ) and gid= ##hdDocID## 
+
+sQL2=insert into doc_read select __ENTGID__ , ##hdDocID##, __USRGID__, __USRCODE__, __USRNAME__, sysdate from dual where not exists(select 1 from doc_read where entgid=__ENTGID__ and usrgid=__USRGID__ and gid= ##hdDocID## ) and exists (select 1 from v_org_usr a, doc_rt b where a.entgid=b.entgid and a.orggid=b.usrgidex and b.sortgid=(select sortgid from doc where entgid=__ENTGID__ and gid=##hdDocID##) and a.usrgid=__USRGID__ and (substr(nvl(b.rtid,'000'),2,1) = '1' or substr(nvl(b.rtid,'000'),3,1) = '1'))
+
+
+
+[Title]
+ChangePage=1
+Log=
+PageKind=0
+
+
+Text1=公告信息
+Text2=
+Text3=
+Text4=
+Text5=
+
+
+FileToField1=Content
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=

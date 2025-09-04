@@ -1,0 +1,43 @@
+<script src="##GetWebRootPath(/Scripts/common.js)##"></script>
+<form method="post" name="frmAliasMod" action="##HDNet_AppName##/SysAliasModSave?UsrGid=##param3##">
+<table class="NewTb"  cellpadding="0" cellspacing="1">
+<col width="20%">
+<col width="80%">
+	<tr class="NewTr1">
+		<td colspan="4"><B>修改用户别名</B><input type="hidden" name="Gid" value="##param1##"></td>
+	</tr>
+	<tr class="NewTr3">
+		<td class="NewTd2">别名代码：</td>
+		<td class="NewTd3">##param2##<input type="hidden" name="hdAliasCode" value="##param2##"></td>
+	</tr>
+	<tr class="NewTr3">
+		<td class="NewTd2">修改密码：</td>
+		<td class="NewTd3">
+			<input type="password" NAME="psdAliasPassword" maxlength="64" value="123456">
+			密码的默认值为123456
+		</td>
+	</tr>
+	<tr class="NewTr1">
+		<td colspan=4>
+			<input type="submit" value="&nbsp;保存&nbsp;" class="NormalSbt" onclick="return CheckSubmit()">
+			<input type="button" value="&nbsp;取消&nbsp;" class="NormalSbt" onclick="window.parent.Cancel()">
+
+		</td>
+	</tr>
+</table>
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+frmAliasMod.psdAliasPassword.focus();
+function CheckSubmit()
+{
+	if (isNull(frmAliasMod.psdAliasPassword, '用户别名密码')) return false;
+
+	if (frmAliasMod.psdAliasPassword.value.length<6) 
+	{
+		alert("请确定用户别名密码密码大于6位！");
+		frmAliasMod.psdAliasPassword.focus();
+		return false;
+	}
+}
+</SCRIPT>

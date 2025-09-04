@@ -1,0 +1,44 @@
+[Permission]
+SQL6=select 1 from YW_Wage where EntGid = ##EntGid## and Gid = ##WageGid## and Stat = 20
+Remind6=<script>alert('由于当前工资记录为已发布，无法作废该工资记录！')</script><script>history.back();</script>由于当前工资记录为已发布，无法作废该工资记录！
+
+SQL7=select 1 from YW_Wage where EntGid = ##EntGid## and Gid = ##WageGid## and Stat = 99
+Remind7=<script>alert('由于当前工资记录为已作废，无需再作废该工资记录！')</script><script>history.back();</script>由于当前工资记录为已作废，无需再作废该工资记录！
+
+
+[Master]
+
+[Detail]
+SQLForCondition1=select * from YW_Wage where EntGid = ##EntGid## and Gid = ##WageGid##
+
+[Where]
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+;只做逻辑删除，不做物理删除
+SQL1=update YW_Wage set Stat = 99 where EntGid = ##EntGid## and Gid = ##WageGid##
+
+[Title]
+Text1=作废工资信息
+Text2=
+Text3=
+Text4=
+Text5=
+Log=成功作废工资信息：[^^WageYear^^^^WageMonth^^]
+
+PageKind=0
+
+[Link]
+URL1=
+URL2=
+

@@ -1,0 +1,66 @@
+[Permission]
+;得到来源任务的整个流程的状态
+;SQL1=select T.Stat TaskStat, T.Name TaskName, F.Stat FlowStat from WF_Task T, WF_Flow F where T.EntGid=##EntGid## and F.EntGid=##EntGid## and T.ModelGid=##ModelGid## and F.ModelGid=##ModelGid## and T.FlowGid=##FlowGid## and F.FlowGid=##FlowGid## and lower(T.Code)= lower(##FromTaskCode##) and T.ExecGid=##UsrGid##
+
+SQL1=select M.Stat ModelStat, M.Name ModelName, F.Stat FlowStat from WF_Flow F, WF_Model M where F.EntGid = ##EntGid## and M.EntGid = ##EntGid## and F.ModelGid = '^^ModelGid^^' and M.ModelGid = '^^ModelGid^^' and F.FlowGid = '^^FlowGid^^'
+
+
+[Master]
+SQL=
+Count=
+[Detail]
+
+
+[Where]
+1= 
+2= 
+3= 
+4= 
+5= 
+6= 
+7= 
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+
+[Title]
+;如果该实例不存在的提示
+Text1=对不起，你选择的该工作流程实例没有找到，无法继续操作了。<br>建议检查您的操作方式，或者与管理员联系后进行检查
+
+;如果该实例已经完成的提示
+Text2=对不起，你选择的“^^ModelName^^”整体已经<font color="blue"> 完成 </font>，无法继续操作了。<br>建议您检查整体流程的执行过程——<a href="/bin/hdnet.dll/__ExplainModule?UsrGid=^^UsrGid^^&url=WFFlowTrace&flowgid=^^FlowGid^^&modelgid=^^ModelGid^^">进入流程过程检查</a><br>如果系统提示您无权检查过程，则请与管理员联系
+
+;如果该实例已经停止的提示
+Text3=对不起，你选择的“^^ModelName^^”整体已经被<font color="red"> 停止 </font>，无法继续操作了。<br>建议您与管理员联系
+
+;如果该实例已经作废的提示
+Text4=对不起，你选择的“^^ModelName^^”整体已经被<font color="red"> 作废 </font>，无法继续操作了。<br>建议您与管理员联系
+
+;如果该实例已经超时的提示
+Text5=对不起，你选择的“^^ModelName^^”整体已经<font color="red"> 超时 </font>，无法继续操作了。<br>建议您与管理员联系
+
+ChangePage=0
+Log=
+PageKind=0
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=
+URL6=
+URL7=
+URL8=
+URL9=
+URL10=

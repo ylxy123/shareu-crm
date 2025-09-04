@@ -1,0 +1,66 @@
+[Permission]
+SQL1=select * from WF_Flow where EntGid=__ENTGID__ and ModelGid='^^modelgid^^' and FlowGid='^^flowgid^^'
+Remind1=您指定的工作流程实例没有找到！<script>alert('您指定的工作流程实例没有找到！');window.close()</script>
+
+;SQL2=select * from wf_rt where entgid=__ENTGID__ and modelgid=##modelgid## and substr(RTID, 1, 1) = '1' and UsrGidEX in (select OrgGid from v_Org_Usr where EntGid = __ENTGID__ and UsrGid = __USRGID__)
+;Remind2=您无权查看这条工作流程实例的过程明细。<script>alert('您无权查看这条工作流程实例的过程明细。');window.close()</script>
+
+
+;SQL2=select 1 from dual where exists(select 1 from WF_Flow where entgid=__ENTGID__ and modelgid=##modelgid## and FlowGid=##flowgid## and FlowGid in (select FlowGid from v_WF_Task where EntGid = __ENTGID__ and ExecGid = __USRGID__ and Stat in (0, 1, 2, 3, 4))) and exists(select 1 from wf_rt where entgid=__ENTGID__ and modelgid=##modelgid## and substr(RTID, 1, 1) = '1' and UsrGidEX in (select OrgGid from v_Org_Usr where EntGid = __ENTGID__ and UsrGid = __USRGID__))
+Remind2=您无权查看这条工作流程实例的过程明细。<script>alert('您无权查看这条工作流程实例的过程明细。');window.close()</script>
+
+;SQL2=select 1 from WF_Flow where entgid=__ENTGID__ and modelgid=##modelgid## and FlowGid=##flowgid## and FlowGid in (select FlowGid from v_WF_Task where EntGid = __ENTGID__ and ExecGid = __USRGID__ and Stat in (0, 1, 2, 3, 4)) union select 1 from wf_rt where entgid=__ENTGID__ and modelgid=##modelgid## and substr(RTID, 1, 1) = '1' and UsrGidEX in (select OrgGid from v_Org_Usr where EntGid = __ENTGID__ and UsrGid = __USRGID__)
+Remind2=您无权查看这条工作流程实例的过程明细。<script>alert('您无权查看这条工作流程实例的过程明细。');window.close()</script>
+
+[Master]
+SQL=Select a.*, trim(to_char((a.Etime - a.BTime)*24, 9990.99)) SpendTime from v_wf_task a where EntGid = __ENTGID__ and modelgid=##modelgid## and flowgid=##flowgid## order by BTime, ETime, Code
+
+Count=Select count(1) from v_wf_task a where EntGid = __ENTGID__ and modelgid=##modelgid## and flowgid=##flowgid## order by BTime, ETime, Code
+
+[Detail]
+SQL1=select a.*, b.Code, b.Name from WF_Flow a, WF_Model b where a.EntGid = __ENTGID__ and a.modelgid=##modelgid## and a.flowgid=##flowgid## and b.EntGid = __ENTGID__ and b.modelgid=##modelgid##
+
+SQL2=select 1 RTID from wf_rt where entgid=__ENTGID__ and modelgid=##modelgid## and substr(RTID, 3, 1) = '1' and UsrGidEX in (select OrgGid from v_Org_Usr where EntGid = __ENTGID__ and UsrGid = __USRGID__)
+
+;SQL2=Select t.TaskDefGid NowTaskDefGid from v_wf_task t, WF_Task_Define d where t.EntGid = __ENTGID__ and d.EntGid = __ENTGID__ and  t.modelgid=##modelgid## and d.modelgid=##modelgid## and t.flowgid=##flowgid## and t.etime is null and t.TASKDEFGID=d.taskdefgid  and d.isend<>1
+
+[Where]
+1=
+2=
+3=
+4=
+
+
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+
+[DefaultOrderBy]
+DefaultOrderBy=  
+
+[GroupBy]
+
+[AddtionalSQL]
+
+
+[Title]
+Text1=工作流程-实例过程明细查看
+Text2=
+Text3=
+Text4=
+Text5=
+log=
+ChangePage=0
+PageKind=0
+showsql=
+
+[Link]
+;URL1=
+;URL2=
+;URL3=
+URL4=
+URL5=

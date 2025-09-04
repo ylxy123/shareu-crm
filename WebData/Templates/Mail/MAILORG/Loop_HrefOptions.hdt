@@ -1,0 +1,10 @@
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+  var iNo = 1;
+//-->
+</SCRIPT>
+<HDLoop>
+<tr>
+<td colspan=4 ><a href="javascript:void(0)" onclick="GetOneoption('<HDPrint Value=#Gid# Replace=#DBField2Js#>','<HDPrint Value=#Name# Replace=#DBField2Js#>','<HDPrint Value=#Code# Replace=#DBField2Js#>','<HDPrint Value=#DeptName# Replace=#DBField2Js#>')" style="color:gray">&nbsp;&nbsp;<SCRIPT LANGUAGE="JavaScript"> document.write(iNo++)</SCRIPT>&nbsp;&nbsp;&nbsp;<HDPrint Value=#NAME#></a></td>
+</tr>
+</HDLoop>

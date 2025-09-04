@@ -1,0 +1,50 @@
+[Permission]
+SQL1=select 1 from Org where EntGid = __ENTGID__ and LayerCode = '^^OrgLayerCode^^' and Gid = '^^OrgGid^^'
+Remind1=您所指定的组织信息不存在！<script language="JavaScript">alert('您所指定的组织信息不存在！'); history.back();</script>
+
+[Master]
+;将组织权限关系为继承的所有下级组织找到
+SQL=select Gid LowerOrgGid, LayerCode LowerLayerCode from Org where EntGid = __ENTGID__ and LayerCode like ##OrgLayerCode## || '%'
+Count=select 1 from dual
+
+[Detail]
+SQLForCondition1=Select Gid OrgGid, Name, Code, Sortid, IsDel, decode(IsUsr, 10, '是', 20, '否') IsUsr, LayerCode, Atype, CHILDCOUNT, PARENTGID, CreateDate, LastUpdDate from Org where EntGid = __ENTGID__ and Gid = ##OrgGid##
+
+SQL2=select Name SortName from ORG_SORT where ID = ##Sortid##
+
+SQL3=select decode(DeptType, 10, '部门', 20, '门店', 30, '地区', 40, '督区', 50, '公司') DeptType, Address, Phone, Faxno, Contactor from ORG_DEPT where EntGid = __ENTGID__ and Gid = ##OrgGid## and SortId = ##Sortid## and ##Sortid## = '2001'
+SQL4=select Memo from ORG_COMMON where EntGid = __ENTGID__ and Gid = ##OrgGid## and SortId = ##Sortid## and ##Sortid## <> '2001'
+
+LoopSQL1=select atype, name,  min(aorder) from rt where ID in (select rtid from ent_rt where EntGid = __ENTGID__) and alevel > '10' group by name, atype order by min(aorder)
+LoopHDT1=Templates\Sys\SysOrg\SysOrgInfo\OrgRtID.hdt
+LoopVAR1=OrgRtID
+
+LoopSQL2=select distinct Atype RTAtype, Name RTName, min(aorder) from rt where id in (select RTID from org_rt where EntGid = __ENTGID__ and OrgGid = ##OrgGid## and Atype = '10') and alevel > '10' group by name, atype order by min(aorder)
+LoopHDT2=Templates\Sys\SysOrg\SysOrgInfo\OrgSelectedRt.hdt
+LoopVAR2=OrgSelectedRt
+
+;将组织权限关系为包含的所有上级组织找到
+LoopSQL3=select Gid UpperOrgGid, LayerCode UpperLayerCode from Org where EntGid = __ENTGID__ and ##LayerCode## like LayerCode || '%'
+LoopHDT3=Templates\Sys\SysOrg\SysOrgInfo\OrgRTRelation.hdt
+LoopVAR3=OrgRTRelation
+
+[Where]
+1=
+
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[Title]
+Text1=系统-组织权限设置
+
+PageKind=2
+ChangePage=0

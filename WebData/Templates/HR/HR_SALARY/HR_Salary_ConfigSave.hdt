@@ -1,0 +1,5 @@
+<SCRIPT LANGUAGE="JavaScript">
+alert('薪资基本配置保存成功！');
+location.replace('##HDNet_AppName##/__HrModule?url=HR_Salary_Config&UsrGid=<HDPrint Value=#UsrGid#>')
+window.close();
+</SCRIPT>

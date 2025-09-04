@@ -1,0 +1,344 @@
+<script language="javascript" src="##GetWebRootPath(/scripts/Common.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/DateControl.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/DataInterface.js)##"></script>
+
+<SCRIPT LANGUAGE="JavaScript">
+  var iRow = 1;
+  var arrArray = new Array;//用来存储即将提交到CreateDataBase.pas变量
+</SCRIPT>
+
+<form method="post" name="frmDo" action="">
+
+<CENTER class=Title><font size=+2>工作流程设计页面</font></CENTER>
+
+<table class=newtb cellpadding="0" cellspacing="1" border="0">
+  <col width="15%">
+  <col width="35%">
+  <col width="15%">
+  <col width="35%">
+  <tr>
+    <td class=newtd2 colspan=4><B>基本信息</B></td>
+  </tr>
+  <tr>
+    <td class=newtd2>代码</td>
+    <td class=newtd3><HDPrint Value=#ModelCode#></td>
+    <td class=newtd2>名称</td>
+    <td class=newtd3><HDPrint Value=#ModelName#></td>
+  </tr>
+  <tr>
+    <td class=newtd2>分类</td>
+    <td class=newtd3><HDPrint Value=#Classify#></td>
+    <td class=newtd2>模型状态</td>
+    <td class=newtd3><HDPrint Value=#StatPrint#></td>
+  </tr>
+  <tr>
+    <td class=newtd2>版本</td>
+    <td class=newtd3><HDPrint Value=#StatPrint#></td>
+    <td class=newtd2>模型类型</td>
+    <td class=newtd3><HDPrint Value=#AtypePrint#></td>
+  </tr>
+</table>
+<br>
+
+<!--常用组件选取Bar-->
+<table class=newtb cellpadding="0" cellspacing="1" border="0">
+  <tr>
+    <td class="newtd2"><B>常用组件选择栏</B></td>
+  </tr>
+  <tr>
+    <td class="newtd3"><HDPrint value=#SelectBar# Replace=#None#></td>
+  </tr>
+</table>
+
+<br>
+
+<table class=newtb cellpadding="0" cellspacing="1" border="0" id="tb_Task">
+  <col style="PADDING-LEFT: 4px; WIDTH: 5%">
+  <col style="PADDING-LEFT: 4px; WIDTH: 20%">
+  <col style="PADDING-LEFT: 4px; WIDTH: 15%">
+  <col style="PADDING-LEFT: 4px; WIDTH: 15%">
+  <col style="PADDING-LEFT: 4px; WIDTH: 35%">
+  <col style="PADDING-LEFT: 4px; WIDTH: 5%">
+  <col style="PADDING-LEFT: 4px; WIDTH: 5%">
+  <tr class=listtr1>
+    <td colspan=7>页面构造区</td>
+  </tr>
+  <tr class=listtr3 align=center>
+    <td nowrap><b>行号</b></td>
+    <td nowrap><b>提示信息/显示信息</b><font color="red">*</font></td>
+    <td nowrap><b>预览显示</b></td>
+    <td nowrap><b>控件信息</b></td>
+    <td nowrap><b>控件设置</b></td>
+    <td nowrap><b>使用情况</b></td>
+    <td nowrap><b>操作</b></td>
+  </tr>
+  <HDLoop>
+  <SCRIPT LANGUAGE="JavaScript">
+    var temp = '';
+    temp = '<tr>'
+         + '<td class=newtd2 align="center">'
+         + iRow
+         + '<INPUT TYPE="hidden" name="sLine_1" value="' + iRow + '">'
+         + '</td>'
+         + '<td class=newtd3>'
+         + '<input type="text" style="width:90%" name="sTitle_1" maxlength=32 value="<HDPrint value=#Title# Replace=#DBField2Input#>">&nbsp;'
+         + '</td>'
+         + '<td class=newtd3>'
+         + '<input type="image" src="##GetWebRootPath(<HDPrint value=#EShowPrint#>)##" disabled><INPUT TYPE="hidden" name="ECode_1" value="<HDPrint value=#ECodePrint# Replace=#DBField2Input#>"><INPUT TYPE="hidden" name="DefaultAtype_1" value="<HDPrint value=#DefaultAtype# Replace=#DBField2Input#>"><INPUT TYPE="hidden" NAME="TempFlowPageGid_1" value="<HDPrint value=#Gid# Replace=#DBField2Input#>">'
+         + '</td>'
+         + '<td class=newtd3>'
+         + '<HDPrint value=#ENamePrint#><input type="hidden" name="sAtype_1" value="<HDPrint value=#AtypePrint# Replace=#DBField2Js#>">'
+         + '</td>'
+         + '<td class=newtd3>';
+
+    if ('<HDPrint value=#AtypePrint# Replace=#DBField2Js#>' == '1')//显示类控件
+    {
+      temp = temp + '&nbsp;<INPUT TYPE="hidden" name="sFillNum_1" value=""><INPUT TYPE="hidden" name="sIsNull_1" value="0"><INPUT TYPE="hidden" name="sIsCheckDate_1" value="0">';
+    }
+    else if('<HDPrint value=#AtypePrint# Replace=#DBField2Js#>' == '2')//编辑类控件
+    {
+      var strTemp = '';
+      if ('<HDPrint value=#ECode# Replace=#DBField2Js#>' == 'DateText')
+      {
+        strTemp = '3.<input type="checkbox" name="sIsCheckDate_1" value="<HDPrint value=#IsCheckDate# Replace=#DBField2Js#>" onclick="changeValue(this)" <HDPrint value=#IsCheckDateCheck# Replace=#DBField2Js#>>&nbsp;日期选择&nbsp;'
+      }
+      else
+      {
+        strTemp = '<INPUT TYPE="hidden" name="sIsCheckDate_1" value="0">';
+      }
+      temp = temp + '1.<input type="checkbox" checked disabled>字数限制&nbsp;<INPUT TYPE="text" NAME="sFillNum_1" style="width:30px;" maxlength="4" value="<HDPrint value=#FillNum# Replace=#DBField2Js#>" Readonly>&nbsp;2.<input type="checkbox" name="sIsNull_1" value="<HDPrint value=#IsNull# Replace=#DBField2Js#>" onclick="changeValue(this)" <HDPrint value=#IsNullCheck# Replace=#DBField2Js#>>&nbsp;是否必填&nbsp;' + strTemp + '</td>';
+    }
+    temp = temp + '<td class=newtd3 align="center"><input type="text" name="IsUsedPrint_<HDPrint value=#Gid# Replace=#DBField2Js#>" style="width:50px;" value="<HDPrint value=#IsUsedPrint# Replace=#DBField2Input#>" Readonly><input type="hidden" name="IsUsed_<HDPrint value=#Gid# Replace=#DBField2Js#>" value="<HDPrint value=#IsUsed# Replace=#DBField2Input#>"></td>'
+                + '<td class=newtd3 align="center" nowrap><a href="#" onclick="Abolish(document.all.IsUsedPrint_<HDPrint value=#Gid# Replace=#DBField2Js#>, document.all.IsUsed_<HDPrint value=#Gid# Replace=#DBField2Js#>)">作废/启用</a></td></tr>';
+    document.write(temp);
+    iRow++;
+  </SCRIPT>
+  </HDLoop>
+</table>
+
+<BR>
+
+<table class=newtb cellpadding="0" cellspacing="1" border="0">
+  <tr>
+    <td  class=newtd1>
+      <INPUT TYPE="hidden" name="ModelGid" value="<HDPrint Value=#ModelGid#>">
+      <INPUT TYPE="hidden" name="ModelCode" value="<HDPrint Value=#ModelCode#>">
+      <INPUT TYPE="hidden" name="ModelName" value="<HDPrint Value=#ModelName#>">
+      <input type="button" class="NormalSbt" value="&nbsp;保存&nbsp;" onClick="return save(this.form)">
+      <input type="button" class="NormalSbt" value="&nbsp;关闭&nbsp;" onClick="javaScript:window.close(this.form)">
+      <input type="hidden" name="MarkSet" value="">
+      <input type="hidden" name="AtypeSet" value="">
+      <input type="hidden" name="EcodeSet" value="">
+      <input type="hidden" name="FillNumSet" value="">
+      <input type="hidden" name="DefaultAtypeSet" value="">
+      <input type="hidden" name="IsUsedSet" value="">
+      <input type="hidden" name="OldCount" value="<HDPrint value=#OldCount# Replace=#DBField2Input#>">
+      <input type="hidden" name="TotalCount" value="">
+    </td>
+  </tr>
+</table>
+</form>
+
+<iframe name="test" style="display='none'"></iframe>
+
+<SCRIPT LANGUAGE="JavaScript">
+function add_useRecord(str1, str2, str3, str4, str5, str6, str7)
+{
+  //ECode, EName, EValue, EShow, DefaultLength, DefaultAtype, AType
+  //控件代码, 控件名称, 控件伪代码, 路径, 默认长度, 数据库里对应字段默认类型, 控件类型
+  var tr,td;
+
+  tr = tb_Task.insertRow();
+  tr.vAlign="top";
+
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin',iRow + '<input type="hidden" name="sLine_1" value="' + iRow + '">');
+  td.className="newtd2";
+  td.align="center";
+
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin','<input type="text" style="width:90%" name="sTitle_1" maxlength=32>&nbsp;');
+  td.className="newtd3";
+
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin','<input type="image" src="' + str4 + '" disabled><input type="hidden" name="ECode_1" value=' + str1 + '><input type="hidden" name="DefaultAtype_1" value=' + str6 + '><input type="hidden" name="TempFlowPageGid_1">');
+  td.className="newtd3";
+
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin',str2 + '<input type="hidden" name="sAtype_1" value="' + str7 + '">');
+  td.className="newtd3";
+
+  if (str7 == '1')//显示类控件
+  {
+    td = tr.insertCell();
+    td.insertAdjacentHTML('afterbegin','&nbsp;<input type="hidden" name="sFillNum_1" value=""><input type="hidden" name="sIsNull_1" value="0"><input type="hidden" name="sIsCheckDate_1" value="0">');
+    td.className="newtd3";
+  }
+  else if (str7 == '2')//编辑类控件
+  {
+    if (str1 == 'DateText')
+    {
+      td = tr.insertCell();
+      td.insertAdjacentHTML('afterbegin','1.<input type="checkbox" checked disabled>字数限制&nbsp;<INPUT TYPE="text" NAME="sFillNum_1" style="width:30px;" maxlength="4" value = ' + str5 + ' onblur="checkInt(this)">&nbsp;2.<input type="checkbox" checked name="sIsNull_1" value="1" onclick="changeValue(this)">&nbsp;是否必填&nbsp;3.<input type="checkbox" checked name="sIsCheckDate_1" value="1" onclick="changeValue(this)">&nbsp;日期选择&nbsp;');
+      td.className="newtd3";
+    }
+    else
+    {
+      td = tr.insertCell();
+      td.insertAdjacentHTML('afterbegin','1.<input type="checkbox" checked disabled>字数限制&nbsp;<INPUT TYPE="text" NAME="sFillNum_1" style="width:30px;" maxlength="4" value = ' + str5 + ' onblur="checkInt(this)">&nbsp;2.<input type="checkbox" checked name="sIsNull_1" value="1" onclick="changeValue(this)">&nbsp;是否必填&nbsp;<input type="hidden" name="sIsCheckDate_1" value="0">');
+      td.className="newtd3";
+    }
+  }
+
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin','<font color="gray">使用<input type="hidden" name="IsUsed_1" value="1"></font>');
+  td.className="newtd3";
+
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin','<a href="#" onclick="window.parent.Deltr(this)">删除</a>');
+  td.className="newtd3";
+  td.align="center";
+
+  iRow++;
+
+  return false;//因为点击Image时，总是提交本页面，所以加上return false加以限制
+}
+
+function Deltr(obj)
+{
+  obj.parentElement.parentElement.removeNode(true);
+  iRow--;
+  for(i=1; i < document.all.tb_Task.rows.length;i++)
+  {
+    document.all.tb_Task.rows[i+1].cells[0].innerHTML = i + '<INPUT TYPE="hidden" name="sLine_1" value="' + i + '">';
+  }
+}
+
+//对字数限制做整数判断
+function checkInt(obj)
+{
+  if (!isInteger(obj.value))
+  {
+    alert('字数限制必须为正整数！');
+    obj.focus();
+    return false;
+  }
+
+  if (parseInt(obj.value) <= 0)
+  {
+    alert('字数限制必须为正整数！');
+    obj.focus();
+    return false;
+  }
+}
+
+//作废相应字段
+function Abolish(obj1, obj2)
+{
+  if (obj2.value == '1')
+  {
+    obj1.value = '作废';
+    obj2.value = '0';
+  }
+  else if (obj2.value == '0')
+  {
+    obj1.value = '使用';
+    obj2.value = '1';
+  }
+}
+
+//改变复选框的值
+function changeValue(obj)
+{
+  if (obj.value == '1')
+  {
+    obj.value = '0';
+  }
+  else if (obj.value == '0')
+  {
+    obj.value = '1';
+  }
+}
+
+function save(obj)
+{
+  //对对应的信息进行检查
+  for (i = 0; i < obj.length ; i++)
+  {
+    if (obj(i).name == 'sTitle_1' && obj(i).value == '' && obj(i+1).value != 'BlankTr')
+    {
+      alert('请填写提示信息/显示信息！');
+      obj(i).focus();
+      return false;
+    }
+
+    if (obj(i).name == 'sFillNum_1' && obj(i).value == '' && obj(i-1).value != 1)
+    {
+      alert('请填写字数限制！');
+      obj(i).focus();
+      return false;
+    }
+  }
+
+
+  //页面保存前，先将所有复选框选中
+  for(i = 0; i < obj.length; i++)
+  {
+    if(obj(i).name == 'sIsNull_1' || obj(i).name == 'sIsCheckDate_1')
+    {
+      obj(i).checked = true;
+    }
+  }
+
+  arrArray[0] = '';
+  arrArray[1] = '';
+  arrArray[2] = '';
+  arrArray[3] = '';
+  arrArray[4] = '';
+  arrArray[5] = '';
+
+  //通过循环，以,分隔的形式存储对应的值
+  for(i = 0; i < frmDo.length; i++)
+  {
+    if (frmDo(i).name == 'sTitle_1')
+    {
+      arrArray[0] = arrArray[0] + frmDo(i).value + ',';//用arrArray[0]存储MarkArr的值
+    }
+    else if (frmDo(i).name == 'ECode_1')
+    {
+      arrArray[1] = arrArray[1] + frmDo(i).value + ',';//用arrArray[1]存储EcodeArr的值
+    }
+    else if (frmDo(i).name == 'DefaultAtype_1')
+    {
+      arrArray[2] = arrArray[2] + frmDo(i).value + ',';//用arrArray[2]存储DefaultAtypeArr的值
+    }
+    else if (frmDo(i).name == 'sAtype_1')
+    {
+      arrArray[3] = arrArray[3] + frmDo(i).value + ',';//用arrArray[3]存储AtypeArr的值
+    }
+    else if (frmDo(i).name == 'sFillNum_1')
+    {
+      arrArray[4] = arrArray[4] + frmDo(i).value + ',';//用arrArray[4]存储FillNumArr的值
+    }
+    else if (frmDo(i).name.substr(0,7) == 'IsUsed_')
+    {
+      arrArray[5] = arrArray[5] + frmDo(i).value + ',';//用arrArray[5]存储IsUsedArr的值
+    }
+  }
+
+  document.all.MarkSet.value = arrArray[0];
+  document.all.EcodeSet.value = arrArray[1];
+  document.all.DefaultAtypeSet.value = arrArray[2];
+  document.all.AtypeSet.value = arrArray[3];
+  document.all.FillNumSet.value = arrArray[4];
+  document.all.IsUsedSet.value = arrArray[5];
+
+  document.all.TotalCount.value = iRow - 1;
+
+  frmDo.action = '##HDNet_AppName##/WFFlowCreateForm?url=WFCreateFormSave&UsrGid=<HDPrint Value=#UsrGid#>';
+  frmDo.target = '_self';
+  frmDo.submit();
+  frmDo.action = '';
+  return true;
+}
+</script>

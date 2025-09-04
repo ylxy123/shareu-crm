@@ -1,0 +1,285 @@
+
+<form name="frmSysUsrList" method="POST" action="">
+<table class="SearchTb" cellpadding="1" cellspacing="0">
+  <col style="padding-left:4px" width="9%">
+  <col style="padding-left:4px" width="16%">
+  <col style="padding-left:4px" width="9%">
+  <col style="padding-left:4px" width="16%">
+  <col style="padding-left:4px" width="9%">
+  <col style="padding-left:4px" width="16%">
+  <col style="padding-left:4px" width="9%">
+  <col style="padding-left:4px" width="16%">
+  <tr class="SearchTr2">
+    <td colspan="8">用户管理</td>
+  </tr>
+  <tr>
+    <td>用户代码</td>
+    <td><input name="txtCode" maxlength=16 style="width:100%"></td>
+    <td>用户姓名</td>
+    <td><input name="txtName" maxlength="16" style="width:100%"></td>
+    <td>用户状态</td>
+    <td>
+      <select name="selStat" style="width:100%">
+        <option value=" and 1=1">全部</option>
+        <option value=" and a.stat = 10 and a.stoped = 20 and a.locked = 20">正常</option>
+        <option value=" and a.stat = 10 and a.locked = 10">锁定</option>
+        <option value=" and a.stat = 10 and a.stoped = 10">停用</option>
+        <option value=" and a.stat =20">删除</option>
+      </select>
+    </td>
+    <td>排序方式</td>
+    <td>
+      <select NAME="selOrderBy" style="width:100%">
+        <option value="a.code">用户代码(顺序)</option>
+        <option value="a.code desc">用户代码(逆序)</option>
+        <option value="a.createdate desc">创建时间(逆序)</option>
+        <option value="a.createdate">创建时间(顺序)</option>
+        <option value="a.name desc">用户姓名(逆序)</option>
+        <option value="a.name">用户姓名(顺序)</option>
+        <option value="a.logintimes desc">登录次数(逆序)</option>
+        <option value="a.logintimes">登录次数(顺序)</option>
+      </select>
+    </td>
+  </tr>
+  <tr>
+    <td>是否使用令牌</td>
+    <td>
+      <select NAME="IsUseToken" style="width:100%">
+        <option value="">全部</option>
+        <option value="10">已使用</option>
+        <option value="20">未使用</option>
+      </select>
+    </td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+    <td></td>
+  </tr>
+  <tr class="SearchTr2">
+    <td colspan="7">&nbsp;</td>
+    <td class="SearchTd">
+      <input type="submit" value=" 查询 " class="NormalSbt">
+      <input type="reset" value=" 默认 " class="NormalSbt">
+    </td>
+  </tr>
+</table>
+<script language="JavaScript">
+frmSysUsrList.txtCode.value = '<HDPrint Value=#txtCode# Replace=#DBField2Js#>';
+frmSysUsrList.txtName.value = '<HDPrint Value=#txtName# Replace=#DBField2Js#>';
+if ('<HDPrint Value=#selStat# Replace=#DBField2Js#>' != '')
+frmSysUsrList.selStat.value = '<HDPrint Value=#selStat# Replace=#DBField2Js#>';
+else
+frmSysUsrList.selStat.value = ' and a.stat = 10 and a.stoped = 20 and a.locked = 20';
+if('<HDPrint Value=#selOrderBy# Replace=#DBField2Js#>' != '')
+frmSysUsrList.selOrderBy.value = '<HDPrint Value=#selOrderBy# Replace=#DBField2Js#>';
+else
+frmSysUsrList.selOrderBy.value = 'a.code';
+if('<HDPrint Value=#IsUseToken# Replace=#DBField2Js#>' != '')
+frmSysUsrList.IsUseToken.value = '<HDPrint Value=#IsUseToken# Replace=#DBField2Js#>';
+</script>
+
+<br>
+<HDPageBar>
+<table class="ListTb" cellpadding="0" cellspacing="1">
+  <col width="2%">
+  <col width="11%" style="padding-left:4px">
+  <col width="14%" style="padding-left:4px">
+  <col width="14%" style="padding-left:4px">
+  <col width="11%" align="center" style="padding-left:4px">
+  <col width="11%" align="center" style="padding-left:4px">
+  <col width="11%" align="center" style="padding-left:4px">
+  <col width="10%" align="center" style="padding-left:4px">
+  <col align="center" style="padding-left:4px">
+  <tr class="ListTr1">
+    <td>&nbsp;</td>
+    <td>用户代码</td>
+    <td>用户姓名</td>
+    <td>令牌</td>
+    <td>状态</td>
+    <td>类型</td>
+    <td>登录次数</td>
+    <td>到期时间</td>
+  </tr>
+  <HDLoop>
+    <tr class="<HDIF Equal(<HDPrint Value=#stat#>, 20)>ListTr4ed</HDIF>
+        <HDIF Equal(<HDPrint Value=#stat#>, 10)><HDIF Equal(<HDPrint Value=#stoped#>, 10)>ListTr5ed</HDIF></HDIF>
+        <HDIF Equal(<HDPrint Value=#stat#>, 10)><HDIF Equal(<HDPrint Value=#locked#>, 10)>ListTr5ed</HDIF></HDIF>
+        <HDIF Equal(<HDPrint Value=#stat#>, 10)><HDIF EqualNot(<HDPrint Value=#locked#>, 10)><HDIF EqualNot(<HDPrint Value=#stoped#>, 10)>ListTr3</HDIF></HDIF></HDIF>">
+      <td>
+        <INPUT TYPE="radio" NAME="Gid" value="<HDPrint Value=#gid#>">
+      </td>
+      <td>
+        &nbsp;<a href="##HDNet_AppName##/__ExplainModule?Url=SysUsrDtl&UsrGid=<HDPrint Value=#UsrGid#>&Gid=<HDPrint Value=#gid#>" target="_blank" title="点击进入<HDPrint Value=#code#>用户明细"><HDPrint Value=#code#></a>
+      </td>
+      <td>&nbsp;<HDPrint Value=#name#></td>
+      <td>
+        <HDPrint Value=#sn#><HDIF Equal(<HDPrint Value=#isuse#>, 10)>（使用）</HDIF><HDIF EqualNot(<HDPrint Value=#isuse#>, 10)>（未使用）</HDIF>
+        <input type="hidden" name="alevel" value="<HDPrint Value=#alevel#>">
+      </td>
+      <td>
+        <HDIF Equal(<HDPrint Value=#stat#>, 20)>删除</HDIF>
+        <HDIF Equal(<HDPrint Value=#stat#>, 10)><HDIF Equal(<HDPrint Value=#stoped#>, 10)>停用</HDIF></HDIF>
+        <HDIF Equal(<HDPrint Value=#stat#>, 10)><HDIF Equal(<HDPrint Value=#locked#>, 10)>锁定</HDIF></HDIF>
+        <HDIF Equal(<HDPrint Value=#stat#>, 10)><HDIF EqualNot(<HDPrint Value=#locked#>, 10)><HDIF EqualNot(<HDPrint Value=#stoped#>, 10)>正常</HDIF></HDIF></HDIF>
+      </td>
+      <td>
+        <HDIF Equal(<HDPrint Value=#alevel#>, 10)>系统管理员</HDIF>
+        <HDIF Equal(<HDPrint Value=#alevel#>, 20)>管理员</HDIF>
+        <HDIF Equal(<HDPrint Value=#alevel#>, 30)>用户</HDIF>
+      </td>
+      <td><HDPrint Value=#logintimes#></td>
+      <td><HDPrint Value=#limitedate#></td>
+    </tr>
+  </HDLoop>
+  <tr class="ListTr1">
+    <td align="center" colspan="9">
+        <HDIF Equal(<HDPrint Value=#chkRtID1# Replace=#None#>, 1)><input type="button" name="btnAdd" value=" 新增 "  class="NormalSbt" onclick="return CheckSubmit()"></HDIF>
+        <HDIF Equal(<HDPrint Value=#chkRtID2# Replace=#None#>, 1)><input type="button" name="btnRightPs" value=" 修改密码 " class="NormalSbt" onclick="return CheckSubmit()"></HDIF>
+        <HDIF Equal(<HDPrint Value=#chkRtID3# Replace=#None#>, 1)><input type="button" name="btnModInf" value=" 修改信息 " class="NormalSbt" onclick="return CheckSubmit()"></HDIF>
+        <HDIF Equal(<HDPrint Value=#chkRtID4# Replace=#None#>, 1)><input type="button" name="btnRight" value=" 修改权限 " class="NormalSbt" onclick="return CheckSubmit()"></HDIF>
+        <HDIF Equal(<HDPrint Value=#chkRtID5# Replace=#None#>, 1)><input type="button" name="btnOrg" value=" 组织设置 " class="NormalSbt" onclick="return CheckSubmit()"></HDIF>
+        <HDIF Equal(<HDPrint Value=#chkRtID8# Replace=#None#>, 1)><input type="button" name="btnDel" value=" 删除 " class="NormalSbt" onclick="return CheckSubmit()"></HDIF>
+        <input type="button" name="btnReolad" value=" 刷新 " class="NormalSbt" onclick="location.reload()">
+    </td>
+  </tr>
+</table>
+</form>
+
+<script language="javascript">
+function CheckSubmit()
+{
+var slink='';
+frmSysUsrList.method = 'POST';
+
+//新增用户
+if (event.srcElement.name=='btnAdd')
+{
+  slink = '##HDNet_AppName##/__ExplainModule?Url=SysUsrAdd&UsrGid=<HDPrint Value=#UsrGid#>';
+  frmSysUsrList.action = slink;
+  frmSysUsrList.target = '_blank';
+  frmSysUsrList.submit();
+  frmSysUsrList.action = '';
+  frmSysUsrList.target = '_self';
+  return true;
+}
+
+//修改用户信息
+if (event.srcElement.name == 'btnModInf') 
+  slink = '##HDNet_AppName##/__ExplainModule?Url=SysUsrModInf&UsrGid=<HDPrint Value=#UsrGid#>&IsReturn=0';
+
+//修改用户权限
+if (event.srcElement.name == 'btnRight') 
+  slink = '##HDNet_AppName##/__ExplainModule?Url=SysUsrModRt&UsrGid=<HDPrint Value=#UsrGid#>&IsReturn=0';
+
+//设置用户组织
+if (event.srcElement.name == 'btnOrg') 
+  slink = '##HDNet_AppName##/__ExplainModule?Url=SysUsrModOrg&UsrGid=<HDPrint Value=#UsrGid#>&IsReturn=0';
+
+//修改用户密码
+if (event.srcElement.name == 'btnRightPs') 
+  slink = '##HDNet_AppName##/__ExplainModule?Url=SysUsrModPsd&UsrGid=<HDPrint Value=#UsrGid#>&IsReturn=0';
+
+//修改用户电子令牌
+if (event.srcElement.name == 'btnToken') 
+  slink = '##HDNet_AppName##/__ExplainModule?Url=SysUsrModToken&UsrGid=<HDPrint Value=#UsrGid#>&IsReturn=0';
+
+//修改用户别名
+if (event.srcElement.name == 'btnAlias')
+  slink = '##HDNet_AppName##/SysAliasList?UsrGid=<HDPrint Value=#UsrGid#>&IsReturn=0';
+
+  //设置登录网段限制
+if (event.srcElement.name == 'btnLoginLimit')
+  slink = '##HDNet_AppName##/__ExplainModule?Url=SysUsrLoginLimit&UsrGid=<HDPrint Value=#UsrGid#>&IsReturn=0';
+
+//删除用户
+if (event.srcElement.name == 'btnDel')
+{
+ if (frmSysUsrList.Gid == null)
+  {
+    alert('请选择一位用户！');
+    return false;
+  }
+  else
+  {
+    for (i = 0; i < frmSysUsrList.Gid.length; i++)
+      if (frmSysUsrList.Gid[i].checked)
+      {
+        if(frmSysUsrList.alevel[i].value == '10' || frmSysUsrList.alevel[i].value == '20')
+        {
+          alert('管理员用户不能被删除!');
+          return false;
+        }
+        else
+        {
+        slink = '##HDNet_AppName##/__ExplainModule?Url=SysUsrDel&UsrGid=<HDPrint Value=#UsrGid#>&IsReturn=0';
+        if (!confirm('您确定要删除该用户吗？\n删除操作是不能还原的！'))
+        {
+          frmSysUsrList.action = '';
+          frmSysUsrList.target = '_self';
+          return false;
+        }
+        frmSysUsrList.action = slink;
+        frmSysUsrList.target = '_blank';
+        frmSysUsrList.submit();
+        frmSysUsrList.action = '';
+        frmSysUsrList.target = '_self';
+        return true;
+        }
+      }
+    }
+  if (frmSysUsrList.Gid.checked)
+  {
+    if(frmSysUsrList.alevel.value == '10' || frmSysUsrList.alevel.value == '20')
+    {
+      alert('管理员用户不能被删除!');
+      return false;
+    }
+    else
+    {
+    slink = '##HDNet_AppName##/__ExplainModule?Url=SysUsrDel&UsrGid=<HDPrint Value=#UsrGid#>&IsReturn=0';
+    if (!confirm('您确定要删除该用户吗？\n删除操作是不能还原的！'))
+    {
+      frmSysUsrList.action = '';
+      frmSysUsrList.target = '_self';
+      return false;
+    }
+    frmSysUsrList.action = slink;
+    frmSysUsrList.target = '_blank';
+    frmSysUsrList.submit();
+    frmSysUsrList.action = '';
+    frmSysUsrList.target = '_self';
+    return true;
+    }
+  }
+}
+if (frmSysUsrList.Gid == null)
+{
+  alert('请选择一位用户！');
+  return false;
+}
+if (frmSysUsrList.Gid.checked) 
+{
+  frmSysUsrList.action = slink;
+  frmSysUsrList.target = '_blank';
+  frmSysUsrList.submit();
+  frmSysUsrList.action = '';
+  frmSysUsrList.target = '_self';
+  return true;
+}
+for (i=0;i<frmSysUsrList.Gid.length;i++)
+  if (frmSysUsrList.Gid[i].checked)
+  {
+    frmSysUsrList.action = slink;
+    frmSysUsrList.target = '_blank';
+    frmSysUsrList.submit();
+    frmSysUsrList.action = '';
+    frmSysUsrList.target = '_self';
+    return true;
+  }
+alert('请选择一位用户！');
+return false;
+}
+
+</script>

@@ -1,0 +1,5 @@
+na<SCRIPT LANGUAGE="JavaScript">
+alert('成功修改季度之星！');
+if (window.opener!=null) window.opener.location.reload();
+window.close();
+</SCRIPT>

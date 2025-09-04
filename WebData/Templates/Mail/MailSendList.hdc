@@ -1,0 +1,53 @@
+[Permission]
+SQL1=
+Remind1=
+
+
+[Master]
+SQL= select a.gid gid, to_char(a.sendertime,'yyyy.mm.dd') sendertime, a.attachcount attachcount, a.title title, a.read read, a.object object, a.alevel alevel,decode(a.alevel,'10','<font Color="Red">！</font>','') SignDisplay, decode(a.alevel,'5','普通','10','<font Color="Red">重要</font>') alevelDisplay, b.stat stat, decode(b.stat,'2','已发送','4','<font Color="Red">已撤回</font>') StatDisplay from mail a, mail_out b where b.entgid=__ENTGID__ and a.entgid=__ENTGID__ and a.sendergid = __USRGID__ and b.stat in (2,4) and b.abolished = 0 and a.gid=b.gid 
+Count=select count(*) from mail a, mail_out b where b.entgid=__ENTGID__ and a.entgid=__ENTGID__ and a.sendergid = __USRGID__ and b.stat in (2,4) and b.abolished = 0 and a.gid=b.gid 
+;用下边的需要把6放开就行了，去掉SqlForCondition
+
+
+
+[Detail]
+SQL1=select decode(sign(cur_size - 1), -1, decode(sign(cur_size1 - 1), 1, cur_size1 || 'K', decode(sign(cur_size1 - 0), 1, '1K', cur_size1)), cur_size || 'M') cur_size, decode(sign(cfg_size - 100), 1, '<font color=red>没有限制</font>', cfg_size || 'M') cfg_size from (select round(to_number(nvl(b.cfg_size, 0)) / (1024 * 1024), 1) cfg_size, round(to_number(nvl(b.cur_size, 0)) / (1024 * 1024), 1) cur_size, round(to_number(nvl(b.cur_size, 0)) / (1024), 2) cur_size1 from mail_config b where b.entgid = __ENTGID__ and b.usrgid = __USRGID__)
+
+
+[Where]
+1= and lower(a.title) like '%' || lower(##txtTitle##) || '%'
+2= and a.alevel = ##selAlevel##
+3= and lower(a.sendername) like '%' || lower(##txtSenderName##) || '%'
+4= and a.sendertime >= to_date(##txtBSenderTime##, 'yyyy.mm.dd')
+5= and a.sendertime <= to_date(##txtESenderTime##, 'yyyy.mm.dd')
+6= and a.gid in(select gid from mail_in where entgid=__ENTGID__  and (usrcode like '%' || ##txtReceivePerson## ||'%' or usrname like '%' || ##txtReceivePerson## ||'%' ))
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1= ##selOrderBy##
+
+[DefaultOrderBy]
+DefaultOrderBy=a.SenderTime desc
+
+[GroupBy]
+
+[LoopSQL]
+
+
+[Title]
+ChangePage=1
+Log=
+PageKind=0
+Text1=已发信件列表
+Text2=
+Text3=
+Text4=
+Text5=
+
+[Link]
+URL1=mailchangesend
+URL2=mailabolish
+URL3=maildel
+URL4=mailrecall
+URL5=

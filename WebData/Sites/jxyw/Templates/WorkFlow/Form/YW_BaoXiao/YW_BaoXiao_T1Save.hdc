@@ -1,0 +1,66 @@
+[Permission]
+
+[Master]
+
+[Detail]
+
+[Where]
+1= 
+2= 
+3= 
+4= 
+5= 
+6= 
+7= 
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+;插入主表
+SQL1=insert into WF_YW_BaoXiao(EntGid, FlowGid, Num, CreateDate, LastUpdDate, Stat, FillUsrGid, FillUsrCode, FillUsrName, FillUsrMemo, TotalAmount, IsGroup, IsLeader) values (__ENTGID__, ##NewFlowGid##, ##Num##, sysdate, sysdate, 2, __USRGID__, __USRCODE__, __USRNAME__, ##FillUsrMemo##, ##TotalAmount##, ##IsGroup##, ##IsLeader##)
+
+;插入从表
+LoopSQL1=insert into WF_YW_BaoXiao_Dtl (EntGid, FlowGid, Gid, iOrder, Amount, Atype, Memo) values (__ENTGID__, ##NewFlowGid##, sys_guid(), ##%iOrder%##, ##%Amount%##, ##%Atype%##, ##%Memo%##)
+
+
+[Title]
+Text1=报销申请单
+Text2=
+Text3=
+Text4=
+Text5=
+
+ChangePage=0
+Log=
+PageKind=0
+
+
+;创建流程
+WF1=WFFlowCreate( |单号：^^Num^^)
+
+WF2=WFFlowRun( YW_BaoXiao_T1 | YW_BaoXiao_T2 | NextApply | and ##IsGroup## = '1' and ##IsLeader## = '0' |报销人：__USRNAME__)
+
+WF3=WFFlowRun( YW_BaoXiao_T1 | YW_BaoXiao_T3 | NextApply | and ##IsGroup## = '1' and ##IsLeader## = '1' |报销人：__USRNAME__)
+
+WF4=WFFlowRun( YW_BaoXiao_T1 | YW_BaoXiao_T4 | null | and ##IsGroup## = '0' |报销人：__USRNAME__)
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=
+URL6=
+URL7=
+URL8=
+URL9=
+URL10=

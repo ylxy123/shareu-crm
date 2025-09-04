@@ -1,0 +1,119 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<form name="frmBBS" method="Post" action="">
+<table class=newtb cellspacing="1" cellpadding="0">
+	<col style="padding-left:4px;width:100" valign=top>
+	<col style="padding-left:4px;">
+	<tr>
+		<td class=newtd1 colspan=2><B>论坛文章修改</B><INPUT TYPE="hidden" NAME="Gid" value="<HDPrint Value=#Gid#>"></td>
+	</tr>
+	<HDIF Equal(<HDPrint Value=#Gid#>,<HDPrint Value=#Discuss#>)>
+	<tr>
+		<td class=newtd1>文章标题</td>
+		<td class=newtd3><INPUT TYPE="text" NAME="Title" maxlength=128 style="width:90%" value="<HDPrint Value=#Title# Replace=#DBField2Input#>"> <FONT COLOR="red">*</FONT></td>
+	</tr>
+	<tr>
+		<td class=newtd1>论坛分类</td>
+		<td class=newtd3><HDPrint Value=#SortName#></td>
+	</tr>
+	</HDIF>
+	<tr>
+		<td class=newtd1>添加附件<br><br><input type="button" value="删除" class="NormalSbt" onclick="DelClick(frmBBS.selFileList);"></td>
+		<td class=newtd3>
+			<SELECT NAME="selFileList" size=8 style="width:200" ondblclick="DelClick(this)" multiple>
+			<HDPrint Value=#AttachOptions# Replace=#None#>
+			</SELECT>
+			<input type="hidden" name="HDTempPath" value="<HDPrint Value=#NewGid#>">
+			<BR>
+			<iframe FRAMEBORDER=0 SCROLLING=NO src="/bin/FileUpload.dll?UploadPath=<HDPrint Value=#NewGid#>&CallBackFun=AddAttach" height=28></iframe>
+		</td>
+	</tr>
+	<tr>
+		<td class=newtd1>文章内容</td>
+		<td class=newtd3>
+			<TEXTAREA NAME="Content" ROWS="15" style="width:100%"><HDPrint Value=#Content# Replace=#DBField2InputField#></TEXTAREA>
+		</td>
+	</tr>
+	<tr>
+		<td class= newtd1 colspan=7>
+			<INPUT TYPE="button" name="btnModSave" value=" 保存 " onclick="return check()" class=normalsbt>
+			<INPUT TYPE="button" value=" 关闭 " onclick="window.close();" class=normalsbt>
+			<INPUT TYPE="reset" value=" 还原 " class=normalsbt>
+		</td>
+	</tr>
+</table>
+
+<SCRIPT LANGUAGE="JavaScript">
+function DelClick(obj)
+{
+	if (obj.selectedIndex >= 0) 
+		obj.remove(obj.selectedIndex);	
+}
+
+
+function AddAttach(sFileName)
+{
+	if (sFileName == '') return false;
+
+	var oOption=document.createElement("OPTION");
+	oOption.text=sFileName
+	oOption.value=sFileName
+
+	for (j=0; j < document.all.selFileList.length; j++)
+	{
+		if (document.all.selFileList.options[j].value == oOption.value)
+		{
+			alert('已经存在该附件！');
+			return false
+		}
+	}
+	document.all.selFileList.add(oOption);
+}
+
+function check()
+{
+	if (event.srcElement.name == 'btnModSave')
+	{
+		<HDIF Equal(<HDPrint Value=#Gid#>,<HDPrint Value=#Discuss#>)>
+		if (Trim(frmBBS.Title.value) == '')
+		{
+			alert('文章标题必须填写，并且不能为空格！');
+			frmBBS.Title.focus();
+			return false;
+		}
+		</HDIF>
+
+		if (frmBBS.Content.value == '')
+		{
+			alert('文章内容必须填写！');
+			frmBBS.Content.focus();
+			return false;
+		}
+
+		//合并文件名称
+		for (i = 0; i < frmBBS.selFileList.length; i++) 
+			frmBBS.selFileList.options(i).selected = true;
+
+    //添加修改信息
+    if ('<HDPrint value=#Anonymous# Replace=#DBField2Js#>' == '0')
+    {
+      frmBBS.Content.value = frmBBS.Content.value 
+        + '\n\n' 
+        + '------------<HDPrint Value=#CurUsrName#> 在<HDPrint Value=#CurDate#> <HDPrint Value=#CurTime#>进行了修改。------------';
+    }
+    else if ('<HDPrint value=#Anonymous# Replace=#DBField2Js#>' == '1')
+    {
+      frmBBS.Content.value = frmBBS.Content.value 
+        + '\n\n' 
+        + '------------匿名 在<HDPrint Value=#CurDate#> <HDPrint Value=#CurTime#>进行了修改。------------';
+    }
+
+		frmBBS.action='##HDNet_AppName##/__ExplainModule?Url=BBSModSave&UsrGid=<HDPrint Value=#UsrGid#>';
+		frmBBS.target='_self';
+		frmBBS.submit();
+		frmBBS.action='';
+		frmBBS.target='_self';
+		return true;
+	}
+}
+
+</SCRIPT>

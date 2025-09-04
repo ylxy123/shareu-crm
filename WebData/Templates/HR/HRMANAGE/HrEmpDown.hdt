@@ -1,0 +1,24 @@
+[Rep_BeginLine]
+工号
+姓名
+部门
+职务
+状态
+手机
+公司电话
+EMAIL
+[Rep_EndLine]
+
+<HDLoop>
+[Rep_BeginLine]
+<HDPrint Value=#CODE# Replace=#None#>
+<HDPrint Value=#name# Replace=#None#>
+<HDPrint Value=#deptname# Replace=#None#>
+<HDPrint Value=#POSITION# Replace=#None#>
+<HDPrint Value=#STAT# Replace=#None#>
+<HDPrint Value=#MOBILEPHONE# Replace=#None#>
+<HDPrint Value=#PHONE# Replace=#None#> 
+<HDPrint Value=#EMAIL# Replace=#None#>
+[Rep_EndLine]
+</HDLoop>
+

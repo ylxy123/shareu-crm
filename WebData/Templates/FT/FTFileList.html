@@ -1,0 +1,121 @@
+<style>              
+td {
+line-height:normal;
+}
+
+img {                                              
+  border-width:0
+}
+
+.titlebar {
+height:22;
+background-color:#cedbff;
+padding:3;
+font-weight:bold;
+}
+
+.hline {
+height:1;
+background-color:black;
+}
+
+.icon {
+text-align:left;
+vertical-align:top;
+}
+
+.filename {
+font-family:tahoma,Verdana, Arial, sans-serif;
+font-size:8pt;
+vertical-align:top;
+padding-top:2;
+}
+a.filename:link {
+color:black;
+text-decoration:none;
+}
+a.filename:visited {
+color:black;
+text-decoration:none;
+}
+a.filename:hover {
+color:blue;
+text-decoration:underline;
+}
+
+.info {
+font-family:tahoma,Verdana, Arial, sans-serif;
+vertical-align:top;
+padding-top:2;
+}
+
+.filesize {
+font-family:tahoma, Arial, sans-serif;
+font-size:8pt;
+text-align:right;
+vertical-align:top;
+}
+
+.modtime {
+font-family:tahoma, Arial, sans-serif;
+font-size:8pt;
+vertical-align:top;
+}
+
+.sepcol {
+width:8;
+}
+
+.seprow {
+height:1;
+}
+
+.row {
+height:10;
+}
+
+.statusbar {
+height:19;
+}
+
+.objcount {
+font-family:tahoma, Arial, sans-serif;
+font-size:8pt;
+}
+
+.menuitem {
+}
+a.menuitem {
+width:100%;
+height:100%;
+}
+a.menuitem:link {
+color:black;
+text-decoration:none;
+}
+a.menuitem:visited {
+color:black;
+text-decoration:none;
+}
+</style>
+
+
+<table id="tb_FileList" border=0 cellspacing=0 cellpadding=0>
+##param1##
+</table>
+
+<script language="JavaScript">
+
+var s, sParentIFrame, iPos;
+
+s = window.location.search;
+iPos = s.search('parentiframe=');
+if (iPos != -1)
+{
+  sParentIFrame = s.substr(iPos + 13, s.length);
+  if (sParentIFrame != '')
+  {
+    window.parent.document.all(sParentIFrame).style.height = Math.round((document.all.tb_FileList.rows.length - 1) / 2 * 17 + 38);
+  }
+}
+</script>

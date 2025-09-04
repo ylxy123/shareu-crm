@@ -1,0 +1,393 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<script language="javascript">
+  var sContactGid ='';
+  var d = document;
+  var out = d.write;
+  var sAddCon;
+</script>
+<style>
+input.navibutton {
+  border:1 solid #87A3C1;
+  background-color:#E6EDF7;
+  width:32;
+  height:20;
+  cursor:hand;
+  text-align:center;
+}
+.FirstTD
+{
+  background-color:#B3C6E5;
+  border-top:1px solid #DAE3F3;
+  border-bottom:1px solid #DAE3F3;
+  border-left:1px solid #DAE3F3;
+}
+.CenterTD
+{
+  background-color:#B3C6E5;
+  border-top:1px solid #DAE3F3;
+  border-bottom:1px solid #DAE3F3;
+}
+.EndTD
+{
+  background-color:#B3C6E5;
+  border-top:1px solid #DAE3F3;
+  border-bottom:1px solid #DAE3F3;
+  border-right:1px solid #DAE3F3;
+}
+
+.AllTD
+{
+  background-color:#B3C6E5;
+  border:1px solid #DAE3F3;
+}
+.AllTD1
+{
+  border:1px solid #B3C6E5;
+  font-weight: bold;
+  color: #000000;
+}
+.AllTD2
+{
+  background-color:#DAE3F3;
+  LINE-HEIGHT: 16pt;
+}
+</style>
+<form name="frmMailOrg" method="post" action="##HDNet_AppName##/__ExplainModule?URL=MailOrgList&AddCon=SQL&CFLAG=MOD&UsrGid=<HDPrint Value=#UsrGid#>">
+<table style="width:100%;height:100%" cellpadding="0" cellspacing="1">
+  <colgroup>
+    <col style="padding-left:4px; width:17%">
+    <col style="padding-left:4px; width:1%">
+    <col style="padding-left:4px; width:82%">
+  </colgroup>
+  <tr style="height:5px">
+    <td   style="height:5px"valign=top>&nbsp;</td>
+  </tr>
+  <tr>
+    <td valign=top>
+    <table cellpadding="0" cellspacing="1" valign=top id="Org_Table">
+      <colgroup>
+        <col style="padding-left:4px; width:15%">
+        <col style="padding-left:4px; width:35%">
+        <col style="padding-left:4px; width:15%">
+        <col style="padding-left:4px; width:35%">
+      </colgroup>
+        <tr>
+           <td id="OftenBack"  TITLE="系统默认组"><a href="javascript:void(0)" onclick="CheckSubmit('Often',this);" style="color:gray">常用联系人</a>&nbsp;</td>
+        </tr>
+        <tr>
+           <td id="ConBack" TITLE="系统默认组"><a href="javascript:void(0)" onclick="CheckSubmit('All',this)" style="color:gray">所有联系人</a>&nbsp;</td>
+        </tr>
+        <HDLoop>
+        <tr>
+           <td title="备注：<HDPrint Value=#CMemo# Replace=#DBField2Input#>" id="TD_<HDPrint Value=#ContactGid# Replace=#DBField2Input#>">
+           <a href="javascript:void(0)" onclick="CheckSubmit('<HDPrint Value=#ContactGid# Replace=#DBField2Js#>',this);"><HDPrint Value=#CName#></a>&nbsp;
+           (<HDPrint Value=#sCount#>)
+           </td>
+        </tr>
+        </HDLoop>
+        <tr>
+           <td>&nbsp;</td>
+        </tr>
+        <tr>
+           <td class="">&nbsp;<a id="href_1" href="javascript:void(0)" onclick="javascript:AddCon('ADD')">+ 添加新组</a> 
+
+        </td>
+        </tr>
+        <tr id="AddContactAll" style="display:none">
+         <td>
+           <table>
+              <tr id="AddContact" style="display:">
+                 <td>名称:<INPUT style="color:gray" TYPE="text" style="width:80" NAME="ContactName" maxlength="8"></td>
+              </tr>
+              <tr id="AddContact2" style="display:">
+                 <td>备注:<INPUT  style="color:gray" TYPE="text" style="width:80"  NAME="ContactMemo" maxlength="128"></td>
+              </tr>
+              <tr id="AddContact1" style="display:">
+                 <td><input class="navibutton" type="button" value=" 确定 "  class="NormalSbt" onclick="SaveCon()">
+                 <INPUT class="navibutton"  TYPE="button" value=" 取消 " class="NormalSbt" onclick="javascript:AddCon('CANCEL')"></td>
+              </tr>
+           </table>
+         </td>
+        </tr>
+        <tr id="id_ALERT" style="display:none">
+           <td style="background-color:#fffdd7"><INPUT TYPE="hidden" NAME="SaveOk" value="<HDPrint Value=#SaveOk#>">
+           您的操作已处理成功!
+           </td>
+        </tr>
+      <INPUT TYPE="hidden" NAME="MOrgGid" value="<HDPrint Value=#MOrgGid# Replace=#DBField2Input#>">
+      <INPUT TYPE="hidden" NAME="HrefMOrgGid" value="<HDPrint Value=#HrefMOrgGid# Replace=#DBField2Input#>">
+      <INPUT TYPE="hidden" NAME="AllGid" value="">
+      <INPUT TYPE="hidden" NAME="AllContactGid" value="">
+      </table>
+    </td>
+    <td valign=top>
+    &nbsp;
+    </td>
+    <td valign=top height="100%">
+    <!-- 联系人列表 -->
+    <iframe name="List_Iframe"  id="iframe_ID" frameborder=0  src="##HDNet_AppName##/__ExplainModule?URL=MailUsrList&UsrGid=<HDPrint Value=#UsrGid#>" STYLE="WIDTH:100%;height:100%;valign:middle;align=center">
+    </iframe>
+    </td>
+  </tr>
+</table>
+   <SCRIPT LANGUAGE="JavaScript">
+   <!--
+    //进入页面，根据情况显示
+  if (d.all('TD_<HDPrint Value=#HrefMOrgGid# Replace=#DBField2Js#>') == undefined)
+  {
+    if (d.all('<HDPrint Value=#ConFlag# Replace=#DBField2Js#>Back'))
+        d.all('<HDPrint Value=#ConFlag# Replace=#DBField2Js#>Back').className='AllTD1';
+  }
+        //style.backgroundColor='#dff4fa';
+
+  else
+  {
+    if (!d.all('TD_<HDPrint Value=#HrefMOrgGid# Replace=#DBField2Js#>'))
+    {
+      d.all('OftenBack').className='AllTD1';
+      d.all.HrefMOrgGid.value= 'Often';
+    }
+
+    else 
+    {
+      d.all('TD_<HDPrint Value=#HrefMOrgGid# Replace=#DBField2Js#>').className='AllTD1';
+      d.all.HrefMOrgGid.value= '<HDPrint Value=#HrefMOrgGid# Replace=#DBField2Js#>';
+    }
+    CheckSubmit('<HDPrint Value=#HrefMOrgGid# Replace=#DBField2Js#>','yes')
+  }
+    if (d.all.SaveOk.value =='OK')
+    {
+      d.all.id_ALERT.style.display = '';
+      d.all.SaveOk.value = '';
+    }
+    function HidThis()
+    {
+      d.all.id_ALERT.style.display = 'none';
+    }
+    setInterval("HidThis()", 2000);
+
+
+//点击查询按钮，进行查询
+//点击常用联系人，则显示目前用户经常发送邮件的人
+//点击所有联系人，则显示通讯录中所有的联系人。
+function CheckSubmit(str,obj)
+{ //提交的不同页面
+ var object = d.all.frmMailOrg;
+ var oTable = d.all.Org_Table;
+ 
+    d.all.HrefMOrgGid.value= str;
+    d.all.MOrgGid.value= str;
+    if (obj!= 'yes')
+    {
+      for (i = 0;i < oTable.rows.length ;i++ )
+      {
+        oTable.rows[i].cells[0].className='';
+      }
+      obj.parentNode.className='AllTD1';
+    }
+    object.action="##HDNet_AppName##/__ExplainModule?URL=MailUsrList&UsrGid=<HDPrint Value=#UsrGid# Replace=#None#>";
+    object.target="List_Iframe";
+    object.submit();
+    object.action="";
+    object.target="_self";
+ }
+
+   //-->
+   </SCRIPT>
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+var sSave;
+function AddCon(str)
+{
+  sAddCon=str;
+  sSave = '';
+  if (str == 'ADD')
+  {
+     if (d.all.href_2)
+     {
+        d.all.href_2.style.fontSize = '9pt';
+        d.all.href_2.style.fontWeight='';
+     }
+      d.all.href_1.style.fontSize = '10pt';
+      d.all.href_1.style.fontWeight='bold';
+      //d.all.href_2.style.display = 'none';
+      d.all.ContactName.value='';
+      d.all.ContactMemo.value = '';
+      d.all.ContactName.readOnly = false;
+  }
+  if (str =='CANCEL')
+  {
+     if (d.all.href_2)
+     {
+      d.all.href_2.style.display = '';
+      d.all.href_2.style.fontSize = '9pt';
+      d.all.href_2.style.fontWeight='';
+     }
+    d.all.AddContactAll.style.display = 'none';
+    d.all.href_1.style.display = '';
+    d.all.href_1.style.fontSize = '9pt';
+    d.all.href_1.style.fontWeight='';
+  }
+
+  if (d.all.AddContactAll.style.display == 'none' && str != 'CANCEL')
+    d.all.AddContactAll.style.display='';
+}
+
+ function SaveCon()
+{
+  if (d.all.ContactName.value =='')
+  {
+    d.all.ContactName.focus();
+    return false;
+  }
+  if (sAddCon == 'ADD')
+  {
+    var sSql='';
+    ItemValue('chkContactMail');
+    if (d.all.AllGid.value !='')
+      sSql='SQL';
+    
+    document.all.AllContactGid.value='<HDPrint Value=#NewGid# Replace=#DBField2Js#>';
+    d.all.frmMailOrg.action="##HDNet_AppName##/__ExplainModule?URL=MailIntoOrg&UsrGid=<HDPrint Value=#UsrGid# Replace=#None#>&AddCon=SQL&AddSql="+sSql+"&CFLAG="+sAddCon;
+
+    d.all.frmMailOrg.target="_self";
+    d.all.frmMailOrg.submit();
+    d.all.frmMailOrg.action="";
+    d.all.frmMailOrg.target="_self";
+  }
+  else
+  {
+
+    d.all.frmMailOrg.action='##HDNet_AppName##/__ExplainModule?URL=MailIntoOrg&AddCon=SQL&CFLAG=MOD&UsrGid=<HDPrint Value=#UsrGid#>';
+    d.all.frmMailOrg.target="_self";
+    d.all.frmMailOrg.submit();
+    d.all.frmMailOrg.action="";
+    d.all.frmMailOrg.target="_self";
+  }
+
+}
+
+
+//如果选择“在全体用户中”查询，则显示所有员工用户。
+//如果选择“在通讯录中”查询，则显示该通讯录中的员工。
+function ChangeMaster(str)
+{
+  if (str == 'Usr')
+  {
+    d.all('UsrMaster').value = 'SQL';
+    d.all('UsrCount').value = 'Count';
+    d.all('ConCount').value = '';
+    d.all('ConMaster').value = '';
+  }
+  else if (str == 'Con')
+  {
+    d.all('ConMaster').value = 'SQL';
+    d.all('ConCount').value = 'Count';
+    d.all('UsrCount').value = '';
+    d.all('UsrMaster').value = '';
+  }
+  else if (str == 'Often')
+  {
+    d.all('ConMaster').value = 'SQL';
+    d.all('ConCount').value = 'Count';
+    d.all('UsrCount').value = '';
+    d.all('UsrMaster').value = '';
+    d.all('ConFlag').value = 'Often';
+  }
+}
+
+
+
+//全选全否
+function btnSelectAll(str)
+{ //选中所有选择框,object=form
+  var object = d.all('frmMailOrg')
+
+  if (d.all.btnControl.checked == false)
+  {
+    for(var i=0; i<object.length; i++)
+      if(object(i).type=="checkbox")
+        object(i).checked=false;
+  }
+  else 
+  {
+    for(var i=0; i<object.length; i++)
+      if(object(i).type=="checkbox")
+        object(i).checked=true;
+    //return true;
+  }
+}
+
+
+//判断用户是否选择了checkbox
+function getCheckBoxStat(objName, sMsg) 
+{
+  var coll;
+  var i;
+  coll = document.forms[0].elements(objName);
+  
+  if (coll == null) 
+  {
+    alert(sMsg + '\n\n（列表为空）');
+    return false;
+  }
+  else{
+    if (coll.length == null) 
+    {
+      coll = new Array(coll);
+    }
+    for (i = 0; i < coll.length; i++) 
+    {
+      if (coll[i].checked) 
+      {
+        return true;
+      }
+    }
+    alert(sMsg);
+    return false;
+  }
+  return false;
+}
+
+//把用户选中的员工的gid集合起来
+function ItemValue(objName) 
+{
+  var SrcForm;
+  var i = 0;
+  var Cnt = 0;
+  var str='';
+
+  SrcForm = document.forms[0];
+  coll = SrcForm.elements(objName);
+  if (coll) 
+  {
+    if (coll.length) 
+    {
+      for (i = 0; i < coll.length; i++) 
+      {
+        if (coll[i].checked == true) 
+         str=",'"+coll[i].value + "'" + str ;
+      }   
+
+    }
+    else
+    {
+      for (i = 0; i <document.all.length; i++) 
+      {
+        
+        coll = document.all(i);
+        if ((coll.type == 'checkbox') && (coll.checked == true))
+        {
+              str=",'"+coll.value + "'" + str ;
+        }
+      }   
+
+    }
+   document.all.AllGid.value="''" + str;
+
+  }
+}
+
+   //-->
+</SCRIPT>
+</form>

@@ -1,0 +1,5 @@
+<SCRIPT LANGUAGE="JavaScript">
+  alert('执行过程变更成功！');
+  location.replace('##HDNet_AppName##/__ExplainModule?Url=wfflowtrace&UsrGid=<HDPrint Value=#UsrGid#>&ModelGid=<HDPrint Value=#ModelGid#>&FlowGid=<HDPrint Value=#FlowGid#>');
+  //window.close();
+</SCRIPT>

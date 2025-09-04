@@ -1,0 +1,55 @@
+[Permission]
+SQL=
+ 
+[Master]
+SQL=select * from Hr_Salary where entgid=__ENTGID__ 
+Count=select count(*) from Hr_Salary where entgid=__ENTGID__ 
+Insert=
+Update=
+
+[Detail]
+SQL1=
+SQL=
+Count=
+Insert=
+Update=
+Delete=
+
+[Where]
+1= and year = ##txtYear##
+2= and Month= ##txtMonth##
+3= and stat = ##txtstat##
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+
+
+
+[DefaultOrderBy]
+DefaultOrderBy= createdate desc
+
+[GroupBy]
+
+[AddtionalSQL]
+
+
+
+[Title]
+Text1=
+Text2=
+Text3=
+Text4=
+Text5=111111
+log=
+ChangePage=1
+PageKind=0
+showsql=
+
+[Link]
+;URL1=HrUsrAdd
+;URL2=HrUsrMod
+;URL3=HrUsrDelete
+URL4=
+URL5=

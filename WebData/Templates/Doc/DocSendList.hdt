@@ -1,0 +1,209 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/JSCalendar.js)##"></script>
+
+
+<script language="javascript">
+function Check(obj)
+{
+	if (obj.txtTitle.value.length > 120)
+	{
+		alert('标题不能超过120个字！');
+		return false;
+	}
+
+	if (!isValidDate(obj.txtBCreateDate.value))
+	{
+		alert('您填写的有效日期开始时间格式错误！yyyy.mm.dd');
+		obj.txtBCreateDate.focus();
+		return false;
+	}
+	if (!isValidDate(obj.txtECreateDate.value))
+	{
+		alert('您填写的有效日期结束时间格式错误！yyyy.mm.dd');
+		obj.txtECreateDate.focus();
+		return false;
+	}
+	
+	return true;
+}
+
+function intSelectedNum(object)
+{
+	var num = 0;
+	for(var i=0; i<object.length; i++)
+		if((object(i).type=="checkbox") && (object(i).checked)) num++;
+	return num;
+}
+
+function btnSubmit(object)
+{	//提交的不同页面
+	var str='';
+	if (event.srcElement.name=="btnAdd")
+	{
+			object.method="post";
+			object.target="_self";
+			object.action="##HDNet_AppName##/DocAdd?UsrGid=<HDPrint Value=#UsrGid#>";
+			object.submit();
+	}
+	if (event.srcElement.name=="btnMod")
+	{
+		if (!ChkChecked())
+		{
+			alert('编辑公告时，只能而且必须选择一条公告。');
+			return false;
+		}
+		else
+		{
+			object.method="post";
+			object.target="_self";
+			object.action="##HDNet_AppName##/__ExplainModule?url=DocMod&UsrGid=<HDPrint Value=#UsrGid#>";
+			object.submit();
+		}
+	}
+	if (event.srcElement.name=="btnAbolish")
+	{
+		if (!ChkChecked())
+		{
+			alert("作废公告时，至少选择一条要作废的公告。");
+			return false;
+		}
+		else
+		{
+			if (!confirm("注意：本项操作不能还原。\n您确定作废这条公告吗？")) return false;
+
+			object.method="post";
+			object.target="_self";
+			object.action="##HDNet_AppName##/__ExplainModule?url=DocAbolish&UsrGid=<HDPrint Value=#UsrGid#>";
+			object.submit();
+		}
+	}
+}
+
+function ChkChecked(){
+	if (frmDocSendListQuery.hdDocID == null)
+		return false;
+	if (frmDocSendListQuery.hdDocID.length > 1)
+	{
+		for(var i=0; i < frmDocSendListQuery.hdDocID.length; i++){
+			if(frmDocSendListQuery.hdDocID[i].checked){
+				return true;
+			}
+		}
+	}
+	else	if (frmDocSendListQuery.hdDocID.checked){
+		return true;
+	}
+	return false;
+}
+
+</script>
+<form name="frmDocSendListQuery" method="post" action="">
+<table class=searchtb  cellpadding="0" cellspacing="0">
+	<tr class=searchtr2> 
+		<td colspan="8" >&nbsp已发公告</td>
+	</tr>
+	<tr class="searchtr3">
+		<td nowrap>&nbsp公告标题</td>
+		<td><input type="text" name="txtTitle" style="width:120" maxlength="120"></td>
+		<td nowrap>&nbsp级别</td>
+		<td><select name="selAlevel" style="width:120">
+				<option value="">全部</option>
+				<option value="5">普通&nbsp;&nbsp;&nbsp;&nbsp;</option>
+				<option value="10">重要</option>
+			</select>
+		</td>
+		<td nowrap>&nbsp状态</td>
+		<td><select name="selStat" style="width:120">
+				<option value="">全部</option>
+				<option value=" and a.stat = 2  and to_date(to_char(a.expiredate,'yyyy.mm.dd'),'yyyy.mm.dd') >= to_date(to_char(sysdate,'yyyy.mm.dd'),'yyyy.mm.dd')">已发布&nbsp;&nbsp;&nbsp;&nbsp;</option>
+        <option value=" and a.stat = 2  and to_date(to_char(a.expiredate,'yyyy.mm.dd'),'yyyy.mm.dd') < to_date(to_char(sysdate,'yyyy.mm.dd'),'yyyy.mm.dd')">已过期&nbsp;&nbsp;&nbsp;&nbsp;</option>
+				<option value="and a.stat = 5 ">已作废</option>
+			</select>
+		</td>
+		<td nowrap>&nbsp;分类</td>
+		<td><select name="selSortGid" style="width:86">
+			<option value="">全部</option>
+			<HDPrint Value=#SortInf# Replace=#None#>
+			</select>
+		</td>
+	</tr>
+	<tr class="searchtr3">
+		<td nowrap>&nbsp有效日期从：</td>
+		<td><input type="text" name="txtBCreateDate" onclick='showCalender(this,this)' style="width:120" maxlength="10"></td>
+		<td>&nbsp到：</td>
+		<td><input type="text" name="txtECreateDate" onclick='showCalender(this,this)' style="width:120" maxlength="10"></td>
+		<td>&nbsp排序</td>
+		<td><select name="selOrderBy" style="width:120">
+				<option value="a.createdate desc">发布日期_逆</option>
+				<option value="a.createdate ">发布日期_顺</option>
+				<option value="a.title">标题</option>
+				<option value="a.stat">状态</option>
+			</select>
+		</td>
+	</tr>
+	<tr class=searchtr2> 
+			<td colspan=7></td>
+			<td><input type="submit" name="sbtChaXun" value=" 查询 " onclick="return Check(this.form)" class="NormalSbt">
+		</td>
+	</tr>
+</table>
+<br>
+<HDPageBar>
+<table class=listtb cellpadding="0" cellspacing="1">
+	<col width=1>
+	<col style="padding-left:4px;">
+	<col style="padding-left:4px;width:100" align=center>
+	<col style="padding-left:4px;width:100" align=center>
+	<col style="padding-left:4px;width:60" align=center>
+	<col style="padding-left:4px;width:80" align=center>
+	<col style="padding-left:4px;width:80" align=center>
+	<tr class=listtr1>
+		<td colspan=2>公告标题</td>
+		<td>发布日期</td>
+		<td>有效日期</td>
+		<td>等级</td>
+		<td>状态</td>
+		<td>附件数量</td>
+	</tr>
+	<HDLoop>
+	<tr class="listtr3"> 
+		<td>
+			<input  type="radio" name="hdDocID" value="<HDPrint Value=#gid# Replace=#DBField2Input#>" style="display:;background-color:transparent"></td>
+		<td>
+			<a href="##HDNet_AppName##/__ExplainModule?url=DocSendDtl&UsrGid=<HDPrint Value=#UsrGid#>&hdDocID=<HDPrint Value=#gid# Replace=#DBField2Input#>" target="_self"><HDPrint Value=#title# Replace=#DBField2Text#><HDIF EqualMore(<HDPrint Value=#attachcount#>, 0)><img src="##GetWebRootPath(/Images/Attach.gif)##" ALIGN="ABSMIDDLE"></HDIF><HDIF Equal(<HDPrint Value=#alevel#>, 10)><FONT COLOR="red">！</FONT></HDIF></a></td>
+		<td>
+			<HDPrint Value=#createdate# Replace=#DBField2Text#></td>
+		<td>
+			<HDPrint Value=#expiredate# Replace=#DBField2Text#></td>
+		<td>
+			<HDIF Equal(<HDPrint Value=#alevel#>, 5)>普通</HDIF><HDIF Equal(<HDPrint Value=#alevel#>, 10)>重要</HDIF></td>
+		<td>
+      <HDIF Equal(<HDPrint Value=#stat#>, 5)><font color="red">已作废</font></HDIF>
+      <HDIF EqualNot(<HDPrint Value=#stat#>, 5)><HDIF EqualLess(<HDPrint Value=#timeout#>, 0)><font color="red">已过期</font></HDIF></HDIF>
+      <HDIF EqualNot(<HDPrint Value=#stat#>, 5)><HDIF EqualLess(0, <HDPrint Value=#timeout#>)><HDIF Equal(<HDPrint Value=#stat#>, 2)>已发布</HDIF></HDIF></HDIF>
+		<td>
+			<HDPrint Value=#attachcount#></td>
+	</tr>
+	</HDLoop>
+	<tr class=listtr1 height="25" >
+		<td colspan=8>
+			<INPUT TYPE="button" NAME="btnAdd" value="&nbsp;新增&nbsp;" class="NormalSbt" onclick="btnSubmit(this.form)" style="display:<HDIF Equal(<HDPrint Value=#chkRtID1#>, 1)>''</HDIF><HDIF Equal(<HDPrint Value=#chkRtID1#>, 0)>'none'</HDIF>">
+			<INPUT TYPE="button" NAME="btnMod" value="&nbsp;编辑&nbsp;" class="NormalSbt" onclick="btnSubmit(this.form)" style="display:<HDIF Equal(<HDPrint Value=#chkRtID2#>, 1)>''</HDIF><HDIF Equal(<HDPrint Value=#chkRtID2#>, 0)>'none'</HDIF>">
+			<INPUT TYPE="button" NAME="btnAbolish" value="&nbsp;作废&nbsp;" class="NormalSbt" onclick="btnSubmit(this.form)" style="display:<HDIF Equal(<HDPrint Value=#chkRtID3#>, 1)>''</HDIF><HDIF Equal(<HDPrint Value=#chkRtID3#>, 0)>'none'</HDIF>">
+			<INPUT TYPE="BUTTON" VALUE="&nbsp;刷新&nbsp;" onclick="location.reload()" class="NormalSbt">
+		</td>
+	</tr>
+</form>
+</table>
+<script>
+frmDocSendListQuery.txtTitle.value="<HDPrint Value=#txtTitle# Replace=#DBField2Js#>";
+for (i = 0;i<frmDocSendListQuery.selAlevel.length;i++)
+	if (frmDocSendListQuery.selAlevel(i).value == "<HDPrint Value=#selAlevel# Replace=#DBField2Js#>") frmDocSendListQuery.selAlevel(i).selected = true;
+for (i = 0;i<frmDocSendListQuery.selStat.length;i++)
+	if (frmDocSendListQuery.selStat(i).value == "<HDPrint Value=#selStat# Replace=#DBField2Js#>") frmDocSendListQuery.selStat(i).selected = true;
+frmDocSendListQuery.txtBCreateDate.value="<HDPrint Value=#txtBCreateDate# Replace=#DBField2Js#>";
+frmDocSendListQuery.txtECreateDate.value="<HDPrint Value=#txtECreateDate# Replace=#DBField2Js#>";
+for (i = 0;i<frmDocSendListQuery.selOrderBy.length;i++)
+	if (frmDocSendListQuery.selOrderBy(i).value == "<HDPrint Value=#selOrderBy# Replace=#DBField2Js#>") frmDocSendListQuery.selOrderBy(i).selected = true;
+ frmDocSendListQuery.selSortGid.value = '<HDPrint Value=#selSortGid# Replace=#DBField2Js#>';
+</script>

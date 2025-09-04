@@ -1,0 +1,218 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/DateControl.js)##"></script>
+<script language="JavaScript" src="##GetWebRootPath(/Scripts/Ajax/json.js)##"></Script>
+
+<form name="frmDo" method="Post" action="">
+  <table class="searchtb" cellspacing="0" cellpadding="1">
+    <col style="padding-left:4px;width:10%">
+    <col style="padding-left:4px;width:15%">
+    <col style="padding-left:4px;width:10%">
+    <col style="padding-left:4px;width:15%">
+    <col style="padding-left:4px;width:10%">
+    <col style="padding-left:4px;width:15%">
+    <col style="padding-left:4px;width:10%">
+    <col style="padding-left:4px;width:15%">
+    <tr class="searchtr2">
+      <td colspan="8"><b>我的客户列表</b></td>
+    </tr>
+    <tr class="searchtr3">
+      <td nowrap>客户名称</td>
+      <td><input type="text" name="txtCustName" style="WIDTH: 120" maxlength="32"></td>
+      <td nowrap>客户联系人</td>
+      <td><input type="text" name="txtLinkName" style="WIDTH: 120" maxlength="32"></td>
+      <td nowrap>联系电话</td>
+      <td><input type="text" name="txtTelephone" style="WIDTH: 120" maxlength="32"></td>
+      <td nowrap>客户经理</td>
+      <td><input type="text" name="txtAMUsrName" style="WIDTH: 120" maxlength="32"></td>
+    </tr>
+    <tr class="searchtr3">
+      <td nowrap>合同编号</td>
+      <td><input type="text" name="txtConCode" style="WIDTH: 120" maxlength="32"></td>
+      <td nowrap>合同名称</td>
+      <td><input type="text" name="txtConName" style="WIDTH: 120" maxlength="32"></td>
+      <td nowrap>签订人</td>
+      <td><input type="text" name="txtSignUsrName" style="WIDTH: 120" maxlength="32"></td>
+      <td nowrap>派单状态</td>
+      <td>
+        <select style="width:120" name="selPStat">
+          <option value="">全部</option>
+          <option value="未派单">未派单</option>
+          <option value="已派单">已派单</option>
+        </select>
+      </td>
+    </tr>
+    <tr class="searchtr3">
+      <td nowrap>签订日期>=</td>
+      <td><input type="text" name="txtSignDate1" onclick="showCalender(this, this, 0)" maxlength="10" onblur="checkDate(this);" style="WIDTH: 120"></td>
+      <td nowrap>签订日期<=</td>
+      <td><input type="text" name="txtSignDate2" onclick="showCalender(this, this, 0)" maxlength="10" onblur="checkDate(this);" style="WIDTH: 120"></td>
+      <td nowrap>制作状态</td>
+      <td>
+        <select style="width:120" name="selDeStat">
+          <option value="">全部</option>
+          <option value="未开始">未开始</option>
+          <option value="进行中">进行中</option>
+          <option value="已完成">已完成</option>
+        </select>
+      </td>
+      <td nowrap>排序</td>
+      <td>
+        <select style="width:120" name="selOrderBy">
+          <option value="a.CustName">客户姓名顺序</option>
+          <option value="a.CustName desc">客户姓名逆序</option>
+          <option value="b.PStat">派单状态顺序</option>
+          <option value="b.PStat desc">派单状态逆序</option>
+          <option value="b.SignDate">签订日期顺序</option>
+          <option value="b.SignDate desc" selected>签订日期逆序</option>
+        </select>
+      </td>
+    </tr>
+    <tr class="searchtr1">
+      <td colspan="8" align="right">
+        <INPUT TYPE="hidden" name="NotFirst" value="1">
+        <INPUT TYPE="submit" name="btnSearch" class="NormalSbt" value=" 查询 ">
+        <INPUT TYPE="reset" name="btnSearch" class="NormalSbt" value=" 默认 ">
+      </td>
+    </tr>
+  </table>
+  <SCRIPT LANGUAGE="JavaScript">
+    document.all.txtCustName.value = '<HDPrint Value=#txtCustName# Replace=#DBField2Js#>';
+    document.all.txtLinkName.value = '<HDPrint Value=#txtLinkName# Replace=#DBField2Js#>';
+    document.all.txtTelephone.value = '<HDPrint Value=#txtTelephone# Replace=#DBField2Js#>';
+    document.all.txtAMUsrName.value = '<HDPrint Value=#txtAMUsrName# Replace=#DBField2Js#>';
+
+    document.all.txtConCode.value = '<HDPrint Value=#txtConCode# Replace=#DBField2Js#>';
+    document.all.txtConName.value = '<HDPrint Value=#txtConName# Replace=#DBField2Js#>';
+    document.all.txtSignUsrName.value = '<HDPrint Value=#txtSignUsrName# Replace=#DBField2Js#>';
+    if('<HDPrint Value=#selPStat# Replace=#DBField2Js#>' != '')
+      document.all.selPStat.value = '<HDPrint Value=#selPStat# Replace=#DBField2Js#>';
+
+    document.all.txtSignDate1.value = '<HDPrint Value=#txtSignDate1# Replace=#DBField2Js#>';
+    document.all.txtSignDate2.value = '<HDPrint Value=#txtSignDate2# Replace=#DBField2Js#>';
+    if('<HDPrint Value=#selDeStat# Replace=#DBField2Js#>' != '')
+      document.all.selDeStat.value = '<HDPrint Value=#selDeStat# Replace=#DBField2Js#>';
+    if('<HDPrint Value=#selOrderBy# Replace=#DBField2Js#>' != '')
+      document.all.selOrderBy.value = '<HDPrint Value=#selOrderBy# Replace=#DBField2Js#>';
+  </SCRIPT>
+  <HDPageBar>
+  <table class="listtb" cellspacing="1" cellpadding="0" id="id_table">
+    <col style="padding-left:4px;width:2">
+    <col style="padding-left:4px;width:120" valign="top">
+    <col style="padding-left:4px;width:60" valign="top">
+    <col style="padding-left:4px;width:80" valign="top">
+    <col style="padding-left:4px;width:50" valign="top">
+    <col style="padding-left:4px;width:80" valign="top">
+    <col style="padding-left:4px;width:120" valign="top">
+    <col style="padding-left:4px;width:50" valign="top">
+    <col style="padding-left:4px;width:50" valign="top">
+    <col style="padding-left:4px;width:50" valign="top">
+    <col style="padding-left:4px;width:50" valign="top">
+    <col style="padding-left:4px;width:50" valign="top">
+    <col style="padding-left:4px;width:50" valign="top">
+    <tr class="listtr1">
+      <td>&nbsp;</td>
+      <td nowrap>客户名称</td>
+      <td nowrap>客户联系人</td>
+      <td nowrap>联系电话</td>
+      <td nowrap>客户经理</td>
+      <td nowrap>合同编号</td>
+      <td nowrap>合同名称</td>
+      <td nowrap>合同金额</td>
+      <td nowrap>签订人</td>
+      <td nowrap>签订日期</td>
+      <td nowrap>派单状态</td>
+      <td nowrap>技术人员</td>
+      <td nowrap>制作状态</td>
+    </tr>
+    <HDLoop>
+    <tr class="listtr3" valign="top">
+      <td align="center"><INPUT TYPE="radio" NAME="ConGid" Value="<HDPrint Value=#ConGid# Replace=#None#>"style="background-color:transparent"></td>
+      <td><a href="##HDNet_AppName##/__ExplainModule?Url=CustomerDtl&UsrGid=<HDPrint Value=#UsrGid#>&CustGid=<HDPrint Value=#CustGid#>" target ="_blank"><HDPrint Value=#CustName#></a>&nbsp;</td>
+      <td align="center"><HDPrint Value=#LinkName#>&nbsp;</td>
+      <td align="center"><HDPrint Value=#Telephone#>&nbsp;</td>
+      <td align="center"><HDPrint Value=#AMUsrName#>&nbsp;</td>
+      <td align="center"><HDPrint Value=#ConCode#>&nbsp;</td>
+      <td><HDPrint Value=#ConName#>&nbsp;</td>
+      <td align="center"><HDPrint Value=#ConPrice#>&nbsp;</td>
+      <td align="center"><HDPrint Value=#SignUsrName#>&nbsp;</td>
+      <td align="center"><HDPrint Value=#SignDate#>&nbsp;</td>
+      <td align="center"><HDPrint Value=#PStat#>&nbsp;</td>
+      <td align="center"><HDPrint Value=#DeUsrName#>&nbsp;</td>
+      <td align="center"><HDPrint Value=#DeStat#>&nbsp;</td>
+    </tr>
+    </HDLoop>
+    <tr class="listtr1">
+      <td colspan="15" align="center">
+        <HDIF Equal(<HDPrint Value=#chkRtID1#>, 1)>
+        <INPUT TYPE="button" name="btnMod" value=" 结单 " class="NormalSbt" onclick="return check()">
+        </HDIF>
+        <INPUT TYPE="button" value=" 刷新 " onclick="location.reload()" class="NormalSbt">
+      </td>
+    </tr>
+  </table>
+</form>
+<SCRIPT LANGUAGE="JavaScript">
+  //判断协议时间格式
+  function checkDate(obj)
+  {
+    if (!isValidDate(obj.value))
+    {
+      alert('请输入正确的日期格式：YYYY.MM.DD');
+      obj.focus();
+      obj.value = '';
+      return false;
+    }
+  }
+
+  function check()
+  {
+    if (document.all.id_table.rows.length > 2)
+    {
+      if(event.srcElement.name == 'btnMod')
+      {
+        if (frmDo.ConGid.length != null)
+        {
+          for (i = 0; i < frmDo.ConGid.length; i++)
+          if (frmDo.ConGid[i].checked)
+          {
+            frmDo.target='_blank';
+            frmDo.action='##HDNet_AppName##/__ExplainModule?Url=CustomerDMod&UsrGid=<HDPrint Value=#UsrGid#>';
+            frmDo.submit();
+            frmDo.target='_self';
+            frmDo.action='';
+            return true;
+          }
+        }
+        else
+        {
+          if (frmDo.ConGid.checked)
+          {
+            frmDo.action = '##HDNet_AppName##/__ExplainModule?url=CustomerDMod&UsrGid=<HDPrint Value=#UsrGid#>';
+            frmDo.target = '_blank';
+            frmDo.submit();
+            frmDo.target = '_self';
+            frmDo.action = '';
+            return true;
+          }
+        }
+        alert('请选择一条记录！');
+        return false;
+      }
+
+      if (frmDo.ConGid.checked) 
+      {
+        frmDo.action = '';
+        frmDo.target = '_self';
+        return true;
+      }
+
+      for (i=0;i<frmDo.ConGid.length;i++)
+      if (frmDo.ConGid[i].checked)
+      {
+        frmDo.action = '';
+        frmDo.target = '_self';
+        return true;
+      }
+    }
+  }
+</script>

@@ -1,0 +1,351 @@
+<script language="javascript" src="##GetWebRootPath(\Scripts\Common.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(\Scripts\DateControl.js)##"></script>
+<script language="javascript">
+  //显示序号
+  function addNumber()
+  {
+    var w = 0;
+    for (i = 0; i < document.all.length; i++)
+    if (document.all[i].id == 'tmpSpan')
+    {
+      w = w + 1;
+      document.all[i].innerText = w;
+    }
+  }
+</script>
+<form name="frmDo" method="POST" action="">
+  <table class=searchtb cellpadding="0" cellspacing="0" width="100%">
+    <colgroup>
+      <col style="padding-left: 2px; width: 5%">
+      <col style="padding-left: 2px; width: 12%">
+      <col style="padding-left: 2px; width: 5%">
+      <col style="padding-left: 2px; width: 12%">
+      <col style="padding-left: 2px; width: 5%">
+      <col style="padding-left: 2px; width: 12%">
+      <col style="padding-left: 2px; width: 5%">
+      <col style="padding-left: 2px; width: 12%">
+    </colgroup>
+    <tr height=25 class="Searchtr2"> 
+      <td colspan="8">人力资源 -员工列表</td>
+    </tr>
+    <HDPrint Value=#SearchList# Replace=#None#>
+    <tr>
+      <td colspan="8" align="right">
+        <input type="hidden" name="Rep_Download" value="">
+        <input type="submit" name="btnSearch" value=" 查询 " class="NormalSbt" onclick="return CheckSubmit()">
+        <input type="reset" name="btnSearch" value=" 默认 " class="NormalSbt">
+        <input type="button" name="btnDownload" value="根据条件下载报表" class="NormalSbt" onclick="return CheckSubmit()">&nbsp;&nbsp;&nbsp;&nbsp;
+      </td>
+    </tr>
+  </table>
+  <BR>
+  <input type="hidden" name="DISPLAY" value="<HDPrint Value=#DISPLAY# Replace=#DBField2input#>">
+  <input type="hidden" name="ORDERBY" value="<HDPrint Value=#ORDERBY# Replace=#DBField2input#>">
+  <input type="hidden" name="FIELDNAME" value="<HDPrint Value=#FIELDNAME# Replace=#DBField2input#>">
+  <input type="hidden" name="FILTER" value="<HDPrint Value=#FILTER# Replace=#DBField2input#>">
+  <input type="hidden" name="QUERY_PANELEX" value="<HDPrint Value=#QUERY_PANELEX# Replace=#DBField2input#>">
+  <input type="hidden" name="CHANGE_PAGEEX" value="<HDPrint Value=#CHANGE_PAGEEX# Replace=#DBField2input#>">
+  <input type="hidden" name="COUNTEX" value="<HDPrint Value=#COUNTEX# Replace=#DBField2input#>">
+  <input type="hidden" name="SEARCH" value="<HDPrint Value=#SEARCH# Replace=#DBField2input#>">
+  <input type="hidden" name="SEARCHNAME" value="<HDPrint Value=#SEARCHNAME# Replace=#DBField2input#>">
+  <input type="hidden" name="RIGHT" value="<HDPrint Value=#RIGHT# Replace=#DBField2input#>">
+
+
+<HDIF Equal(<HDPrint Value=#CHANGE_PAGE#>,y)><HDPageBar></HDIF>
+<HDIF Equal(<HDPrint Value=#CHANGE_PAGEEX#>,y)><HDPageBar></HDIF>
+<table class="listtb" cellpadding="0" cellspacing="1">
+  <HDPrint Value=#ListCaption# Replace=#None#>
+  ##LoopBase##
+</table>
+</form>
+<script language="javascript">
+  //将查询条件保留
+  if (document.all.selStat != null)
+    document.all.selStat.value = '<HDPrint Value=#selStat# Replace=#DBField2Js#>';
+  //出生日期
+  if (document.all.BBIRTHDAY != null)
+    document.all.BBIRTHDAY.value = '<HDPrint Value=#BBIRTHDAY# Replace=#DBField2Js#>';
+  if (document.all.EBIRTHDAY != null)
+    document.all.EBIRTHDAY.value = '<HDPrint Value=#EBIRTHDAY# Replace=#DBField2Js#>';
+  //离职日期
+  if (document.all.BLEAVEDATE != null)
+    document.all.BLEAVEDATE.value = '<HDPrint Value=#BLEAVEDATE# Replace=#DBField2Js#>';
+  if (document.all.ELEAVEDATE != null)
+    document.all.ELEAVEDATE.value = '<HDPrint Value=#ELEAVEDATE# Replace=#DBField2Js#>';
+  //入职日期
+  if (document.all.BJOINDATE != null)
+    document.all.BJOINDATE.value = '<HDPrint Value=#BJOINDATE# Replace=#DBField2Js#>';
+  if (document.all.EJOINDATE != null)
+    document.all.EJOINDATE.value = '<HDPrint Value=#EJOINDATE# Replace=#DBField2Js#>';
+  //入团时间
+  if (document.all.BRTDAY != null)
+    document.all.BRTDAY.value = '<HDPrint Value=#BRTDAY# Replace=#DBField2Js#>';
+  if (document.all.ERTDAY != null)
+    document.all.ERTDAY.value = '<HDPrint Value=#ERTDAY# Replace=#DBField2Js#>';
+  //入党时间
+  if (document.all.BRDDAY != null)
+    document.all.BRDDAY.value = '<HDPrint Value=#BRDDAY# Replace=#DBField2Js#>';
+  if (document.all.ERDDAY != null)
+    document.all.ERDDAY.value = '<HDPrint Value=#ERDDAY# Replace=#DBField2Js#>';
+  //毕业时间
+  if (document.all.BGRDATE != null)
+    document.all.BGRDATE.value = '<HDPrint Value=#BGRDATE# Replace=#DBField2Js#>';
+  if (document.all.EGRDATE != null)
+    document.all.EGRDATE.value = '<HDPrint Value=#EGRDATE# Replace=#DBField2Js#>';
+  //最早工作日期
+  if (document.all.BWORKSTARTDATE != null)
+    document.all.BWORKSTARTDATE.value = '<HDPrint Value=#BWORKSTARTDATE# Replace=#DBField2Js#>';
+  if (document.all.EWORKSTARTDATE != null)
+    document.all.EWORKSTARTDATE.value = '<HDPrint Value=#EWORKSTARTDATE# Replace=#DBField2Js#>';
+  //参保日期
+  if (document.all.BFULI_STARTDATE != null)
+    document.all.BFULI_STARTDATE.value = '<HDPrint Value=#BFULI_STARTDATE# Replace=#DBField2Js#>';
+  if (document.all.EFULI_STARTDATE != null)
+    document.all.EFULI_STARTDATE.value = '<HDPrint Value=#EFULI_STARTDATE# Replace=#DBField2Js#>';
+  //退保日期
+  if (document.all.BFULI_ENDDATE != null)
+    document.all.BFULI_ENDDATE.value = '<HDPrint Value=#BFULI_ENDDATE# Replace=#DBField2Js#>';
+  if (document.all.EFULI_ENDDATE != null)
+    document.all.EFULI_ENDDATE.value = '<HDPrint Value=#EFULI_ENDDATE# Replace=#DBField2Js#>';
+  //转正时间
+  if (document.all.BZHUANZHENGDATE != null)
+    document.all.BZHUANZHENGDATE.value = '<HDPrint Value=#BZHUANZHENGDATE# Replace=#DBField2Js#>';
+  if (document.all.EZHUANZHENGDATE != null)
+    document.all.EZHUANZHENGDATE.value = '<HDPrint Value=#EZHUANZHENGDATE# Replace=#DBField2Js#>';
+
+  //IDCARD
+  if (document.all.IDCARD != null)
+    document.all.IDCARD.value = '<HDPrint Value=#IDCARD# Replace=#DBField2Js#>';
+  //DOMICILE:当前户籍地址
+  if (document.all.DOMICILE != null)
+    document.all.DOMICILE.value = '<HDPrint Value=#DOMICILE# Replace=#DBField2Js#>';
+  //CODE
+  if (document.all.CODE != null)
+    document.all.CODE.value = '<HDPrint Value=#CODE# Replace=#DBField2Js#>';
+  //NAME
+  if (document.all.NAME != null)
+    document.all.NAME.value = '<HDPrint Value=#NAME# Replace=#DBField2Js#>';
+  //SEX
+  if (document.all.SEX != null)
+    document.all.SEX.value = '<HDPrint Value=#SEX# Replace=#DBField2Js#>';
+  //POSITION
+  if (document.all.POSITION != null)
+    document.all.POSITION.value = '<HDPrint Value=#POSITION# Replace=#DBField2Js#>';
+  //WORKADDRESS
+  if (document.all.WORKADDRESS != null)
+    document.all.WORKADDRESS.value = '<HDPrint Value=#WORKADDRESS# Replace=#DBField2Js#>';
+  //PHONE
+  if (document.all.PHONE != null)
+    document.all.PHONE.value = '<HDPrint Value=#PHONE# Replace=#DBField2Js#>';
+  //MOBILEPHONE
+  if (document.all.MOBILEPHONE != null)
+    document.all.MOBILEPHONE.value = '<HDPrint Value=#MOBILEPHONE# Replace=#DBField2Js#>';
+  //POLITICAL
+  if (document.all.POLITICAL != null)
+    document.all.POLITICAL.value = '<HDPrint Value=#POLITICAL# Replace=#DBField2Js#>';
+  //部门信息
+  if (document.all.sDeptCode != null)
+    document.all.sDeptCode.value = '<HDPrint Value=#sDeptCode# Replace=#DBField2Js#>';
+  if (document.all.sDeptName != null)
+    document.all.sDeptName.value = '<HDPrint Value=#sDeptName# Replace=#DBField2Js#>';
+
+  addNumber();
+  if (document.all.CHANGE_PAGEEX.value == '')
+    document.all.CHANGE_PAGEEX.value = '<HDPrint Value=#CHANGE_PAGE# Replace=#DBField2Js#>';
+  if (document.all.COUNTEX.value == '')
+    document.all.COUNTEX.value = '<HDPrint Value=#COUNT# Replace=#DBField2Js#>';
+
+function CheckSubmit()
+{
+  //判断离职日期格式
+  if (document.all.BLEAVEDATE != null)
+  {
+    if (!(isValidDate(document.all.BLEAVEDATE.value)))
+    {
+      alert('离职开始日期格式不正确，日期格式：YYYY.MM.DD!')
+      document.all.BLEAVEDATE.focus();
+      return false;
+    }
+
+    if (!(isValidDate(document.all.ELEAVEDATE.value)))
+    {
+      alert('离职结束日期格式不正确，日期格式：YYYY.MM.DD!')
+      document.all.ELEAVEDATE.focus();
+      return false;
+    }
+  }
+
+  //判断入职日期格式
+  if (document.all.BJOINDATE != null)
+  {
+    if (!(isValidDate(document.all.BJOINDATE.value)))
+    {
+      alert('入职开始日期格式不正确，日期格式：YYYY.MM.DD!')
+      document.all.BJOINDATE.focus();
+      return false;
+    }
+
+    if (!(isValidDate(document.all.EJOINDATE.value)))
+    {
+      alert('入职结束日期格式不正确，日期格式：YYYY.MM.DD!')
+      document.all.EJOINDATE.focus();
+      return false;
+    }
+  }
+
+  //判断出生日期格式
+  if (document.all.BBIRTHDAY != null)
+  {
+    if (!(isValidDate(document.all.BBIRTHDAY.value)))
+    {
+      alert('出生开始日期格式不正确，日期格式：YYYY.MM.DD!')
+      document.all.BBIRTHDAY.focus();
+      return false;
+    }
+
+    if (!(isValidDate(document.all.EBIRTHDAY.value)))
+    {
+      alert('出生结束日期格式不正确，日期格式：YYYY.MM.DD!')
+      document.all.EBIRTHDAY.focus();
+      return false;
+    }
+  }
+
+  //判断入团时间格式
+  if (document.all.BRTDAY != null)
+  {
+    if (!(isValidDate(document.all.BRTDAY.value)))
+    {
+      alert('入团开始日期格式不正确，日期格式：YYYY.MM.DD!')
+      document.all.BRTDAY.focus();
+      return false;
+    }
+
+    if (!(isValidDate(document.all.ERTDAY.value)))
+    {
+      alert('入团结束日期格式不正确，日期格式：YYYY.MM.DD!')
+      document.all.ERTDAY.focus();
+      return false;
+    }
+  }
+
+  //判断入党时间格式
+  if (document.all.BRDDAY != null)
+  {
+    if (!(isValidDate(document.all.BRDDAY.value)))
+    {
+      alert('入党开始日期格式不正确，日期格式：YYYY.MM.DD!')
+      document.all.BRDDAY.focus();
+      return false;
+    }
+
+    if (!(isValidDate(document.all.ERDDAY.value)))
+    {
+      alert('入党结束日期格式不正确，日期格式：YYYY.MM.DD!')
+      document.all.ERDDAY.focus();
+      return false;
+    }
+  }
+
+  //判断毕业时间格式
+  if (document.all.BGRDATE != null)
+  {
+    if (!(isValidDate(document.all.BGRDATE.value)))
+    {
+      alert('毕业开始日期格式不正确，日期格式：YYYY.MM.DD!')
+      document.all.BGRDATE.focus();
+      return false;
+    }
+
+    if (!(isValidDate(document.all.EGRDATE.value)))
+    {
+      alert('毕业结束日期格式不正确，日期格式：YYYY.MM.DD!')
+      document.all.EGRDATE.focus();
+      return false;
+    }
+  }
+
+  //判断最早工作日期格式
+  if (document.all.BWORKSTARTDATE != null)
+  {
+    if (!(isValidDate(document.all.BWORKSTARTDATE.value)))
+    {
+      alert('最早工作开始日期格式不正确，日期格式：YYYY.MM.DD!')
+      document.all.BWORKSTARTDATE.focus();
+      return false;
+    }
+
+    if (!(isValidDate(document.all.EWORKSTARTDATE.value)))
+    {
+      alert('最早工作结束日期格式不正确，日期格式：YYYY.MM.DD!')
+      document.all.EWORKSTARTDATE.focus();
+      return false;
+    }
+  }
+
+  //判断参保日期格式
+  if (document.all.BFULI_STARTDATE != null)
+  {
+    if (!(isValidDate(document.all.BFULI_STARTDATE.value)))
+    {
+      alert('参保开始日期格式不正确，日期格式：YYYY.MM.DD!')
+      document.all.BFULI_STARTDATE.focus();
+      return false;
+    }
+
+    if (!(isValidDate(document.all.EFULI_STARTDATE.value)))
+    {
+      alert('参保结束日期格式不正确，日期格式：YYYY.MM.DD!')
+      document.all.EFULI_STARTDATE.focus();
+      return false;
+    }
+  }
+  //判断退保日期格式
+  if (document.all.BFULI_ENDDATE != null)
+  {
+    if (!(isValidDate(document.all.BFULI_ENDDATE.value)))
+    {
+      alert('退保开始时间格式不正确，日期格式：YYYY.MM.DD!')
+      document.all.BFULI_ENDDATE.focus();
+      return false;
+    }
+
+    if (!(isValidDate(document.all.EFULI_ENDDATE.value)))
+    {
+      alert('退保结束时间格式不正确，日期格式：YYYY.MM.DD!')
+      document.all.EFULI_ENDDATE.focus();
+      return false;
+    }
+  }
+
+  //判断转正时间格式
+  if (document.all.BZHUANZHENGDATE != null)
+  {
+    if (!(isValidDate(document.all.BZHUANZHENGDATE.value)))
+    {
+      alert('转正开始时间格式不正确，日期格式：YYYY.MM.DD!')
+      document.all.BZHUANZHENGDATE.focus();
+      return false;
+    }
+
+    if (!(isValidDate(document.all.EZHUANZHENGDATE.value)))
+    {
+      alert('转正结束时间格式不正确，日期格式：YYYY.MM.DD!')
+      document.all.EZHUANZHENGDATE.focus();
+      return false;
+    }
+  }
+
+  if (event.srcElement.name == 'btnDownload')
+  {
+    document.all.Rep_Download.value = '1';
+    frmDo.action='##HDNet_AppName##/__HrModule?Url=HrReportDownLoad&UsrGid=<HDPrint Value=#UsrGid#>&REPORTID=<HDPrint Value=#REPORTID#>';
+    frmDo.target='_blank';
+    frmDo.submit();
+    frmDo.action='';
+    frmDo.target='_self';
+    document.all.Rep_Download.value = '';
+    return true;
+  }
+}
+</script>

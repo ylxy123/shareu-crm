@@ -1,0 +1,11 @@
+<script>
+  alert('您回复保存信件到草稿箱成功！');
+  if (window.opener == null){ 
+    window.location.replace('##HDNet_AppName##/__ExplainModule?url=MailDraftList&usrgid=<HDPrint Value=#UsrGid#>');
+   }
+   else
+   {
+    window.opener.location.reload();
+    window.close();
+   }
+</script>

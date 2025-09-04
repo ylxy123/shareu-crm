@@ -1,0 +1,61 @@
+[Permission]
+SQL1=select 1 from WF_YW_BaoXiao where EntGid = __ENTGID__ and FlowGid = '^^FlowGid^^'
+Remind1=您指定的报销申请单没有找到。<script>alert('您指定的报销申请单没有找到。');window.close()</script>
+
+[Master]
+Sql=select iOrder, Amount, Atype, Memo from WF_YW_BaoXiao_Dtl where EntGid=__ENTGID__ and FlowGid=##FlowGid## order by iOrder
+Count=select count(1) from WF_YW_BaoXiao_Dtl where EntGid=__ENTGID__ and FlowGid=##FlowGid##
+
+[Detail]
+SQL1=select * from WF_YW_BaoXiao where EntGid=__ENTGID__ and FlowGid=##FlowGid##
+
+;附件相关
+LoopSQL1=select DMGid CCGid, DMName CCName from WF_YW_BaoXiao where EntGid = __ENTGID__ and FlowGid=##FlowGid## union select DDGid CCGid, DDName CCName from WF_YW_BaoXiao where EntGid = __ENTGID__ and FlowGid=##FlowGid## union select ZJBGid CCGid, ZJBName CCName from WF_YW_BaoXiao where EntGid = __ENTGID__ and FlowGid=##FlowGid##
+LoopHDT1=Templates\WorkFlow\Form\YW_BaoXiao\YW_CCList.hdt
+LoopVAR1=CCList
+
+[Where]
+1= 
+2= 
+3= 
+4= 
+5= 
+6= 
+7= 
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+SQL1=
+
+[Title]
+Text1=财务审批报销申请单
+Text2=
+Text3=
+Text4=
+Text5=
+
+ChangePage=0
+Log=
+PageKind=0
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=
+URL6=
+URL7=
+URL8=
+URL9=
+URL10=

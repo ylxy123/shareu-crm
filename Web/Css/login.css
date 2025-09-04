@@ -1,0 +1,22 @@
+body {margin:0; padding:0; font-family:"Microsoft YaHei";}
+img {margin:0; padding:0; position:absolute;}
+#login {width:983px; height:529px; position:absolute; left:50%; right:50%; top:50%; bottom:50%; margin-top:-264px; margin-left:-491px; background-image:url('../images/login/login.png'); background-repeat:no-repeat;}
+#login2 {width:983px; height:529px; position:absolute; left:50%; right:50%; top:50%; bottom:50%; margin-top:-264px; margin-left:-491px;}
+#login2_1 {width:326px; height:294px; position:relative; left:593px; top:153px;}
+#loginn {width:100px; height:35px; line-height:35px; margin-top:30px; margin-left:46px; text-align:left; font-size:15px;}
+#loginw {width:100px; height:35px; line-height:35px; margin-top:5px; margin-left:46px; text-align:left; font-size:15px;}
+#loginname {width:235px; height:32px; line-height:32px; margin-top:0px; margin-left:46px; background-color:transparent; font-size:14px; border:0; padding-left:54px;}
+#loginword {width:235px; height:32px; line-height:32px; margin-top:0px; margin-left:46px; background-color:transparent; font-size:14px; border:0; padding-left:54px;}
+#loginc{height:33px;line-height:33px;margin-top:40px;background-image:url('../images/loginc.png'); background-repeat:no-repeat; background-position:center; font-size:15px;cursor:pointer;text-align:center;color:#FFFFFF;}
+#foot {color:#ffffff; text-align:center; font-size:15px;width:300px;position:relative;bottom:5px;top:205px;left:341px;;}
+
+/*手机版本样式*/
+#mlogin {width:456px; height:529px; position:absolute; left:50%; right:50%; top:50%; bottom:50%; margin-top:-264px; margin-left:-228px; background-image:url('../images/login/mlogin.png'); background-repeat:no-repeat;}
+
+#mlogin2 {width:456px; height:529px; position:absolute; left:50%; right:50%; top:50%; bottom:50%; margin-top:-264px; margin-left:-756px;}
+#mlogin2_1 {width:326px; height:294px; position:relative; left:593px; top:153px;}
+#mloginn {width:100px; height:35px; line-height:35px; margin-top:30px; margin-left:46px; text-align:left; font-size:15px;}
+#mloginw {width:100px; height:35px; line-height:35px; margin-top:5px; margin-left:46px; text-align:left; font-size:15px;}
+#mloginname {width:235px; height:32px; line-height:32px; margin-top:0px; margin-left:46px; background-color:transparent; font-size:14px; border:0; padding-left:54px;}
+#mloginword {width:235px; height:32px; line-height:32px; margin-top:0px; margin-left:46px; background-color:transparent; font-size:14px; border:0; padding-left:54px;}
+#mloginc{height:33px;line-height:33px;margin-top:40px;background-image:url('../images/loginc.png'); background-repeat:no-repeat; background-position:center; font-size:15px;cursor:pointer;text-align:center;color:#FFFFFF;}

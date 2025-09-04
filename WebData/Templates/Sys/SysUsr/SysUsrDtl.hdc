@@ -1,0 +1,55 @@
+[Permission]
+SQL1=select 1 from usr where EntGid = __ENTGID__ and gid = '^^Gid^^'
+Remind1=您所指定的用户信息不存在！<SCRIPT LANGUAGE="JavaScript">alert('您所指定的用户信息不存在！'); window.close(); </SCRIPT>
+
+SQL6=select 1 from usr where EntGid = __ENTGID__ and gid = '^^Gid^^' and Stat = '20'
+Remind6=该用户已被删除，无法查看该用户信息!<SCRIPT LANGUAGE="JavaScript">alert('该用户已被删除，无法查看该用户信息!'); window.close(); </SCRIPT>
+
+[Master]
+SQL=select a.gid OrgGid, a.code OrgCode, a.name orgname from org a, org_usr b where a.entgid = b.entgid and a.entgid =__ENTGID__ and a.gid = b.OrgGid and b.usrgid =##Gid##
+Count=select 1 from dual
+
+[Detail]
+SQL1=select a.code Code, a.name Name, a.phone Phone, a.email Email, a.alevel Alevel, a.stoped Stoped, a.locked Locked, a.memo Memo, a.logintimes LoginTimes, to_char(a.lastlogindate, 'yyyy.mm.dd hh24:mi') LastLoginDate, to_char(a.limitbdate, 'yyyy.mm.dd hh24:mi') LimitBdate,to_char(a.limitedate, 'yyyy.mm.dd hh24:mi') LimitEDate, a.sessionexpire/60 SessionExpire, a.SignPicture SignPicture from usr a, usr_alias b where a.entgid = b.entgid and a.gid = b.gid and a.code = b.code and a.entgid = __ENTGID__ and a.gid = ##Gid##
+
+LoopSQL1=select atype, name,  min(aorder) from rt where ID in (select rtid from ent_rt where EntGid = __ENTGID__) and alevel > '10' group by name, atype order by min(aorder)
+LoopHDT1=Templates\Sys\SysUsr\SysUsrRtSet\UsrRtID.hdt
+LoopVAR1=UsrRtID
+
+LoopSQL2=select distinct Atype RTAtype, Name RTName from rt where id in (select RTID from Usr_Rt where EntGid = __ENTGID__ and UsrGid = ##Gid## and Atype = '10')
+LoopHDT2=Templates\Sys\SysUsr\SysUsrRtSet\UsrSelectedRt.hdt
+LoopVAR2=UsrSelectedRt
+
+[Where]
+
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=nvl(a.ATYPE, 30), a.code
+
+[GroupBy]
+
+[AddtionalSQL]
+
+
+
+[Title]
+Text1=系统-用户信息明细
+
+ChangePage=0
+PageKind=1
+
+[Link]
+URL2=SysUsrModPsd
+URL3=SysUsrModInf
+URL4=SysUsrModRT
+URL5=SysUsrModOrg
+URL6=SysUsrModToken
+URL7=SysAliasList
+URL8=SysUsrDel
+URL9=SysUsrLoginLimit

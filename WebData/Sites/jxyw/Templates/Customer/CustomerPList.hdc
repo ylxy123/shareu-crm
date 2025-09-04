@@ -1,0 +1,57 @@
+[Permission]
+SQL1=
+Remind1=
+
+DEFAULT1=
+DEFAULTValue1=
+
+[Master]
+;派单管理列表
+SQL=select a.Gid CustGid, a.CustName, a.LinkName, a.Telephone, a.AMUsrName, b.ConGid, b.ConCode, b.ConName, b.SignUsrName, b.DeUsrName, b.DeStat, b.PStat, b.SignDate, b.ConPrice, b.BDate, b.EDate from YW_Customer a, YW_Customer_Con b Where a.EntGid = __ENTGID__ and b.EntGid = __ENTGID__ and a.Gid = b.CustGid and a.Stat = 40 and b.DeStat <> '已完成'
+Count=select count(*) from YW_Customer a, YW_Customer_Con b Where a.EntGid = __ENTGID__ and b.EntGid = __ENTGID__ and a.Gid = b.CustGid and a.Stat = 40 and b.DeStat <> '已完成'
+
+[Detail]
+
+[Where]
+1= and lower(a.CustName) like lower('%' || ##txtCustName## || '%')
+2= and lower(a.LinkName) like lower('%' || ##txtLinkName## || '%')
+3= and lower(a.Telephone) like lower('%' || ##txtTelephone## || '%')
+4= and lower(a.AMUsrName) like lower('%' || ##txtAMUsrName## || '%')
+5= and lower(b.ConCode) like lower('%' || ##txtConCode## || '%')
+6= and lower(b.ConName) like lower('%' || ##txtConName## || '%')
+7= and lower(b.SignUsrName) like lower('%' || ##txtSignUsrName## || '%')
+8= and b.PStat = ##selPStat##
+9= and b.SignDate >= to_date(##txtSignDate1##, 'yyyy.mm.dd')
+10= and b.SignDate <= to_date(##txtSignDate2##, 'yyyy.mm.dd')
+11= and b.DeStat = ##selDeStat##
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=##selOrderBy##
+
+[DefaultOrderBy]
+DefaultOrderBy=b.SignDate
+
+[GroupBy]
+
+[AddtionalSQL]
+
+[Title]
+Text1=派单管理列表
+Text2=
+Text3=
+Text4=
+Text5=
+
+PageKind=2
+ChangePage=1
+ChangePageRow=10
+
+[Link]
+URL1=customerpmod
+URL2=
+URL3=
+
+[Ajax]

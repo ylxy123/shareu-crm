@@ -1,0 +1,30 @@
+[Permission]
+SQL1=select 1 from usr where EntGid = __ENTGID__ and Gid = '^^Gid^^' and Stat = '10'
+Remind1=您所指定的用户信息不存在！<SCRIPT LANGUAGE="JavaScript">alert('您所指定的用户信息不存在！'); window.close(); </SCRIPT>
+
+[Master]
+
+[Detail]
+
+
+[AddtionalSQL]
+SQL1=delete from USR_LoginLimit where EntGid = __ENTGID__ and UsrGid = ##Gid##
+
+LoopSQL1=insert into USR_LoginLimit(EntGid, Gid, UsrGid, NetBSegment, FirstBSegIP, SecondBSegIP, ThirdBSegIP, FourthBSegIP, NetESegment, FirstESegIP, SecondESegIP, ThirdESegIP, FourthESegIP) values(__ENTGID__, sys_guid(), ##Gid##, Trim(to_char(##%FirstBSegIP%##, '000')) || Trim(to_char(##%SecondBSegIP%##, '000')) || Trim(to_char(##%ThirdBSegIP%##, '000')) || Trim(to_char(##%FourthBSegIP%##, '000')), ##%FirstBSegIP%##, ##%SecondBSegIP%##, ##%ThirdBSegIP%##, ##%FourthBSegIP%##, Trim(to_char(##%FirstESegIP%##, '000')) || Trim(to_char(##%SecondESegIP%##, '000')) || Trim(to_char(##%ThirdESegIP%##, '000')) || Trim(to_char(##%FourthESegIP%##, '000')), ##%FirstESegIP%##, ##%SecondESegIP%##, ##%ThirdESegIP%##, ##%FourthESegIP%##)
+
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[Title]
+Text1=系统-用户登录网段限制保存
+
+Log=成功修改用户[^^Code^^]登录网段限制

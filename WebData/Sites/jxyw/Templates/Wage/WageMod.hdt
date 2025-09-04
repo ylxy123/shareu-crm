@@ -1,0 +1,232 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+
+<form name="frmDo" method="Post" action="">
+  <table class="Newtb" cellpadding="0" cellspacing="1" align="center" >
+    <col width="15%" style="padding-left:4px">
+    <col width="35%" style="padding-left:4px">
+    <col width="15%" style="padding-left:4px">
+    <col width="35%" style="padding-left:4px">
+    <tr class="NewTr2">
+      <td colspan="6" align="center" ><B>修改工资信息 </B></td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2"> 工资年份</td>
+      <td class="newtd3" ><HDPrint value=#WageYear#></td>
+      <td nowrap class="newtd2"> 工资月份</td>
+      <td class="newtd3" ><HDPrint value=#WageMonth#></td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2"> 应出勤天数</td>
+      <td class="newtd3"><HDPrint value=#DaysOnDuty#></td>
+      <td nowrap class="newtd2"> 状态 </td>
+      <td class="newtd3"> <HDPrint value=#StatName#> </td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2"> 创建用户</td>
+      <td class="newtd3" ><HDPrint value=#CreateUsrName#></td>
+      <td nowrap class="newtd2"> 创建时间</td>
+      <td class="newtd3" ><HDPrint value=#CreateDate#></td>
+    </tr>
+    <tr class="newtd3">
+      <td class="newtd2">备注 <FONT COLOR="gray">(500汉字以内)</FONT></td>
+      <td class="newtd3" colspan="3"><TEXTAREA NAME="Memo" id="Memo" ROWS="3" style="width:100%"><HDPrint Value=#Memo# Replace=#DBField2InputField#></TEXTAREA></td>
+    </tr>
+  </table>
+  <br>
+  <table class="listtb" cellspacing="1" cellpadding="0">
+    <col style="padding-left:2px;width:30">
+    <col style="padding-left:2px;width:60">
+    <col style="padding-left:2px;width:60">
+
+    <col style="padding-left:1px;width:55">
+    <col style="padding-left:1px;width:55">
+    <col style="padding-left:1px;width:55">
+    <col style="padding-left:1px;width:55">
+    <col style="padding-left:1px;width:55">
+
+    <col style="padding-left:1px;width:55">
+    <col style="padding-left:1px;width:55">
+    <col style="padding-left:1px;width:55">
+    <col style="padding-left:1px;width:55">
+    <col style="padding-left:1px;width:55">
+    <col style="padding-left:1px;width:55">
+
+    <col style="padding-left:1px;width:55">
+    <col style="padding-left:1px;width:70">
+    <col style="padding-left:1px;width:55">
+    <col style="padding-left:1px;width:55">
+    <col style="padding-left:1px;width:55">
+    <col style="padding-left:1px;width:55">
+
+    <col style="padding-left:2px;width:60">
+    <col style="padding-left:2px;width:120">
+    <tr class="listtr1">
+      <td nowrap rowspan="2">工号</td>
+      <td nowrap rowspan="2">姓名</td>
+      <td nowrap rowspan="2">部门</td>
+      <td nowrap colspan="5">底薪</td>
+      <td nowrap colspan="6">补贴</td>
+      <td nowrap colspan="6">扣款</td>
+      <td nowrap rowspan="2">实发工资</td>
+      <td nowrap rowspan="2">备注</td>
+    </tr>
+    <tr class="listtr1">
+      <td nowrap>基本工资</td>
+      <td nowrap>全勤奖</td>
+      <td nowrap>工龄奖</td>
+      <td nowrap>岗位补贴</td>
+      <td nowrap>底薪合计</td>
+      <td nowrap>绩效奖</td>
+      <td nowrap>公司预支</td>
+      <td nowrap>电话补贴</td>
+      <td nowrap>加班工资</td>
+      <td nowrap>油费补贴</td>
+      <td nowrap>补贴合计</td>
+      <td nowrap>扣保险</td>
+      <td nowrap>个人所得税</td>
+      <td nowrap>考勤扣款</td>
+      <td nowrap>请假扣款</td>
+      <td nowrap>旷工扣款</td>
+      <td nowrap>扣款合计</td>
+    </tr>
+    <HDLoop>
+    <tr class="listtr3" valign="top">
+      <td><HDPrint Value=#AUsrCode#><input type="hidden" name="AUsrGid_<HDPrint Value=#AUsrCode#>" id="AUsrGid_<HDPrint Value=#AUsrCode#>" value="<HDPrint value=#AUsrGid# Replace=#DBField2Input#>"><input type="hidden" name="AUsrCode_<HDPrint Value=#AUsrCode#>" id="AUsrCode_<HDPrint Value=#AUsrCode#>" value="<HDPrint value=#AUsrCode# Replace=#DBField2Input#>"></td>
+      <td><HDPrint Value=#AUsrName#><input type="hidden" name="AUsrName_<HDPrint Value=#AUsrCode#>" id="AUsrName_<HDPrint Value=#AUsrCode#>" value="<HDPrint value=#AUsrName# Replace=#DBField2Input#>"></td>
+      <td><HDPrint Value=#DeptName#><input type="hidden" name="DeptName_<HDPrint Value=#AUsrCode#>" id="DeptName_<HDPrint Value=#AUsrCode#>" value="<HDPrint value=#DeptName# Replace=#DBField2Input#>"></td>
+      <td><input type="text" name="Base1_<HDPrint Value=#AUsrCode#>" id="Base1_<HDPrint Value=#AUsrCode#>" value="<HDPrint value=#Base1# Replace=#DBField2Input#>" maxlength="10" style="width:55px;" onblur="countBase(this, '<HDPrint Value=#AUsrCode#>')"></td>
+      <td><input type="text" name="Base2_<HDPrint Value=#AUsrCode#>" id="Base2_<HDPrint Value=#AUsrCode#>" value="<HDPrint value=#Base2# Replace=#DBField2Input#>" maxlength="10" style="width:55px;" onblur="countBase(this, '<HDPrint Value=#AUsrCode#>')"></td>
+      <td><input type="text" name="Base3_<HDPrint Value=#AUsrCode#>" id="Base3_<HDPrint Value=#AUsrCode#>" value="<HDPrint value=#Base3# Replace=#DBField2Input#>" maxlength="10" style="width:55px;" onblur="countBase(this, '<HDPrint Value=#AUsrCode#>')"></td>
+      <td><input type="text" name="Base4_<HDPrint Value=#AUsrCode#>" id="Base4_<HDPrint Value=#AUsrCode#>" value="<HDPrint value=#Base4# Replace=#DBField2Input#>" maxlength="10" style="width:55px;" onblur="countBase(this, '<HDPrint Value=#AUsrCode#>')"></td>
+      <td><input type="text" name="BaseTotal_<HDPrint Value=#AUsrCode#>" id="BaseTotal_<HDPrint Value=#AUsrCode#>" value="<HDPrint value=#BaseTotal# Replace=#DBField2Input#>" maxlength="10" style="width:55px;background:#f8f8f8;" readonly></td>
+
+      <td><input type="text" name="Subsidy1_<HDPrint Value=#AUsrCode#>" id="Subsidy1_<HDPrint Value=#AUsrCode#>" value="<HDPrint value=#Subsidy1# Replace=#DBField2Input#>" maxlength="10" style="width:55px;" onblur="countSubsidy(this, '<HDPrint Value=#AUsrCode#>')"></td>
+      <td><input type="text" name="Subsidy2_<HDPrint Value=#AUsrCode#>" id="Subsidy2_<HDPrint Value=#AUsrCode#>" value="<HDPrint value=#Subsidy2# Replace=#DBField2Input#>" maxlength="10" style="width:55px;" onblur="countSubsidy(this, '<HDPrint Value=#AUsrCode#>')"></td>
+      <td><input type="text" name="Subsidy3_<HDPrint Value=#AUsrCode#>" id="Subsidy3_<HDPrint Value=#AUsrCode#>" value="<HDPrint value=#Subsidy3# Replace=#DBField2Input#>" maxlength="10" style="width:55px;" onblur="countSubsidy(this, '<HDPrint Value=#AUsrCode#>')"></td>
+      <td><input type="text" name="Subsidy4_<HDPrint Value=#AUsrCode#>" id="Subsidy4_<HDPrint Value=#AUsrCode#>" value="<HDPrint value=#Subsidy4# Replace=#DBField2Input#>" maxlength="10" style="width:55px;" onblur="countSubsidy(this, '<HDPrint Value=#AUsrCode#>')"></td>
+      <td><input type="text" name="Subsidy5_<HDPrint Value=#AUsrCode#>" id="Subsidy5_<HDPrint Value=#AUsrCode#>" value="<HDPrint value=#Subsidy5# Replace=#DBField2Input#>" maxlength="10" style="width:55px;" onblur="countSubsidy(this, '<HDPrint Value=#AUsrCode#>')"></td>
+      <td><input type="text" name="SubsidyTotal_<HDPrint Value=#AUsrCode#>" id="SubsidyTotal_<HDPrint Value=#AUsrCode#>" value="<HDPrint value=#SubsidyTotal# Replace=#DBField2Input#>" maxlength="10" style="width:55px;background:#f8f8f8;" readonly></td>
+
+      <td><input type="text" name="Deduction1_<HDPrint Value=#AUsrCode#>" id="Deduction1_<HDPrint Value=#AUsrCode#>" value="<HDPrint value=#Deduction1# Replace=#DBField2Input#>" maxlength="10" style="width:55px;" onblur="countDeduction(this, '<HDPrint Value=#AUsrCode#>')"></td>
+      <td><input type="text" name="Deduction2_<HDPrint Value=#AUsrCode#>" id="Deduction2_<HDPrint Value=#AUsrCode#>" value="<HDPrint value=#Deduction2# Replace=#DBField2Input#>" maxlength="10" style="width:70px;" onblur="countDeduction(this, '<HDPrint Value=#AUsrCode#>')"></td>
+      <td><input type="text" name="Deduction3_<HDPrint Value=#AUsrCode#>" id="Deduction3_<HDPrint Value=#AUsrCode#>" value="<HDPrint value=#Deduction3# Replace=#DBField2Input#>" maxlength="10" style="width:55px;" onblur="countDeduction(this, '<HDPrint Value=#AUsrCode#>')"></td>
+      <td><input type="text" name="Deduction4_<HDPrint Value=#AUsrCode#>" id="Deduction4_<HDPrint Value=#AUsrCode#>" value="<HDPrint value=#Deduction4# Replace=#DBField2Input#>" maxlength="10" style="width:55px;" onblur="countDeduction(this, '<HDPrint Value=#AUsrCode#>')"></td>
+      <td><input type="text" name="Deduction5_<HDPrint Value=#AUsrCode#>" id="Deduction5_<HDPrint Value=#AUsrCode#>" value="<HDPrint value=#Deduction5# Replace=#DBField2Input#>" maxlength="10" style="width:55px;" onblur="countDeduction(this, '<HDPrint Value=#AUsrCode#>')"></td>
+      <td><input type="text" name="DeductionTotal_<HDPrint Value=#AUsrCode#>" id="DeductionTotal_<HDPrint Value=#AUsrCode#>" value="<HDPrint value=#DeductionTotal# Replace=#DBField2Input#>" maxlength="10" style="width:55px;background:#f8f8f8;" readonly></td>
+
+      <td><input type="text" name="RealWages_<HDPrint Value=#AUsrCode#>" id="RealWages_<HDPrint Value=#AUsrCode#>" value="<HDPrint value=#RealWages# Replace=#DBField2Input#>" maxlength="10" style="width:60px;background:#ffff99;" readonly></td>
+      <td><input type="text" name="Remark_<HDPrint Value=#AUsrCode#>" id="Remark_<HDPrint Value=#AUsrCode#>" value="<HDPrint value=#Remark# Replace=#DBField2Input#>" maxlength="10" style="width:120px;"></td>
+    </tr>
+    </HDLoop>
+    <tr class="listtr1">
+      <td nowrap colspan="20" align="right">总计：</td>
+      <td nowrap><input type="text" name="TotalRealWages" id="TotalRealWages" value="<HDPrint value=#TotalRealWages# Replace=#DBField2Input#>" maxlength="10" style="width:60px;background:#ffff99;" readonly></td>
+      <td nowrap></td>
+    </tr>
+    <tr class="listtr1">
+      <td align="center" colspan="22">
+        <input type="hidden" name="Stat" id="Stat" value="">
+        <input type="hidden" name="WageGid" id="WageGid" value="<HDPrint value=#WageGid# Replace=#DBField2Input#>">
+        <input type="hidden" name="WageYear" id="WageYear" value="<HDPrint value=#WageYear# Replace=#DBField2Input#>">
+        <input type="hidden" name="WageMonth" id="WageMonth" value="<HDPrint value=#WageMonth# Replace=#DBField2Input#>">
+        <HDIF Equal(<HDPrint Value=#chkRtID1#>, 1)></HDIF>
+        <INPUT TYPE="button" name="btnAddSave" value=" 保存 " class="NormalSbt" onclick="return check('10')">
+        <INPUT TYPE="button" name="btnAddPublish" value=" 发布 " class="NormalSbt" onclick="return check('20')">
+        <INPUT TYPE="button" value=" 关闭 " onclick="window.close();" class="NormalSbt">
+      </td>
+    </tr>
+  </table>
+</FORM>
+<SCRIPT LANGUAGE="JavaScript">
+  //基本工资统计
+  function countBase(obj, str)
+  {
+    isnumberforwage(obj);
+    document.getElementById('BaseTotal_' + str).value = numAdd(numAdd(parseFloat(document.getElementById('Base1_' + str).value), parseFloat(document.getElementById('Base2_' + str).value)), numAdd(parseFloat(document.getElementById('Base3_' + str).value), parseFloat(document.getElementById('Base4_' + str).value)));
+    countAmount(str);
+  }
+
+  //补贴统计
+  function countSubsidy(obj, str)
+  {
+    isnumberforwage(obj);
+    document.getElementById('SubsidyTotal_' + str).value = numAdd(numAdd(numAdd(parseFloat(document.getElementById('Subsidy1_' + str).value), parseFloat(document.getElementById('Subsidy2_' + str).value)), numAdd(parseFloat(document.getElementById('Subsidy3_' + str).value), parseFloat(document.getElementById('Subsidy4_' + str).value))), parseFloat(document.getElementById('Subsidy5_' + str).value));
+    countAmount(str);
+  }
+
+  //扣款统计
+  function countDeduction(obj, str)
+  {
+    isnumberforwage(obj);
+    document.getElementById('DeductionTotal_' + str).value = numAdd(numAdd(numAdd(parseFloat(document.getElementById('Deduction1_' + str).value), parseFloat(document.getElementById('Deduction2_' + str).value)), numAdd(parseFloat(document.getElementById('Deduction3_' + str).value), parseFloat(document.getElementById('Deduction4_' + str).value))), parseFloat(document.getElementById('Deduction5_' + str).value));
+    countAmount(str);
+  }
+
+  //合计统计
+  function countAmount(str)
+  {
+    document.getElementById('RealWages_' + str).value = numSub(numAdd(parseFloat(document.getElementById('BaseTotal_' + str).value), parseFloat(document.getElementById('SubsidyTotal_' + str).value)) , parseFloat(document.getElementById('DeductionTotal_' + str).value));
+
+    var total = 0;
+    for (i = 0; i < frmDo.length; i++ )
+    {
+      if (frmDo[i].name.substring(0,10) == 'RealWages_')
+      {
+        if (frmDo[i].value != '' && frmDo[i].value != '0')
+        {
+          total = numAdd(total, parseFloat(frmDo[i].value));
+        }
+      }
+    }
+    document.getElementById('TotalRealWages').value = total;
+  }
+
+  function check(str)
+  {
+    /*
+    if (document.getElementById('WageYear').value == '')
+    {
+      alert("请选择工资年份！");
+      document.getElementById('WageYear').focus();
+      return false;
+    }
+
+    if (document.getElementById('WageMonth').value == '')
+    {
+      alert("请选择工资月份！");
+      document.getElementById('WageMonth').focus();
+      return false;
+    }
+
+    if (document.getElementById('DaysOnDuty').value == '')
+    {
+      alert("请填写应出勤天数！");
+      document.getElementById('DaysOnDuty').focus();
+      return false;
+    }
+    */
+
+    document.getElementById('Stat').value = str;
+
+    frmDo.target='_self';
+    frmDo.action='##HDNet_AppName##/__ExplainModule?Url=WageModSave&UsrGid=<HDPrint Value=#UsrGid#>';
+    if (str == '20')
+    {
+      if (!(confirm('你确定要发布工资信息吗？')))
+      {
+        return false;
+      }
+      else
+      {
+        frmDo.submit();
+      }
+    }
+    else
+    {
+      frmDo.submit();
+    }
+    frmDo.target='_self';
+    frmDo.action='';
+    return true;
+  }
+</script>

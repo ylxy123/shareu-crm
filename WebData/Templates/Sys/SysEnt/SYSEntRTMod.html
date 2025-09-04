@@ -1,0 +1,134 @@
+<SCRIPT LANGUAGE="JavaScript">
+function btnSelectAll(object)
+{	//选中所有选择框,object=form
+	for(var i=0; i<object.length; i++)
+		if((object(i).type=="checkbox")&&(object(i).name=="chkRT" || object(i).name=="chkRTGroup"))
+			object(i).checked=true;
+	//return true;
+}
+
+function btnSelectNull(object)
+{	//清除所有选择框,object=form
+	for(var i=0; i<object.length; i++)
+		if((object(i).type=="checkbox")&&(object(i).name=="chkRT" || object(i).name=="chkRTGroup"))
+			object(i).checked=false;
+}
+
+function GetAllClass()
+{
+	if (event.srcElement.checked)
+	{
+		for (i=0;i<frmSysEntRTMod.chkRT.length;i++)
+			if (frmSysEntRTMod.chkRT(i).id == event.srcElement.id) frmSysEntRTMod.chkRT(i).checked= true;
+	}
+	else
+	{
+		for (i=0;i<frmSysEntRTMod.chkRT.length;i++)
+			if (frmSysEntRTMod.chkRT(i).id == event.srcElement.id) frmSysEntRTMod.chkRT(i).checked= false;
+	}
+}
+
+function GetClass()
+{
+	if (!event.srcElement.checked)
+		for (i=0;i<frmSysEntRTMod.chkRTGroup.length;i++)
+			if (frmSysEntRTMod.chkRTGroup(i).id == event.srcElement.id) 
+			{
+				frmSysEntRTMod.chkRTGroup(i).checked= false;
+				break;
+			}
+	if (event.srcElement.checked) 
+	{
+		for (i=0;i<frmSysEntRTMod.chkRT.length;i++)
+		{
+			if (frmSysEntRTMod.chkRT(i).id == event.srcElement.id && frmSysEntRTMod.chkRT(i).checked== false) return false;
+		}
+		for (i=0;i<frmSysEntRTMod.chkRTGroup.length;i++)
+			if (frmSysEntRTMod.chkRTGroup(i).id == event.srcElement.id) 
+			{
+				frmSysEntRTMod.chkRTGroup(i).checked= true;
+				break;
+			}
+	}
+}
+</SCRIPT>
+
+<form name="frmSysEntRTMod" method="post" action="##HDNet_AppName##/SYSEntRTModSave?UsrGid=##param6##" >
+<table class="NewTb" width="100%" cellpadding="0" cellspacing="1">
+	<col width="100" style="padding-left:4px">
+	<col style="padding-left:4px">
+	<col width="100" style="padding-left:4px">
+	<col style="padding-left:4px">
+	<TR class="NewTr1">
+		<TD colspan=4>企业权限分配</TD>
+	</TR>
+	<tr class="NewTr3">
+		<TD class="NewTd2">&nbsp;组织代码：</TD>
+		<TD class="NewTd3">&nbsp;##param2##<input type="hidden" name="EntGid" value="##param1##"></TD>
+		<TD class="NewTd2">&nbsp;组织名称：</TD>
+		<TD class="NewTd3">&nbsp;##param3##&nbsp;</TD>
+	</tr>
+	<tr class="NewTr3">
+		<TD class="NewTd2">&nbsp;海鼎编码：</td>
+		<TD class="NewTd3">&nbsp;##param4##</TD>
+		<TD class="NewTd2">&nbsp;企业状态：</td>
+		<TD class="NewTd3">&nbsp;##param5##</TD>
+	</tr>
+</table>
+
+<table width="100%" cellpadding="0" cellspacing="0" class="NewTb">
+	<tr class="NewTr2" style="padding-left:4px;padding-right:4px">
+		<td>包含权限</td>
+	</tr>
+	<tr >
+		<td align="" class=NewTd3 style="padding:0;background-color:#ffffff">
+			<div style="BORDER-BOTTOM: 2px inset; BORDER-LEFT: 2px inset; BORDER-RIGHT: 2px inset; BORDER-TOP: 2px inset; HEIGHT: 400px; OVERFLOW-Y: scroll; WIDTH: 100%">
+				<table cellpadding="0" cellspacing="0" border="0" width="">##param7##</table>
+			</div>
+		</td>
+	</tr>
+</table>
+<table width="100%" cellpadding="0" cellspacing="0" class="NewTb">
+	<tr class="NewTr1">
+		<td>
+			<input type="button" value="&nbsp;全选&nbsp;" class="NormalSbt" onclick="btnSelectAll(frmSysEntRTMod)">&nbsp;&nbsp;
+			<input type="button" value="&nbsp;全否&nbsp;" class="NormalSbt" onclick="btnSelectNull(frmSysEntRTMod)">&nbsp;&nbsp;
+			<input type="hidden" name="UsrGid" value="##param6##">
+			<input type="submit" value="&nbsp;保存&nbsp;" class="NormalSbt">&nbsp;&nbsp;
+			<input TYPE="button" value="&nbsp;返回&nbsp;" class="NormalSbt" onclick="history.back()">
+		</td>
+	</tr>
+</table>
+</form>
+</html>
+<SCRIPT LANGUAGE="JavaScript">
+	var CanCheck = false;
+	var RtGroupIDStr = '';
+	var RtGroupID = '';
+
+	//把权限都选择的类别ID放在字符串变量中
+	for (j = 0; j < frmSysEntRTMod.chkRT.length; j++)
+	{
+		if (frmSysEntRTMod.chkRT(j).id != RtGroupID) 
+		{
+			if (CanCheck)
+			{
+				RtGroupIDStr = RtGroupIDStr + '((' + frmSysEntRTMod.chkRT(j - 1).id + '))';
+			}
+			CanCheck = true;
+			RtGroupID = frmSysEntRTMod.chkRT(j).id;
+		}
+		if (frmSysEntRTMod.chkRT(j).checked == false) CanCheck=false;
+	}
+	if (CanCheck)
+	{
+		RtGroupIDStr = RtGroupIDStr + '((' + frmSysEntRTMod.chkRT(j - 1).id + '))';
+	}
+
+	//如果权限大类在字符串变量中，则选择
+	for (i = 0; i < frmSysEntRTMod.chkRTGroup.length; i++)
+	{
+		if (RtGroupIDStr.search('((' + frmSysEntRTMod.chkRTGroup(i).id + '))') != -1) 
+			frmSysEntRTMod.chkRTGroup(i).checked= true;
+	}
+</SCRIPT>

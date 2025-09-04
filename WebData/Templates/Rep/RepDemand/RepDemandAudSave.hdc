@@ -1,0 +1,54 @@
+[Permission]
+
+[Master]
+SQL=
+Count=
+[Detail]
+SQL1=
+
+SQL2=
+
+[Where]
+100= 
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+LoopSQL1=update RepDemandApp_Dtl set RepUseStat = ##%selStat%##, LimitMonths = ##%LimitMonths%##, Bdate = ##%Bdate%##, Edate = ##%Edate%## where EntGid = __ENTGID__ and Num = ##%Num%## and RepGid = ##%RepGid%## and FillUsrGid = ##%FillUsrGid%##
+
+LoopSQL2=update RepDemandApp set LastUpdDate = sysdate, Stat = 40 where EntGid = __ENTGID__ and Num = ##%Num%## and ##%selStat%## in (20, 30)
+
+LoopSQL3=insert into REP_RT(EntGid, RepGid, UsrGidEx, SourceNum) select __ENTGID__, ##%RepGid%##, ##%FillUsrGid%##, ##%Num%## from dual where ##%selStat%## = 20 and not exists(select 1 from REP_RT where EntGid = __ENTGID__ and RepGid = ##%RepGid%## and UsrGidEx = ##%FillUsrGid%##)
+
+LoopSQL4=delete from REP_RT where EntGid = __ENTGID__ and RepGid = ##%RepGid%## and UsrGidEx = ##%FillUsrGid%## and SourceNum = ##%Num%## and ##%selStat%## in (10, 30)
+
+;保存附件
+AttachSqlDel1=
+AttachSqlAdd1=
+
+
+[Title]
+Text1=审批点菜式报表申请保存
+Text2=
+Text3=
+Text4=
+Text5=
+
+PageKind=2
+Log=成功审批点菜式报表申请！审批人：^^approver^^
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=

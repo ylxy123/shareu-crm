@@ -1,0 +1,934 @@
+<script language="javascript" src="##GetWebRootPath(\Scripts\DataInterface.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(\Scripts\Common.js)##"></script>
+
+<script language="JavaScript">
+  //设定人力资源中可以被设置的内容
+  function getOptions()
+  {
+    var s, arr = new Array('f0^员工GID', 'f1^工号', 'f2^姓名', 'f3^性别', 'f4^职级', 'f5^职务', 'f6^身高', 'f7^工作地点', 'f8^班值', 'f9^公司电话', 'f10^传呼机号码', 'f11^手机号码', 'f12^电子邮件', 'f13^照片', 'f14^状态',  'f15^英文名字', 'f16^身份证号', 'f17^驾驶证号', 'f18^护照号码', 'f19^曾用名', 'f20^籍贯', 'f21^出生地',  'f22^出生日期', 'f23^健康状况', 'f24^政治面貌', 'f25^入团时间', 'f26^入党时间', 'f27^民族', 'f28^居住地址',  'f29^上海的居住地址', 'f30^居住地址邮编', 'f31^居住地联系电话/个人手机', 'f32^所属区、街道', 'f33^户籍地址',  'f34^现户口所在地及电话', 'f35^现户口所在地邮编', 'f36^原户口所在地及电话', 'f37^何时从原户口所在地迁入',  'f38^个人爱好、技能、特长', 'f39^婚姻状况', 'f40^主要家庭成员', 'f41^配偶姓名', 'f42^配偶身份证号',  'f43^配偶工作单位及联系电话', 'f44^子女数目', 'f45^最高学历', 'f46^毕业院校', 'f47^毕业专业', 'f48^毕业时间',  'f49^外语', 'f50^熟练程度', 'f51^计算机熟练程度', 'f52^技术职称',  'f53^职业生涯自我评估', 'f54^个人职业期望', 'f55^原合同主体名称', 'f56^原合同主体地址', 'f57^原合同主体联系电话',  'f58^何时同原单位脱离人事关系', 'f59^档案号', 'f60^档案所在地', 'f61^挂靠时间', 'f62^用工性质', 'f63^最早工作日期', 'f64^进入本公司时间', 'f65^离职日期', 'f66^离职原因', 'f67^试用期限', 'f68^工资帐号', 'f69^社会保障卡卡号', 'f70^养老金帐号', 'f71^公积金帐号', 'f72^会计帐号', 'f73^工资', 'f74^币种', 'f75^支薪类别', 'f76^完税证字号', 'f77^休假政策', 'f78^福利类型', 'f79^参保日期', 'f80^所属单位', 'f81^单位社保编码', 'f82^单位农保编码', 'f83^单位序号', 'f84^退保日期',  'f85^转正时间', 'f86^进公司方式','f87^推荐人姓名', 'f88^推荐人联系方式', 'f89^与推荐人关系', 'f90^紧急联系人及其电话/手机', 'f91^备注','f92^部门代码', 'f93^部门名称');
+    for(var i=0;i<arr.length;i++)
+    {
+      s = arr[i].split('^');
+      if(i==0)
+        document.writeln('<option value="' + s[0] + '" selected>' + s[1] + '</option>');
+      else
+        document.writeln('<option value="' + s[0] + '">' + s[1] + '</option>');
+    }
+  }
+</script>
+
+<form name="frmDataInterface_1">
+  <input type="hidden" name="DataInterface_Title" value="组织导入列表">
+  <!--在实际应用中sql语句应该加密-->
+  <input type="hidden" name="DataInterface_Sql" value="select distinct b.gid gid, b.code code, b.name name, b.layercode layercode from org a, org b where substr(b.layercode, 1, length(a.layercode)) = a.layercode and b.entgid = '<HDPrint Value=#EntGid#>' and a.entgid = b.entgid and a.isroot = 10">
+  <input type="hidden" name="DataInterface_CountSql" value="select count(distinct b.gid) from org a, org b where substr(b.layercode, 1, length(a.layercode)) = a.layercode and b.entgid='<HDPrint Value=#EntGid#>' and a.entgid = b.entgid and a.isroot = 10">
+  <input type="hidden" name="DataInterface_OrderSql" value="order by b.layercode">
+  <input type="hidden" name="DataInterface_UsrGid" value="<HDPrint Value=#UsrGid#>">
+  <input type="hidden" name="DataInterface_AppName" value="##HDNet_AppName##">
+  <!--在实际应用中sql语句应该加密-->
+  <input type="hidden" name="DataInterface_Cols" value="2^组织代码^left^300">
+  <input type="hidden" name="DataInterface_Cols" value="3^组织名称^left^150">
+  <input type="hidden" name="DataInterface_FieldTo" value= "DEPTGID^DEPTNAME">
+  <input type="hidden" name="DataInterface_FieldBy" value="4^3">
+  <input type="hidden" name="DataInterface_CallBckFunc" value="Send2OW">
+  <input type="hidden" name="DataInterface_Close" value="true">
+  <!-查询条件-->
+  <input type="hidden" name="DataInterface_Search" value="b.code^组织代码^1">
+  <input type="hidden" name="DataInterface_code" value="b.code">
+  <input type="hidden" name="DataInterface_Search" value="b.name^组织名称^1">
+  <input type="hidden" name="DataInterface_Search" value="a.gid^选择组织^2">
+  <input type="hidden" name="DataInterface_Search_Sql" value="select gid, code, name from org where isroot = 10 and entgid = '<HDPrint Value=#EntGid#>'">
+  <input type="hidden" name="DataInterface_Search_Cols" value="1^2">
+</form>
+
+
+<form name="frm" method="post" target=_blank action="">
+<table class=newtb width="100%" cellpadding="0" cellspacing="0" border="0">
+  <tr align=center>
+    <td id="Menu1">
+      <a name="MItems" href="javascript: Show(part1,Menu1);">显示字段</a>
+    </td>
+    <td id="Menu5">
+      <a name="MItems" href="javascript: Show(part5,Menu5);">查询字段</a>
+    </td>
+    <td id="Menu2">
+      <a name="MItems" href="javascript: Show(part2,Menu2);">过滤条件</a>
+    </td>
+    <td id="Menu3">
+      <a name="MItems" href="javascript: Show(part3,Menu3);">空值字段</a>
+    </td>
+    <td id="Menu4">
+      <a name="MItems" href="javascript: Show(part4,Menu4);">排序方式</a>
+    </td>
+  </tr>
+<input type="hidden" name="UsrGid" value="<HDPrint Value=#UsrGid#>">
+</table>
+
+<table class=newtb cellpadding="0" cellspacing="1" id="part1">
+  <col width="30%">
+  <col width="15%">
+  <col width="30%">
+  <tr>
+    <td class=newtd2 align="center">&nbsp;待选字段</td>
+    <td class=newtd2 align="center">&nbsp;操作</td>
+    <td class=newtd2 align="center">&nbsp;显示字段</td>
+  </tr>
+  <tr>
+    <td class=newtd3>
+      <select name="seldisp" size=6 style="width:100%; height:300" ondblclick="DbClick(frm.seldisp,frm.disp,'add')">
+        <SCRIPT LANGUAGE="JavaScript">getOptions();</SCRIPT>
+      </select>
+    </td>
+    <td class=newtd2 align="center">
+      <INPUT type="button" class=submit name="todisplay" value=" -> " onclick="DbClick(frm.seldisp,frm.disp,'add');"><BR><BR>
+      <INPUT type="button" class=submit name="remdisplay" value=" <- " onclick="DbClick(frm.seldisp,frm.disp,'rem');">
+    </td>
+    <td class=newtd3>
+      <select name="disp" size=6 style="width:100%; height:300" ondblclick="DbClick(frm.seldisp,frm.disp,'rem')">
+      </select>
+    </td>
+  </tr>
+</table>
+
+<table class=newtb cellpadding="0" cellspacing="1" id="part2">
+  <col width="22%">
+  <col width="28%">
+  <col width="22%">
+  <col width="28%">
+  <tr>
+    <td class=newtd2>&nbsp;员工工号</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f1" style="width:100%" maxlength=16></td>
+    <td class=newtd2>&nbsp;姓名</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f2" style="width:100%" maxlength=32></td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;性别</td>
+    <td class=newtd3>
+      <INPUT TYPE="checkbox" NAME="f3" value="男">男
+      <INPUT TYPE="checkbox" NAME="f3" value="女">女
+    </td>
+    <td class=newtd2>&nbsp;班值</td>
+    <td class=newtd3>
+      <INPUT TYPE="checkbox" NAME="f8" value="早班">早班
+      <INPUT TYPE="checkbox" NAME="f8" value="中班">中班
+      <INPUT TYPE="checkbox" NAME="f8" value="晚班">晚班
+    </td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;出生年月日</td>
+    <td class=newtd3>
+      <INPUT TYPE="text" NAME="bf22" onblur = "checkDATE(this)" style="width:45%" maxlength=10>到
+      <INPUT TYPE="text" NAME="ef22" onblur = "checkDATE(this)" style="width:45%" maxlength=10>
+    </td>
+    <td class=newtd2>&nbsp;身高</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f6" style="width:100%" maxlength=10></td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;状态</td>
+    <td colspan=3 class=newtd3>
+      <INPUT TYPE="checkbox" NAME="f14" value="0">未转正
+      <INPUT TYPE="checkbox" NAME="f14" value="1">已转正
+      <INPUT TYPE="checkbox" NAME="f14" value="2">已退休
+      <INPUT TYPE="checkbox" NAME="f14" value="3">已离职
+      <INPUT TYPE="checkbox" NAME="f14" value="4">已辞退
+      <INPUT TYPE="checkbox" NAME="f14" value="5">已死亡
+      <INPUT TYPE="checkbox" NAME="f14" value="6">学生
+      <INPUT TYPE="checkbox" NAME="f14" value="7">协保
+      <INPUT TYPE="checkbox" NAME="f14" value="8">下岗
+      <INPUT TYPE="checkbox" NAME="f14" value="9">其它
+    </td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;政治面貌</td>
+    <td colspan=3 class=newtd3>
+      <INPUT TYPE="checkbox" NAME="f24" value="党员">党员
+      <INPUT TYPE="checkbox" NAME="f24" value="团员">团员
+      <INPUT TYPE="checkbox" NAME="f24" value="民主党派">民主党派
+      <INPUT TYPE="checkbox" NAME="f24" value="群众">群众
+      <INPUT TYPE="checkbox" NAME="f24" value="其它">其它
+    </td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;入团时间</td>
+    <td class=newtd3>
+      <INPUT TYPE="text" NAME="bf25" onblur = "checkDATE(this)" style="width:45%" maxlength=10>到
+      <INPUT TYPE="text" NAME="ef25" onblur = "checkDATE(this)" style="width:45%" maxlength=10>
+    </td>
+    <td class=newtd2>&nbsp;入党时间</td>
+    <td class=newtd3>
+      <INPUT TYPE="text" NAME="bf26" onblur = "checkDATE(this)" onblur = "checkDATE(this)"  style="width:45%" maxlength=10>到
+      <INPUT TYPE="text" NAME="ef26" onblur = "checkDATE(this)" onblur = "checkDATE(this)"  style="width:45%" maxlength=10>
+    </td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;职级</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f4" style="width:100%" maxlength=32></td>
+    <td class=newtd2>&nbsp;职务</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f5" style="width:100%" maxlength=32></td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;公司电话</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f9" style="width:100%" maxlength=32></td>
+    <td class=newtd2>&nbsp;工作地点</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f7" style="width:100%" maxlength=64></td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;手机号码</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f11" style="width:100%" maxlength=32></td>
+    <td class=newtd2>&nbsp;传呼机号码</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f10" style="width:100%" maxlength=32></td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;英文名字</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f15" style="width:100%" maxlength=32></td>
+    <td class=newtd2>&nbsp;身份证号</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f16" style="width:100%" maxlength=20></td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;驾驶证号</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f17" style="width:100%" maxlength=32></td>
+    <td class=newtd2>&nbsp;护照号码</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f18" style="width:100%" maxlength=32></td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;曾用名</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f19" style="width:100%" maxlength=16></td>
+    <td class=newtd2>&nbsp;籍贯</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f20" style="width:100%" maxlength=32></td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;出生地</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f21" style="width:100%" maxlength=32></td>
+    <td class=newtd2>&nbsp;健康状况</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f23" style="width:100%" maxlength=32></td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;民族</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f27" style="width:100%" maxlength=16></td>
+    <td class=newtd2>&nbsp;邮编</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f30" style="width:100%" maxlength=6></td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;居住地址</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f28" style="width:100%" maxlength=64>
+    <INPUT TYPE="hidden" NAME="f29" style="width:100%" maxlength=64></td>
+    <td class=newtd2>&nbsp;现户口所在地邮编</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f35" style="width:100%" maxlength=8>
+    <INPUT TYPE="hidden" NAME="f36" style="width:100%" maxlength=32></td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;个人电话</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f31" style="width:100%" maxlength=16></td>
+    <td class=newtd2>&nbsp;现户口所在地及电话</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f34" style="width:100%" maxlength=32>
+    <INPUT TYPE="hidden" NAME="f32" style="width:100%" maxlength=32></td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;户籍地址</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f33" style="width:100%" maxlength=32></td>
+    <td class=newtd2>&nbsp;个人爱好、技能、特长</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f38" style="width:100%" maxlength=128></td>
+        <td class=newtd3><INPUT TYPE="hidden" NAME="f41" style="width:100%" maxlength=32>
+        <INPUT TYPE="hidden" NAME="f42" style="width:100%" maxlength=20>
+        <INPUT TYPE="hidden" NAME="f43" style="width:100%" maxlength=32>
+        <INPUT TYPE="hidden" NAME="f44" style="width:100%" maxlength=2>
+        <INPUT TYPE="hidden" NAME="bf37" style="width:45%" onblur = "checkDATE(this)"  maxlength=10>
+      <INPUT TYPE="hidden" NAME="ef37" style="width:45%" onblur = "checkDATE(this)"  maxlength=10>
+    </td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;婚姻状况</td>
+    <td class=newtd3>
+      <INPUT TYPE="checkbox" NAME="f39" value="0">未婚
+      <INPUT TYPE="checkbox" NAME="f39" value="1">已婚
+      <INPUT TYPE="checkbox" NAME="f39" value="2">离异
+      <INPUT TYPE="checkbox" NAME="f39" value="3">丧偶
+    </td>
+    <td class=newtd2>&nbsp;毕业时间</td>
+    <td class=newtd3>
+      <INPUT TYPE="text" NAME="bf48" onblur = "checkDATE(this)"  style="width:45%" maxlength=10>到
+      <INPUT TYPE="text" NAME="ef48" onblur = "checkDATE(this)"  style="width:45%" maxlength=10>
+    </td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;毕业院校</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f46" style="width:100%" maxlength=32></td>
+    <td class=newtd2>&nbsp;毕业专业</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f47" style="width:100%" maxlength=32></td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;最高学历</td>
+    <td colspan=3 class=newtd3>
+      <INPUT TYPE="checkbox" NAME="f45" value="5">博士
+      <INPUT TYPE="checkbox" NAME="f45" value="4">硕士
+      <INPUT TYPE="checkbox" NAME="f45" value="3">本科
+      <INPUT TYPE="checkbox" NAME="f45" value="2">大专
+      <INPUT TYPE="checkbox" NAME="f45" value="1">高中\中专
+      <INPUT TYPE="checkbox" NAME="f45" value="0">初中及初中以下
+    </td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;外语</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f49" style="width:100%" maxlength=32></td>
+    <td class=newtd2>&nbsp;熟练程度</td>
+    <td class=newtd3>
+      <INPUT TYPE="checkbox" NAME="f50" value="0">一般
+      <INPUT TYPE="checkbox" NAME="f50" value="1">熟练
+      <INPUT TYPE="checkbox" NAME="f50" value="2">精通
+    </td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;计算机熟练程度</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f51" style="width:100%" maxlength=32></td>
+    <td class=newtd2>&nbsp;技术职称</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f52" style="width:100%" maxlength=32></td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;原合同主体名称</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f55" style="width:100%" maxlength=32></td>
+    <td class=newtd2>&nbsp;原合同主体地址</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f56" style="width:100%" maxlength=64></td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;原合同主体联系电话</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f57" style="width:100%" maxlength=32></td>
+    <td class=newtd2>&nbsp;完税证字号</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f76" style="width:100%" maxlength=32></td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;何时同原单位脱离人事关系</td>
+    <td class=newtd3>
+      <INPUT TYPE="text" NAME="bf58" style="width:45%" maxlength=10>到
+      <INPUT TYPE="text" NAME="ef58" style="width:45%" maxlength=10>
+    </td>
+    <td class=newtd2>&nbsp;挂靠时间</td>
+    <td class=newtd3>
+      <INPUT TYPE="text" NAME="bf61" onblur = "checkDATE(this)"  style="width:45%" maxlength=10>到
+      <INPUT TYPE="text" NAME="ef61" onblur = "checkDATE(this)"  style="width:45%" maxlength=10>
+    </td>
+  </tr>
+
+  <tr>
+    <td class=newtd2>&nbsp;档案号</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f59" style="width:100%" maxlength=32></td>
+    <td class=newtd2>&nbsp;档案所在地</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f60" style="width:100%" maxlength=32></td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;用工性质</td>
+    <td colspan=3 class=newtd3>
+      <INPUT TYPE="checkbox" NAME="f62" value="0">合同制
+      <INPUT TYPE="checkbox" NAME="f62" value="1">劳务输入人员
+      <INPUT TYPE="checkbox" NAME="f62" value="2">下岗
+      <INPUT TYPE="checkbox" NAME="f62" value="3">失业人员
+      <INPUT TYPE="checkbox" NAME="f62" value="4">协保人员
+      <INPUT TYPE="checkbox" NAME="f62" value="5">退休(养)返聘
+      <INPUT TYPE="checkbox" NAME="f62" value="6">小时工
+    </td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;最早工作日期</td>
+    <td class=newtd3>
+      <INPUT TYPE="text" NAME="bf63" onblur = "checkDATE(this)" style="width:45%" maxlength=10>到
+      <INPUT TYPE="text" NAME="ef63" onblur = "checkDATE(this)" style="width:45%" maxlength=10>
+    </td>
+    <td class=newtd2>&nbsp;进入本公司时间</td>
+    <td class=newtd3>
+      <INPUT TYPE="text" NAME="bf64" onblur = "checkDATE(this)" style="width:45%" maxlength=10>到
+      <INPUT TYPE="text" NAME="ef64" onblur = "checkDATE(this)" style="width:45%" maxlength=10>
+    </td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;转正时间</td>
+    <td class=newtd3>
+    <INPUT TYPE="text" NAME="bf85" onblur = "checkDATE(this)" style="width:45%" maxlength=10>到
+    <INPUT TYPE="text" NAME="ef85" onblur = "checkDATE(this)" style="width:45%" maxlength=10>
+    </td>
+    <td class=newtd2>&nbsp;离职日期</td>
+    <td class=newtd3>
+      <INPUT TYPE="text" NAME="bf65" onblur = "checkDATE(this)" style="width:45%" maxlength=10>到
+      <INPUT TYPE="text" NAME="ef65" onblur = "checkDATE(this)" style="width:45%" maxlength=10>
+    </td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;离职原因</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f66" style="width:100%" maxlength=128></td>
+    <td class=newtd2>&nbsp;试用期限</td>
+    <td class=newtd3>
+      <INPUT TYPE="checkbox" NAME="f67" value="0">3个月
+      <INPUT TYPE="checkbox" NAME="f67" value="1">6个月
+      <INPUT TYPE="checkbox" NAME="f67" value="2">无
+    </td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;工资帐号</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f68" style="width:100%" maxlength=32></td>
+    <td class=newtd2>&nbsp;社会保障卡卡号</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f69" style="width:100%" maxlength=32></td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;养老金帐号</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f70" style="width:100%" maxlength=32></td>
+    <td class=newtd2>&nbsp;公积金帐号</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f71" style="width:100%" maxlength=32></td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;会计帐号</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f72" style="width:100%" maxlength=32></td>
+    <td class=newtd2>&nbsp;工资</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f73" style="width:100%" maxlength=16></td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;币种</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f74" style="width:100%" maxlength=32></td>
+    <td class=newtd2>&nbsp;支薪类别</td>
+    <td class=newtd3>
+      <INPUT TYPE="checkbox" NAME="f75" value="0">年薪
+      <INPUT TYPE="checkbox" NAME="f75" value="1">月薪
+      <INPUT TYPE="checkbox" NAME="f75" value="2">周薪
+      <INPUT TYPE="checkbox" NAME="f75" value="3">小时薪
+    </td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;参保日期</td>
+    <td class=newtd3>
+      <INPUT TYPE="text" NAME="bf79" onblur = "checkDATE(this)" style="width:45%" maxlength=10>到
+      <INPUT TYPE="text" NAME="ef79" onblur = "checkDATE(this)" style="width:45%" maxlength=10>
+    </td>
+    <td class=newtd2>&nbsp;退保日期</td>
+    <td class=newtd3>
+      <INPUT TYPE="text" NAME="bf84" onblur = "checkDATE(this)" style="width:45%" maxlength=10>到
+      <INPUT TYPE="text" NAME="ef84" onblur = "checkDATE(this)" style="width:45%" maxlength=10>
+    </td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;休假政策</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f77" style="width:100%" maxlength=32></td>
+    <td class=newtd2>&nbsp;所属单位</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f80" style="width:100%" maxlength=32></td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;单位社保编码</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f81" style="width:100%" maxlength=32></td>
+    <td class=newtd2>&nbsp;单位农保编码</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f82" style="width:100%" maxlength=32></td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;单位序号</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f83" style="width:100%" maxlength=32></td>
+    <td class=newtd2>&nbsp;进公司方式</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f86" style="width:100%" maxlength=32></td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;推荐人姓名</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f87" style="width:100%" maxlength=32></td>
+    <td class=newtd2>&nbsp;推荐人联系方式</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f88" style="width:100%" maxlength=32></td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;与推荐人关系</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f89" style="width:100%" maxlength=32></td>
+    <td class=newtd2>&nbsp;紧急联系人及其电话/手机</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f90" style="width:100%" maxlength=32></td>
+  </tr>
+  <tr>
+    <td class=newtd2>&nbsp;部门代码</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f92" style="width:100%" maxlength=32></td>
+    <td class=newtd2>&nbsp;部门名称</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f93" style="width:100%" maxlength=32></td>
+  </tr>
+    <tr>
+    <td class=newtd2>&nbsp;备注</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="f91" style="width:100%" maxlength=32></td>
+    <td class=newtd2>&nbsp;</td>
+    <td class=newtd3>&nbsp;</td>
+  </tr>
+</table>
+
+<table class=newtb cellpadding="0" cellspacing="1" id="part3">
+  <col width="30%">
+  <col width="15%">
+  <col width="30%">
+  <tr>
+    <td class=newtd2 align="center">&nbsp;待选字段</td>
+    <td class=newtd2 align="center">&nbsp;操作</td>
+    <td class=newtd2 align="center">&nbsp;空值字段</td>
+  </tr>
+  <tr>
+    <td class=newtd3>
+      <select name="selnullstr" size=6 style="width:100%; height:300" ondblclick="DbClick(frm.selnullstr,frm.nullstr,'add')">
+        <SCRIPT LANGUAGE="JavaScript">getOptions();</SCRIPT>
+      </select>
+    </td>
+    <td class=newtd2 align="center">
+      <INPUT type="button" class=submit name="tonull" value=" -> " onclick="DbClick(frm.selnullstr,frm.nullstr,'add');"><BR><BR>
+      <INPUT type="button" class=submit name="remnull" value=" <- " onclick="DbClick(frm.selnullstr,frm.nullstr,'rem');">
+    </td>
+    <td class=newtd3>
+      <select name="nullstr" size=6 style="width:100%; height:300" ondblclick="DbClick(frm.selnullstr,frm.nullstr,'rem')">
+      </select>
+    </td>
+  </tr>
+</table>
+
+<table class=newtb cellpadding="0" cellspacing="1" id="part4">
+  <col width="30%">
+  <col width="15%">
+  <col width="30%">
+  <tr>
+    <td class=newtd2 align="center">&nbsp;待选字段</td>
+    <td class=newtd2 align="center">&nbsp;操作</td>
+    <td class=newtd2 align="center">&nbsp;排序条件</td>
+  </tr>
+  <tr>
+    <td class=newtd3>
+      <select name="selorder" size=6 style="width:100%; height:300" ondblclick="DbClick(frm.selorder,frm.order,'add')">
+        <SCRIPT LANGUAGE="JavaScript">getOptions();</SCRIPT>
+      </select>
+    </td>
+    <td class=newtd2 align="center">
+      <INPUT type="button" class=submit name="toorderby" value=" 升序 " onclick="DbClick(frm.selorder,frm.order,'add');"><BR><BR>
+      <INPUT type="button" class=submit name="toorderbydesc" value=" 降序 " onclick="additem();"><BR><BR>
+      <INPUT type="button" class=submit name="remorderby" value=" <- " onclick="DbClick(frm.selorder,frm.order,'rem')">
+    </td>
+    <td class=newtd3>
+      <select name="order" size=6 style="width:100%; height:300" ondblclick="DbClick(frm.selorder,frm.order,'rem')">
+      </select>
+    </td>
+  </tr>
+</table>
+
+<table class=newtb cellpadding="0" cellspacing="1" id="part5">
+  <col width="30%">
+  <col width="15%">
+  <col width="30%">
+  <tr>
+    <td class=newtd2 align="center">&nbsp;待选字段</td>
+    <td class=newtd2 align="center">&nbsp;操作</td>
+    <td class=newtd2 align="center">&nbsp;查询字段</td>
+  </tr>
+  <tr>
+    <td class=newtd3>
+      <select name="selSearch" size=6 style="width:100%; height:300" ondblclick="DbClick(frm.selSearch,frm.sSearch,'add')">
+        <SCRIPT LANGUAGE="JavaScript">getOptions();</SCRIPT>
+      </select>
+    </td>
+    <td class=newtd2 align="center">
+      <INPUT type="button" class=submit name="tosearch" value=" -> " onclick="DbClick(frm.selSearch,frm.sSearch,'add');"><BR><BR>
+      <INPUT type="button" class=submit name="remsearch" value=" <- " onclick="DbClick(frm.selSearch,frm.sSearch,'rem');">
+    </td>
+    <td class=newtd3>
+      <select name="sSearch" size=6 style="width:100%; height:300" ondblclick="DbClick(frm.selSearch,frm.sSearch,'rem')">
+      </select>
+    </td>
+  </tr>
+</table>
+<br>
+<table class=newtb cellpadding="0" cellspacing="1">
+  <col width="30%">
+  <col width="30%">
+  <col width="30%">
+  <tr>
+    <td colspan=3 class=newtd2>&nbsp;<b>附加选项</b></td>
+  </tr>
+  <tr>
+    <td class=newtd3><INPUT TYPE="checkbox" NAME="CHANGE_PAGE" value="y" checked>翻页<INPUT TYPE="hidden" NAME="CHANGE_PAGE" value=""></td>
+    <td class=newtd3><input type="checkbox" name="COUNT" value="y" >记数<INPUT TYPE="hidden" NAME="COUNT" value=""></td>
+    <td class=newtd3>&nbsp;</td>
+  </tr>
+  <tr>
+    <td class="newtd3"><input class="hrObjSize" name="DEPTNAME"  readonly >
+    <input type="hidden" name="DEPTGID" value="<HDPrint Value=#DEPTGID# Replace=#DBField2Input#>">
+    <input type="hidden" name="DEPTCODE" value="<HDPrint Value=#CODE# Replace=#DBField2Input#>">
+    <a href="javascript:DataInterface(frmDataInterface_1);"><B>范围</B></A>
+      <a href="javascript:clear()">清除</a>
+    </td>
+    <SCRIPT LANGUAGE="JavaScript">
+      function clear()
+      {
+        document.all.DEPTGID.value='';
+        document.all.DEPTCODE.value='';
+        document.all.DEPTNAME.value='';
+      }
+    </SCRIPT>
+    <td class=newtd3>&nbsp;</td>
+    <td class=newtd3>&nbsp;</td>
+  </tr>
+  <tr>
+    <td colspan=3 class=newtd2>&nbsp;<b>如果要保存报表定义请填写报表名称和描述</b></td>
+  </tr>
+  <tr>
+    <td class=newtd2>报表名称</td>
+    <td class=newtd2>报表描述</td>
+    <td class=newtd2>是否检查授权范围</td>
+  </tr>
+  <tr>
+    <td class=newtd3><input name="reportname" value = "" maxlength=32 style="width:100%"></td>
+    <td class=newtd3><input name="reportdescription" maxlength=256 style="width:100%"></td>
+    <td class=newtd3><input type="checkbox" name="ReportRtCheck" value="1" checked>检查</td>
+  </tr>
+  <input type="hidden" name="FILTER" value="">
+  <input type="hidden" name="NULL" value="">
+  <input type="hidden" name="DISPLAY" value=""><!-- 报表页面要显示的字段 -->
+  <input type="hidden" name="FIELDNAME" value="">
+  <input type="hidden" name="ORDERBY" value="">
+  <input type="hidden" name="SEARCH" value=""><!-- 查询字段 -->
+  <input type="hidden" name="SEARCHNAME" value=""><!-- 查询字段用于显示 -->
+  <input type="hidden" name="RIGHT" value="0">
+
+</table>
+
+<br>
+<table class="newtb" cellpadding="0" cellspacing="0" border="0">
+<tr align="center">
+  <td class=newtd2>
+    <input class="NormalSbt" TYPE="button" name="btnList" value="员工报表"  onclick="sb('HrReportDisplay&REPORTID=<HDPrint Value=#NewGid#>');">
+    <input class="NormalSbt" TYPE="button" name="btnsave" value="保存定义" onclick="sb('HrReportDefineSave');">
+    <input class="NormalSbt" type="button" value="关闭窗口" onclick="window.close()">
+  </td>
+</tr>
+</table>
+</form>
+<script language="JavaScript">
+  //初始化
+  Show(part1,Menu1);
+
+  //确定哪部分内容显示
+  function Show(obj1,obj2)
+  {
+    part1.style.display = 'none';
+    part2.style.display = 'none';
+    part3.style.display = 'none';
+    part4.style.display = 'none';
+    part5.style.display = 'none';
+    obj1.style.display = '';
+
+    Menu1.style.background = '#76A7DF';
+    Menu2.style.background = '#76A7DF';
+    Menu3.style.background = '#76A7DF';
+    Menu4.style.background = '#76A7DF';
+    Menu5.style.background = '#76A7DF';
+    obj2.style.background = '#D8E4F2';
+  }
+
+  //双击操作(增加或删除)
+  function DbClick(obj1,obj2,flag)
+  {
+    //删除条目
+    if (flag == 'rem' & obj2.selectedIndex >= 0)
+    {
+      obj2.remove(obj2.selectedIndex);
+      if(obj2.length >= 1)
+        obj2.options[0].selected = true;
+    }
+    //增加条目
+    else if (flag == 'add' & obj1.selectedIndex >= 0)
+    {
+      if (IsSingle(obj1.options(obj1.selectedIndex).value,obj2))
+      {
+        var oOption = document.createElement("OPTION");
+        oOption.text = obj1.options(obj1.selectedIndex).text;
+        oOption.value = obj1.options(obj1.selectedIndex).value;
+        obj2.add(oOption);
+      }
+    }
+  }
+
+
+  function additem()
+  {
+    var i, aNo, aText;
+
+    for(i=0;i<frm.selorder.length;i++)
+      if(frm.selorder.options(i).selected == true)
+      {
+        aNo = frm.selorder.options(i).value;
+        aText = frm.selorder.options(i).text;
+      }
+    if (IsSingle(aNo,frm.order))
+    {
+      var oOption = document.createElement("OPTION");
+      oOption.text=aText + '-降序';
+      oOption.value=aNo + '^desc';
+      frm.order.add(oOption);
+    }
+  }
+
+  function IsSingle(aNo,obj2)
+  {
+    //保证被选择对象只被选择一次
+    var s;
+    for (var i=0;i<obj2.length ;i++ )
+    {
+      s = obj2.options(i).value;
+      s = s.split('^');
+      if (s[0] == aNo)
+        return false;
+    }
+    return true;
+  }
+
+  function CheckNum(value,flag)
+  {
+    var obj_value;
+    var i,count,count1,count2;
+    var cha;
+
+    count = 0;
+    count1 = 0;
+    count2 = 0;
+
+    if (value.length<1)
+      return true;
+    obj_value = value;
+    for (i=0;i<obj_value.length ;i++ )
+    {
+      cha = obj_value.charAt(i);
+      if (escape(cha)==escape('.'))
+      {
+        if(flag != 1)
+          return false;
+        count = count + 1; 
+        if (count>1)
+        {
+          return false;
+        }
+      }
+      else
+      {
+        if ((escape(cha)<escape('0')) || (escape(cha)>escape('9')))
+        {
+          return false ;
+        }
+        if (count ==0) count1++;
+      }
+    }
+    return true;
+  }
+
+  function trim1(obj)
+  {
+    return obj.value.substr(0, obj.value.length-1);
+  }
+
+  function IsInt(num)
+  {
+    if (num == '') return true;
+    if (isNaN(num) || num < 0) return false;
+    if (num.split('.').length != 1) return false;
+    return true;
+  }
+
+  function IsMyDate(str)
+  {
+    var s, s2, s3;
+    if(IsValidDate(str,true))
+    {
+      return true;
+    }
+    if('sysdate' == str)
+    {
+      return true;
+    }
+    s = str.substr(0,7);
+    s2 = str.substr(7,1);
+    s3 = str.substr(8,10);
+    if('sysdate' == s & ('-' == s2 || '+' == s2) & IsInt(s3))
+    {
+      return true;
+    }
+    return false;
+  }
+
+  function Send2OW(aNo, sCode, sName) 
+  {
+
+  }
+
+  function DelClick(obj)
+  {
+    if (obj.selectedIndex >= 0) 
+      obj.remove(obj.selectedIndex);
+  }
+
+  function GetSingle(aNo,obj2)
+  {
+    //return true;
+    //保证被选择对象只被选择一次
+    //OBJ1,OBJ2的内容同上
+    for (i = 0;i < obj2.length ;i++ )
+    {
+      if (obj2.options(i).value == aNo)
+      {
+        alert('请勿重复选择');
+        return false;
+      }
+    }
+    return true;
+  }
+
+
+  function check()
+  {
+    //int、float检查
+    if(!CheckNum(document.all.f44.value,0)){
+      alert('数字格式不正确,请您输入正确的数字');
+      Show(part2, Menu2);
+      document.all.f44.select();
+      document.all.f44.focus();
+      return false;
+    }
+    if(!CheckNum(document.all.f73.value,1))
+    {
+      alert('数字格式不正确,请您输入正确的数字');
+      Show(part2, Menu2);
+      document.all.f73.select();
+      document.all.f73.focus();
+      return false;
+    }
+    return true;
+  }
+
+  function assemble()
+  {
+    var i, temp, obj,obj2;
+
+    //filter
+    document.all.FILTER.value = '';
+
+    var arr = new Array('f1', 'f2', 'f4', 'f5', 'f6', 'f7', 'f9', 'f10', 'f11',
+      'f15', 'f16', 'f17', 'f18', 'f19', 'f20', 'f21', 'f23', 'f27', 'f28',
+      'f29', 'f30', 'f31', 'f32', 'f33', 'f34', 'f35', 'f36','f38', 'f41',
+      'f42', 'f43', 'f46', 'f47', 'f49', 'f51', 'f52', 'f55', 'f56', 'f57',
+      'f59', 'f60', 'f66', 'f68', 'f69', 'f70', 'f71', 'f72', 'f74',
+      'f76', 'f77', 'f80', 'f81', 'f82', 'f83', 'f86', 'f87',
+      'f88', 'f89', 'f90', 'f91', 'f92', 'f93');
+
+    for(i = 0; i < arr.length;i++)
+    {
+      obj = eval('document.all.' + arr[i]);
+      if (obj.value != '')
+        document.all.FILTER.value += arr[i] + '^string^' + obj.value + '|';
+    }
+
+    if (document.all.f44.value != '')
+      document.all.FILTER.value += 'f44^int^' + document.all.f44.value + '|';
+
+  arr = new Array('f22', 'f25', 'f26', 'f37', 'f48', 'f58', 'f61', 'f63',
+      'f64', 'f65', 'f79', 'f84', 'f85');
+    for(i=0;i<arr.length;i++)
+    {
+      temp = '';
+      obj = eval('document.all.b'+ arr[i]);
+      obj2 = eval('document.all.e'+ arr[i]);
+
+      if (obj.value != ''||obj2.value != '')
+      {
+        temp = obj.value + '^' + obj2.value;
+        document.all.FILTER.value += arr[i] + '^date^' + temp + '|';
+      }
+    }
+    arr = new Array('f3', 'f8', 'f14', 'f24', 'f39', 'f45', 'f50', 'f62', 'f67', 'f75');
+    for(var r=0;r<arr.length;r++)
+    {
+      obj = eval('document.all.' + arr[r]);
+      temp = '';
+      for (i=0;i<obj.length;i++)
+        if (obj[i].checked == true)
+          temp += obj[i].value + '^';
+      if(temp != '')
+      {
+        temp = temp.substr(0,temp.length-1);
+        document.all.FILTER.value += arr[r] +'^enum^' + temp + '|';
+      }
+    }
+
+    document.all.FILTER.value = trim1(document.all.FILTER);
+
+    //null
+    document.all.NULL.value = '';
+
+    for (i = 0; i < document.all.nullstr.length; i++) 
+    {
+      document.all.NULL.value += document.all.nullstr.options(i).value + '|';
+    }
+    
+    document.all.NULL.value = trim1(document.all.NULL);
+
+    //orderby
+    document.all.ORDERBY.value = '';
+
+    for (i = 0; i < document.all.order.length; i++) 
+    {
+      document.all.ORDERBY.value += document.all.order.options(i).value + '|';
+    }
+    
+    document.all.ORDERBY.value = trim1(document.all.ORDERBY);
+
+    //search
+    document.all.SEARCH.value = '';
+    document.all.SEARCHNAME.value = '';
+
+    for (i = 0; i < document.all.sSearch.length; i++) 
+    {
+      document.all.SEARCH.value += document.all.sSearch.options(i).value + '|';
+      document.all.SEARCHNAME.value += document.all.sSearch.options(i).text + '|';
+    }
+    document.all.SEARCH.value = trim1(document.all.SEARCH);
+    document.all.SEARCHNAME.value = trim1(document.all.SEARCHNAME);
+
+    //right
+    if (document.all.ReportRtCheck.checked == true)
+      document.all.RIGHT.value = '1';
+    else
+      document.all.RIGHT.value = '0';
+
+    //display
+    document.all.DISPLAY.value = '';
+    document.all.FIELDNAME.value = '';
+
+    for (i = 0; i < document.all.disp.length; i++) 
+    {
+      document.all.DISPLAY.value += document.all.disp.options(i).value + '|';
+      document.all.FIELDNAME.value += document.all.disp.options(i).text + '|';
+    }
+
+    if(document.all.DISPLAY.value == '')
+    {
+      alert('请至少选择一个要显示的字段！');
+      Show(part1, Menu1);
+      return false;
+    }
+
+    document.all.DISPLAY.value = trim1(document.all.DISPLAY);
+    document.all.FIELDNAME.value = trim1(document.all.FIELDNAME);
+    return true;
+  }
+
+  function checkDATE(obj)
+  {
+    if (!isValidDate(obj.value,true))
+    {
+      alert('请输入正确的日期格式：YYYY.MM.DD');
+      obj.focus();
+      return false;
+    }
+  }
+
+  function sb(url)
+  {
+    if ('HrReportDefineSave' == url & '' == frm.reportname.value)
+    {
+      alert('报表名称必须填写');
+      frm.reportname.select();
+      frm.reportname.focus();
+      return false;
+    }
+    if (false == check()) return false;
+    if (false == assemble()) return false;
+
+    frm.action = '/bin/hdnet.dll/__HrModule?&UsrGid=<HDPrint Value=#UsrGid#>&Url=' + url;
+    frm.target='_blank';
+    frm.submit();
+  }
+</script>

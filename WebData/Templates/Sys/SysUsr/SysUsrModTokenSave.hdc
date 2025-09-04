@@ -1,0 +1,49 @@
+[Permission]
+SQL1=select 1 from usr where EntGid = __ENTGID__ and Gid = '^^Gid^^' and Stat = '10'
+Remind1=您所指定的用户信息不存在！<SCRIPT LANGUAGE="JavaScript">alert('您所指定的用户信息不存在！'); window.close(); </SCRIPT>
+
+SQL6=select 1 from ENT_AUTHMODE where EntGid = __ENTGID__ and IsUse = '10' and ##chkIsUse## = '20'
+Remind6=你所在的企业用户必须使用电子令牌!<SCRIPT LANGUAGE="JavaScript">alert('你所在的企业用户必须使用电子令牌!'); history.back(); </SCRIPT>
+
+SQL7=select 1 from ent a, ent_authmode b, usr_authmode c where a.gid = __ENTGID__ and a.gid = b.entgid and a.gid = c.entgid and b.atype = 10 and b.multiassign = 20 and c.atype = 10 and c.sn = ##txtTokenSn## and c.usrcode <> '^^Code^^'
+Remind7=您填写的令牌已经被使用，请重新填写新的令牌！<script language="JavaScript">alert('您填写的令牌已经被使用，请重新填写新的令牌！'); history.back(); </script>
+
+DEFAULT1=chkIsUse
+DEFAULTValue1=20
+
+LIMIT2=txtTokenSn
+LIMITDesc2=not HDTKExists
+LIMITRemind2=您填写的令牌不属于您所选的企业，请重新填写！
+
+[Master]
+
+[Detail]
+
+
+[Where]
+0=
+
+[AddtionalSQL]
+SQL1=delete from usr_authmode where EntGid = __ENTGID__ and UsrGid = ##Gid## and UsrCode = ##Code##
+SQL2=insert into usr_authmode(EntGid, UsrGid, UsrCode, Atype, IsUse, SN, Pin) select __ENTGID__, ##Gid##, ##Code##, '10', ##chkIsUse##, ##txtTokenSn##, nvl(##psdTokenPin##, '123456') from dual where ##txtTokenSn## is not Null
+
+SQL3=insert into usr_authmode(EntGid, UsrGid, UsrCode, Atype, IsUse, SN, Pin) select __ENTGID__, ##Gid##, ##Code##, '10', '20', '', '' from dual where ##txtTokenSn## is Null
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[Title]
+Text1=系统-用户令牌修改保存
+
+Log=成功修改用户[^^Code^^]令牌
+
+
+

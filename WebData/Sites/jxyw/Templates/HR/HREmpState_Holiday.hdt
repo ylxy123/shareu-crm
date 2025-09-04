@@ -1,0 +1,8 @@
+<HDLoop>
+Holiday[i] = new Array(
+  '<HDPrint Value=#HolidayDate# Replace=#None#>',
+  '<HDPrint Value=#HolidayProp# Replace=#None#>'
+);
+Holiday[i][0] = StrToDateTime(Holiday[i][0] + ' 0:00');
+i++;
+</HDLoop>

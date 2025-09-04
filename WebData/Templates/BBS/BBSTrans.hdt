@@ -1,0 +1,61 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+
+<form name="frmBBS" method="Post" action="##HDNet_AppName##/__ExplainModule?Url=BBSTransSave&UsrGid=<HDPrint Value=#UsrGid#>">
+<table class=newtb1 cellspacing="1" cellpadding="0" align="center">
+	<col style="padding:4px;width:20%" valign=top>
+	<col style="padding:4px;width:80%" valign=top>
+	<tr>
+		<td class=newtd1 colspan=10><B>论坛管理——分类转移<HDPrint Value=#Atype#></B></td>
+	</tr>
+
+	<HDIF Equal(<HDPrint Value=#Atype#>, 1)>
+	<tr>
+		<td class=newtd2>设置论坛主题：</td>
+		<td class=newtd3>
+			<input type="hidden" name="Atype" value="1">
+			<input type="hidden" name="SortGid" value="<HDPrint Value=#SingleSortGid#>">
+			<input type="hidden" name="DiscussGid" value="<HDPrint Value=#DiscussGid#>">
+			<HDPrint Value=#SortName#> -- 《<HDPrint Value=#Title#>》
+		</td>
+	</tr>
+	</HDIF>
+	<tr>
+		<td class=newtd3 colspan=2>&nbsp;</td>
+	</tr>
+
+	<tr>
+		<td class=newtd2>转移至分类</td>
+		<HDIF Equal(<HDPrint Value=#Count1#>, 0)>
+        <td class=newtd3><font color=red>您在其它分类中无“分类转移”的权限，请确定有两个或两个以上的分类有此权限。</font></td>
+        </HDIF>
+		<HDIF EqualNot(<HDPrint Value=#Count1#>, 0)>
+		<td class=newtd3>
+			<SELECT NAME="selSortGid" style="width:200">
+			<HDLoop><option value="<HDPrint Value=#Gid# Replace=#DBField2Input#>"><HDPrint Value=#GroupName#>--<HDPrint Value=#SortName#></option></HDLoop>
+			</SELECT>
+		</td>
+        </HDIF>
+	</tr>
+	<tr>
+		<td class=newtd1 colspan=2>
+		    <HDIF EqualNot(<HDPrint Value=#Count1#>, 0)>
+			<INPUT TYPE="submit" value=" 保存 " class=Normalsbt onclick="return check()">
+            </HDIF>
+			<INPUT TYPE="button" value=" 关闭 " class=Normalsbt onclick="window.close()">
+		</td>
+</table>
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+function check()
+{
+	if (document.all.selSortGid.value == '')
+	{
+		alert('您没有选择转移的目标分类，不能操作！');
+		document.all.selSortGid.focus();
+		return false;
+	}
+
+	return confirm('您确定要进行转移分类的操作吗？');
+}
+</SCRIPT>

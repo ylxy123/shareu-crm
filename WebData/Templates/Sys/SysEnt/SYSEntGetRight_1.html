@@ -1,0 +1,92 @@
+<script language="javascript">
+function DelValue(a,obj)
+{
+	var num1,num2,tmp;
+	num1 = obj.value.indexOf(a);
+	num2 = a.length;
+	tmp = obj.value.substring(num1 + num2 + 1, obj.value.length);
+	obj.value = obj.value.substring(0, num1);
+	obj.value = obj.value + tmp;
+}
+
+function ChkValue()
+{
+	if (window.event.srcElement.checked == true)
+	{
+		if ((parent.frames.document.all.hdDel.value.indexOf(window.event.srcElement.value)) != -1)
+			DelValue(window.event.srcElement.value,parent.frames.document.all.hdDel);
+		else
+			parent.frames.document.all.hdAdd.value = parent.frames.document.all.hdAdd.value + window.event.srcElement.value+',';
+	}
+	else
+	{
+		
+	if ((parent.frames.document.all.hdAdd.value.indexOf(window.event.srcElement.value+',')) != -1)
+			DelValue(window.event.srcElement.value,parent.frames.document.all.hdAdd);
+		else
+			parent.frames.document.all.hdDel.value = parent.frames.document.all.hdDel.value + window.event.srcElement.value+',';
+	}
+}
+function SetValue()
+{
+	for(var i=0; i<frmQuery.length; i++)
+	  if(frmQuery(i).type=="checkbox"){
+		if(parent.frames.document.all.hdAdd.value.indexOf(frmQuery(i).value) != -1)
+			frmQuery(i).checked=true;
+		if(parent.frames.document.all.hdDel.value.indexOf(frmQuery(i).value) != -1)
+			frmQuery(i).checked=false;
+	  }
+}
+</script>
+
+<form name="frmQuery" method="Post" action="##HDNet_AppName##/SYSEntGetRight?UsrGid=##param4##&EntGid=##param3##&RTID=##param10##">
+<table class="SearchTb" cellpadding="0" cellspacing="0" style="display:##param5##">
+	<col style="padding-left:4px" width="60">
+	<col style="padding-left:4px" width="90">
+	<col style="padding-left:4px" width="60">
+	<col style="padding-left:4px" width="90">
+	<col style="padding-left:4px" width="60">
+	<col style="padding-left:4px" width="90">
+	<col style="padding-left:4px" width="60">
+	<col style="padding-left:4px">
+	<tr class="SearchTr2">
+		<td>权限标识</td>
+		<td><input name="txtID" size="12" maxlength="32"></td>
+		<td>权限名称</td>
+		<td><input name="txtName" size="12" maxlength="32"></td>
+		<td><select name="selChkRight" style="width:80" style="display:##param6##">
+				<option value="0">全部权限</option>
+				<option value="1">该组织权限</option>
+				<option value="2">非该组织权限</option>
+			</select>
+		</td>
+		<td></td>
+		<td></td>
+		<td class="SearchTd"><input type="submit" value="&nbsp;查询&nbsp;" class="NormalSbt"></td>
+	</tr>
+</table>
+##param1##
+<table class="ListTb" cellpadding="0" cellspacing="1" >
+	<col width=20>
+	<col style="padding-left:4px" width="40%">
+	<col style="padding-left:4px" width="45%">
+	<col style="padding-left:4px" width="15%">
+	<tr class="ListTr1">
+		<td>&nbsp;</td>
+		<td>权限标识</td>
+		<td>权限名称</td>
+		<td>类型</td>
+	</tr>
+	##param2##
+</form>
+<input type="hidden" name="Sql" value="##param12##">
+</table>
+<script>
+SetValue();
+frmQuery.txtID.value="##param7##";
+frmQuery.txtName.value="##param8##";
+for(i=0;i<frmQuery.selChkRight.options.length;i++)
+{
+	if (frmQuery.selChkRight.options[i].value=="##param9##") frmQuery.selChkRight.options[i].selected=true;
+}
+</script>

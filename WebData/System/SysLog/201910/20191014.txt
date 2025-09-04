@@ -1,0 +1,12 @@
+04:54:13	系统错误:【不能使用空的文件名！;  in GetWebDataRootPath】。对应Sql：select a.*, decode(a.ConStat, '进行中', 'blue', '已完成', 'red', '已作废', 'gray', 'black') StatColor from YW_Customer_Con a Where a.EntGid = '20000000000000000000000000000001' and a.CustGid = '0289335E29C34E11808B3DD641DD292A' Order By a.BDate desc
+
+05:05:04	系统错误:【<script>alert('制作状态为已完成的信息，无法再一次结单！')</script><script>history.back();</script>制作状态为已完成的信息，无法再一次结单！】。对应Sql：select 1 from YW_Customer_Con where EntGid = '20000000000000000000000000000001' and ConGid = '7B504D17C3534BDAAAE411086B321088' and DeStat = '已完成'
+
+05:05:43	系统错误:【<script>alert('制作状态为已完成的信息，无法再一次结单！')</script><script>history.back();</script>制作状态为已完成的信息，无法再一次结单！】。对应Sql：select 1 from YW_Customer_Con where EntGid = '20000000000000000000000000000001' and ConGid = '7B504D17C3534BDAAAE411086B321088' and DeStat = '已完成'
+
+05:05:51	系统错误:【<script>alert('制作状态为已完成的信息，无法再一次结单！')</script><script>history.back();</script>制作状态为已完成的信息，无法再一次结单！】。对应Sql：select 1 from YW_Customer_Con where EntGid = '20000000000000000000000000000001' and ConGid = '7B504D17C3534BDAAAE411086B321088' and DeStat = '已完成'
+
+05:06:13	系统错误:【<script>alert('制作状态为已完成的信息，无法再一次结单！')</script><script>window.close();</script>制作状态为已完成的信息，无法再一次结单！】。对应Sql：select 1 from YW_Customer_Con where EntGid = '20000000000000000000000000000001' and ConGid = '7B504D17C3534BDAAAE411086B321088' and DeStat = '已完成'
+
+05:22:35	系统错误:【<script>alert('制作状态为已完成的信息，无法再一次结单！')</script><script>window.close();</script>制作状态为已完成的信息，无法再一次结单！】。对应Sql：select 1 from YW_Customer_Con where EntGid = '20000000000000000000000000000001' and ConGid = '7B504D17C3534BDAAAE411086B321088' and DeStat = '已完成'
+

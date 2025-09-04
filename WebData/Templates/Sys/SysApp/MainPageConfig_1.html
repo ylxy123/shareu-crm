@@ -1,0 +1,352 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/common.js)##"></script>
+
+<SCRIPT LANGUAGE="JavaScript">
+  var arrArray = new Array;//定义一个数组来存放td的ID名称
+  var iNum = 0;
+
+//定义提醒模块为一个类，模块中的各个参数为该类的属性，定义一方法为该提醒模块赋值
+  Obj_Remind = function()
+  {
+    this.position = '';
+    this.row = '';
+    this.active = '';
+    this.height = '';
+    this.autoexpand = '';
+    this.refresh = '';
+    this.autohide = '';
+
+    //函数：Init(tdObj, sRemindCode, sRefresh, sAutoExpand, sActive, sRow, sHeight, sPosition, sAutoHide)
+    //功能：对相应的提醒模块赋值
+    //参数含义(传递的td对象，模块代码，刷新率，自动展开，是否使用，记录数，高度，位置，自动隐藏)
+    this.Init = function(tdObj, sRemindCode, sRefresh, sAutoExpand, sActive, sHeight, sRow, sPosition, sAutoHide)
+    {
+      this.position = sPosition;
+      this.row = sRow;
+      this.active = sActive;
+      this.height = sHeight;
+      this.autoexpand = sAutoExpand;
+      this.refresh = sRefresh;
+      this.autohide = sAutoHide;
+
+      //将标题中的链接删除
+      tdObj.innerHTML = '<B>' + tdObj.innerText + '</B>';
+
+      //给单选框赋初值
+      document.all('Position_' + sRemindCode).value = sPosition;
+
+      if (sPosition == 'left')
+      {
+        document.all('left_' + sRemindCode).style.display = 'none';
+        document.all('right_' + sRemindCode).style.display = '';
+      }
+      else
+      {
+        document.all('left_' + sRemindCode).style.display = '';
+        document.all('right_' + sRemindCode).style.display = 'none';
+      }
+
+      if (sActive == 'true')
+        eval('document.all.Active_' + sRemindCode + '[0]').checked = true;
+      else
+        eval('document.all.Active_' + sRemindCode + '[1]').checked = true;
+
+      if (sAutoExpand == 'true')
+        eval('document.all.AutoExpand_' + sRemindCode + '[0]').checked = true;
+      else
+        eval('document.all.AutoExpand_' + sRemindCode + '[1]').checked = true;
+
+      if (sAutoHide == 'true')
+        eval('document.all.AutoHide_' + sRemindCode + '[0]').checked = true;
+      else
+        eval('document.all.AutoHide_' + sRemindCode + '[1]').checked = true;
+
+      document.all('Refresh_' + sRemindCode).value = sRefresh;
+    }
+  }
+</SCRIPT>
+
+<form name="frmDo" method="Post">
+<table class="NewTb" id="tb_Main_Remind" cellpadding="3" cellspacing="0" width="100%" height="500">
+  <col width="12%" style="padding-left:4px">
+  <col width="13%" style="padding-left:4px">
+  <col width="12%" style="padding-left:4px">
+  <col width="13%" style="padding-left:4px">
+  <col width="12%" style="padding-left:4px">
+  <col width="13%" style="padding-left:4px">
+  <col width="12%" style="padding-left:4px">
+  <col width="13%" style="padding-left:4px">
+  <tr class="NewTr1">
+    <td colspan=8>配置个人首页提醒</td>
+  </tr>
+  <tr>
+    <td class="newtd2" colspan=2 align="right">左边宽度：</td>
+    <td class="newtd2" colspan=2><input type="text" name="Col1" value="##param1##" maxlength="3" style="width:30" onblur="return SetCheck(this)">%</td>
+    <td class="newtd2" colspan=2 align="right">右边宽度：</td>
+    <td class="newtd2" colspan=2 align="left"><input type="text" name="Col2" value="##param2##" maxlength="3" style="width:30" onblur="return SetCheck(this)">%</td>
+  <tr>
+  <tr height="100%"> 
+    <td colspan=4>
+      <span id="span1" style="border:0px solid black;width:100%;height:100%">
+      ##param3##
+      </span>
+    </td>
+    <td colspan=4>
+      <span id="span2" style="border:0px solid black;width:100%;height:100%">
+      ##param4##
+      </span>
+    </td>
+  </tr>
+  <tr class="NewTr1">
+    <td colspan=8>
+      <input type="button" name="sbtMod" value="&nbsp;保存&nbsp;" class="NormalSbt" onclick="return CheckSubmit(this.form,'save')">&nbsp;&nbsp;
+      <input class="NormalSbt" type="button" value="&nbsp;刷新&nbsp;" onclick="location.reload()">&nbsp;&nbsp;
+      <input type="button" name="sbtInit" value="&nbsp;初始化&nbsp;" class="NormalSbt" onclick="return CheckSubmit(this.form,'init')">&nbsp;&nbsp;
+      <input type="hidden" name="UsrGid" value="##param5##">
+      <input type="hidden" name="iCount" value="">
+      <input type="hidden" name="MainPageTitleSet" value="">
+    </td>
+  </tr>
+</table>
+</form>
+
+<iframe name="test" src="about:blank" style="display:none" frameborder=1></iframe>
+
+<script language="javascript">
+function SetCheck(obj)
+{
+  var s = obj.name;
+  if (s == 'Col1')
+  {
+    if(obj.value == '')
+    {
+      alert('左边宽度比例不能为空！');
+      return false;
+    }
+    if(obj.value != '')
+    {
+      if (!isInteger(obj.value))
+      {
+        alert('左边宽度比例必须为整数！');
+        return false;
+      }
+      if (parseInt(obj.value) < 30 || parseInt(obj.value) > 70)
+      {
+        alert('左边宽度比例必须为30到70之间的整数！');
+        return false;
+      }
+      frmDo.Col2.value = 100 - parseInt(obj.value);
+    }
+  }
+
+  if (s == 'Col2')
+  {
+    if(obj.value == '')
+    {
+      alert('右边宽度比例不能为空！');
+      return false;
+    }
+    if(obj.value != '')
+    {
+      if (!isInteger(obj.value))
+      {
+        alert('右边宽度比例必须为整数！');
+        return false;
+      }
+      if (parseInt(obj.value) < 30 || parseInt(obj.value) > 70)
+      {
+        alert('右边宽度比例必须为30到70之间的整数！');
+        return false;
+      }
+      frmDo.Col1.value = 100 - parseInt(obj.value);
+    }
+  }
+}
+
+//PositionChange
+/*function PositionChange(str, obj)
+{
+  obj.position = str;
+}*/
+
+//ActiveChange
+function ActiveChange(str, obj)
+{
+  obj.active = str;
+}
+
+//AutoExpandChange
+function AutoExpandChange(str, obj)
+{
+  obj.autoexpand = str;
+}
+
+//AutoHideChange
+function AutoHideChange(str, obj)
+{
+  obj.autohide = str;
+}
+
+//函数：Move(atype, tb_obj, td_obj, sRemindCode, obj)
+//功能：
+//参数含义(类型，要交换的table，标题td，模块代码，定义的类对象)
+
+function Move(atype, tb_obj, td_obj, sRemindCode, obj)
+{
+  if (atype == 'up')
+  {
+    if (tb_obj.previousSibling != null)
+    {
+      var td_obj2 = eval('td_' + tb_obj.previousSibling.previousSibling.previousSibling.name);
+      var sRemindCode2 = tb_obj.previousSibling.previousSibling.previousSibling.name;
+      var obj2 = eval('test_' + tb_obj.previousSibling.previousSibling.previousSibling.name);
+
+      tb_obj.previousSibling.previousSibling.previousSibling.swapNode(tb_obj);//交换
+
+      obj.Init(td_obj, sRemindCode, obj.refresh, obj.autoexpand, obj.active, obj.row, obj.height, obj.position, obj.autohide);//给要交换的提醒模块赋值
+
+      obj2.Init(td_obj2, sRemindCode2, obj2.refresh, obj2.autoexpand, obj2.active, obj2.row, obj2.height, obj2.position, obj2.autohide);//给被交换的提醒模块赋值
+      //td_obj.innerHTML = '<font color="red"><B>' + td_obj.innerText + '</B></font>';
+      ChangeColor(td_obj);
+      //tb_obj.style.borderColor = "#FF0000";
+    }
+    return false;
+  }
+
+  if (atype == 'down')
+  {
+    if (tb_obj.nextSibling.nextSibling.nextSibling != null)
+    {
+      var td_obj2 = eval('td_' + tb_obj.nextSibling.nextSibling.nextSibling.name);
+      var sRemindCode2 = tb_obj.nextSibling.nextSibling.nextSibling.name;
+      var obj2 = eval('test_' + tb_obj.nextSibling.nextSibling.nextSibling.name);
+
+      tb_obj.nextSibling.nextSibling.nextSibling.swapNode(tb_obj);//交换
+
+      obj.Init(td_obj, sRemindCode, obj.refresh, obj.autoexpand, obj.active, obj.row, obj.height, obj.position, obj.autohide);//给要交换的提醒模块赋值
+
+      obj2.Init(td_obj2, sRemindCode2, obj2.refresh, obj2.autoexpand, obj2.active, obj2.row, obj2.height, obj2.position, obj2.autohide);//给被交换的提醒模块赋值
+      //td_obj.innerHTML = '<font color="red"><B>' + td_obj.innerText + '</B></font>';
+      ChangeColor(td_obj);
+    }
+    return false;
+  }
+
+  if (atype == 'left')//提醒模块左移
+  {
+    var nextobj = tb_obj.nextSibling;
+    var nextnextobj = tb_obj.nextSibling.nextSibling;
+    document.all.span1.appendChild(tb_obj);
+    document.all.span1.appendChild(nextobj);
+    document.all.span1.appendChild(nextnextobj);
+    obj.Init(td_obj, sRemindCode, obj.refresh, obj.autoexpand, obj.active, obj.row, obj.height, 'left', obj.autohide);//给左移的提醒模块赋值
+    //td_obj.innerHTML = '<font color="red"><B>' + td_obj.innerText + '</B></font>';
+    ChangeColor(td_obj);
+    return false;
+  }
+
+  if (atype == 'right')//提醒模块右移
+  {
+    var nextobj = tb_obj.nextSibling;
+    var nextnextobj = tb_obj.nextSibling.nextSibling;
+    document.all.span2.appendChild(tb_obj);
+    document.all.span2.appendChild(nextobj);
+    document.all.span2.appendChild(nextnextobj);
+    obj.Init(td_obj, sRemindCode, obj.refresh, obj.autoexpand, obj.active, obj.row, obj.height, 'right', obj.autohide);//给右移的提醒模块赋值
+    //td_obj.innerHTML = '<font color="red"><B>' + td_obj.innerText + '</B></font>';
+    ChangeColor(td_obj);
+    return false;
+  }
+}
+
+//提醒模块移动跟踪函数
+function ChangeColor(obj)
+{
+  for (i = 0; i < iNum; i++)
+  {
+    eval(arrArray[i]).innerHTML = '<B>' + eval(arrArray[i]).innerText + '</B></font>';
+  }
+  obj.innerHTML = '<font color="red"><B>' + obj.innerText + '</B></font>';
+}
+
+function CheckSubmit(object, sort)
+{
+  var strTemp = '';//临时变量，用来存储每一步的代码值
+  var iCount = 0;
+
+  for(i = 0; i < object.length; i++)
+  {
+    if(object(i).name.substr(0,14) == 'MainPageTitle_')
+    {
+      strTemp = strTemp + frmDo(i).value + ',';
+      iCount ++;
+    }
+  }
+
+  document.all.iCount.value = iCount;
+  document.all.MainPageTitleSet.value = strTemp;
+
+  if (sort == 'init')
+  {
+    if (!confirm('你确定要初始化个人首页提醒？操作是不能还原的。')) 
+    {
+      frmDo.action = '';
+      return false;
+    }
+    window.location.reload();
+    frmDo.action = '##HDNet_AppName##/MainPageConfigSave?UsrGid=##param5##&tag=0';
+    frmDo.submit();
+    alert('成功初始化个人首页提醒配置！');
+  }
+
+  if (sort == 'save')
+  {
+    if (frmDo.Col1.value == '')
+    {
+      alert('左边宽度比例不能为空！');
+      frmDo.Col1.focus();
+      return false;
+    }
+    if (frmDo.Col1.value != '')
+    {
+      if (!isInteger(frmDo.Col1.value))
+      {
+        alert('左边宽度比例必须为整数！');
+        frmDo.Col1.focus();
+        return false;
+      }
+      if (parseInt(frmDo.Col1.value) < 30 || parseInt(frmDo.Col1.value) > 70)
+      {
+        alert('左边宽度比例必须为30到70之间的整数！');
+        frmDo.Col1.focus();
+        return false;
+      }
+    }
+
+    if (frmDo.Col2.value == '')
+    {
+      alert('右边宽度比例不能为空！');
+      frmDo.Col2.focus();
+      return false;
+    }
+    if (frmDo.Col2.value != '')
+    {
+      if (!isInteger(frmDo.Col1.value))
+      {
+        alert('左边宽度比例必须为整数！');
+        frmDo.Col1.focus();
+        return false;
+      }
+      if (parseInt(frmDo.Col2.value) < 30 || parseInt(frmDo.Col2.value) > 70)
+      {
+        alert('左边宽度比例必须为30到70之间的整数！');
+        frmDo.Col2.focus();
+        return false;
+      }
+    }
+
+    frmDo.action = '##HDNet_AppName##/MainPageConfigSave?UsrGid=##param5##&tag=1';
+    frmDo.target = "test";
+    frmDo.submit();
+  }
+}
+</script>

@@ -1,0 +1,3 @@
+<HDLoop>
+	<option value="<HDPrint Value=#SortGid#>" alt="<HDPrint Value=#GroupGid#>" title="<HDPrint Value=#GroupName# Replace=#DBField2Input#>"><HDPrint Value=#SortName#></option>
+</HDLoop>

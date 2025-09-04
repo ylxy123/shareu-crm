@@ -1,0 +1,63 @@
+[Permission]
+SQL=
+
+[Master]
+SQL=select * from Star where EntGid = ##EntGid##
+Count=select Count(*) from Star where EntGid =##EntGid##
+Insert=
+Update=
+
+[Detail]
+SQL1=
+Count=
+Insert=
+Update=
+Delete=
+
+
+[Where]
+100=and lower(SortName) like  lower('%' || ##txtSortName## || '%')
+110=and lower(GUsrName) like  lower('%' || ##txtGUsrName## || '%')
+120=and ((lower(UsrName) like  lower('%' || ##txtUsr## || '%'))or(lower(UsrCode) like  lower('%' || ##txtUsr## || '%')))
+130=and ((lower(LastUsrName) like  lower('%' || ##txtLastUsr## || '%'))or(lower(LastUsrCode) like  lower('%' || ##txtLastUsr## || '%')))
+140= and trunc(CreateDate) >= to_date(##txtBCreateDate##, 'yyyy.mm.dd')
+150= and trunc(CreateDate) <= to_date(##txtECreateDate##, 'yyyy.mm.dd')
+
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+1=##selorderby##
+
+[DefaultOrderBy]
+DefaultOrderBy=Createdate desc
+
+[GroupBy]
+
+[AddtionalSQL]
+SQL1=
+SQL2=
+SQL3=
+SQL4=
+SQL5=
+SQL6=
+SQL7=
+SQL8=
+SQL9=
+
+[Title]
+Text1=¼¾¶ÈÖ®ÐÇ
+Text2=
+Text3=
+Text4=
+Text5=
+
+PageKind=0
+ChangePage=1
+[Link]
+URL1=HrStarMod
+URL2=HrStarDel
+URL3=HrStarAdd
+URL4=
+URL5=

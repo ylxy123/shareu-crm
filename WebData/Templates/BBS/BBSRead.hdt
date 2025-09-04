@@ -1,0 +1,332 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<SCRIPT LANGUAGE="JavaScript">
+function ImgFix()
+{
+	if (event.srcElement.clientWidth >600) event.srcElement.style.width = 600;
+}
+</SCRIPT>
+
+<form name="frmBBS" method="Post" action="">
+<table class=newtb cellspacing="1" cellpadding="0">
+	<col style="padding:4px;width:100" valign=top>
+	<col style="padding-left:0px;">
+	<tr>
+		<td class=newtd1><B>发贴人</B></td>
+		<td class=newtd1>
+			<B>
+			<HDIF Equal(<HDPrint Value=#Stat#>, 1)><FONT COLOR="red">[精]</FONT></HDIF>
+			<HDIF Equal(<HDPrint Value=#Stat#>, 3)><FONT COLOR="red">[废]</FONT></HDIF>
+			<HDIF Equal(<HDPrint Value=#UpStat#>, 1)><FONT COLOR="red">[顶]</FONT></HDIF>
+			<HDIF Equal(<HDPrint Value=#SpStat#>, 1)><FONT COLOR="red">[讨论终止]</FONT></HDIF>
+			<FONT class=title>标题：<HDPrint Value=#Title#></FONT><BR>
+			<HDPrint Value=#SortName#>
+			</B>
+			<INPUT TYPE="hidden" Name="DiscussGid" value="<HDPrint Value=#Gid#>">
+			<INPUT TYPE="hidden" Name="SortGid" value="<HDPrint Value=#SortGid#>">
+		</td>
+	</tr>
+	<tr>
+		<td class=newtd1>
+			<HDPrint Value=#UsrName#><BR><BR>
+			<HDIF Equal(<HDPrint Value=#BBSUsrGid#>, <HDPrint Value=#CurUsrGid#>)>
+			[<A HREF="##HDNet_AppName##/__ExplainModule?Url=BBSMod&UsrGid=<HDPrint Value=#UsrGid#>&Gid=<HDPrint Value=#Gid#>" target="_blank">编辑]
+			</HDIF>
+		</td>
+		<td >
+			<table width="100%" height="100%" cellspacing=0 cellpadding=1>
+				<col style="padding:2px;padding-left:6px" valign=top>
+				<TR><TD class=newtd2>发表时间：<HDPrint Value=#CreateDate#></TD></TR>
+				<TR><TD class=newtd3 style="height:60" id="td_<HDPrint Value=#Gid#>"><HDPrint Value=#Content# Replace=#Text2HTML#></TD></TR>
+
+				<TR><TD height=1><HDPrint Value=#Attach# Replace=#None#></TD></TR>
+
+			</TABLE>
+		</td>
+	</tr>
+	<tr><td colspan=2 class=newtd3>&nbsp;<td></tr>
+	<HDPrint Value=#BBS_Discuss# Replace=#None#>
+	<tr>
+		<td class= newtd1 colspan=2>
+			<input type="hidden" name="Stat" value="">
+			<input type="hidden" name="UpStat" value="">
+			<input type="hidden" name="SpStat" value="">
+
+			<HDIF Equal(<HDPrint Value=#RTID6#>, 1)>
+				<HDIF Equal(<HDPrint Value=#UpStat#>, 0)>
+				<INPUT TYPE="button" name="btnUpStat" value=" 置顶 " onclick="return check()" class=normalsbt>
+				</HDIF>
+				<HDIF Equal(<HDPrint Value=#UpStat#>, 1)>
+				<INPUT TYPE="button" name="btnRestore6" value=" 取消置顶 " onclick="return check()" class=normalsbt>
+				</HDIF>
+			</HDIF>
+			<HDIF Equal(<HDPrint Value=#RTID4#>, 1)>
+				<HDIF Equal(<HDPrint Value=#Stat#>, 0)>
+				<INPUT TYPE="button" name="btnStat1" value=" 精华 " onclick="return check()" class=normalsbt>
+				</HDIF>
+				<HDIF Equal(<HDPrint Value=#Stat#>, 1)>
+				<INPUT TYPE="button" name="btnRestore4" value=" 取消精华 " onclick="return check()" class=normalsbt>
+				</HDIF>
+			</HDIF>
+			<HDIF Equal(<HDPrint Value=#RTID5#>, 1)>
+				<HDIF EqualNot(<HDPrint Value=#Stat#>, 3)>
+				<INPUT TYPE="button" name="btnStat3" value=" 作废 " onclick="return check()" class=normalsbt>
+				</HDIF>
+				<HDIF Equal(<HDPrint Value=#Stat#>, 3)>
+				<INPUT TYPE="button" name="btnRestore5" value=" 取消作废 " onclick="return check()" class=normalsbt>
+				</HDIF>
+			</HDIF>
+			<HDIF Equal(<HDPrint Value=#RTID7#>, 1)>
+				<HDIF Equal(<HDPrint Value=#SpStat#>, 0)>
+				<INPUT TYPE="button" name="btnSpStat" value=" 挂起 " onclick="return check()" class=normalsbt>
+				</HDIF>
+				<HDIF Equal(<HDPrint Value=#SpStat#>, 1)>
+				<INPUT TYPE="button" name="btnRestore7" value=" 取消挂起 " onclick="return check()" class=normalsbt>
+				</HDIF>
+			</HDIF>
+		    <HDIF Equal(<HDPrint Value=#RTID8#>, 1)>
+				<INPUT TYPE="button" name="btnStat4" value=" 转移分类 " onclick="return check()" class=normalsbt>
+			</HDIF>
+
+			<BR>
+			<HDIF Equal(<HDPrint Value=#RTID6#>, 1)>
+			</HDIF>
+			<HDIF Equal(<HDPrint Value=#RTID4#>, 1)>
+			</HDIF>
+			<HDIF Equal(<HDPrint Value=#RTID5#>, 1)>
+			</HDIF>
+			<HDIF Equal(<HDPrint Value=#RTID7#>, 1)>
+			</HDIF>
+
+		</td>
+	</tr>
+</table>
+
+<BR>
+<HDIF Equal(<HDPrint Value=#SpStat#>, 0)>
+<table class=newtb cellspacing="1" cellpadding="0" id="tb_Back">
+	<col style="padding:4px;width:100" valign=top>
+	<col style="padding-left:0px;">
+	<col style="padding:4px;width:210" valign=top>
+	<tr>
+		<td class=newtd1><B>回复</B></td>
+		<td class=newtd1><B>文章标题：<HDPrint Value=#Title#></B></td>
+		<td class=newtd1><B>附件</B></td>
+	</tr>
+	<tr>
+		<td class=newtd2>您可以发表您对以上话题的意见</td>
+		<td class=newtd1><TEXTAREA NAME="Content" ROWS="8" style="width:100%"></TEXTAREA></td>
+		<td class=newtd3>
+			<SELECT NAME="selFileList" size=6 style="width:200" ondblclick="DelClick(this)" multiple>
+			</SELECT>
+			<input type="hidden" name="HDTempPath" value="<HDPrint Value=#NewGid#>">
+			<iframe FRAMEBORDER=0 SCROLLING=NO src="/bin/FileUpload.dll?UploadPath=<HDPrint Value=#NewGid#>&CallBackFun=AddAttach" height=28 width=210></iframe>
+		</td>
+	<tr>
+		<td class= newtd1 colspan=7>
+			<INPUT TYPE="button" name="btnReadSave" value=" 回复 " onclick="return check()" class=normalsbt>
+			<INPUT TYPE="reset" value=" 还原 " class=normalsbt>
+			<INPUT TYPE="button" value=" 关闭 " class=normalsbt onclick="window.close()">
+		</td>
+	</tr>
+</table>
+</HDIF>
+
+<!-- 如果没有回复权限，则不显示回复界面 -->
+<HDIF EqualNot(<HDPrint Value=#RTID3#>, 1)>
+	<SCRIPT LANGUAGE="JavaScript">
+	document.all.tb_Back.style.display = 'none';
+	</SCRIPT>
+</HDIF>
+
+
+
+
+<SCRIPT LANGUAGE="JavaScript">
+function DelClick(obj)
+{
+	if (obj.selectedIndex >= 0) 
+		obj.remove(obj.selectedIndex);	
+}
+
+
+function AddAttach(sFileName)
+{
+	if (sFileName == '') return false;
+
+	var oOption=document.createElement("OPTION");
+	oOption.text=sFileName
+	oOption.value=sFileName
+
+	for (j=0; j < document.all.selFileList.length; j++)
+	{
+		if (document.all.selFileList.options[j].value == oOption.value)
+		{
+			alert('已经存在该附件！');
+			return false
+		}
+	}
+	document.all.selFileList.add(oOption);
+}
+
+function check(sGid)
+{
+	if (event.srcElement.name == 'btnReadSave')
+	{
+		if (Trim(frmBBS.Content.value) == '')
+		{
+			alert('回复内容必须填写！');
+			frmBBS.Content.focus();
+			return false;
+		}
+
+		//合并文件名称
+		for (i = 0; i < frmBBS.selFileList.length; i++) 
+			frmBBS.selFileList.options(i).selected = true;
+
+		frmBBS.action='##HDNet_AppName##/__ExplainModule?Url=BBSReadSave&UsrGid=<HDPrint Value=#UsrGid#>';
+		frmBBS.target='_self';
+		frmBBS.submit();
+		frmBBS.action='';
+		frmBBS.target='_self';
+		return true;
+	}
+
+	//置顶
+	if (event.srcElement.name == 'btnUpStat')
+	{
+		frmBBS.UpStat.value = '1';
+		frmBBS.action='##HDNet_AppName##/__ExplainModule?Url=BBSSet&UsrGid=<HDPrint Value=#UsrGid#>';
+		frmBBS.target='_blank';
+		frmBBS.submit();
+		frmBBS.action='';
+		frmBBS.target='_self';
+		frmBBS.UpStat.value = '';
+		return true;
+	}
+
+	//精华
+	if (event.srcElement.name == 'btnStat1')
+	{
+		frmBBS.Stat.value = '1';
+		frmBBS.action='##HDNet_AppName##/__ExplainModule?Url=BBSSet&UsrGid=<HDPrint Value=#UsrGid#>';
+		frmBBS.target='_blank';
+		frmBBS.submit();
+		frmBBS.action='';
+		frmBBS.target='_self';
+		frmBBS.Stat.value = '';
+		return true;
+	}
+
+	//作废
+	if (event.srcElement.name == 'btnStat3')
+	{
+		frmBBS.Stat.value = '3';
+		frmBBS.action='##HDNet_AppName##/__ExplainModule?Url=BBSSet&UsrGid=<HDPrint Value=#UsrGid#>';
+		//frmBBS.target='_blank';
+		frmBBS.submit();
+		frmBBS.action='';
+		frmBBS.target='_self';
+		frmBBS.Stat.value = '';
+		return true;
+	}
+
+	//挂起
+	if (event.srcElement.name == 'btnSpStat')
+	{
+		frmBBS.SpStat.value = '1';
+		frmBBS.action='##HDNet_AppName##/__ExplainModule?Url=BBSSet&UsrGid=<HDPrint Value=#UsrGid#>';
+		frmBBS.target='_blank';
+		frmBBS.submit();
+		frmBBS.action='';
+		frmBBS.target='_self';
+		frmBBS.SpStat.value = '';
+		return true;
+	}
+
+	//恢复置顶
+	if (event.srcElement.name == 'btnRestore6')
+	{
+		frmBBS.UpStat.value = '0';
+		frmBBS.action='##HDNet_AppName##/__ExplainModule?Url=BBSSet&UsrGid=<HDPrint Value=#UsrGid#>';
+		frmBBS.target='_blank';
+		frmBBS.submit();
+		frmBBS.action='';
+		frmBBS.target='_self';
+		frmBBS.Stat.value = '';
+		frmBBS.SpStat.value = '';
+		frmBBS.UpStat.value = '';
+		return true;
+	}
+	//恢复精华
+	if (event.srcElement.name == 'btnRestore4')
+	{
+		frmBBS.Stat.value = '0';
+		frmBBS.action='##HDNet_AppName##/__ExplainModule?Url=BBSSet&UsrGid=<HDPrint Value=#UsrGid#>';
+		frmBBS.target='_blank';
+		frmBBS.submit();
+		frmBBS.action='';
+		frmBBS.target='_self';
+		frmBBS.Stat.value = '';
+		frmBBS.SpStat.value = '';
+		frmBBS.UpStat.value = '';
+		return true;
+	}
+	//恢复作废
+	if (event.srcElement.name == 'btnRestore5')
+	{
+		frmBBS.Stat.value = '0';
+		frmBBS.action='##HDNet_AppName##/__ExplainModule?Url=BBSSet&UsrGid=<HDPrint Value=#UsrGid#>';
+		frmBBS.target='_blank';
+		frmBBS.submit();
+		frmBBS.action='';
+		frmBBS.target='_self';
+		frmBBS.Stat.value = '';
+		frmBBS.SpStat.value = '';
+		frmBBS.UpStat.value = '';
+		return true;
+	}
+	//恢复挂起
+	if (event.srcElement.name == 'btnRestore7')
+	{
+		frmBBS.SpStat.value = '0';
+		frmBBS.action='##HDNet_AppName##/__ExplainModule?Url=BBSSet&UsrGid=<HDPrint Value=#UsrGid#>';
+		frmBBS.target='_blank';
+		frmBBS.submit();
+		frmBBS.action='';
+		frmBBS.target='_self';
+		frmBBS.Stat.value = '';
+		frmBBS.SpStat.value = '';
+		frmBBS.UpStat.value = '';
+		return true;
+	}
+    //跟帖中的作废
+    if (event.srcElement.name == 'aStat3')
+	{
+		frmBBS.Stat.value = '3';
+		frmBBS.DiscussGid.value = sGid;
+		frmBBS.action='##HDNet_AppName##/__ExplainModule?Url=BBSSet&UsrGid=<HDPrint Value=#UsrGid#>';
+		frmBBS.target='_blank';
+		frmBBS.submit();
+		frmBBS.action='';
+		frmBBS.target='_self';
+		frmBBS.Stat.value = '';
+		frmBBS.DiscussGid.value = '<HDPrint Value=#Gid#>';
+		return true;
+	}
+		//转移分类
+	if (event.srcElement.name == 'btnStat4')
+	{
+		frmBBS.action='##HDNet_AppName##/__ExplainModule?Url=BBSTrans&UsrGid=<HDPrint Value=#UsrGid#>';
+		frmBBS.target='_blank';
+		frmBBS.submit();
+		frmBBS.action='';
+		frmBBS.target='_self';
+		frmBBS.Stat.value = '';
+		frmBBS.SpStat.value = '';
+		frmBBS.UpStat.value = '';
+		return true;
+	}
+
+}
+
+</SCRIPT>

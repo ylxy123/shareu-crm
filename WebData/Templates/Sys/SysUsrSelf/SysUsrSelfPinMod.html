@@ -1,0 +1,60 @@
+<script language="JavaScript" src="##GetWebRootPath(/Scripts/Common.js)##"></Script>
+<script>
+function CheckSubmit()
+{
+	if (isNull(document.frmSysUsrInfoPinMod.psdTkPinOld,'原始令牌保护码')) return false;
+	if (isNull(document.frmSysUsrInfoPinMod.psdTkPinNew,'电子令牌保护码')) return false;
+	if (isNull(document.frmSysUsrInfoPinMod.psdTkPinConfirm,'确认令牌保护码')) return false;
+	if (!isPositiveNumber(document.frmSysUsrInfoPinMod.psdTkPinNew,'电子令牌保护码')) return false;
+	if ((document.frmSysUsrInfoPinMod.psdTkPinNew.value.indexOf('.') != -1) || (document.frmSysUsrInfoPinMod.psdTkPinNew.value.length > 6)) 
+	{
+		alert("电子令牌保护码必须由1~6位数字构成，请重新填写！");
+		document.frmSysUsrInfoPinMod.psdTkPinNew.value = "";
+		document.frmSysUsrInfoPinMod.psdTkPinNew.focus();
+		return false;
+	}
+	if (!isPositiveNumber(document.frmSysUsrInfoPinMod.psdTkPinConfirm,'确认令牌保护码')) return false;
+	if ((document.frmSysUsrInfoPinMod.psdTkPinConfirm.value.indexOf('.') != -1) || (document.frmSysUsrInfoPinMod.psdTkPinConfirm.value.length > 6))
+	{
+		alert("确认令牌保护码必须由1~6位数字构成，请重新填写！");
+		document.frmSysUsrInfoPinMod.psdTkPinConfirm.value = "";
+		document.frmSysUsrInfoPinMod.psdTkPinConfirm.focus();
+		return false;
+	}
+
+	if (document.frmSysUsrInfoPinMod.psdTkPinNew.value != document.frmSysUsrInfoPinMod.psdTkPinConfirm.value)
+	{
+		alert("新令牌保护码与确认令牌保护码不符，请重新填写！");
+		document.frmSysUsrInfoPinMod.psdTkPinConfirm.value = "";
+		document.frmSysUsrInfoPinMod.psdTkPinConfirm.focus();
+		return false;
+	}
+}
+</script>
+<form name="frmSysUsrInfoPinMod" method="post" action="##HDNet_AppName##/SysUsrSelfPinModSave?UsrGid=##param1##">
+<table class="NewTb1" align="center" cellpadding="0" cellspacing="1" style="width:400">
+	<tr class="NewTr1" height="30">
+		<td colspan="2" >令牌保护码修改</td>
+	</tr>
+	<tr class="NewTr3">
+		<td class="NewTd2" width="150"><ul>&nbsp;原始令牌保护码</td>
+		<td class="NewTd2">&nbsp;<input type="password" name="psdTkPinOld" size="32" maxlength="6">&nbsp;<font color="red">*</font></td>
+	</tr>
+	<tr class="NewTr3">
+		<td class="NewTd2" WIDTH="150"><ul>&nbsp;新令牌保护码</td>
+		<td class="NewTd2">&nbsp;<input type="password" name="psdTkPinNew" size="32" maxlength="6">&nbsp;<font color="red">*</font></td>
+	</tr>
+	<tr class="NewTr3">
+		<td class="NewTd2" width="150"><ul>&nbsp;确认令牌保护码</td>
+		<td class="NewTd2">&nbsp;<input type="password" name="psdTkPinConfirm" size="32" maxlength="6"><font color="red">&nbsp;*</font></td>
+	</tr>
+	<tr class="NewTr3" >
+		<td class="NewTd2" colspan="2" align="center"><font color="red">令牌保护码必须是1～6位数字构成，如果不使用令牌，本设置不起作用。</font></td>
+	</tr>
+	<tr class="NewTr1" height="30">
+		<td colspan="2">
+			<input type="submit" name="sbtChangePin" value="&nbsp;保存&nbsp;" onclick="return CheckSubmit()" class="NormalSbt">
+		</td>
+	</tr>
+</table>
+</form>

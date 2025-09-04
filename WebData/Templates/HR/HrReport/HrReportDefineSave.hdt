@@ -1,0 +1,4 @@
+<SCRIPT LANGUAGE="JavaScript">
+  alert('成功保存员工自定义报表！');
+  window.location.replace('##HDNet_AppName##/__ExplainModule?Url=HRReportList&UsrGid=<HDPrint Value=#UsrGid#>');
+</SCRIPT>

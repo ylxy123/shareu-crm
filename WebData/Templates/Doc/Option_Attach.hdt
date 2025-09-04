@@ -1,0 +1,3 @@
+<HDLoop>
+<option value="<HDPrint Value=#title#>"><HDPrint Value=#title# Replace=#DBField2Text#></option>
+</HDLoop>

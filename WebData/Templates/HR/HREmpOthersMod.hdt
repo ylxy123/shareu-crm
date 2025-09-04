@@ -1,0 +1,369 @@
+<style>
+.size3
+{
+  width:100%;
+}
+
+</style>
+<SCRIPT LANGUAGE="JavaScript" src="##GetWebRootPath(/Scripts/HR/HRFunctions.js)##"></script>
+<script language="JavaScript" src="##GetWebRootPath(/Scripts/Common.js)##"></Script>
+<SCRIPT LANGUAGE="JavaScript">
+function CheckSubmit1()
+{
+frmEmp.action='##HDNet_AppName##/__hrmodule?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Input#>&url=HREmpOthersAddSave';
+frmEmp.target = '';
+frmEmp.submit();
+frmEmp.action = '';
+return true
+}
+function checkSubmit(object)
+{var i,j,s,array1,array2 ;
+ //以下是检测时间的合法性的函数
+ if (frmEmp.GID.value=='')
+ {
+  alert('请您先填写基本资料然后再添加扩展资料!');
+  return false;
+  }
+ array1 = new Array('WORKXPSTARTDATE','WORKXPENDDATE','EDUCATIONXPSTARTDATE','EDUCATIONXPENDDATE','BIRTHDAY','MARRIEDDATE','TRAINTRAINBTIME','TRAINTRAINETIME','CONTRACTSTARTDATE','CONTRACTENDDATE1','CONTRACTENDDATE2','SIJINSTARTDATE','SIJINENDDATE','SALARYADJUSTDATE','PROBATIONSTARTDATE','PROBATIONENDDATE','VACATIONSTARTTIME','VACATIONENDTIME','REWARDATIME');
+ array2 = new Array('工作经历-开始时间','工作经历-结束时间','教育经历-开始时间','教育经历-结束时间','家庭状况-生日','家庭状况-结婚纪念日','培训-开始时间','培训-结束时间','合同开始时间','合同结束时间','试用期结束时期','四金开始时间','四金结束时间','薪资调整日期','员工试用开始时间','员工试用结束时间','休假-开始时间','休假-结束时间','奖惩发生日期');
+//if (!object.length>0) continue;
+for (i=0 ;i<object.length;i++ )
+{ 
+  s=object(i).name;    
+  if (s=='') continue;
+  for (j=0;j<array1.length ;j++ )
+  {
+    if ((s.length>array1[j].length)&&(s.substr(0,array1[j].length)==array1[j]))    
+    { 
+      if ((object(i).value != '') && (!isValidDate(object(i).value)))
+      {  
+        alert(array2[j]+'填写有误，格式：yyyy.mm.dd！');
+        //alert(object(i).name);
+        object(i).focus();
+        return false;
+      }
+    }
+  }
+}
+//以下是整型数字的检查
+array1 = new Array('CONTRACTPROBATION','SALARYADJUST1','PROBATIONLENGTH','TRAINCOST1','VACATIONTOTALTIME','REWARDCOST','SIJINBASEMONEY','SIJINPERSON','SIJINCOMPANY','SALARYSALARY1','SALARYSALARY2');
+array2 = new Array('合同试用期期限','调整期限','员工试用期限','培训费用','休假总天数','奖惩金额','四金基数','个人缴纳','公司缴纳','原始薪资','调整后薪资');
+for (i=0 ;i<object.length;i++ )
+{ 
+  s=object(i).name;  
+  if (s=='') continue;
+  for (j=0;j<array1.length ;j++ )
+  {
+    if ((s.length>array1[j].length)&&(s.substr(0,array1[j].length)==array1[j]))    
+    { 
+      if (!isNumber(object(i).value)) 
+      {  
+        alert(array2[j]+'填写有误，要求：整数！');
+        object(i).focus();
+        return false;
+      }
+    }
+  }
+}
+//以下是整型数字的检查
+array1 = new Array('WORKXPCOMPANY','EDUCATIONXPSCHOOL','NAME','TRAINCOURSE','VACATIONTYPE','REWARDATIME', 'CONTRACTTYPE','SIJINBASEMONEY','SALARYSALARY1','PROBATIONATYPE','TRANSFERTYPE');
+array2 = new Array('工作经历_单位','教育经历_学校','家庭状况_姓名','培训经历_课程','休假情况_休假类型','奖惩记录_奖惩时间','合同记录_合同性质','四金缴纳_缴纳基数','薪金调整_原始薪资','试用期记录_试用类型','员工异动_异动类型');
+for (i=0 ;i<object.length;i++ )
+{ 
+  s=object(i).name;
+  if (s=='') continue;
+  for (j=0;j<array1.length ;j++ )
+  {
+    if ((s.length>array1[j].length)&&(s.substr(0,array1[j].length)==array1[j]))    
+    { 
+      if (object(i).value == '') 
+      {  
+        alert('请填写' + array2[j] + '！');
+        object(i).focus();
+        return false;
+      }
+    }
+  }
+}
+frmEmp.action='##HDNet_AppName##/__hrmodule?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Input#>&url=HREmpOthersModSave';
+frmEmp.target = '';
+frmEmp.submit();
+frmEmp.action = '';
+return true;
+}
+
+</script>
+<form method="post" name="frmEmp" action=''>
+<table width="100%" cellpadding="0" cellspacing="0" border="0">
+  <col width="25%">
+  <col width="25%">
+  <col width="25%">
+  <tr align=center>
+    <td id="Menu1" style="background:#76A7DF"><a href="##HDNet_AppName##/__hrmodule?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Input#>&GID=<HDPrint Value=#GID# Replace=#DBField2Input#>&url=HrEmpMod"><B>基本资料修改</B></A></td>
+    <td id="Menu2" style="background:#D8E4F2"><a href="##HDNet_AppName##/__hrmodule?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Input#>&GID=<HDPrint Value=#GID# Replace=#DBField2Input#>&url=HrEmpOthersMod"><B>扩展资料维护</B></a></td>    
+  </tr>
+</table>
+<table id="tab_workxp" class=newtd cellpadding="1" cellspacing="0" border="0" width="100%">
+  <col width="15%">
+  <col width="10%">
+  <col width="10%">
+  <col width="10%">
+  <col width="15%">
+  <col width="15%">
+  <col width="20%">
+  <col width="5%" align=right>
+  <tr>
+    <td colspan=11 class=newtd2><B>工作经历</B><A HREF="javascript:add_workxp();">(增加)</A></td>
+   <INPUT TYPE="hidden" name="GID"value=<HDPrint Value=#GID# Replace=#DBField2Input#>>
+  </tr>
+  <tr>
+    <td>单位</td>
+    <td>开始日期</td>
+    <td>结束日期</td>
+    <td>职务</td>
+    <td>证明人</td>
+    <td>联系电话</td>
+    <td>备注</td>
+    <td></td>
+  </tr>
+<HDPrint Value=#WORKXPDETAIL# Replace=#None#>
+</table>
+<table id="tab_educationxp" class=newtd cellpadding="1" cellspacing="0" border="0" width="100%">
+  <col width="15%">
+  <col width="10%">
+  <col width="10%">
+  <col width="10%">
+  <col width="10%">
+  <col width="10%">
+  <col width="10%">
+  <col width="10%">
+  <col width="10%">
+  <col width="5%" align=right>
+  <tr>    
+    <td colspan=11 class=newtd2><B>教育经历</B><A HREF="javascript:add_educationxp();">(增加)</A></td>
+  </tr>
+  <tr>
+    <td>学校</td>
+    <td>类型</td>
+    <td>开始日期</td>
+    <td>结束日期</td>
+    <td>专业</td>
+    <td>毕业证书</td>
+    <td>证明人</td>
+    <td>联系电话</td>
+    <td>备注</td>
+    <td></td>
+  </tr>
+<HDPrint Value=#EDUCATIONXPDETAIL# Replace=#None#>
+
+</table>
+
+<table id="tab_family" class=newtd cellpadding="1" cellspacing="0" border="0" width="100%">
+  <col width="8%">
+  <col width="8%">
+  <col width="8%">
+  <col width="8%">
+  <col width="8%">
+  <col width="8%">
+  <col width="8%">
+  <col width="8%">
+  <col width="8%">
+  <col width="8%">
+  <col width="5%" align=right>
+  <tr>
+    <td colspan=11 class=newtd2><B>家庭状况</B><A HREF="javascript:add_family();">(增加)</A></td>
+  </tr>
+  <tr>
+    <td>姓名</td>
+    <td>文化程度</td>
+    <td>出生年月</td>
+    <td>生日</td>
+    <td>关系</td>
+    <td>工作单位</td>
+    <td>职务</td>
+    <td>联系电话</td>
+    <td>身份证</td>
+    <td>结婚纪念日</td>
+    <td></td>
+  </tr>
+<HDPrint Value=#FAMILYDETAIL# Replace=#None#>
+</table>
+<table id="tab_train" class=newtd cellpadding="1" cellspacing="0" border="0" width="100%">
+  <col width="9%">
+  <col width="9%">
+  <col width="9%">
+  <col width="9%">
+  <col width="9%">
+  <col width="9%">
+  <col width="9%">
+  <col width="9%">
+  <col width="9%">
+  <col width="5%" align=right>
+  <tr>  
+  <tr>
+    <td colspan=11 class=newtd2><B>培训经历</B><A HREF="javascript:add_train();">(增加)</A></td>
+  </tr>
+  <tr>
+    <td>培训课程</td>
+    <td>培训机构</td>
+    <td>培训开始时间</td>
+    <td>培训结束时间</td>
+    <td>培训老师</td>
+    <td>培训成绩</td>
+    <td>培训费用</td>
+    <td>培训费用来源</td>
+    <td>备注</td>
+    <td></td>
+  </tr>
+<HDPrint Value=#TRAINDETAIL# Replace=#None#>
+
+</table>
+<table id="tab_vacation" class=newtd cellpadding="1" cellspacing="0" border="0" width="100%">
+  <col width="10%">
+  <col width="10%">
+  <col width="10%">
+  <col width="10%">
+  <col width="25%">
+  <col width="25%">
+  <col width="5%" align=right>
+  <tr>
+    <td colspan=20 class=newtd2><B>休假记录</B><A HREF="javascript:add_vacation();">(增加)</A></td>
+  </tr>
+  <tr>
+    <td>休假类型</td>
+    <td>开始时间</td>
+    <td>结束时间</td>
+    <td>总天数</td>
+    <td>工作移交情况</td>
+    <td>备注</td>
+    <td></td>
+  </tr>
+<HDPrint Value=#VACATIONDETAIL# Replace=#None#>
+</table>
+
+<table id="tab_reward" class=newtd cellpadding="1" cellspacing="0" border="0" width="100%">
+  <col width="25%">
+  <col width="25%">
+  <col width="25%">
+  <col width="20%">
+  <col width="5%" align=right>
+  <tr>
+    <td colspan=20 class=newtd2><B>奖惩记录</B><A HREF="javascript:add_reward();">(增加)</A></td>
+  </tr>
+  <tr>
+    <td>奖惩发生日期</td>
+    <td>奖惩类型</td>
+    <td>奖惩金额</td>
+    <td>备注</td>
+    <td></td>
+  </tr>
+<HDPrint Value=#REWARDDETAIL# Replace=#None#>
+</table>
+
+<table id="tab_contract" class=newtd cellpadding="1" cellspacing="0" border="0" width="100%">
+  <col width="8%">
+  <col width="15%">
+  <col width="10%">
+  <col width="10%">
+  <col width="10%">
+  <col width="14%">
+  <col width="7%">
+  <col width="7%">
+  <col width="5%" align=right>
+  <tr>
+    <td colspan=20 class=newtd2><B>合同签订记录</B><A HREF="javascript:add_contract();">(增加)</A></td>
+  </tr>
+  <tr>
+    <td>合同性质</td>
+    <td>合同所属公司</td>
+    <td>合同开始日期</td>
+    <td>合同结束日期</td>
+    <td>合同试用期</td>
+    <td>试用期结束日期</td>
+    <td>档案所在地</td>
+    <td>备注</td>
+    <td></td>
+  </tr>
+<HDPrint Value=#CONTRACTDETAIL# Replace=#None#>
+</table>
+<table id="tab_sijin" class=newtd cellpadding="1" cellspacing="0" border="0" width="100%">
+  <col width="15%">
+  <col width="15%">
+  <col width="15%">
+  <col width="15%">
+  <col width="15%">
+  <col width="15%">
+  <col width="5%" align=right>
+  <tr>
+    <td colspan=20 class=newtd2><B>四金缴纳</B><A HREF="javascript:add_sijin();">(增加)</A></td>
+  </tr>
+  <tr>
+    <td>缴费基数</td>
+    <td>个人缴纳</td>
+    <td>公司缴纳</td>
+    <td>开始时间</td>
+    <td>结束时间</td>
+    <td>备注</td>
+    <td></td>
+  </tr>
+  <HDPrint Value=#SIJINDETAIL# Replace=#None#>
+</table>
+
+<table id="tab_salary" class=newtd cellpadding="1" cellspacing="0" border="0" width="100%">
+  <col width="19%">
+  <col width="19%">
+  <col width="19%">
+  <col width="19%">
+  <col width="19%">
+  <col width="5%" align=right>
+  <tr>
+    <td colspan=20 class=newtd2><B>薪金调整</B><A HREF="javascript:add_salary();">(增加)</A></td>
+  </tr>
+  <tr>
+    <td>原始薪资</td>
+    <td>调整期限(按月)</td>
+    <td>调整日期</td>
+    <td>调整后工资</td>
+    <td>备注</td>
+    <td></td>
+  </tr>
+<HDPrint Value=#SALARYDETAIL# Replace=#None#>
+</table>
+<table id="tab_probation" class=newtd cellpadding="1" cellspacing="0" border="0" width="100%">
+  <col width="19%">
+  <col width="19%">
+  <col width="19%">
+  <col width="19%">
+  <col width="19%">
+  <col width="5%" >
+  <tr>
+    <td colspan=20 class=newtd2><B>试用期记录</B><A HREF="javascript:add_probation();">(增加)</A></td>
+  </tr>
+  <tr>
+    <td>类型</td>
+    <td>使用期限（单位月）</td>
+    <td>开始日期</td>
+    <td>结束日期</td>
+    <td>试用结果</td>
+    <td></td>
+  </tr>
+<HDPrint Value=#PROBATIONDETAIL# Replace=#None#>  
+</table>
+
+<table id="tab_hr_transfer" class=newtd cellpadding="1" cellspacing="0" border="0" width="100%">
+  <tr>
+    <td colspan=20 class=newtd2><B>员工异动</B><A HREF="javascript:add_hr_transfer();">(增加)</A></td>    
+  </tr>
+</table>
+
+<table width="100%" cellpadding="0" cellspacing="0" border="0">
+  <tr class="ListTr1">
+    <td align=center colspan=4>
+      <input type="button" class="NormalSbt" value="&nbsp;保存&nbsp;" onClick="return checkSubmit(frmEmp)">
+      <input type="button" class="NormalSbt" value="&nbsp;返回&nbsp;" onClick="javaScript:location.replace('##HDNet_AppName##/__hrmodule?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Input#>&url=HrEmpList')">
+    </td>
+  </tr>
+  <HDPrint Value=#TRANSFERDETAIL# Replace=#None#>
+
+</table>
+</form>

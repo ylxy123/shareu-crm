@@ -1,0 +1,13 @@
+<script>
+	alert('撤回信件成功！');
+    if (window.opener == null){ 
+      window.location.replace('##HDNet_AppName##/__ExplainModule?url=<HDPrint Value=#SendUrl# Replace=#DBField2Input#>&usrgid=<HDPrint Value=#UsrGid#>&MailGID=<HDPrint Value=#GID#>');
+    }
+    else
+    {
+      window.opener.location.reload();
+      window.opener.location.replace('##HDNet_AppName##/__ExplainModule?url=<HDPrint Value=#SendUrl# Replace=#DBField2Input#>&usrgid=<HDPrint Value=#UsrGid#>&MailGID=<HDPrint Value=#GID#>');
+      window.close();
+    }
+	
+</script>

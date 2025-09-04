@@ -1,0 +1,67 @@
+<form name="frmRep" method="Post" action="">
+<table class=searchtb cellspacing="0" cellpadding="1">
+	<col style="padding-left:4px;width:20%">
+	<col style="padding-left:4px;width:20%">
+	<col style="padding-left:4px;width:20%">
+	<col style="padding-left:4px;width:20%">
+	<col style="padding-left:4px;width:20%">
+	<tr class=searchtr2>
+		<td colspan=10>报表应用列表</td>
+	</tr>
+	<tr class=searchtr3>
+		<td>报表名称</td>
+		<td><INPUT TYPE="text" NAME="txtName" maxlength=16 style="width:100%"></td>
+		<td>报表分类</td>
+		<td><INPUT TYPE="text" NAME="txtClassify" maxlength=16 style="width:100%"></td>
+		<td align=right>
+			<INPUT TYPE="submit" name="btnSearch" value=" 查询 " onclick="return check()" class=NormalSbt>
+			<INPUT TYPE="reset" value=" 清除 " class=NormalSbt>
+		</td>
+	</tr>
+</table>
+<BR>
+<SCRIPT LANGUAGE="JavaScript">
+document.all.txtName.value = '<HDPrint Value=#txtName# Replace=#DBField2Input#>';
+document.all.txtClassify.value = '<HDPrint Value=#txtClassify# Replace=#DBField2Input#>';
+</SCRIPT>
+
+<HDPageBar>
+<table class=listtb cellspacing="1" cellpadding="1">
+	<col style="padding-left:4px;width:200" valign="top">
+	<col style="padding-left:4px;width:150" valign="top">
+	<col style="padding-left:4px;" valign="top">
+	<tr class="listtr1">
+		<td>报表名称</td>
+		<td>报表分类</td>
+		<td>说明</td>
+	</tr>
+	<HDLoop>
+	<tr class="listtr3">
+		<td><A HREF="##HDNet_AppName##/RepDisplay?UsrGid=<HDPrint Value=#UsrGid#>&Gid=<HDPrint Value=#Gid#>" target="_blank"><HDPrint Value=#Name#></A></td>
+		<td><HDPrint Value=#Classify#></td>
+		<td><HDPrint Value=#Memo#></td>
+	</HDLoop>
+
+	<tr class="listtr1">
+		<td colspan=10>
+			<INPUT TYPE="button" value=" 刷新 " onclick="location.reload()" class=NormalSbt>
+		</td>
+	</tr>
+</table>
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+function check()
+{
+	if (event.srcElement.name == 'btnSearch')
+	{
+			frmRep.action='##HDNet_AppName##/__ExplainModule?Url=RepList&UsrGid=<HDPrint Value=#UsrGid#>';
+			frmRep.target='_self';
+			frmRep.submit();
+			frmRep.action='';
+			frmRep.target='_self';
+			return true;
+	}
+}
+
+</SCRIPT>

@@ -1,0 +1,5 @@
+<script>
+  alert('成功修改用户[<HDPrint Value=#Code#>]组织信息!');
+  location.replace('##HDNet_AppName##/__ExplainModule?Url=SysUsrDtl&UsrGid=<HDPrint Value=#UsrGid#>&Gid=<HDPrint Value=#Gid#>');
+  if(window.opener != null) opener.location.reload();
+</script>

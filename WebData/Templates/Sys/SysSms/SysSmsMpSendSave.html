@@ -1,0 +1,12 @@
+<SCRIPT LANGUAGE="JavaScript">
+	if ('##param2##' == '0')
+	{
+			alert('短信发送成功。');
+			location.replace('##HDNet_AppName##/SysSmsMpSend?UsrGid=##param1##');
+	}
+	else
+	{
+		alert('短信发送失败，请重新发送！');
+		location.replace('##HDNet_AppName##/SysSmsMpSend?UsrGid=##param1##');
+	}
+</SCRIPT>

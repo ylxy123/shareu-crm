@@ -1,0 +1,51 @@
+[Permission]
+SQL=
+
+[Master]
+SQL=Select Gid WorkTypeGid1,WorkType WorkType1 from HR_Salary_WorkType  where entgid=__ENTGID__
+Count=Select 1 from dual
+
+[Detail]
+SQL1=select a.code,a.name,a.stat,b.name deptname from HR_EMP a,dept b where a.EntGid = __ENTGID__ and b.EntGid = __ENTGID__  and a.Gid=##hdgid## and a.deptgid =b.Gid
+SQL2=Select a.* ,b.WorkType from HR_Salary_Emp a, HR_Salary_WorkType b where a.EntGid = __ENTGID__ and b.EntGid = __ENTGID__ and a.Gid=##hdgid## and b.gid=a.WorkTypeGid
+
+
+[Where]
+1=
+2=
+3=
+4=
+5= 
+6=
+7= 
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1= 
+
+[DefaultOrderBy]
+DefaultOrderBy= 
+
+[GroupBy]
+
+[LoopSQL]
+
+
+[Title]
+ChangePage=0
+Log=
+PageKind=0
+Text1=
+Text2=
+Text3=
+Text4=
+Text5=
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=

@@ -1,0 +1,263 @@
+
+<table cellspacing="0" cellpadding="0" width="100%">
+  <tr valign="top" class="listtr2"><td style="padding-left:4px"><HDPrint Value=#RootSort#>-结构树</td></tr>
+</table>
+
+<!-- 定义 -->
+<script language="JavaScript">
+
+  /*
+  * @class：Org
+  * @author guilinsong
+  */
+  TOrg = function(Gid, Name, LayerCode, ParentGid, ChildCount, isRoot, Num) {
+    this.Gid = Gid;                        // GID 全局标识32位
+    this.Name = Name;                      // Name 分类名称
+    this.LayerCode = LayerCode;            // LayerCode 层级代码
+    this.ParentGid = ParentGid;            // ParentGid 上级分类GID
+    this.ChildCount = ChildCount;          // ChildCount 子分类数量
+    this.isRoot = isRoot;                  // isRoot 是否为根结点,10 是、20 不是
+    this.Num = Num;                        // Num 在一系列组织对象中对应的序号
+
+    this.UI_Org = null;                    // UI_Org 界面元素：表格
+    this.UI_Org_Img = null;                // UI_Org_Img 界面元素：层级图片
+    this.UI_Org_Icon = null;               // UI_Org_Icon 界面元素：分类图标
+    this.UI_Org_Show = null;               // UI_Org_Show 界面元素：显示内容
+
+    this.Opened = 0;                       // Opened 下层组织是否被打开。如果无下层组织，则默认为0,可以打开为1，可以收缩为2
+    if (ChildCount > 0) this.Opened = 1;
+
+    this.Display = false;                  // Display 当前组织是否显示
+
+    //绘制分类对应的界面元素
+    this.draw = function(ParentObj) {
+
+      //分类的层级图片
+      var sImg = document.createElement('font');
+      sImg.style.fontFamily  = 'Marlett';
+      sImg.style.fontSize = '12pt';
+      sImg.style.cursor = 'hand';
+      sImg.onclick = this.clicked;
+      sImg.color = '#1088cf';
+      if (this.ChildCount > 0)
+        sImg.innerText = '6';
+      else{
+        sImg.innerText = '8';
+        sImg.color = '#FFFFFF';
+      }
+      //分类的图标
+      var sIcon = document.createElement('font');
+      sIcon.style.fontFamily  = 'Wingdings';
+      sIcon.style.fontSize = '12pt';
+      sIcon.innerText = ':';
+      sIcon.color = '#0000CC';
+
+      //分类的内容显示
+      var sShow = document.createElement('a');
+      sShow.innerText = this.Name;
+      sShow.href = "##HDNet_AppName##/__ExplainModule?Url=SysOrgTreeExDtl&UsrGid=<HDPrint Value=#UsrGid#>&OrgGid=" + this.Gid + "&OrgLayerCode=" + this.LayerCode;
+      sShow.target ="OrgTreeDtl";
+      sShow.onclick = this.focused;
+
+      //对象赋值
+      this.UI_Org_Img = sImg;
+      this.UI_Org_Icon = sIcon;
+      this.UI_Org_Show = sShow;
+      sImg = null;
+      sIcon = null;
+      sShow = null;
+
+      //分类的表格
+      var tb_Sort = document.createElement('table');
+      var tr, td;
+      tr = tb_Sort.insertRow();
+
+      if (this.isRoot != 10) {
+        td = tr.insertCell();
+        td.style.width = '10px';
+        td.insertAdjacentElement('afterbegin', this.UI_Org_Img);
+      }
+
+      td = tr.insertCell();
+      td.style.width = '10px';
+      td.insertAdjacentElement('afterbegin', this.UI_Org_Icon);
+      
+      td = tr.insertCell();
+      td.style.width = '160px';
+      td.noWrap = true;
+      td.insertAdjacentElement('afterbegin', this.UI_Org_Show);
+
+      tb_Sort.style.width = '100%'
+      tb_Sort.cellPadding = '0';
+      tb_Sort.cellSpacing = '0';
+      tb_Sort.border = '0';
+
+      this.UI_Org = tb_Sort;
+      tb_Sort = null;
+
+      //分类在组织树中的对应行创建
+      var tr, td;
+      tr = ParentObj.insertRow();
+      td = tr.insertCell();
+      td.insertAdjacentElement('afterbegin', this.UI_Org);
+      td.colSpan = '3';
+      if (this.LayerCode.length > 4)
+        td.style.paddingLeft = '20px';
+    }
+
+    //分类对应的界面元素消失
+    this.clear = function() {
+      if (this.UI_Org != null)
+        this.UI_Org.parentElement.parentElement.removeNode(true);
+    }
+
+
+    //分类被点击
+    this.clicked = function() {
+      OrgTree.OpenClose(Num);
+    }
+    //被点出的字体加粗并聚焦
+    this.focused = function() {
+      OrgTree.focused(Num);
+    }
+  }
+
+  /*
+  * @class OrgTree
+  * @author guilinsong
+  */
+  TOrgTree = function() {
+    this.orgNum = 0;                           //组织树中最大节点编号
+    this.OrgList = new Array();                //组织树中节点对象
+    this.UI_OrgTree = document.all.tb_OrgList; //UI_OrgTree 界面元素：表格
+  }
+
+  //绘制组织树的界面元素
+  TOrgTree.prototype.draw = function() {
+    for (i = 0; i < this.orgNum; i++) {
+      if (this.OrgList[i].LayerCode.length > 8) continue;
+      this.OrgList[i].draw(this.UI_OrgTree);
+      this.OrgList[i].Display = true;
+    }
+  }
+
+  /*
+    组织树的打开、或关闭某节点的下层元素
+    参数: srcSort 来源组织
+  */
+  TOrgTree.prototype.OpenClose = function(srcNum) {
+    this.initial(srcNum);
+    //无下级
+    if (this.OrgList[srcNum].Opened == 0){
+      this.OrgList[srcNum].UI_Org_Show.style.fontWeight = 'bold';
+      return true;
+    }
+    //打开
+    if (this.OrgList[srcNum].Opened == 1) this.Open(srcNum);
+    //收缩
+    else this.Close(srcNum);
+  }
+  
+  //点击初始化
+  TOrgTree.prototype.initial = function(srcNum) {
+    for (i = 0; i < this.orgNum; i++) {
+      if (this.OrgList[i].UI_Org_Show != null)
+        this.OrgList[i].UI_Org_Show.style.fontWeight = 'normal';
+    }
+  }
+
+  //点击字体加粗
+  TOrgTree.prototype.focused = function(srcNum) {
+    this.initial(srcNum);
+    this.OrgList[srcNum].UI_Org_Show.style.fontWeight = 'bold';
+    this.OrgList[srcNum].UI_Org.focus();
+  }
+
+  //展开
+  TOrgTree.prototype.Open = function(srcNum) {
+    for (i = 0; i < this.orgNum; i++) {
+      if (this.OrgList[i].ParentGid != this.OrgList[srcNum].Gid) continue;
+      this.OrgList[i].draw(this.OrgList[srcNum].UI_Org);
+      this.OrgList[i].UI_Org_Show.style.fontWeight = 'normal';
+      this.OrgList[i].Display = true;
+    }
+
+    this.OrgList[srcNum].Opened = 2;
+    this.OrgList[srcNum].UI_Org_Show.style.fontWeight = 'bold';
+
+    this.openedorgNum = srcNum;
+    return true;
+  }
+
+  TOrgTree.prototype.Close = function(srcNum) {
+
+    var sLayerCodeLength = this.OrgList[srcNum].LayerCode.length;
+    for (i = 0; i < this.orgNum; i++) {
+      if (this.OrgList[i].LayerCode.length < sLayerCodeLength + 4) continue;
+      if (this.OrgList[i].LayerCode.substr(0, sLayerCodeLength) != this.OrgList[srcNum].LayerCode) continue;
+      this.OrgList[i].Display = false;
+      if (this.OrgList[i].Opened == 2)
+        this.OrgList[i].Opened = 1;
+      this.OrgList[i].clear();
+    }
+
+    this.OrgList[srcNum].Opened = 1;
+    this.OrgList[srcNum].UI_Org_Show.style.fontWeight = 'normal';
+    return true;
+  }
+
+
+  //在知识树中增加一个节点
+  TOrgTree.prototype.appendOrg = function(Gid, Name, LayerCode, ParentGid, ChildCount, isRoot) {
+    this.OrgList[this.orgNum] = new TOrg(Gid, Name, LayerCode, ParentGid, ChildCount, isRoot, this.orgNum);
+
+    this.orgNum++;
+  }
+
+  //在组织中根据GID,LayerCode搜索组织并展开
+  TOrgTree.prototype.Search = function(sOrgGid, sOrgLayerCode) {
+    var onSearch = 1;
+    var SearchOrgGid = sOrgGid;
+    var SearchOrgLayerCode = sOrgLayerCode;
+
+    //已打开
+    for (i = 0; i < this.orgNum; i++) {
+      if (this.OrgList[i].Gid != SearchOrgGid) continue;
+      if (this.OrgList[i].Gid == SearchOrgGid && this.OrgList[i].Display == true) {
+        if (this.OrgList[i].UI_Org_Show != null) {
+          this.OrgList[i].UI_Org_Show.style.fontWeight = 'bold';
+          this.OrgList[i].UI_Org_Show.click();
+          onSearch = 0;
+          return false;
+        }
+      }
+    }
+
+    //未打开
+    for (i = 0; i < this.orgNum; i++) {
+      if (this.OrgList[i].isRoot == 10) continue;
+      if (this.OrgList[i].ChildCount == 0) continue;
+      if (SearchOrgLayerCode.indexOf(this.OrgList[i].LayerCode) != -1 && this.OrgList[i].Opened == 1) {
+        this.OrgList[i].clicked();
+      }
+    }
+    
+    //当未找到，继续找
+    if (onSearch == 1) {
+      this.Search(SearchOrgGid, SearchOrgLayerCode);
+    }
+  }
+
+
+</script>
+
+<table border="0" style="width:100%" id="tb_OrgList" cellpadding="0" cellspacing="0">
+</table>
+
+<!-- 实现 -->
+<script language="JavaScript">
+  var OrgTree = new TOrgTree();
+  <HDLoop>OrgTree.appendOrg('<HDPrint Value=#Gid#>', '<HDPrint Value=#Name# Replace=#None#>', '<HDPrint Value=#LayerCode#>', '<HDPrint Value=#ParentGid#>', '<HDPrint Value=#ChildCount#>', '<HDPrint Value=#isRoot#>');
+    </HDLoop>
+  OrgTree.draw();
+</script>

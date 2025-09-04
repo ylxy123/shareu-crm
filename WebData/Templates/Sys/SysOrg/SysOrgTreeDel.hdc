@@ -1,0 +1,68 @@
+[Permission]
+SQL1=select 1 from Org where EntGid = __ENTGID__ and LayerCode = '^^OrgLayerCode^^' and Gid = '^^OrgGid^^'
+Remind1=您所指定的组织信息不存在！<script language="JavaScript">alert('您所指定的组织信息不存在！'); history.back();</script>
+
+SQL6=select 1 from Org where EntGid = __ENTGID__ and Gid = '^^OrgGid^^' and ##Atype## <> ''
+Remind6=您所指定的组织是系统默认组织，不能删除！<script language="JavaScript">alert('您所指定的组织是系统默认组织，不能删除！'); history.back();</script>
+
+SQL7=select 1 from Org where EntGid = __ENTGID__ and Gid = '^^OrgGid^^' and ##IsDel## = '20'
+Remind7=您所指定的组织是不允许删除的，如果需要删除，请先设置为可删除，然后才能正常删除！<script language="JavaScript">alert('您所指定的组织是不允许删除的，如果需要删除，请先设置为可删除，然后才能正常删除！'); history.back();</script>
+
+SQL8=select Gid from Org where EntGid = __ENTGID__ and LayerCode like '^^OrgLayerCode^^' || '%' and IsDel = '20'
+Remind8=您所指定的组织的下级组织中存在着不能删除的组织，不能删除。如果确实需要删除，请先将这些下级组织设置为可删除，然后才能正常删除！<script language="JavaScript">alert('您所指定的组织的下级组织中存在着不能删除的组织，不能删除。如果确实需要删除，请先将这些下级组织设置为可删除，然后才能正常删除！'); history.back();</script>
+
+SQL9=select 1 from Org_Usr where OrgGid in (select Gid from Org where EntGid = __ENTGID__ and LayerCode like '^^OrgLayerCode^^' || '%')
+Remind9=您所指定的组织或者下级组织中仍然存在用户，请先把用户从这些组织中去掉，然后再删除组织！<script language="JavaScript">alert('您所指定的组织或者下级组织中仍然存在用户，请先把用户从这些组织中去掉，然后再删除组织！'); history.back();</script>
+
+[Master]
+SQL=
+Count=
+
+[Detail]
+SQLForCondition1=select Atype RTAtype from Org_RT_Relation where EntGid = __ENTGID__ and OrgGid = ##OrgGid##
+SQLForCondition2=select Code OrgCode from Org where EntGid = __ENTGID__ and Gid = ##OrgGid##
+
+SQL2=select Code OrgCode ,IsRoot  IsRoot,Name OrgName from Org where EntGid = __ENTGID__ and Gid = ##OrgGid##
+
+SQL3=select Gid ParentOrgGid, Code ParentOrgCode, Name ParentOrgName, LayerCode ParentOrgLayerCode from Org where EntGid = __ENTGID__ and Gid = (select PARENTGID from Org where EntGid = __ENTGID__ and Gid = ##OrgGid##)
+
+[Where]
+1=
+
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[AddtionalSQL]
+SQL1=update Org set ChildCount = ChildCount - 1 where EntGid = __ENTGID__ and Gid = ##ParentGid##
+
+;删除组织权限关系
+SQL2=delete from Org_RT_Relation where EntGid = __ENTGID__ and OrgGid in (select Gid from Org where EntGid = __ENTGID__ and LayerCode like ##OrgLayerCode## || '%')
+SQL3=delete from Org_RT where EntGid = __ENTGID__ and OrgGid in (select Gid from Org where EntGid = __ENTGID__ and LayerCode like ##OrgLayerCode## || '%')
+SQL4=delete from Org_RT_All where EntGid = __ENTGID__ and OrgGid in (select Gid from Org where EntGid = __ENTGID__ and LayerCode like ##OrgLayerCode## || '%')
+
+
+;包含时对Org_RT_All表中该组织的上级组织权限重赋
+LoopSQL1=delete from Org_RT_All where EntGid = __ENTGID__ and OrgGid = ##%UpperGid%## and ##RTAtype## = '30'
+LoopSQL2=insert into Org_RT_All (EntGid, OrgGid, RTID, Atype) select distinct __ENTGID__, ##%UpperGid%##, RTID, Atype from Org_RT where EntGid = __ENTGID__ and OrgGid in (select Gid from Org where EntGid = __ENTGID__ and LayerCode like ##%UpperLayerCode%## || '%') and ##RTAtype## = '30'
+
+;删除组织用户关系
+SQL9=delete from Org_Usr where EntGid = __ENTGID__ and OrgGid in (select Gid from Org where EntGid = __ENTGID__ and LayerCode like ##OrgLayerCode## || '%')
+
+;删除组织实体
+SQL10=delete from Org_Common where EntGid = __ENTGID__ and Gid in (select Gid from Org where EntGid = __ENTGID__ and LayerCode like ##OrgLayerCode## || '%')
+
+SQL11=delete from Org_Dept where EntGid = __ENTGID__ and Gid in (select Gid from Org where EntGid = __ENTGID__ and LayerCode like ##OrgLayerCode## || '%')
+
+SQL12=delete from Org where EntGid = __ENTGID__ and LayerCode like ##OrgLayerCode## || '%'
+
+[Title]
+Text1=系统-组织信息删除
+
+Log=成功删除组织[^^OrgCode^^],Gid:^^OrgGid^^

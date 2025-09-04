@@ -1,0 +1,8 @@
+<script>
+  alert('成功重新录用员工[<HDPrint Value=#NAME# Replace=#DBField2Js#>]！');
+  if (window.opener != null)
+  {
+    window.opener.location.reload();
+  }
+  window.close();
+</script>

@@ -1,0 +1,38 @@
+[Permission]
+SQL1=select 1 from ent where Gid = '^^Gid^^'
+Remind1=您所指定的企业信息不存在！<script language="JavaScript">alert('您所指定的企业信息不存在！'); window.close();</script>
+
+SQL2=select 1 from usr where entgid = '^^Gid^^' and ALEVEL = 20
+Remind2=您要修改的企业管理员不存在！<script language="JavaScript">alert('您要修改的企业管理员不存在！');window.close();</script>
+
+SQL6=select 1 from ent where stat = 30 and Gid = '^^Gid^^'
+Remind6=您要修改的企业已被删除，不能修改管理员信息！<script language="JavaScript">alert('您要修改的企业已被删除，不能修改管理员信息！');window.close();</script>
+
+[Master]
+
+
+[Detail]
+SQL=select a.code entcode1, a.name entname, a.atype atype, a.stat stat, b.gid AdminGid, b.code usrcode, b.name usrname, b.stoped stoped, b.locked locked, to_char(b.limitbdate, 'yyyy.mm.dd hh24:mi') limitbdate, to_char(b.limitedate, 'yyyy.mm.dd hh24:mi') limitedate from ent a, usr b, usr_alias c  where a.gid = b.entgid and a.gid = c.entgid and b.gid = c.gid and b.code = c.code and b.code = 'admin'  and a.gid = ##Gid## and a.stat <> 30 
+
+
+SQLForCondition1=select isuse,sn,pin from usr_authmode  where entgid =##Gid## and UsrGid = (select gid from usr where entgid=##Gid## and lower(code)='admin') and UsrCode = 'admin' and atype = 10
+
+[Where]
+1=
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[Title]
+Text1=系统-企业信息修改
+
+PageKind=2
+ChangePage=0

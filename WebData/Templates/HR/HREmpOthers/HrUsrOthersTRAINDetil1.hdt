@@ -1,0 +1,14 @@
+
+<HDLoop>
+  <tr>
+    <td class=newtd3>&nbsp;<HDPrint Value=#COURSE#></td>
+    <td class=newtd3>&nbsp;<HDPrint Value=#TRAINORGAN#></td>
+    <td class=newtd3>&nbsp;<HDPrint Value=#TRAINBTIME#></td>
+    <td class=newtd3>&nbsp;<HDPrint Value=#TRAINETIME#></td>
+    <td class=newtd3>&nbsp;<HDPrint Value=#TEACHERNAME#></td>
+    <td class=newtd3>&nbsp;<HDPrint Value=#RESULT#></td>
+    <td class=newtd3>&nbsp;<HDPrint Value=#COST#></td>
+    <td class=newtd3>&nbsp;<HDPrint Value=#COSTSOURCE#></td>
+    <td class=newtd3>&nbsp;<HDPrint Value=#MEMO#></td>
+  </tr>
+</HDLoop>

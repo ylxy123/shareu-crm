@@ -1,0 +1,60 @@
+[Permission]
+SQL1=
+Remind1=
+
+SQL6=select 1 from mail_out where entgid=__ENTGID__ and gid =^^hdMailID^^ and stat = 4 
+Remind6=您选择要撤回的信件中存在已经撤回的信件，您当前操作失败，请确认！
+
+SQL7=select 1 from mail_out where entgid=__ENTGID__  and gid = ^^hdMailID^^ and stat = 0
+Remind7=您选择要撤回的信件中存在未发送的信件，您当前操作不成功，请确认！
+
+SQL8=select 1 from mail_out where entgid=__ENTGID__ and gid = ^^hdMailID^^ and abolished=2
+Remind8=您要撤回的信件已删除，不能撤回！
+
+LIMIT1=hdMailID
+LIMITDesc1=StringSize[,0]
+LIMITRemind1=您没有选择您要删除的信件！
+
+[Master]
+
+[Detail]
+SQL1=select GID from mail where entgid=__ENTGID__ and gid=^^hdMailID^^
+LoopSQL1=
+LoopHDT1=
+LoopVAR1=
+SQLForCondition1=
+
+[Where]
+1=
+2=
+3=
+4=
+5=
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+SQL1=update mail_out set stat = 4 , lastupddate=sysdate where entgid=__ENTGID__ and gid =^^hdMailID^^
+SQL2=update mail_config set cur_size=cur_size-(select nvl(sum(attachsize),0) from mail_attach where entgid=__ENTGID__ and gid = ^^hdMailID^^) where entgid=__ENTGID__ and usrgid in (select usrgid from mail_in where entgid=__ENTGID__ and gid =^^hdMailID^^ and abolished <> 2 and stat = 2)
+SQL3=update mail_in set stat = 4 , abolished = 2, lastupddate=sysdate where entgid=__ENTGID__ and stat in (2,6) and gid = ^^hdMailID^^
+SQL4=update mail_in set stat = 5 , lastupddate=sysdate where entgid=__ENTGID__ and stat=3 and gid = ^^hdMailID^^
+[Title]
+ChangePage=1
+Log=成功撤回信件[^^hdMailID^^]！
+PageKind=2
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=

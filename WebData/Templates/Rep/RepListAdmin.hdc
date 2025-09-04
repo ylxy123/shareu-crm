@@ -1,0 +1,52 @@
+[Permission]
+SQL=
+
+[Master]
+SQL=select distinct a.Gid, decode(a.RepFlag, 10, '普通', 20, '点菜式') RepFlagPrint, decode(a.UnitPrice, '', '', '(' || a.UnitPrice || '元/月)') UnitPricePrint, a.* from Rep_List a, REP_RT_admin b, v_Org_Usr c where a.EntGid=__ENTGID__ and b.EntGid=__ENTGID__ and c.EntGid=__ENTGID__ and a.Gid = b.RepGid and b.UsrGidEx = c.OrgGid and c.UsrGid = __USRGID__
+Count=select count(distinct a.Gid) from Rep_List a, REP_RT_admin b, v_Org_Usr c where a.EntGid=__ENTGID__ and b.EntGid=__ENTGID__ and c.EntGid=__ENTGID__ and a.Gid = b.RepGid and b.UsrGidEx = c.OrgGid and c.UsrGid = __USRGID__
+
+[Detail]
+SQL1=
+
+SQL2=
+
+[Where]
+1= and lower(a.Name) like lower('%' || ##txtName## || '%')
+2= and lower(a.Classify) like lower('%' || ##txtClassify## || '%')
+3= and ^^selStat^^
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=a.Classify, a.Name
+
+[GroupBy]
+
+[AddtionalSQL]
+SQL1=
+SQL2=
+SQL3=
+SQL4=
+SQL5=
+SQL6=
+SQL7=
+SQL8=
+SQL9=
+
+[Title]
+Text1=报表个人管理列表
+Text2=
+Text3=
+Text4=
+Text5=
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=

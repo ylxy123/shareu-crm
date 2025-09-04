@@ -1,0 +1,94 @@
+<form name="frmDataInterface_1">
+  <input type="hidden" name="DataInterface_Title" value="组织导入列表">
+  <!--在实际应用中sql语句应该加密-->
+  <input type="hidden" name="DataInterface_Sql" value="select entgid,code,name from org_dept where entgid='<HDPrint Value=#EntGid# Replace=#DBField2Input#>'">
+  <input type="hidden" name="DataInterface_CountSql" value="select count(*) from org_dept where entgid='<HDPrint Value=#EntGid# Replace=#DBField2Input#>'">
+  <input type="hidden" name="DataInterface_OrderSql" value="order by code">
+  <input type="hidden" name="DataInterface_UsrGid" value="<HDPrint Value=#UsrGid# Replace=#DBField2Input#>">
+  <input type="hidden" name="DataInterface_AppName" value="##HDNet_AppName##">
+  <!--在实际应用中sql语句应该加密-->
+  <input type="hidden" name="DataInterface_Cols" value="2^组织代码^left^300">
+  <input type="hidden" name="DataInterface_Cols" value="3^组织名称^left^150">
+  <input type="hidden" name="DataInterface_FieldTo" value="execgidex^execnameex">
+  <input type="hidden" name="DataInterface_FieldBy" value="2^3">
+  <input type="hidden" name="DataInterface_CallBckFunc" value="">
+  <input type="hidden" name="DataInterface_Close" value="true">
+  <!-查询条件-->
+  <input type="hidden" name="DataInterface_Search" value="code^组织代码^1">
+  <INPUT TYPE="hidden" name="DataInterface_Search" value="name^组织名称^1">
+  <input type="hidden" name="DataInterface_Search_Sql" value="">
+  <input type="hidden" name="DataInterface_Search_Cols" value="">
+</form>
+
+<script language="JavaScript" src="##GetWebRootPath(/Scripts/Common.js)##"></Script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/DataInterface.js)##"></script>
+<form method="post" name="frmEmp" action=''>
+<table class="listtb" cellpadding="1" cellspacing="0" border="0" width="100%">
+	<col width="5%">
+	<col width="20%">
+	<col width="5%">
+	<col width="20%">
+	<col width="5%">
+	<col width="20%">
+	<col width="5%">
+	<col width="20%">
+	<tr class=listtr1>
+		<td colspan=8><B>修改任务</B></td>
+	</tr>
+	<tr>
+		<td>代码</td>
+		<td><input type="text" name="code" size="10" value=<HDPrint Value=#code# Replace=#DBField2Input#>></td>
+		<td>名称</td>
+		<td><input type="text" name="name" size="10" value=<HDPrint Value=#name# Replace=#DBField2Input#> ></td>
+		<td>权值</td>
+		<td><input type="text" name="ordervalue" size="10" value=<HDPrint Value=#ordervalue# Replace=#DBField2Input#> ></td>
+		<td>起始任务</td>
+		<td>
+			<script>
+				if ('<HDPrint Value=#isstart# Replace=#DBField2Input#>' == '0')
+					document.write('<INPUT TYPE="radio" NAME="isstart" value=0 checked>否&nbsp; <INPUT TYPE="radio" NAME="isstart" value=1>是');
+				else if ('<HDPrint Value=#isstart# Replace=#DBField2Input#>' == '1')
+					document.write('<INPUT TYPE="radio" NAME="isstart" value=0>否&nbsp; <INPUT TYPE="radio" NAME="isstart" value=1 checked>是')
+			</script>
+		</td>
+
+	</tr>
+
+</table>
+<SCRIPT LANGUAGE="JavaScript">
+function Isnumber(num){
+	if (num == '') return false;
+	var str=/^[0-9]+$/;
+	if (!str.test(num)){
+		alert ("只能输入整数!");
+		return false;
+	}
+	return true;
+}
+function save()
+{
+if (document.all.code.value==''){
+	alert('请填写代码！');
+	return false;
+}
+if (document.all.name.value==''){
+	alert('请填写名称！');
+	return false;
+}
+if (document.all.ordervalue.value!= '' && !Isnumber(document.all.ordervalue.value)) return false;
+frmEmp.action='##HDNet_AppName##/__ExplainModule?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Input#>&url=WFTaskModSave&modelgid=<HDPrint Value=#modelgid# Replace=#DBField2Input#>&taskdefgid=<HDPrint Value=#taskdefgid# Replace=#DBField2Input#>';
+frmEmp.target = '';
+frmEmp.submit();
+frmEmp.action = '';
+return true
+}
+</script>
+<table width="100%" cellpadding="0" cellspacing="0" border="0">
+	<tr class=listtr1>
+		<td align=center colspan=4>
+			<input type="button" class="NormalSbt" value="&nbsp;保存&nbsp;" onClick="return save()">
+			<input type="button" class="NormalSbt" value="&nbsp;关闭&nbsp;" onClick="javaScript:window.close()">		
+		</td>
+	</tr>
+</table>
+</form>

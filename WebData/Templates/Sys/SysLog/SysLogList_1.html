@@ -1,0 +1,107 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<script language="javascript" >
+function chkdatetime()
+{
+	if (!isValidDateTime(frmLogList.txtBDate.value))
+	{
+		alert("您填写的开始日期时间格式不正确！");
+		frmLogList.txtBDate.focus();
+		return false;
+	}
+	if (!isValidDateTime(frmLogList.txtEDate.value))
+	{
+		alert("您填写的结束日期时间格式不正确！");
+		frmLogList.txtEDate.focus();
+		return false;
+	}
+	return true;
+}
+</script>
+<form name="frmLogList" method="post">
+<table class="SearchTb" cellpadding="0" cellspacing="0">
+	<col style="padding-left: 4px" width="9%" >
+	<col style="padding-left: 4px" width="16%">
+	<col style="padding-left: 4px" width="9%" >
+	<col style="padding-left: 4px" width="16%">
+	<col style="padding-left: 4px" width="9%" >
+	<col style="padding-left: 4px" width="16%">
+	<col style="padding-left: 4px" width="9%" nowrap>
+	<col style="padding-left: 4px" width="16%">
+	<tr height=25 class="SearchTr2">
+		<td colspan="9">全部日志</td>
+	</tr>
+	<tr>
+		<td nowrap>用户代码</td>
+		<td><input name="txtUsrCode" size="14" maxlength="16"></td>
+		<td nowrap>用户姓名</td>
+		<td><input name="txtUsrName" size="14" maxlength="16"></td>
+		<td nowrap>IP地址</td>
+		<td><input name="txtIP" size="14" maxlength="16"></td>
+		<td nowrap>日志类型</td>
+		<td>
+			<select style="width:80px;" name="selAType">
+				<option value="">全部</option>
+				<option value="10">应用</option>
+				<option value="20">安全</option>
+				<option value="30">系统</option>
+				<option value="40">数据交换</option>
+				<!--<option value="50">过滤器</option> -->
+			</select>
+		</td>
+	</tr>
+	<tr>
+		<td nowrap>开始日期</td><td><input name="txtBDate" maxlength="16" size="14" value="##param6##"></td>
+		<td nowrap>结束日期</td><td><input name="txtEDate" maxlength="16" size="14"></td>
+		<td nowrap>操作内容</td><td><input name="txtContent" size="14"></td>
+		<td nowrap>排序方式</td>
+		<td>
+			<select style="width:80px;" name="selOrderBy">
+				<option value="CreateDate Desc">时间(逆序)</option>
+				<option value="CreateDate">时间(顺序)</option>
+				<option value="UsrCode, CreateDate Desc">用户代码</option>
+			</select>
+		</td>
+	</tr>
+	<tr class="SearchTr2"> 
+		<td colspan="7" align="left">时间格式：YYYY.MM.DD HH24:MI</td>
+		<td class="SearchTd">
+			<input type="hidden" name="UsrGid" value="##param11##">
+			<input type="submit"value="&nbsp;查询&nbsp;" onclick="return chkdatetime()" class="NormalSbt">
+			<input type="reset" value="&nbsp;默认&nbsp;" class="NormalSbt">
+		</td>
+	</tr>
+</table>
+<br>
+##param1##
+<table class="ListTb" cellspacing="1" cellpadding="0">
+	<col style="padding-left:4px;width:110">
+	<col style="padding-left:4px;width:100">
+	<col style="padding-left:4px;width:15%">
+	<col style="padding-left:4px;width:60">
+	<col style="padding-left:4px;width:80">
+	<col style="padding-left:4px;">
+	<tr class="ListTr1">
+		<td>时间</td>
+		<td>用户代码</td>
+		<td>用户姓名</td>
+		<td>日志类型</td>
+		<td>IP地址</td>
+		<td>操作内容</td>
+	</tr>
+	##param2##
+</table>
+</form>
+<SCRIPT LANGUAGE="JavaScript">
+	document.all.txtUsrCode.value = "##param3##";
+	document.all.txtUsrName.value = "##param4##";
+	document.all.txtIP.value = "##param5##";
+	//document.all.txtBDate.value = "";
+	document.all.txtEDate.value = "##param7##";
+	document.all.txtContent.value = "##param8##";
+	for (i = 0; i < document.all.selAType.length; i++)
+		if (document.all.selAType.options[i].value == "##param9##")
+			document.all.selAType.options[i].selected = true;
+	for (i = 0; i < document.all.selOrderBy.length; i++)
+		if (document.all.selOrderBy.options[i].value == "##param10##")
+			document.all.selOrderBy.options[i].selected = true;
+</SCRIPT>

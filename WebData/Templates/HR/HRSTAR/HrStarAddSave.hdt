@@ -1,0 +1,5 @@
+<SCRIPT LANGUAGE="JavaScript">
+alert('季度之星已经成功保存！');
+if (window.opener!=null) window.opener.location.reload();
+window.close();
+</SCRIPT>

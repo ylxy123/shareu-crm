@@ -1,0 +1,460 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<script language="JavaScript" src="##GetWebRootPath(/Scripts/Ajax/json.js)##"></Script>
+<script language="javascript">
+
+  var sContactGid ='';
+  var d = document;
+  var out = d.write;
+  var sAddCon;
+  var p=window.parent.d;
+  var pForm=p.all.frmMailOrg;
+</script>
+<style>
+input.navibutton {
+  border:1 solid #B3C6E5;
+  background-color:#E6EDF7;
+  width:32;
+  height:20;
+  cursor:hand;
+  text-align:center;
+}
+input.ibutton {
+  border:1px solid #000000;
+  cursor:hand;
+  background-color:#d4d0c8;
+}
+.FirstTD
+{
+  background-color:#B3C6E5;
+  border-top:1px solid #DAE3F3;
+  border-bottom:1px solid #DAE3F3;
+  border-left:0px solid #DAE3F3;
+}
+.CenterTD
+{
+  background-color:#B3C6E5;
+  border-top:1px solid #DAE3F3;
+  border-bottom:1px solid #DAE3F3;
+}
+.EndTD
+{
+  background-color:#B3C6E5;
+  border-top:1px solid #DAE3F3;
+  border-bottom:1px solid #DAE3F3;
+  border-right:1px solid #DAE3F3;
+}
+
+.AllTD
+{
+  background-color:#B3C6E5;
+  border:1px solid #DAE3F3;
+}
+.AllTD1
+{
+  background-color:#DAE3F3;
+  border:1px solid #B3C6E5;
+}
+.AllTD2
+{
+  background-color:#DAE3F3;
+  LINE-HEIGHT: 16pt;
+}
+</style>
+<form name="frmMailUsr" method="post" action="##HDNet_AppName##/__ExplainModule?Url=MailUsrList&UsrGid=<HDPrint Value=#UsrGid#>">
+
+  <table cellpadding="0" cellspacing="1"  style="WIDTH:100%" style="display:" id="OftenAll_Table">
+    <col style="padding-left:4px;width:160" >
+    <col style="padding-left:4px;width:80" >
+    <col style="padding-left:4px;width:80" >
+    <col style="padding-left:4px;width:140" >
+    <col style="padding-left:4px;width:70" >
+    <col style="padding-left:4px;width:100" >
+    <col style="padding-left:4px;width:170" >
+    <tr>
+      <td style="background-color:#B3C6E5;font-size:11pt;padding-top:2px" colspan=9>
+        &nbsp;<B><HDPrint Value=#CName#></B>
+      </td>
+    </tr>
+    <tr >
+      <td style="border-left:1px solid #DAE3F3;border-bottom:1px solid #DAE3F3;" title="包括用户代码，用户姓名，手机，公司电话均可以查询">用户信息</td>
+      <td style="border-bottom:1px solid #DAE3F3;" ><INPUT TYPE="text" style="width:90px" onclick="this.select();" NAME="ContactUsrName"></td>
+      <td style="border-bottom:1px solid #DAE3F3;" >部门</td>
+      <td style="border-bottom:1px solid #DAE3F3;" >
+      <SELECT style="width:120px" NAME="DeptName">
+      <option value="">--请选择--</option>
+      <HDPrint Value=#DeptOptions# Replace=#None#>
+      </SELECT>
+      </td>
+      <td style="border-bottom:1px solid #DAE3F3;" >职务</td>
+      <td style="border-bottom:1px solid #DAE3F3;" ><INPUT TYPE="text" style="width:90px" onclick="this.select();" NAME="ContactPosition"></td>
+      <td  style="border-bottom:1px solid #DAE3F3;border-right:1px solid #DAE3F3;"> 
+       <INPUT TYPE="submit" name="sbtChaXun" value=" 查询 " class="ibutton">
+       <INPUT TYPE="reset" value=" 清除 " class="ibutton">
+      </td>
+    </tr>
+  </table>
+  <table  cellpadding="0" cellspacing="1"  style="WIDTH:100%; height:28;" id="Other_Table" valign=center>
+    <tr >
+      <td style="background-color:#B3C6E5;font-size:11pt;padding-top:2px" colspan=9>
+      &nbsp;<B><HDPrint Value=#CName#></B>
+      </td>
+    </tr>
+    </table>
+  <table  cellpadding="0" cellspacing="1"  style="WIDTH:100%; height:28;"  valign=center >
+    <tr>
+      <td>
+        <INPUT TYPE="button" NAME="btnSend" value=" 写信 " class="ibutton" onclick="return ChangeOrg('btnSend')">
+        <INPUT TYPE="button" NAME="btnAddOrg"  value=" 加入组 " class="ibutton" onclick="javascript:DataInterface()" >
+        <INPUT TYPE="button" NAME="btnDel" style=""  value=" 移出所选用户 " class="ibutton" onclick="return ChangeOrg('btnDel')" <HDPrint Value=#Dis# Replace=#None#>>
+        <INPUT TYPE="button" NAME="btnMod" style="" value=" 编辑组 " class="ibutton" onclick="return ChangeOrg('btnAdd');" <HDPrint Value=#Dis# Replace=#None#>>
+        <INPUT TYPE="button" NAME="btnDelOrg" style="" value=" 删除组 " class="ibutton" onclick="javascript:if (confirm('您确定要删除该组？')) DelOrg();" <HDPrint Value=#Dis# Replace=#None#>>
+        <INPUT TYPE="hidden" NAME="HrefMOrgGid" value="<HDPrint Value=#HrefMOrgGid# Replace=#DBField2Input#>">
+        <INPUT TYPE="hidden" NAME="MOrgGid" value="<HDPrint Value=#MOrgGid# Replace=#DBField2Input#>">
+        <INPUT TYPE="hidden" NAME="AllGid" value="">
+        <INPUT TYPE="hidden" NAME="AllContactGid" value="">
+      </td>
+    </tr>
+  </table>
+  <table style="border:1px solid #DAE3F3;" cellpadding="0" cellspacing="1"  style="WIDTH:100%" id="Table_List">
+    <col width=1>
+    <col style="padding-left:4px;width:40" >
+    <col style="padding-left:4px;width:100">
+    <col style="padding-left:4px;width:100">
+    <col style="padding-left:4px;width:80" >
+    <col style="padding-left:4px;width:120">
+    <col style="padding-left:4px;width:80">
+    <tr>
+      <td colspan=8><HDPageBar></td>
+    </tr>
+    <tr>
+      <td class="FirstTD"><input  type="checkbox" onclick="btnSelectAll()" name="btnControl"></td>
+      <td class="CenterTD">用户名</td>
+      <td class="CenterTD" >所属部门</td>
+      <td class="CenterTD" >职务</td>
+      <td id="MobID" class="CenterTD" >手机</td>
+      <td id="PhoID" class="CenterTD" >公司电话</td>
+      <td id="BirID" class="EndTD" >生日</td>
+    </tr>
+  <HDLoop>
+    <tr>
+      <td style="border-bottom:1px solid #efefef;" > <input  type="checkbox" name="chkContactMail" value="<HDPrint Value=#Gid# Replace=#DBField2Input#>" style="display:;background-color:transparent"></td>
+       <td style="border-bottom:1px solid #efefef;" >
+         <HDPrint Value=#Name#>
+       </td>
+       <td style="border-bottom:1px solid #efefef;" >
+         <HDPrint Value=#DEPTNAME#>
+       </td>
+       <td style="border-bottom:1px solid #efefef;" >
+         <HDPrint Value=#Position#>
+       </td>
+       <td id='Mob_<HDPrint Value=#Gid# Replace=#DBField2Input#>' ondblclick="SaveMobile('<HDPrint Value=#Gid# Replace=#DBField2Input#>','Mob','MobV')" style="border-bottom:1px solid #efefef;" >
+         <input type="text" style="width:80px;display:none" maxlength="64"  name="MOBILEPHONE" value="<HDPrint Value=#MOBILEPHONE# Replace=#DBField2Input#>" onblur="SaveMobile('<HDPrint Value=#Gid# Replace=#DBField2Input#>','Mob','MobV')">
+         <div id="MobV_<HDPrint Value=#Gid# Replace=#DBField2Input#>" style="display:inline"><HDPrint Value=#MOBILEPHONE#></div>
+       </td>
+       <td id='Pho_<HDPrint Value=#Gid# Replace=#DBField2Input#>' ondblclick="SaveMobile('<HDPrint Value=#Gid# Replace=#DBField2Input#>','Pho','PhoV')" style="border-bottom:1px solid #efefef;" >
+        <input type="text" style="width:125px;display:none" maxlength="64" name="Phone" value="<HDPrint Value=#Phone# Replace=#DBField2Input#>" onblur="SaveMobile('<HDPrint Value=#Gid# Replace=#DBField2Input#>','Pho','PhoV')">
+         <div id="PhoV_<HDPrint Value=#Gid# Replace=#DBField2Input#>" style="display:inline"><HDPrint Value=#Phone#></div>
+       </td>
+       <td id='Bir_<HDPrint Value=#Gid# Replace=#DBField2Input#>' ondblclick="SaveMobile('<HDPrint Value=#Gid# Replace=#DBField2Input#>','Bir','BirV')" style="border-bottom:1px solid #efefef;" >
+        <input type="text" style="width:80px;display:none" maxlength="64" name="Birthday" value="<HDPrint Value=#Birthday# Replace=#DBField2Input#>" onblur="SaveMobile('<HDPrint Value=#Gid# Replace=#DBField2Input#>','Bir','BirV')">
+         <div id="BirV_<HDPrint Value=#Gid# Replace=#DBField2Input#>" style="display:inline"><HDPrint Value=#Birthday#></div>
+       </td>
+    </tr>
+    </HDLoop>
+   </table>
+  </div>
+  <center><INPUT TYPE="BUTTON" VALUE=" 刷新 " onclick="location.reload()"></center>
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+  /*-----------------进入页面后的初始化程序start--------------------*/
+  /*如果传入组的gid为 常用联系人或者所有联系人，则不能修改手机，公司电话以及生日等。*/
+  <HDIF Equal(<HDPrint Value=#HrefMOrgGid# Replace=#None#>, All,Often)>
+    function SaveMobile(str) {}
+    d.all.OftenAll_Table.style.display = '';
+    d.all.Other_Table.style.display = 'none';
+    d.all.btnAddOrg.disabled = false;
+
+    d.all.ContactPosition.value='<HDPrint Value=#ContactPosition# Replace=#DBField2Js#>';
+    d.all.DeptName.value='<HDPrint Value=#DeptName# Replace=#DBField2Js#>';
+    d.all.ContactUsrName.value='<HDPrint Value=#ContactUsrName# Replace=#DBField2Js#>';
+    /*点击“加入组”按钮后，弹出选择框，选中组织后调用的函数。*/
+    function CallBackFun(sGid,sName, sMemo)
+    {
+      if (confirm('您确定要将所选用户加入到['+sName+']中?'))
+      {
+        p.all.AllContactGid.value=sGid;
+        if (getCheckBoxStat('chkContactMail', '请选择用户')) 
+        {
+          ItemValue('chkContactMail');
+          p.all.AllGid.value=d.all.AllGid.value;
+
+          //ItemValue('chkContactMail');
+          
+          pForm.action="##HDNet_AppName##/__ExplainModule?URL=MailIntoOrg&UsrGid=<HDPrint Value=#UsrGid# Replace=#None#>&AddSql=SQL&ContactGid="+sGid;
+          pForm.target="_self";
+          pForm.submit();
+          pForm.action="";
+          pForm.target="_self";
+        }
+      } 
+    }
+  </HDIF>
+  /*如果传入组的gid是用户自定义的组织，则可以修改手机，公司电话以及生日等。*/
+  <HDIF EqualNot(<HDPrint Value=#HrefMOrgGid# Replace=#None#>, All)>
+    <HDIF EqualNot(<HDPrint Value=#HrefMOrgGid# Replace=#None#>, Often)>
+     d.all.MobID.innerHTML = '手机 <FONT COLOR="GRAY">(双击可改)</FONT> ';
+      d.all.BirID.innerHTML = '生日 <FONT COLOR="GRAY">(双击可改)</FONT> ';
+      d.all.PhoID.innerHTML = '公司电话 <FONT COLOR="GRAY">(双击可改)</FONT> ';
+      d.all.OftenAll_Table.style.display = 'none';
+      d.all.Other_Table.style.display = '';
+      d.all.btnAddOrg.disabled = true;
+    //功能：Ajax保存手机，生日，公司电话等信息
+    //参数：str 用户再MailUsr中的gid
+          //str2 双击所在的td（手机：Mob ；生日：Bir；公司电话：Pho）
+          //str3 双击后显示的input控件名称（手机：MobV ；生日：BirV；公司电话：PhoV）
+    function SaveMobile(str,str2,str3)
+    {
+      var obj_m=d.all(str2+'_'+str);
+      var obj_d=d.all(str3+'_'+str);
+      var str1 = obj_m.firstChild.value;
+      if (obj_m.firstChild.style.display =='none')
+      {
+        obj_m.firstChild.style.display='';
+        obj_d.style.display = 'none';
+        obj_m.firstChild.focus();
+      }
+      else 
+      {
+        http.open('Get', '##HDNet_AppName##/__ExplainAjax?Url=MailUsrList&UsrGid=<HDPrint Value=#UsrGid#>&OpAtype=2&'+str2+'=SQL&ContactUsrGid='+str+'&'+str3+'='+str1, true);
+          http.onreadystatechange =function ()
+          {
+            if (http.readyState == 4)
+               {
+                if(http.status == 200) 
+                {
+                 try
+                 {
+                    if(http.responseText != '')
+                    {
+                      obj_d.innerHTML = str1;
+                      obj_d.style.display = 'inline';
+                      obj_m.firstChild.style.display = 'none';
+                    }
+                 }
+                 catch (e)
+                 {
+                    alert(http.responseText);
+                    return(e);
+                 }
+                }
+              }
+          };
+        http.send(null);
+
+      }
+    }
+    </HDIF>
+  </HDIF>
+  /*行色的变换。*/
+  ChangCol();
+/*-----------------进入页面后的初始化程序 end--------------------*/
+/*-----------------页面变换函数--------------------*/
+  //功能:综合函数
+  //点击"移出所选用户"时,删除用户
+  //点击"写信"时,将所选用户提交到MailAdd页面
+  //点击"编辑组"时,进入到编辑页面
+  function ChangeOrg(str)
+  {
+   d.all.AllGid.value='';
+    if (str == 'btnDel')
+    {
+      if (getCheckBoxStat('chkContactMail', '请选择用户')) 
+      {
+          if (confirm('您确定要将所选用户移出该组？'))
+        {
+          ItemValue('chkContactMail');
+          p.all.AllContactGid.value='<HDPrint Value=#HrefMOrgGid# Replace=#DBField2Js#>';
+          p.all.AllGid.value=d.all.AllGid.value;
+          if ('<HDPrint Value=#HrefMOrgGid# Replace=#DBField2Js#>' !='')
+            pForm.action="##HDNet_AppName##/__ExplainModule?URL=MailIntoOrg&UsrGid=<HDPrint Value=#UsrGid# Replace=#None#>&DelSql=SQL";
+          else           pForm.action="##HDNet_AppName##/__ExplainModule?URL=MailIntoOrg&UsrGid=<HDPrint Value=#UsrGid# Replace=#None#>&DelAllSql=SQL";
+
+          pForm.target="_self";
+          pForm.submit();
+          pForm.action="";
+          pForm.target="_self";
+        }
+      }
+    }
+    else if (str == 'btnSend')
+    {
+      ItemValue('chkContactMail');
+      d.all.frmMailUsr.action="##HDNet_AppName##/__ExplainModule?URL=MailAdd&UsrGid=<HDPrint Value=#UsrGid# Replace=#None#>";
+      d.all.frmMailUsr.target="MailAdd";
+      d.all.frmMailUsr.submit();
+      d.all.frmMailUsr.action="";
+      d.all.frmMailUsr.target="_self";
+    }
+    
+    else if (str == 'btnAdd')
+    {
+      pForm.action="##HDNet_AppName##/__ExplainModule?URL=MailEditUsr&UsrGid=<HDPrint Value=#UsrGid# Replace=#None#>&MOrgGid=<HDPrint Value=#MOrgGid# Replace=#DBField2Js#>";
+      pForm.target="List_Iframe";
+      pForm.submit();
+      pForm.action="";
+      pForm.target="_self";
+    }
+  }
+
+//删除组织
+function DelOrg()
+{
+  p.all.AllContactGid.value=d.all.HrefMOrgGid.value;
+  pForm.action='##HDNet_AppName##/__ExplainModule?URL=MailIntoOrg&AddCon=SQL&CFLAG=DEL&UsrGid=<HDPrint Value=#UsrGid#>';
+
+  pForm.target="_self";
+  pForm.submit();
+  pForm.action="";
+  pForm.target="_self";
+}
+
+
+/*-----------------应用程序--------------------*/
+//全选全否
+function btnSelectAll(str)
+{ //选中所有选择框,object=form
+  var object = d.all('frmMailUsr')
+
+  if (d.all.btnControl.checked == false)
+  {
+    for(var i=0; i<object.length; i++)
+      if(object(i).type=="checkbox")
+        object(i).checked=false;
+  }
+  else 
+  {
+    for(var i=0; i<object.length; i++)
+      if(object(i).type=="checkbox")
+        object(i).checked=true;
+    //return true;
+  }
+}
+
+//判断用户是否选择了checkbox
+function getCheckBoxStat(objName, sMsg) 
+{
+  var coll;
+  var i;
+  coll = d.forms[0].elements(objName);
+  
+  if (coll == null) 
+  {
+    alert(sMsg + '\n\n（列表为空）');
+    return false;
+  }
+  else{
+    if (coll.length == null) 
+    {
+      coll = new Array(coll);
+    }
+    for (i = 0; i < coll.length; i++) 
+    {
+      if (coll[i].checked) 
+      {
+        return true;
+      }
+    }
+    alert(sMsg);
+    return false;
+  }
+  return false;
+}
+
+//把用户选中的员工的gid集合起来
+function ItemValue(objName) 
+{
+  var SrcForm;
+  var i = 0;
+  var Cnt = 0;
+  var str='';
+
+  SrcForm = d.forms[0];
+  coll = SrcForm.elements(objName);
+  if (coll) 
+  {
+    if (coll.length) 
+    {
+      for (i = 0; i < coll.length; i++) 
+      {
+        if (coll[i].checked == true) 
+         str=",'"+coll[i].value + "'" + str ;
+      }   
+
+    }
+    else
+    {
+      for (i = 0; i <d.all.length; i++) 
+      {
+        
+        coll = d.all(i);
+        if ((coll.type == 'checkbox') && (coll.checked == true))
+        {
+              str=",'"+coll.value + "'" + str ;
+        }
+      }   
+
+    }
+  }
+   d.all.AllGid.value="''" + str;
+
+}
+
+function ChangCol()
+{
+  var objT = d.all.Table_List;
+    //第一行和最后一行不改变颜色 i from 1 upto sTable.rows.length -1
+  for (var i = 2; i<objT.rows.length; i ++)
+  {
+    //偶数行赋色
+    if((i)%2 !=0)
+    {
+      objT.rows[i].style.backgroundColor="#DAE3F3";
+    }
+
+    //奇数行赋色
+    else if((i)%2 ==0)
+    {
+      objT.rows[i].style.backgroundColor="#ffffff";
+    }
+  }
+}
+
+/*-----------------应用程序--------------------*/
+
+//-->
+</SCRIPT>
+</form>
+<script language="javascript" src="##GetWebRootPath(/Scripts/DataInterface.js)##"></script>
+<form name="frmDataInterface_1">
+  <input type="hidden" name="DataInterface_Title" value="组织列表">
+  <!--在实际应用中sql语句应该加密-->
+  <input type="hidden" name="DataInterface_Sql" value="select GID ,CNAME  ,CMemo FROM MailOrg  WHERE ENTGID = '<HDPrint Value=#EntGid#>' and useusrgid = '<HDPrint Value=#UsrGid#>'">
+  <input type="hidden" name="DataInterface_CountSql" value="select count(*) from MailOrg WHERE ENTGID = '<HDPrint Value=#EntGid#>' and useusrgid = '<HDPrint Value=#UsrGid#>'">
+  <input type="hidden" name="DataInterface_OrderSql" value="order by CName">
+  <input type="hidden" name="DataInterface_UsrGid" value="<HDPrint Value=#UsrGid#>">
+  <input type="hidden" name="DataInterface_AppName" value="##HDNet_AppName##">
+  <!--在实际应用中sql语句应该加密-->
+  <input type="hidden" name="DataInterface_Cols" value="2^名称^left^150">
+  <input type="hidden" name="DataInterface_Cols" value="3^备注^left^150">
+  <input type="hidden" name="DataInterface_FieldTo" value="">
+  <input type="hidden" name="DataInterface_FieldBy" value="1^2^3">
+  <input type="hidden" name="DataInterface_CallBckFunc" value="CallBackFun">
+  <input type="hidden" name="DataInterface_Close" value="true">
+  
+  <input type="hidden" name="DataInterface_Search" value="CNAME^名称^1">
+  <input type="hidden" name="DataInterface_Search" value="CMemo^备注^1">
+  <input type="hidden" name="DataInterface_Search" value="">
+  <input type="hidden" name="DataInterface_Search_Sql" value="">
+  <input type="hidden" name="DataInterface_Search_Cols" value="">
+</form>
+

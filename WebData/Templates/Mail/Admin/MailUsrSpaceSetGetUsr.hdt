@@ -1,0 +1,116 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+
+<script language="javascript">
+function DelValue(a,obj)
+{
+	var num1,num2,tmp;
+	num1 = obj.value.indexOf(a);
+	num2 = a.length;
+	tmp = obj.value.substring(num1 + num2 + 1, obj.value.length);
+	obj.value = obj.value.substring(0, num1);
+	obj.value = obj.value + tmp;
+}
+
+function ChkValue()
+{
+	if (window.event.srcElement.checked == true)
+	{
+		if ((parent.frames.document.all.hdDel.value.indexOf(window.event.srcElement.value)) != -1)
+			DelValue(window.event.srcElement.value,parent.frames.document.all.hdDel);
+		else
+			parent.frames.document.all.hdAdd.value = parent.frames.document.all.hdAdd.value + window.event.srcElement.value + ',';
+	}
+	else
+	{
+		
+	  if ((parent.frames.document.all.hdAdd.value.indexOf(window.event.srcElement.value+',')) != -1)
+			DelValue(window.event.srcElement.value,parent.frames.document.all.hdAdd);
+		else
+			parent.frames.document.all.hdDel.value = parent.frames.document.all.hdDel.value + window.event.srcElement.value + ',';
+	}
+}
+
+function SetValue()
+{
+	for(var i=0; i<frmMailUsrList.length; i++)
+	{
+		if((frmMailUsrList(i).type == "checkbox")&&(frmMailUsrList(i).name == 'gid'))
+		{
+			if(parent.frames.document.all.hdAdd.value.indexOf(frmMailUsrList(i).value) != -1)
+				frmMailUsrList(i).checked = true;
+			if(parent.frames.document.all.hdDel.value.indexOf(frmMailUsrList(i).value) != -1)
+				frmMailUsrList(i).checked = false;
+		}
+	}
+}
+</script>
+ 
+
+<form name="frmMailUsrList" method="post" action="##HDNet_AppName##/MailUsrSpaceSetGetUsr?UsrGid=<HDPrint Value=#UsrGid#>">
+
+<table class=searchtb  cellpadding="0" cellspacing="0">
+	<tr>
+		<td nowrap>&nbsp用户名称</td>
+		<td><input type="text" name="txtName" size="12" maxlength="120"></td>
+		<td nowrap>&nbsp所在组织</td>
+		<td><input type="text" name="txtOrgCode" size="12" maxlength="120" readonly><a href="javascript:DataInterface()" onclick="return true">选择</a><input type="hidden" name="hdOrg">&nbsp;&nbsp;<a href="#" onclick="frmMailUsrList.hdOrg.value='';frmMailUsrList.txtOrgCode.value='';">清除</a></td>
+		<td>&nbsp排序</td> 
+		<td><select name="selOrderBy" style="width:88">
+				<option value="a.name ">用户名称_顺</option>
+				<option value="a.name desc">用户名称_逆</option>
+			</select>
+		</td>
+		<td><input type="submit" name="sbtChaXun" value="&nbsp;查询&nbsp;" class="NormalSbt">
+		</td>
+	</tr>
+</table>
+<HDPageBar>
+<table class=listtb cellpadding="0" cellspacing="1">
+	<col width=1>
+	<col style="padding-left:4px;">
+	<col style="padding-left:4px;width:100" align=center>
+	<col style="padding-left:4px;width:100" align=center>
+	<tr class=listtr1>
+		<td colspan=2>用户名称</td>
+		<td>可使用空间</td>
+		<td>已使用空间</td>
+	</tr>
+	<HDLoop>
+	<tr class="listtr3"> 
+		<td><input  type="checkbox" name="gid" value="'<HDPrint Value=#gid# Replace=#DBField2Input#>'" style="display:;background-color:transparent" onclick="ChkValue()"></td>
+		<td><HDPrint Value=#name# Replace=#DBField2Text#>[<HDPrint Value=#code# Replace=#DBField2Text#>]</td>
+		<td><HDIF EqualLess(<HDPrint Value=#cfg_size#>,100)><HDPrint Value=#cfg_size# Replace=#DBField2Text#>&nbsp;M</HDIF><HDIF Equal(<HDPrint Value=#cfg_size#>,100)><HDPrint Value=#cfg_size# Replace=#DBField2Text#>&nbsp;M</HDIF><HDIF EqualMore(<HDPrint Value=#cfg_size#>,100)><font color=red>没有限制</font></HDIF></td>
+		<td><HDIF EqualMore(<HDPrint Value=#cur_size#>,1)><HDPrint Value=#cur_size# Replace=#DBField2Text#>&nbsp;M</HDIF><HDIF Equal(<HDPrint Value=#cur_size#>,1)><HDPrint Value=#cur_size# Replace=#DBField2Text#>&nbsp;M</HDIF><HDIF EqualLess(<HDPrint Value=#cur_size#>,1)><script>if ((parseFloat('<HDPrint Value=#cur_size1#>') > 0) && (parseFloat('<HDPrint Value=#cur_size1#>') < 1)) document.write('1K'); else document.write(parseInt(<HDPrint Value=#cur_size1#>) + 'K');</script></HDIF></td>
+	</tr>
+	</HDLoop>
+</table>
+</form>
+<script>
+SetValue();
+frmMailUsrList.txtName.value="<HDPrint Value=#txtName# Replace=#DBField2Input#>";
+for (i = 0;i<frmMailUsrList.selOrderBy.length;i++)
+	if (frmMailUsrList.selOrderBy(i).value == "<HDPrint Value=#selOrderBy# Replace=#None#>") frmMailUsrList.selOrderBy(i).selected = true;
+frmMailUsrList.txtOrgCode.value = '<HDPrint Value=#txtOrgCode# Replace=#DBField2Js#>';
+frmMailUsrList.hdOrg.value = '<HDPrint Value=#hdOrg# Replace=#DBField2Js#>';
+</script>
+
+<script language="javascript" src="##GetWebRootPath(/Scripts/DataInterface.js)##"></script>
+<input type="hidden" name="DataInterface_Title" value="组织导入列表">
+  <!--在实际应用中sql语句应该加密-->
+	<input type="hidden" name="DataInterface_Sql" value="select gid,code,name from v_usr where entgid = '<HDPrint Value=#EntGid#>' and atype = '用户组'">
+  <input type="hidden" name="DataInterface_CountSql" value="select count(*) from v_usr where entgid = '<HDPrint Value=#EntGid#>' and atype = '用户组'">
+  <input type="hidden" name="DataInterface_OrderSql" value="order by code">
+  <input type="hidden" name="DataInterface_UsrGid" value="<HDPrint Value=#UsrGid#>">
+  <input type="hidden" name="DataInterface_AppName" value="##HDNet_AppName##">
+  <!--在实际应用中sql语句应该加密-->
+  <input type="hidden" name="DataInterface_Cols" value="2^组织代码^left^300">
+  <input type="hidden" name="DataInterface_Cols" value="3^组织名称^left^150">
+	<input type="hidden" name="DataInterface_FieldTo" value="frmMailUsrList.txtOrgCode^frmMailUsrList.hdOrg">
+  <input type="hidden" name="DataInterface_FieldBy" value="2^1">
+  <input type="hidden" name="DataInterface_CallBckFunc" value="">
+  <input type="hidden" name="DataInterface_Close" value="true">
+	
+	<input type="hidden" name="DataInterface_Search" value="code^代码^1">
+  <input type="hidden" name="DataInterface_Search" value="name^名称^1">
+	<input type="hidden" name="DataInterface_Search_Sql" value="">
+	<input type="hidden" name="DataInterface_Search_Cols" value="">

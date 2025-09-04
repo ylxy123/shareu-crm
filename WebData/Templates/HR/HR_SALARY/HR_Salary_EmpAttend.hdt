@@ -1,0 +1,187 @@
+<script src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<script>
+function btnSubmit(object)
+{
+  if (event.srcElement.name=="btnsave")
+  {
+    for (i=0 ;i<frmempAttend.length;i++ )
+  { 
+    s=frmempAttend(i).name;    
+    if (s.substr(0,13)=='txtAttendDate')
+      {
+        if (frmempAttend(i).value == '')
+            {
+              alert("日期必须填写");
+              frmempAttend(i).focus();
+              return false;
+             }
+      }
+    if (s.substr(0,13)=='txtAttendNote') 
+      {
+        if ( frmempAttend(i).value =='')
+        {
+          alert("事由必须填写");
+          frmempAttend(i).focus();
+          return false;
+        }
+      }
+  }
+   if (!confirm("您确定要保存缺勤记录吗？记录一旦增加不能修改或者删除！"))
+   return false;
+    object.method="post";
+    object.target="_self";
+    object.action="##HDNet_AppName##/__ExplainModule?url=HR_Salary_EmpAttendSave&UsrGid=<HDPrint Value=#UsrGid#>&";
+  }
+  
+frmempAttend.submit();
+}
+
+
+function checkday()
+{
+for (i=0 ;i<frmempAttend.length;i++ )
+  { 
+    s=frmempAttend(i).name;    
+    if (s.substr(0,13)=='txtAttendDate')
+      {
+        if (!isValidDate(frmempAttend(i).value))
+            {
+              alert('您填写的时间格式错误！yyyy.mm.dd');
+              frmempAttend(i).focus();
+              return false;
+             }
+      }
+  }
+}
+
+function add_AttendItem(object)
+{
+    var tr,td;
+    var ItemAnswerNo;
+    tr = object.insertRow();
+    td = tr.insertCell();
+    td.insertAdjacentHTML('afterbegin','<INPUT TYPE="text" NAME="txtAttendDate_1" size=20 maxlength=10 onBlur="return checkday()">');
+    td = tr.insertCell();
+    td.insertAdjacentHTML('afterbegin', '<INPUT TYPE="text" NAME="txtAttendNote_1" size=77>');
+    td = tr.insertCell();
+    td.insertAdjacentHTML('afterbegin', '<input type="button" value=" 删除 " onclick="return delTR()" class="NormalSbt">');
+    tr.vAlign="top";
+}
+
+
+function delTR()
+{
+    tr = event.srcElement.parentElement.parentElement;
+    tr.removeNode(true);
+}
+</script>
+<table class="NewTb1" cellpadding="0" cellspacing="1" align="center">
+  <col width="60" style="padding-left:4px">
+  <col width="100" style="padding-left:4px">
+  <col width="60" style="padding-left:4px">
+  <col width="100" style="padding-left:4px">
+  <tr class="NewTr1">
+    <td colspan=4><B>设置员工考勤记录</B></td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd2">工号</td>
+    <td class="NewTd3"><HDPrint Value=#code# Replace=#DBField2Text#></td>
+    <td class="NewTd2">姓名</td>
+    <td class="NewTd3"><HDPrint Value=#name# Replace=#DBField2Text#></td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd2">所属部门</td>
+    <td class="NewTd3"><HDPrint Value=#deptname# Replace=#DBField2Text#></td>
+    <td class="NewTd2">状态</td>
+    <td class="NewTd3">
+      <HDIF Equal(<HDPrint Value=#STAT#>, 0)>未转正</HDIF>
+      <HDIF Equal(<HDPrint Value=#STAT#>, 1)>已转正</HDIF></td>
+  </tr>
+</table>
+
+<form name="frmempAttend" method="post" action="">
+
+<table class="NewTb1" cellpadding="0" cellspacing="1" align="center" >
+  <col width="30" style="padding-left:4px">
+  <col width="80" style="padding-left:4px">
+  <tr class="NewTr1">
+     <td colspan="2">
+      <SELECT NAME="AttendYear" style="width:100">
+        <option value="2000">2000</option>
+        <option value="2001">2001</option>
+        <option value="2002">2002</option>
+        <option value="2003">2003</option>
+        <option value="2004">2004</option>
+        <option value="2005">2005</option>
+        <option value="2006">2006</option>
+        <option value="2007">2007</option>
+        <option value="2008">2008</option>
+        <option value="2009">2009</option>
+        <option value="2010">2010</option>
+      </SELECT>年
+      <SELECT NAME="AttendMonth" style="width:100">
+        <option value="01">1</option>
+        <option value="02">2</option>
+        <option value="03">3</option>
+        <option value="04">4</option>
+        <option value="05">5</option>
+        <option value="06">6</option>
+        <option value="07">7</option>
+        <option value="08">8</option>
+        <option value="09">9</option>
+        <option value="10">10</option>
+        <option value="11">11</option>
+        <option value="12">12</option>
+      </SELECT>月
+       <input type="submit" name="sbtSearch" value=" 查询 " class="NormalSbt" align="right">
+       <input type="submit" name="reset" value=" 默认 " class="NormalSbt">
+     </td>
+  </tr>
+<script>
+  if ('<HDPrint Value=#AttendYear# Replace=#DBField2Js#>' != '')
+  {
+    document.all.AttendYear.value = "<HDPrint Value=#AttendYear# Replace=#DBField2Js#>";
+  }
+  else
+  {
+    document.all.AttendYear.value = "<HDPrint Value=#Curyear# Replace=#DBField2Js#>";
+  }
+  if ('<HDPrint Value=#AttendMonth# Replace=#DBField2Js#>' != '')
+  {
+    document.all.AttendMonth.value = "<HDPrint Value=#AttendMonth# Replace=#DBField2Js#>";
+  }
+  else
+  {
+    document.all.AttendMonth.value = "<HDPrint Value=#Curmonth# Replace=#DBField2Js#>";
+  }
+</script>
+<tr>
+  <td  class="NewTd2" ALIGN="CENTER">缺勤日期</td>
+  <td  class="NewTd2" ALIGN="CENTER">事由</td>
+</tr>
+  <HDLoop>
+    <tr>
+      <td ALIGN="CENTER"><HDPrint Value=#AttendDate#></td>
+      <td ><HDPrint Value=#AttendNote#></td>
+    </tr>
+  </HDLoop>
+<tr>
+  <td colspan="2" align="center">
+    <table id="table_Attend1" cellpadding="0" cellspacing="1" ALIGN="CENTER">
+       <col width="30" style="padding-left:4px">
+       <col width="80" style="padding-left:4px">
+       <col width="10" style="padding-left:4px">
+</table>
+
+</td>
+</tr>
+<tr>
+  <td class=newtd1 colspan="4">
+    <input type="hidden" name="hdgid" value="<HDPrint Value=#hdgid# Replace=#DBField2Input#>">
+    <INPUT TYPE="button" value=" 新增 " class=NormalSbt onclick="add_AttendItem(table_Attend1)"> 
+    <INPUT TYPE="button" name="btnsave" value=" 保存 " class=NormalSbt onclick="btnSubmit(this.form)"> 
+    <input type="button" name="sbtClose" value="&nbsp;返回&nbsp;" class="NormalSbt" onclick="location.replace('##HDNet_AppName##/__ExplainModule?url=HR_Salary_EmpList&UsrGid=<HDPrint Value=#UsrGid#>')">
+  </td>
+</tr>
+</table>
+</form>

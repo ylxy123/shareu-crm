@@ -1,0 +1,186 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<head>
+<title>企业内部网</title>
+<meta http-equiv="content-type" content="text/html; charset=gb2312">
+<!-- Ajax函数引入 -->
+<!-- JQuery函数引入 -->
+<script language="javascript" src="/Scripts/jquery/jquery-1.x.js"></script>
+<script language="JavaScript" src="/Scripts/JQMenu.js"></Script>
+<link rel="stylesheet" href="/css/style.css" type="text/css"> 
+</head>
+<style>
+html, body{ margin:0; height:100%; }
+</style>
+
+<SCRIPT LANGUAGE="JavaScript">
+  var NAVIGATORTYPE = '';
+  if (navigator.userAgent.indexOf('iPhone') > 0 || navigator.userAgent.indexOf('iPad') > 0 || navigator.userAgent.indexOf('iPod') > 0 || navigator.userAgent.indexOf('Android') > 0){
+    NAVIGATORTYPE = 'WAP';
+  }
+   //由于removenode只有ie浏览器才有效。因此，编制removenode函数
+  if(window.Node&&!window.opera){
+    Node.prototype.removeNode=function(removeChildren){
+      if(removeChildren||!this.hasChildNodes()){
+        return this.parentNode.removeChild(this);
+      }
+      var $parent=this.parentNode;
+      var $nextSibling=this.nextSibling;
+      var $childNodes=$parent.removeChild(this).childNodes;
+      while($childNodes.length){
+        $nextSibling?$parent.insertBefore($childNodes[0],$nextSibling):$parent.appendChild($childNodes[0]);
+      }
+      return this;
+    }
+  }
+
+  //菜单隐藏和显示
+  var sNoteFlag="show";//标记变量：默认显示
+
+  function Main_Body_Menu_ShowAndHide() {
+    
+    /**var Operate_Obj = null;
+    var Menu_Obj = null;
+    var Main_Menu_Obj = null;
+    try
+      {
+        Operate_Obj = document.all.td_Operate_Bar;
+        Menu_Obj = document.all.td_Menu_Bar;
+        //Main_Menu_Obj = document.all.tb_MainMenu;
+        if (Operate_Obj == null || Menu_Obj == null ) {
+          return false;
+        }
+      //由“显示”->“隐藏”
+      if (sNoteFlag == 'show') {
+        window.parent.document.all('MenuPage').style.width = '17px';
+        window.parent.document.all('Menu_TD').style.width = '17px';
+
+        if (NAVIGATORTYPE == 'WAP')
+          window.parent.document.all('Menu_TD2').style.width = '97%';
+        else
+          window.parent.document.all('Menu_TD2').style.width = '99%';
+
+        sNoteFlag = 'hide';
+        Operate_Obj.title = '点击此栏可以显示菜单';
+        Operate_Obj.firstChild.src = '/Images/Sys/SysApp/Menu_LeftRow02.gif';
+
+        return true
+      }
+      //由“隐藏”->“显示”
+      if (sNoteFlag == 'hide') {
+        window.parent.document.all('MenuPage').style.width = '228px';
+        window.parent.document.all('Menu_TD').style.width = '228px';
+        window.parent.document.all('Menu_TD2').style.width = '';
+        sNoteFlag = 'show';
+
+        Operate_Obj.title = '点击此栏可以隐藏菜单';
+        Operate_Obj.firstChild.src = '/Images/Sys/SysApp/Menu_LeftRow01.gif';
+        return true;
+      }
+    }
+    catch (e) {
+      return false;
+    }*/
+  }
+
+  function ChangeImg()
+  {
+    if (sNoteFlag == 'show')
+      document.all.img_MenuShow.src = '/Images/Sys/SysApp/Menu_LeftRow01.gif';
+    else
+      document.all.img_MenuShow.src = '/Images/Sys/SysApp/Menu_LeftRow02.gif';
+  }
+
+  function BackImg()
+  {
+    if (sNoteFlag == 'show')
+      document.all.img_MenuShow.src = '/Images/Sys/SysApp/Menu_LeftRow01.gif';
+    else
+      document.all.img_MenuShow.src = '/Images/Sys/SysApp/Menu_LeftRow02.gif';
+  }
+</SCRIPT>
+
+<body >
+  <table height="100%" cellspacing="0" cellpadding="0" width="100%">
+    <tr>
+      <!-- 第一列,纯颜色列 -->
+      <td class="JQMenu_left" width="20px" style="border-right: 1px #aaaaaa solid;background-color:#34495e;" valign="top" height="100%">
+        <table align="right" width="20px" cellspacing="0"  cellpadding="0" border="0" valign="top" id="tb_Left">
+          <thead><tr height="120px;"><td></td></tr></thead>
+          <tbody></tbody>
+          <!--<tfoot>
+            <tr height="50px" valign="top"><td></td></tr>
+            <tr valign="top">
+              <td id="td_Operate_Bar" style="cursor:hand;"
+                title="点击此栏可以隐藏菜单" 
+                onclick="return Main_Body_Menu_ShowAndHide()"
+                onmouseover="ChangeImg();"
+                onmouseout="BackImg()">
+                <img id="img_MenuShow" src="/Images/Sys/SysApp/Menu_LeftRow01.gif">
+              </td>
+            </tr>
+          </tfoot>-->
+        </table>
+      </td>
+      <td id="td_Menu_Bar" height="100%" style="background-color:#ededed;">
+        <table width="100%" height="100%" class="JQMenu_BG" cellspacing="0" cellpadding="0" >
+          <tr valign="top">
+            <td  ><div class="caidanlogo" style="background-image:url(../../images/icon/caidan.png);background-position: center left;background-repeat:no-repeat;padding:5px;line-height:45px;color:#3b689d;font-weight:bold;FONT-FAMILY: 微软雅黑;FONT-SIZE:18px;letter-spacing:2px;text-indent:45px;"><a href="/bin/bqnet.dll/Main?UsrGid=10000000000000000000000000000001" target="_top">
+                功能菜单
+              </a></div>
+              
+            </td>
+          </tr>
+          <tr height="100%" width="100%">
+            <td valign="top" id="td_Menu" style="overflow:auto;"></td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+
+<SCRIPT LANGUAGE="JavaScript">
+  
+  /*
+  * 类：菜单树
+  */
+  TMenu = function() {
+    this.count = 0;                   //菜单中节点数量
+    this.MenuNum = 0;                 //菜单中最大节点编号
+    this.openedMenuNum = -1;          //菜单中当前被选中的菜单项编号
+    this.FirstMainMenu = 1;           //第一个主菜单
+    this.linkedMenuNum = -1;          //菜单中当前显示内容的菜单项编号
+
+    this.MenuList = new Array();      //菜单中节点对象
+
+    this.UI_MenuTree = document.all.tb_MenuList;        // UI_MenuTree 界面元素：表格
+    this.UI_MainMenu = document.all.tb_MainMenu;        // UI_MainMenu 界面元素：大菜单项目
+  }
+
+  //在知识树中增加一个节点
+  TMenu.prototype.appendMenu = function(Gid, Name, ParentGid, hasChild, iLevel, sLink, sTarget, sIsLine) {
+    JQMenuList(Gid, Name, ParentGid, hasChild, iLevel, sLink, sTarget, sIsLine);
+  }
+</SCRIPT>
+
+  <!-- 实现 -->
+  <SCRIPT LANGUAGE="JavaScript">
+    var MenuTree = new TMenu();
+
+    MenuTree.appendMenu('0','个人空间','','1','1','','_Self','0');
+MenuTree.appendMenu('1','登录密码修改','0','0','2','/bin/bqnet.dll\/__ExplainModule?Url=SysUsrSelfPswMod&usrgid=10000000000000000000000000000001&UrlFrom=Other','MainPage','0');
+MenuTree.appendMenu('2','令牌保护码修改','0','0','2','/bin/bqnet.dll\/__ExplainModule?Url=SysUsrSelfPinMod&usrgid=10000000000000000000000000000001','MainPage','0');
+MenuTree.appendMenu('3','个人信息','0','0','2','/bin/bqnet.dll\/__ExplainModule?Url=SysUsrSelfInfMod&usrgid=10000000000000000000000000000001','MainPage','0');
+MenuTree.appendMenu('46','系统管理','','1','1','','_Self','0');
+MenuTree.appendMenu('47','日志管理','46','1','2','','_Self','0');
+MenuTree.appendMenu('48','日志查询','47','0','3','/bin/bqnet.dll\/__ExplainModule?Url=sysloglist&usrgid=10000000000000000000000000000001','MainPage','0');
+MenuTree.appendMenu('49','日志备份','47','0','3','/bin/bqnet.dll\/syslogdel?usrgid=10000000000000000000000000000001','MainPage','0');
+MenuTree.appendMenu('54','企业管理','','1','1','','_Self','0');
+MenuTree.appendMenu('55','企业信息','54','0','2','/bin/bqnet.dll\/__ExplainModule?Url=SysEntList&usrgid=10000000000000000000000000000001','MainPage','0');
+
+
+  if (NAVIGATORTYPE == 'WAP'){
+    Main_Body_Menu_ShowAndHide();
+  }
+  </SCRIPT>
+</body>
+</html>

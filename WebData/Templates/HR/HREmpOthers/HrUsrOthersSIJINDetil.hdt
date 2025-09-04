@@ -1,0 +1,13 @@
+<HDLoop>
+<script>
+	var iColumns = tab_sijin.rows.length;
+	add_tr(tab_sijin,
+		'<INPUT TYPE="text" NAME="SIJINBASEMONEY_'+(iColumns-1)+'" style="width:100%" maxlength=10 value="<HDPrint Value=#BASE_MONEY# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="SIJINPERSON_'+(iColumns-1)+'" style="width:100%" maxlength=10 value="<HDPrint Value=#PERSON# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="SIJINCOMPANY_'+(iColumns-1)+'" style="width:100%" maxlength=10 value="<HDPrint Value=#COMPANY# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="SIJINSTARTDATE_'+(iColumns-1)+'" style="width:100%" maxlength=10 value="<HDPrint Value=#STARTDATE# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="SIJINENDDATE_'+(iColumns-1)+'" style="width:100%" maxlength=10 value="<HDPrint Value=#ENDDATE# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="SIJINMEMO_'+(iColumns-1)+'" style="width:100%" maxlength=10 value="<HDPrint Value=#MEMO# Replace=#DBField2Input#>">');
+
+</script>
+</HDLoop>

@@ -1,0 +1,3 @@
+<HDLoop>
+<option value="<HDPrint Value=#gid# Replace=#DBField2Js#>"><HDPrint Value=#sortname# Replace=#DBField2Text#></option>
+</HDLoop>

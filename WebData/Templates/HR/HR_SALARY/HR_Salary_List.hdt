@@ -1,0 +1,180 @@
+<!--  脚本加载  -->
+<script language="JavaScript" src="##GetWebRootPath(/Scripts/Common.js)##"></Script>
+<script language="JavaScript">
+</script>
+<form name="frmQueryEmp" method="POST" action="">
+<table class="searchtb" cellpadding="0" cellspacing="0">
+  <col style="padding-left:4px" width="12%">
+  <col style="padding-left:4px" width="13%">
+  <col style="padding-left:4px" width="12%">
+  <col style="padding-left:4px" width="13%">
+  <col style="padding-left:4px" width="12%">
+  <col style="padding-left:4px" width="13%">
+  <tr class=searchtr2>
+	<td colspan="6" >&nbsp;薪资发放管理</td>
+  </tr>
+  <tr>
+    <td>年份</td>
+    <td>
+      <select name="txtYear" style="width:100">
+      <option value="">--请选择--</option>
+      <option value="2000">2000</option>
+      <option value="2001">2001</option>
+      <option value="2002">2002</option>
+      <option value="2003">2003</option>
+      <option value="2004">2004</option>
+      <option value="2005">2005</option>
+      <option value="2006">2006</option>
+      <option value="2007">2007</option>
+      <option value="2008">2008</option>
+      <option value="2009">2009</option>
+      <option value="2010">2010</option>
+      </select>
+    </td>
+    <td>月份</td>
+    <td>
+      <select name="txtMonth" style="width:100">
+      <option value="">--请选择--</option>
+      <option value="1">1</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+      <option value="4">4</option>
+      <option value="5">5</option>
+      <option value="6">6</option>
+      <option value="7">7</option>
+      <option value="8">8</option>
+      <option value="9">9</option>
+      <option value="10">10</option>
+      <option value="11">11</option>
+      <option value="12">12</option>
+      </select>
+    </td>
+    <td>状态</td>
+    <td>
+      <select name="txtStat" style="width:100">
+      <option value="">--请选择--</option>
+      <option value="1" >发放中</option>
+      <option value="2" style="color:blue">已发放</option>
+      </select>
+    </td>
+  </tr>
+<tr class=searchtr2>
+	  <TD colspan=5>&nbsp;</TD>
+    <td>
+      <input type="submit" name="sbtRunQuery" value=" 查询 " class="NormalSbt">
+      <INPUT TYPE="reset" value=" 默认 " class=NormalSbt>
+    </td>
+</tr>
+</table>
+<BR>
+<SCRIPT LANGUAGE="JavaScript">
+	//保留查询条件
+ if ('<HDPrint Value=#txtStat# Replace=#DBField2Js#>' != '')
+    document.all.txtStat.value = "<HDPrint Value=#txtStat# Replace=#DBField2Js#>";
+ if ('<HDPrint Value=#txtMonth# Replace=#DBField2Js#>' != '')
+    document.all.txtMonth.value = "<HDPrint Value=#txtMonth# Replace=#DBField2Js#>";
+ if ('<HDPrint Value=#txtYear# Replace=#DBField2Js#>' != '')
+    document.all.txtYear.value = "<HDPrint Value=#txtYear# Replace=#DBField2Js#>";
+</SCRIPT>
+<HDPageBar>
+<table class="listtb" cellpadding="0" cellspacing="1">
+  <col style="width:30" valign="top">
+  <col width="20%" style="padding-left:6px;padding-right:4px">
+	<col width="20%" style="padding-left:6px;padding-right:4px">
+  <col width="20%" style="padding-left:6px;padding-right:4px">
+  <col width="20%" style="padding-left=6px;padding-right:4px">
+  <col width="20%" style="padding-left:6px;padding-right:4px">
+  <tr class=listtr1>
+
+    <td colspan=2>发放编号</td>
+    <td>年份</td>
+    <td>月份</td>
+    <td>日期段</td>
+    <td>状态</td>
+  </tr>
+<HDLoop>
+	<tr class="listtr3">
+    <td align=center>
+      <INPUT style="background-color:transparent"  TYPE="radio" NAME="hdGid"value="<HDPrint Value=#gid# Replace=#DBField2Input#>"> 
+    </td>
+    <td align=center><a href="##HDNet_AppName##/__hrmodule?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Text#>&url=HR_Salary_DtlList&GID=<HDPrint Value=#GID#>" target ="_blank"><HDPrint Value=#Num# Replace=#DBField2Text#></a></td>
+    <td align=center><HDPrint Value=#Year# Replace=#DBField2Text#></td>
+    <td align=center><HDPrint Value=#Month# Replace=#DBField2Text#></td>
+    <td align=center><HDPrint Value=#BDate# Replace=#DBField2Text#>-<HDPrint Value=#EDate# Replace=#DBField2Text#></td>
+    <td align=center>
+    <HDIF Equal(<HDPrint Value=#STAT#>, 0)>未发放</HDIF>
+    <HDIF Equal(<HDPrint Value=#STAT#>, 1)>发放中</HDIF>
+    <HDIF Equal(<HDPrint Value=#STAT#>, 2)><font color="blue">已发放</font></HDIF>
+    </td>
+  </tr>
+</HDLoop>
+  <tr class="ListTr1">
+    <td align=center colspan=9>
+      <input type="button" class="NormalSbt" name="BtnBegin" value=" 薪资发放 " onClick=ChkSubmit(this.form)>
+      <input type="button" class="NormalSbt" name="BtnFinish" value=" 发放完成" onClick=ChkSubmit(this.form)>
+      <input type="button" class="NormalSbt" name="BtnCancle" value=" 取消发放" onClick=ChkSubmit(this.form)>
+    </td>
+  </tr>
+</table>
+</form>
+<script language="javascript">
+function ChkSubmit(object)
+{
+  var pvalue=''
+  if (event.srcElement.name=="BtnBegin")
+  {
+    object.method="post";
+    object.target="_blank";
+    object.action="##HDNet_AppName##/__ExplainModule?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Js#>&url=HR_Salary_Add";
+    object.submit();
+    object.action="";
+    object.target="_self";
+  }
+  if (event.srcElement.name=="BtnCancle")
+  {
+    
+  for(i = 0; i < object.length; i++)
+  {
+    if (object(i).name == 'hdGid' && object(i).checked == true)
+      pvalue = object(i).value;
+  }
+  if (pvalue == '')
+  {
+    alert('请选择工资单！');
+    return false;
+  }
+  if (!confirm("您确定要取消工资发放吗？"))
+  return false; 
+  object.method="post";
+  object.target="_self";
+  object.action="##HDNet_AppName##/__ExplainModule?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Js#>&url=HR_Salary_Del";
+  object.submit();
+  object.action="";
+  object.target="_self";
+  }
+    if (event.srcElement.name=="BtnFinish")
+  {
+    
+  for(i = 0; i < object.length; i++)
+  {
+    if (object(i).name == 'hdGid' && object(i).checked == true)
+      pvalue = object(i).value;
+  }
+  if (pvalue == '')
+  {
+    alert('请选择工资单！');
+    return false;
+  }
+  if (!confirm("您确定要完成工资发放吗？"))
+  return false; 
+  object.method="post";
+  object.target="_self";
+  object.action="##HDNet_AppName##/__ExplainModule?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Js#>&url=HR_Salary_Finish";
+  object.submit();
+  object.action="";
+  object.target="_self";
+  }
+
+  
+}
+</script>

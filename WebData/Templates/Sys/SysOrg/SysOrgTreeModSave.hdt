@@ -1,0 +1,6 @@
+<script>
+  window.parent.OrgTreeList.location.reload();
+  alert('成功修改组织[<HDPrint Value=#txtCode# Replace=#DBField2Js#>]<HDPrint Value=#txtName# Replace=#DBField2Js#>!');
+//  location.replace('##HDNet_AppName##/__ExplainModule?Url=SysOrgTreeDtl&UsrGid=<HDPrint Value=#UsrGid#>&OrgGid=<HDPrint Value=#OrgGid#>');
+  window.parent.OrgTreeList.Search('<HDPrint Value=#0rgGid#>', '<HDPrint Value=#NewOrgLayerCode#>');
+</script>

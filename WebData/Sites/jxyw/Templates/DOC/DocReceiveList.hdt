@@ -1,0 +1,106 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<form name="frmDocReceiveListQuery" method="post" action="">
+<table class=searchtb  cellpadding="0" cellspacing="0">
+  <tr class=searchtr2> 
+    <td colspan="8" >&nbsp公告栏<HDIF EqualNot(<HDPrint Value=#sortname#>,)><HDPrint Value=#sortname# Replace=#DBField2Text#></HDIF>
+    <HDIF Equal(<HDPrint Value=#sortname#>,)>全部分类</HDIF>
+    </td>
+  </tr>
+  <tr>
+    <td nowrap>&nbsp公告标题</td>
+    <td><input type="text" name="txtTitle" size="12" maxlength="120"></td>
+    <td nowrap>&nbsp级别</td>
+    <td><select name="selAlevel" style="width:86">
+        <option value="">全部</option>
+        <option value="5">普通&nbsp;&nbsp;&nbsp;&nbsp;</option>
+        <option value="10">重要</option>
+      </select>
+    </td>
+    <td nowrap>&nbsp状态</td>
+    <td><select name="selStat" style="width:86">
+        <option value="1=1">全部</option>
+        <option value=" d.usrcode is null and a.expiredate > sysdate "><font color="red">未阅读</font></option>
+        <option value=" d.usrcode is not null and a.expiredate > sysdate ">已阅读</option>
+        <option value=" a.expiredate < sysdate ">已过期</option>
+      </select>
+    </td>
+    <td nowrap>&nbsp;分类</td>
+    <td><select name="DocSortGid" style="width:86">
+      <option value="">全部</option>
+      <HDPrint Value=#SortInf# Replace=#None#>
+      </select>
+    </td>
+  </tr>
+  <tr>
+    <td nowrap>&nbsp有效日期从：</td>
+    <td><input type="text" name="txtBCreateDate" size="12" maxlength="10"></td>
+    <td>&nbsp到：</td>
+    <td><input type="text" name="txtECreateDate" size="12" maxlength="10"></td>
+    <td>&nbsp排序</td>
+    <td><select name="selOrderBy" style="width:88">
+        <option value="a.createdate desc">发布日期_逆</option>
+        <option value="a.createdate">发布日期_顺</option>
+        <option value="a.title">标题</option>
+        <option value="usrread">状态</option>
+      </select>
+    </td>
+  </tr>
+  <tr class=searchtr2> 
+      <td colspan=7></td>
+      <td><input type="submit" name="sbtChaXun" value="&nbsp;查询&nbsp;" class="NormalSbt">
+    </td>
+  </tr>
+</table>
+<br>
+<HDPageBar>
+<table class=listtb cellpadding="0" cellspacing="1">
+  <col width=1>
+  <col style="padding-left:4px;">
+  <col style="padding-left:4px;width:100" align=center>
+  <col style="padding-left:4px;width:100" align=center>
+  <col style="padding-left:4px;width:60" align=center>
+  <col style="padding-left:4px;width:100" align=center>
+  <col style="padding-left:4px;width:60" align=center>
+  <col style="padding-left:4px;width:60" align=center>
+  <tr class=listtr1>
+    <td colspan=2>公告标题</td>
+    <td>发布日期</td>
+    <td>有效日期</td>
+    <td>等级</td>
+    <td>状态</td>
+    <td>附件数量</td>
+  </tr>
+  <HDLoop>
+  <tr class="listtr3"> 
+    <td></td>
+    <td><!-- //这块我去掉了显示必须阅读的信息如果有必要再加上 -->
+      <a href="##HDNet_AppName##/__ExplainModule?url=DocReceiveDtl&UsrGid=<HDPrint Value=#UsrGid#>&hdDocID=<HDPrint Value=#gid# Replace=#DBField2Input#>" target="_blank"><HDIF Equal(<HDPrint Value=#usrread#>,未阅读)><B></HDIF><HDPrint Value=#title# Replace=#DBField2Text#><HDIF EqualMore(<HDPrint Value=#attachcount#>, 0)><img src="##GetWebRootPath(/Images/Attach.gif)##" ALIGN="ABSMIDDLE"></HDIF><HDIF Equal(<HDPrint Value=#alevel#>, 10)><FONT COLOR="red">！</FONT></HDIF></a></td>
+    <td>
+      <HDPrint Value=#createdate# Replace=#DBField2Text#></td>
+    <td>
+      <HDPrint Value=#expiredate# Replace=#DBField2Text#></td>
+    <td>
+      <HDIF Equal(<HDPrint Value=#alevel#>, 5)>普通</HDIF><HDIF Equal(<HDPrint Value=#alevel#>, 10)>重要</HDIF></td>
+    <td>
+      <HDIF EqualLess(<HDPrint Value=#timeout#>, 0)><font color="red">已过期</font></HDIF>
+      <HDIF EqualLess(0, <HDPrint Value=#timeout#>)><HDIF Equal(<HDPrint Value=#usrread#>,未阅读)><font color="blue"></HDIF>
+      <HDIF Equal(<HDPrint Value=#usrread#>,已阅读)><font color="gray"></HDIF><HDPrint Value=#usrread#></font></HDIF>
+    </td>
+    <td>
+      <HDPrint Value=#attachcount#></td>
+  </tr>
+  </HDLoop>
+</form>
+</table>
+<script>
+frmDocReceiveListQuery.txtTitle.value="<HDPrint Value=#txtTitle# Replace=#DBField2Js#>";
+for (i = 0;i<frmDocReceiveListQuery.selAlevel.length;i++)
+  if (frmDocReceiveListQuery.selAlevel(i).value == "<HDPrint Value=#selAlevel# Replace=#DBField2Js#>") frmDocReceiveListQuery.selAlevel(i).selected = true;
+for (i = 0;i<frmDocReceiveListQuery.selStat.length;i++)
+  if (frmDocReceiveListQuery.selStat(i).value == "<HDPrint Value=#selStat# Replace=#DBField2Js#>") frmDocReceiveListQuery.selStat(i).selected = true;
+frmDocReceiveListQuery.txtBCreateDate.value="<HDPrint Value=#txtBCreateDate# Replace=#DBField2Js#>";
+frmDocReceiveListQuery.txtECreateDate.value="<HDPrint Value=#txtECreateDate# Replace=#DBField2Js#>";
+for (i = 0;i<frmDocReceiveListQuery.selOrderBy.length;i++)
+  if (frmDocReceiveListQuery.selOrderBy(i).value == "<HDPrint Value=#selOrderBy# Replace=#DBField2Js#>") frmDocReceiveListQuery.selOrderBy(i).selected = true;
+  frmDocReceiveListQuery.DocSortGid.value = '<HDPrint Value=#DocSortGid# Replace=#DBField2Js#>';
+</script>

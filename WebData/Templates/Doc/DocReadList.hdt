@@ -1,0 +1,79 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+
+<form name="frmDoc" method="post" action="">
+<table class=searchtb  cellpadding="0" cellspacing="0" id="tb_Search">
+	<col style="padding-left:4px;width:8%">
+	<col style="padding-left:4px;width:12%">
+	<col style="padding-left:4px;width:8%">
+	<col style="padding-left:4px;width:12%">
+	<col style="padding-left:4px;width:8%">
+	<col style="padding-left:4px;width:12%">
+	<col style="padding-left:4px;width:8%">
+	<col style="padding-left:4px;width:12%">
+	<col style="padding-left:4px;width:20%" align=center>
+
+	<tr class="searchtr3">
+		<td>用户代码</td>
+		<td><input type="text" name="txtCode" style="width:100%" maxlength="16"></td>
+		<td>用户姓名</td>
+		<td><input type="text" name="txtName" style="width:100%" maxlength="16"></td>
+		<td>阅读类型</td>
+		<td>
+			<select name="selRTID" style="width:100%">
+				<option value="">全部</option>
+				<option value="1" style="color:red">必须阅读</option>
+				<option value="0">允许阅读</option>
+			</select>
+		</td>
+		<td>阅读情况</td>
+		<td>
+			<select name="selRead" style="width:100%">
+				<option value="">全部</option>
+				<option value="0">未阅读</option>
+				<option value="1">已阅读</option>
+			</select>
+		</td>
+		<td>
+			<input type="submit" name="sbtSearch" value=" 查询 " class="NormalSbt">
+			<input type="reset" name="reset" value=" 默认 " class="NormalSbt">
+		</td>
+	</tr>
+</table>
+<script>
+	frmDoc.txtCode.value = '<HDPrint Value=#txtCode# Replace=#DBField2Input#>';
+	frmDoc.txtName.value = '<HDPrint Value=#txtName# Replace=#DBField2Input#>';
+	frmDoc.selRTID.value = '<HDPrint Value=#selRTID# Replace=#DBField2Input#>';
+	frmDoc.selRead.value = '<HDPrint Value=#selRead# Replace=#DBField2Input#>';
+</script>
+
+<BR>
+<HDPageBar>
+<table class=listtb cellpadding="0" cellspacing="1" id="tb_List">
+	<col style="padding-left:4px;width:120" valign="top">
+	<col style="padding-left:4px;width:150" valign="top">
+	<col style="padding-left:4px;width:100" align=center valign="top">
+	<col style="padding-left:4px;width:150" align=center valign="top">
+	<tr class=listtr1>
+		<td>用户代码</td>
+		<td>用户姓名</td>
+		<td>阅读类型</td>
+		<td>阅读情况</td>
+	</tr>
+	<HDLoop>
+	<tr class="listtr3">
+		<td><HDPrint Value=#Code#</td>
+		<td><HDPrint Value=#Name#</td>
+		<td>
+			<HDIF Equal(<HDPrint Value=#RTID#>, 1)><font color="red">必须阅读</font></HDIF>
+			<HDIF EqualNot(<HDPrint Value=#RTID#>, 1)>允许阅读</HDIF>
+		</td>
+		<td><HDPrint Value=#ReadTime#></td>
+	</tr>
+	</HDLoop>
+</table>
+</form>
+<SCRIPT LANGUAGE="JavaScript">
+//alert(document.all.tb_Search.clientHeight + document.all.tb_List.clientHeight + 40 <= parseInt(window.parent.document.all.td_DOCSendUserList.clientHeight));
+if (document.all.tb_Search.clientHeight + document.all.tb_List.clientHeight + 45 >= parseInt(window.parent.document.all.td_DOCSendUserList.clientHeight))
+	window.parent.document.all.td_DOCSendUserList.style.height = parseInt(document.all.tb_Search.clientHeight) + parseInt(document.all.tb_List.clientHeight) + 45;
+</SCRIPT>

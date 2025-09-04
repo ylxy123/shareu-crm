@@ -1,0 +1,364 @@
+.topic_title {
+	font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	color: #FF3366;
+	font-weight: bold;
+}
+
+.button {
+	font-family: Verdana, Geneva, sans-serif;
+	font-size: 10px;
+	color: #333333;
+	text-align: center;
+	background-color: #cccccc;
+	cursor:hand;
+	border-top: 1px solid #FFFFFF;
+	border-left: 1px solid #FFFFFF;
+	border-right: 1px solid #999999;
+	border-bottom: 1px solid #999999;
+	width: 60px;
+}
+
+.button_cell {
+	border: 1px solid #333333;
+}
+
+.letters {
+	font-family: Verdana, Geneva, sans-serif;
+	font-size: 11px;
+	color: #666666;
+	font-weight: bold;
+}
+
+.bg_lines {
+	background-color: #CCCCCC;
+}
+
+/* ***************************
+General Styles
+**************************** */
+
+body { background-color:#FFFFFF;}
+
+.headerbgcolor {
+	background-color: #E5E7E9;
+}
+
+p {
+   margin-top:0px;
+   margin-bottom:6px;
+}
+
+.leftmenu {
+
+	font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	color: #FFFFFF;
+	font-weight: bold;
+	height:18px;
+
+}
+
+.pwe {
+padding-left: 6px;
+padding-right: 6px;
+}
+
+.print {
+	font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	color: #000000;
+	font-weight: normal;
+	height:18px;
+	background-color: #CCCCCC;
+	padding-left:6px;
+	text-decoration: underline;
+	cursor:hand;
+}
+
+.s  {
+	border-bottom: 1px solid  #DC0000;
+
+}
+
+.n  {
+	border-top: 1px solid  #DC0000;
+
+}
+
+.w  {
+	border-left: 1px solid  #DC0000;
+
+}
+
+.e  {
+	border-right: 1px solid  #DC0000;
+
+}
+
+
+.s_leftmenu {
+	border-bottom: 1px solid  #6699CB;
+
+}
+
+.w_leftmenu {
+	border-left: 1px solid  #6699CB;
+
+}
+
+.e_leftmenu {
+	border-right: 1px solid  #6699CB;
+
+}
+
+.n_leftmenu {
+	border-top: 1px solid  #6699CB;
+
+}
+
+A {
+	font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	color: #DC0000;
+	/* font-weight: normal; */
+	text-decoration: underline;
+}
+
+A.text {
+	font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	color: #DC0000;
+	font-weight: bold;
+	text-decoration: none;
+}
+
+A.chapter {
+	font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+	font-size: 16px;
+	color: #DC0000;
+	font-weight: bold;
+	height:25px;
+	text-decoration: none;
+}
+
+A.sect1 {
+   font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+   font-size: 14px;
+   color: #DC0000;
+   font-weight: bold;
+   text-decoration: none;
+}
+
+A.sect2 {
+   font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+   font-size: 11px;
+   color: #DC0000;
+   font-weight: bold;
+   text-decoration: none;
+}
+
+A.sect3 {
+   font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+   font-size: 9px;
+   color: #DC0000;
+   font-weight: bold;
+   font-style:italic;
+   text-decoration: none;
+}
+
+.marginleft{
+	margin-left: 50px;
+}
+
+/* ***************************
+Sectionining Elements
+**************************** */
+
+.chapter {
+	font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+	font-size: 16px;
+	color: #DC0000;
+	font-weight: bold;
+	height:25px;
+}
+
+.sect1 {
+	font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	color: #000000;
+}
+
+.sect2 {
+   font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+   font-size: 11px;
+   color: #000000;
+}
+
+.sect3 {
+   font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+   font-size: 9px;
+   color: #000000;
+}
+
+/* ***************************
+Block Elements (General)
+**************************** */
+
+.text {
+	font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	color: #000000;
+	font-weight: normal;
+}
+
+.title {
+	font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+	font-size: 14px;
+	color: #000000;
+	font-weight: bold;
+}
+
+.note{
+	font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	color: #000000;
+	font-weight: normal;
+	padding: 5px;
+	vertical-align: top;
+	border-top: solid 3px #CCCCCC;
+	border-bottom: solid 2px #CCCCCC;
+}
+
+.caution{
+	font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	color: #000000;
+	font-weight: normal;
+	padding: 5px;
+	vertical-align: top;
+	border-top: solid 3px #DC0000;
+	border-bottom: solid 2px #DC0000;
+}
+
+.code {
+	font-family: Courier, monospace;
+	font-size: 11px;
+	color: #000000;
+	background-color: #E5E5E5;
+}
+
+/* ***************************
+Block Elements (List)
+**************************** */
+
+.ul {
+	color: #DC0000;
+}
+
+/* ***************************
+Block Elements (Table)
+**************************** */
+
+td.caption_table {
+	font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	font-weight: bold;
+	color: #000000;
+	text-decoration: none;
+}
+
+.table_title {
+	font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	color: #000000;
+	font-weight: bold;
+}
+
+.table_bgcolor {
+	background-color: #E5E5E5;
+}
+
+.table_header {
+	font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	color: #DC0000;
+	font-weight: bold;
+	height:25px;
+}
+
+
+.table_body {
+	font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	color: #000000;
+	font-weight: normal;
+}
+
+.headerbgcolor_inactive {
+	background-color: #DC0000;
+}
+
+.headerbgcolor_active {
+	background-color: #6699CB;
+}
+
+.headpixelborder {
+	background-color : #6699CB;
+}
+
+/* ***************************
+Block Elements (Figure)
+**************************** */
+
+td.caption_figure {
+	font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	font-weight: bold;
+	color: #000000;
+	text-decoration: none;
+}
+
+/* ***************************
+Inline Elements
+**************************** */
+
+/* ***************************
+Misc Elements
+**************************** */
+
+/* ***************************
+Indexing Elements
+**************************** */
+
+td.index_primary {
+	font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	color:#000000;
+	font-weight: bold;
+}
+
+td.index_secondary {
+	font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	color:#000000;
+	font-weight: normal;
+}
+
+.index_see, .index_seealso {
+	font-style:italic;
+}
+
+A.index {
+	font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	color: #000000;
+	text-decoration: underline;
+}
+
+/*
+A.index:hover {
+	text-decoration: underline;
+}
+
+*/

@@ -1,0 +1,4 @@
+<script>
+alert('设置对象公告分类成功!');
+window.location.replace('##HDNet_AppName##/__ExplainModule?url=DocAdminSortRtSet&UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Js#>&hdUsrGid=<HDPrint Value=#hdUsrGid# Replace=#DBField2Js#>')
+</script>

@@ -1,0 +1,94 @@
+[Permission]
+;SQL1=select 1 from MailOrg where EntGid = ##EntGid## and Gid = '^^ALLContactGID^^'
+;Remind1=您没有选择正确的联系组
+
+[Master]
+SQL=
+Count=
+[Detail]
+SQL=
+SQLForCondition1=
+
+;循环显示：LoopSql:查询语句；LoopHDT:调用的页面模板；LoopVar:保存的变量
+LoopSQL1=
+LoopHDT1=
+LoopVAR1=
+
+[Where]
+1= 
+2= 
+3= 
+4= 
+5= 
+6= 
+7= 
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+;新建组的保存
+^^AddCon^^1=insert into MailOrg (ENTGID, GID,CREATEDATE,LASTUPDDATE, UseUsrGID, UseCODE, UseNAME, Cname, Cmemo) SELECT __ENTGID__,##AllContactGid##,sysdate,sysdate,__USRGID__,__USRCODE__,__USRNAME__,##ContactName##,##ContactMemo## FROM DUAL WHERE '^^CFLAG^^' = 'ADD'
+
+;^^AddCon^^2=update MailOrg set cname=##ContactName## , cmemo =##ContactMemo## WHERE EntGid = __ENTGID__ and gid = ##AllContactGid## and '^^CFLAG^^' = 'MOD'
+
+
+^^AddCon^^3=delete from MailOrg WHERE EntGid = __ENTGID__ and gid = ##AllContactGid## and UseUsrGid=__USRGID__ and '^^CFLAG^^' = 'DEL'
+^^AddCon^^4=delete from MailUsr WHERE EntGid = __ENTGID__ and MOrgGid = ##AllContactGid## and '^^CFLAG^^' = 'DEL'
+
+;将用户加入到组时进行的保存
+^^AddSql^^5=delete from MailUsr where  ENTGID=__ENTGID__ and MOrgGid = ##AllContactGid## and MUsrGid in (^^AllGid^^)
+
+^^AddSql^^6=insert into MailUsr (ENTGID, MOrgGID, GID, MUsrGid, MUsrCode, MUsrName, phone, MOBILEPHONE,POSITION,DEPTNAME) SELECT __ENTGID__, ##AllContactGid##, SYS_GUID(),A.USRGID,A.CODE,A.NAME,A.phone, A.MOBILEPHONE,A.POSITION,D.NAME FROM HR_EMP a,dept d WHERE a.ENTGID=__ENTGID__ AND d.ENTGID=__ENTGID__ and a.deptgid = d.gid and a.USRGID in (^^AllGid^^)
+
+
+;移除用户时的保存
+^^DelSql^^7=delete from MailUsr where  ENTGID=__ENTGID__ and MOrgGid = ##AllContactGid## and MUsrGid in (^^AllGid^^)
+;忘记了.要看看
+^^DelAllSql^^8=delete from MailUsr where  ENTGID=__ENTGID__ and MUsrGid in (^^AllGid^^)
+
+
+
+;编辑组时,进行的操作保存
+;编辑组名,组备注
+^^Edit^^9=update MailOrg set Cname='^^MOrgName^^',CMemo='^^MOrgMemo^^',lastupddate=sysdate where EntGid=__ENTGID__ and UseUsrGid=__USRGID__ and GID=##AllContactGid##
+;先删除组中的用户
+^^Edit^^10=delete from MailUsr where ENTGID=__ENTGID__ and Morggid = ##AllContactGid##
+;再插入用户
+Loop^^Edit^^2=insert into MailUsr (ENTGID, MOrgGID, GID, MUsrGid, MUsrCode, MUsrName, phone, MOBILEPHONE,birthday,DeptName,DeptCode,Position) SELECT EntGid, Gid, SYS_GUID(),##%MUsrGid%##,##%MUsrCode%##,##%MUsrName%##,##%Phone%##, ##%MOBILEPHONE%##, ##%Birthday%##, ##%DeptName%##, ##%DeptCode%##, ##%Position%## FROM MailOrg WHERE ENTGID=__ENTGID__ AND GID = ##AllContactGid##
+
+
+[Title]
+Text1=编辑通讯录
+Text2=
+Text3=
+Text4=
+Text5=
+
+ChangePage=0
+Log=成功编辑通讯录－联系组：##ALLContactGID##
+PageKind=0
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=
+URL6=
+URL7=
+URL8=
+URL9=
+URL10=
+
+[AJAX]
+
+Detail1=select WORKLOGSORT from WORKLOG_FillRT where EntGid = ##EntGid## and UsrGidEx = '^^FILLUSRGIDEX^^'

@@ -1,0 +1,5 @@
+<script>
+  alert('成功删除用户[<HDPrint Value=#Code# Replace=#DBField2Js#>], Gid: <HDPrint Value=#Gid# Replace=#DBField2Js#>!');
+  if(window.opener != null) opener.location.reload();
+  window.close();
+</script>

@@ -1,0 +1,165 @@
+<script language="JavaScript" src="##GetWebRootPath(/Scripts/Common.js)##"></Script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/DataInterface.js)##"></script>
+
+<form name="frmDataInterface_App" method="Post" action="">
+  <INPUT TYPE="hidden" name="DataInterface_Title" value="用户导入列表">
+
+  <!--在实际应用中应该加密-->
+  <INPUT TYPE="hidden" name="DataInterface_Sql" value="select Gid, Code, Name from V_USR where EntGid='<HDPrint Value=#EntGid#>' and SortID = 1">
+  <INPUT TYPE="hidden" name="DataInterface_CountSql" value="select count(*) from V_USR where EntGid='<HDPrint Value=#EntGid#>' and SortID = 1">
+  <INPUT TYPE="hidden" name="DataInterface_OrderSql" value="order by Code">
+  <!--在实际应用中应该加密-->
+  <INPUT TYPE="hidden" name="DataInterface_UsrGid" value="<HDPrint Value=#UsrGid#>">
+  <INPUT TYPE="hidden" name="DataInterface_AppName" value="##HDNet_AppName##">
+
+  <INPUT TYPE="hidden" name="DataInterface_Cols" value="2^用户代码^left^100">
+  <INPUT TYPE="hidden" name="DataInterface_Cols" value="3^用户名称^left^100">
+
+  <INPUT TYPE="hidden" name="DataInterface_Search" value="Code^用户代码^1">
+  <INPUT TYPE="hidden" name="DataInterface_Search" value="Name^用户名称^1">
+  <input type="hidden" name="DataInterface_Search_Sql" value="">
+  <input type="hidden" name="DataInterface_Search_Cols" value="">
+
+  <INPUT TYPE="hidden" name="DataInterface_FieldTo" value="">
+  <INPUT TYPE="hidden" name="DataInterface_FieldBy" value="1^2^3">
+  <INPUT TYPE="hidden" name="DataInterface_CallBckFunc" value="CallBackFun">
+  <INPUT TYPE="hidden" name="DataInterface_Close" value="true">
+</form>
+
+<form method="post" name="frmDo">
+<table class="newtb" cellpadding="0" cellspacing="1" width="100%">
+  <col style="width:100">
+  <col style="width:120">
+  <col style="width:200">
+  <col style="width:120">
+  <col style="width:120" align=center>
+  <col style="width:120" align=center>
+  <col style="width:60" align=center>
+  <tr class=listtr1>
+    <td colspan=10>工作流程实例过程明细查看</td>
+  </tr>
+  <tr>
+    <td class=newtd2>工作流程代码</td>
+    <td class=newtd3><HDPrint Value=#Code#></td>
+    <td class=newtd2>工作流程名称</td>
+    <td class=newtd3><HDPrint Value=#Name#></td>
+  </tr>
+    <td class=newtd2>发起人</td>
+    <td class=newtd3>[<HDPrint Value=#CreaterCode#>] <HDPrint Value=#CreaterName#></td>
+    <td class=newtd2>当前流程状态</td>
+    <td class=newtd3>
+      <HDIF Equal(<HDPrint Value=#stat#>, 0)><font color="gray">未执行</font></HDIF>
+      <HDIF Equal(<HDPrint Value=#stat#>, 1)>待执行</HDIF>
+      <HDIF Equal(<HDPrint Value=#stat#>, 2)>执行中</HDIF>
+      <HDIF Equal(<HDPrint Value=#stat#>, 3)><FONT COLOR="blue">已完成</FONT></HDIF>
+			<HDIF Equal(<HDPrint Value=#Stat#>, 4)><font color="gray">已停止</font></HDIF>
+      <HDIF Equal(<HDPrint Value=#stat#>, 5)><FONT COLOR="red">已作废</FONT></HDIF>
+      <HDIF Equal(<HDPrint Value=#stat#>, 6)><FONT COLOR="red">已超时</FONT></HDIF>
+    </td>
+  </tr>
+  <tr>
+  <td colspan=7>
+  <iframe style="width:100%;" height="220" FRAMEBORDER=0 SCROLLING=auto src="##HDNet_AppName##/WorkFlowGraphi?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Input#>&modelgid=<HDPrint Value=#modelgid#>&flowgid=<HDPrint Value=#flowgid#>&ShowType=1"></iframe> 
+  </td>
+</tr>
+</table>
+<BR>
+<table class="newtb" cellpadding="0" cellspacing="1" width="100%">
+  <col style="width:120">
+  <col style="width:200">
+  <col style="width:120">
+  <col style="width:120">
+  <col style="width:120" align=center>
+  <col style="width:120" align=center>
+  <col style="width:70" align=center>
+  <col style="width:55" align=center>
+  <tr class=listtr1>
+    <td>任务代码</td>
+    <td>任务名称</td>
+    <td>执行者</td>
+    <td>任务开始时间</td>
+    <td>任务结束时间</td>
+    <td>超时时间</td>
+    <td>执行(小时)</td>
+    <td>状态</td>
+  </tr>
+  <HDLoop>
+  <tr>
+    <td class=newtd3><HDPrint Value=#code#></td>
+    <td class=newtd3><HDPrint Value=#name#></td>
+      <td class=newtd3>[<HDPrint Value=#execcode#>] <HDPrint Value=#execname#></td>
+<!--yh 20100618目前去掉变更权限。由于对于定制流程无法使用，且无法跟客户解释 
+
+<HDIF EqualNot(<HDPrint Value=#RTID#>, 1)>
+<HDIF Equal(<HDPrint Value=#stat#>, 1)>
+
+      <td class=newtd3>[<HDPrint Value=#execcode#>] <HDPrint Value=#execname#></td>
+</HDIF>
+</HDIF>
+<HDIF Equal(<HDPrint Value=#RTID#>, 1)>
+<HDIF Equal(<HDPrint Value=#stat#>, 1)>
+
+      <td class=newtd3 style="display:none">
+         <input name =taskGid_1 type=hidden value="<HDPrint Value=#taskGid#>">
+         <input type=hidden name="ExecUsrGid_<HDPrint Value=#TaskGid# Replace=#DBField2Input#>" style="width:100%" value=<HDPrint Value=#execgid# Replace=#DBField2Input#> maxlength=5></input><input type=hidden name="ExecUsrCode_<HDPrint Value=#TaskGid# Replace=#DBField2Input#>" style="width:100%" value=<HDPrint Value=#execcode# Replace=#DBField2Input#> maxlength=5></input><input name="ExecUsrName_<HDPrint Value=#TaskGid# Replace=#DBField2Input#>" style="width:65%" value=<HDPrint Value=#execname# Replace=#DBField2Input#> maxlength=5></input><A HREF="javascript:Selectman(document.all.ExecUsrGid_<HDPrint Value=#TaskGid# Replace=#DBField2Js#>,document.all.ExecUsrCode_<HDPrint Value=#TaskGid# Replace=#DBField2Js#>,document.all.ExecUsrName_<HDPrint Value=#TaskGid# Replace=#DBField2Js#>)" readonly>[选择]</a>
+      </td>
+</HDIF>
+</HDIF>
+-->
+    <td class=newtd3><HDPrint Value=#btime#></td>
+    <td class=newtd3><HDPrint Value=#etime#></td>
+    <td class=newtd3><HDPrint Value=#deadline#></td>
+    <td class=newtd3><HDPrint Value=#SpendTime#></td>
+    <td class=newtd3>
+      <HDIF Equal(<HDPrint Value=#stat#>, 0)><font color="gray">未执行</font></HDIF>
+      <HDIF Equal(<HDPrint Value=#stat#>, 1)>待执行</HDIF>
+      <HDIF Equal(<HDPrint Value=#stat#>, 2)>执行中</HDIF>
+      <HDIF Equal(<HDPrint Value=#stat#>, 3)><FONT COLOR="blue">已完成</FONT></HDIF>
+      <HDIF Equal(<HDPrint Value=#Stat#>, 4)><font color="gray">已停止</font></HDIF>
+      <HDIF Equal(<HDPrint Value=#stat#>, 5)><FONT COLOR="red">已作废</FONT></HDIF>
+      <HDIF Equal(<HDPrint Value=#stat#>, 6)><FONT COLOR="red">已超时</FONT></HDIF>
+    </td>
+  </tr>
+  </HDLoop>
+  <tr class=listtr1>
+    <td align=center colspan=10>
+      <INPUT TYPE="hidden" name="ModelGid" value="<HDPrint Value=#ModelGid#>">
+      <INPUT TYPE="hidden" name="FlowGid" value="<HDPrint Value=#FlowGid#>">
+      <!-- <HDIF Equal(<HDPrint Value=#RTID#>, 1)>
+      <INPUT TYPE="button" name="btnSave" value=" 保存 " class=NormalSbt onclick="return check()">
+      </HDIF> -->
+      <input type="button" class="NormalSbt" value="&nbsp;关闭&nbsp;" onClick="window.close()">
+      <input type="button" class="NormalSbt" value="&nbsp;刷新&nbsp;" onClick="window.location.reload()">
+    </td>
+  </tr>
+</table>
+</form>
+
+<SCRIPT>
+  var Obj_Man1,Obj_Man2,Obj_Man3;
+  function Selectman(id1,id2,id3)
+  {
+    Obj_Man1 = id1;
+    Obj_Man2 = id2;
+    Obj_Man3 = id3;
+    DataInterface(frmDataInterface_App);
+  }
+
+  function CallBackFun(sUsrGid, sUsrCode, sUsrName)
+  { 
+    Obj_Man1.value = sUsrGid;
+    Obj_Man2.value = sUsrCode;
+    Obj_Man3.value = sUsrName;
+  }
+
+  function check()
+  {
+    if (event.srcElement.name == 'btnSave')
+    {
+      frmDo.action = "##HDNet_AppName##/__ExplainModule?Url=wfflowtracesave&UsrGid=<HDPrint Value=#UsrGid#>";
+      frmDo.target = '_self';
+      frmDo.submit();
+      return true;
+    }
+  }
+</SCRIPT>

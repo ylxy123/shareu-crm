@@ -1,0 +1,41 @@
+[Permission]
+SQL=
+ 
+[Master]
+SQL=select rownum Line, c.code DeptCode, c.name DeptName, b.name, b.code UsrCodeEx, a.DeptGid, a.usrgidex ,d.count from YW_CustRt a, V_USR b, org_dept c, (select count(*) count,r.EntGid,r.usrgidex from YW_CustRt r group by r.EntGid, r.usrgidex) d where a.ENTGID = __ENTGID__ and b.entgid = __ENTGID__ and c.entgid = __ENTGID__ and d.entgid = __ENTGID__ and c.gid = a.DeptGid and a.usrgidex = b.GID and a.usrgidex = d.usrgidex
+
+Count=select count(*) from YW_CustRt a, V_USR b, org_dept c, (select count(*) count,r.EntGid,r.usrgidex from YW_CustRt r group by r.EntGid, r.usrgidex) d where a.ENTGID = __ENTGID__ and b.entgid = __ENTGID__ and c.entgid = __ENTGID__ and d.entgid = __ENTGID__ and c.gid = a.DeptGid and a.usrgidex = b.GID and a.usrgidex = d.usrgidex
+
+[Detail]
+
+[Where]
+1= and lower(b.name) like '%' || lower(##txtName##) || '%'
+2= and lower(b.code) like '%' || lower(##txtCode##) || '%'
+
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+1=##selOrderBy##
+
+
+[DefaultOrderBy]
+DefaultOrderBy=b.code, c.code
+
+[GroupBy]
+
+[AddtionalSQL]
+
+
+[Title]
+Text1=客户权限管理列表
+
+ChangePage=0
+PageKind=0
+
+
+[Link]
+URL1=
+URL2=
+URL3=

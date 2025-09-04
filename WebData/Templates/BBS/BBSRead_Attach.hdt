@@ -1,0 +1,9 @@
+<HDLoop>
+	<HDIF Equal(<HDPrint Value=#ExeName#>, .jpg)><script>document.all.td_<HDPrint Value=#BBSGid#>.innerHTML += '<br><img style="border:1 solid black" src="<HDPrint Value=#Url# Replace=#DBField2Input#>?UsrGid=<HDPrint Value=#UsrGid#>" onload="ImgFix()" onmouseover="ImgFix()">'</script></HDIF>
+	<HDIF Equal(<HDPrint Value=#ExeName#>, .gif)><script>document.all.td_<HDPrint Value=#BBSGid#>.innerHTML += '<br><img style="border:1 solid black" src="<HDPrint Value=#Url# Replace=#DBField2Input#>?UsrGid=<HDPrint Value=#UsrGid#>" onload="ImgFix()" onmouseover="ImgFix()">'</script></HDIF>
+	<HDIF Equal(<HDPrint Value=#ExeName#>, .bmp)><script>document.all.td_<HDPrint Value=#BBSGid#>.innerHTML += '<br><img style="border:1 solid black" src="<HDPrint Value=#Url# Replace=#DBField2Input#>?UsrGid=<HDPrint Value=#UsrGid#>" onload="ImgFix()" onmouseover="ImgFix()">'</script></HDIF>
+	<HDIF Equal(<HDPrint Value=#ExeName#>, jpeg)><script>document.all.td_<HDPrint Value=#BBSGid#>.innerHTML += '<br><img style="border:1 solid black" src="<HDPrint Value=#Url# Replace=#DBField2Input#>?UsrGid=<HDPrint Value=#UsrGid#>" onload="ImgFix()" onmouseover="ImgFix()">'</script></HDIF>
+	<a href="<HDPrint Value=#Url# Replace=#DBField2Input#>?UsrGid=<HDPrint Value=#UsrGid#>" target="_blank">
+		<HDPrint Value=#Title# Replace=#DBField2Text#>
+	</a>; 
+</HDLoop>

@@ -1,0 +1,58 @@
+[Permission]
+SQL1=select 1 from mail a, mail_in b where a.entgid=b.entgid and a.gid=b.gid and a.entgid=__ENTGID__ and a.gid=##MailGID## and b.stat in (2,3,5) and b.usrgid = __USRGID__ and b.abolished <> 2
+Remind=您选择的信件不能查看！
+LIMIT1=MailGID
+LIMITDesc1=StringSize[,0]
+LIMITRemind1=您没有选择需要阅读的信件！
+
+
+[Master]
+
+[Detail]
+SQL1=select a.gid gid, a.title title, a.alevel alevel, a.content content, a.sendername sendername, a.sendercode sendercode, to_char(a.sendertime,'yyyy.mm.dd hh24:mi:ss') sendertime, b.stat stat , b.abolished abolished from mail a, mail_in b where a.entgid=b.entgid and a.entgid=__ENTGID__ and b.usrgid = __USRGID__ and  a.gid=b.gid and a.gid=##MailGID## and b.stat in (2,3,5) and b.abolished <> 2
+
+LoopSQL1=select usrgidex, usrnameex, usrcodeex from mail_receiver where entgid=__ENTGID__ and gid=##MailGID##
+LoopHDT1=Templates\Mail\MailSentDtl_Usr.hdt
+LoopVAR1=ReceiverInf
+
+LoopSQL2=select title, url,  trim(to_char(AttachSize/1024, '99999990.00')) || 'kb' AttachSize from mail_attach where entgid=__ENTGID__ and gid=##MailGID##
+LoopHDT2=Templates\Mail\MailSentDtl_Attach.hdt
+LoopVAR2=AttachInf
+[Where]
+1=
+2=
+3=
+4=
+5=
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+SQL1=update mail set Read = Read + 1, lastupddate=sysdate where entgid=__ENTGID__ and gid = (select gid from mail_in where entgid=__ENTGID__ and usrgid = __USRGID__  and gid=##MailGID## and stat = 2)
+SQL2=update mail_in set stat=3, lastupddate=sysdate where entgid=__ENTGID__ and usrgid = __USRGID__ and gid=##MailGID## and stat = 2
+
+
+[Title]
+Text1=阅读信件
+ChangePage=1
+Log=__USRNAME__阅读信件[^^MailGID^^]成功！
+PageKind=1
+;文件变成字符串显示
+FileToField1=content
+
+[Link]
+URL1=mailreceiverestore
+URL2=mailchangesend
+URL3=mailreceiveabolish
+URL4=mailreceivedel
+URL5=
+

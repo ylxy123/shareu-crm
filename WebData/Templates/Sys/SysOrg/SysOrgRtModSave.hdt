@@ -1,0 +1,13 @@
+
+<script>
+  alert('成功设置组织权限[<HDPrint Value=#OrgCode#>]<HDPrint Value=#OrgName#>!');
+  if ('<HDPrint Value=#IsEx# Replace=#DBField2Js#>' != 1)
+  {
+    location.replace('##HDNet_AppName##/__ExplainModule?Url=SysOrgTreeDtl&UsrGid=<HDPrint Value=#UsrGid#>&OrgGid=<HDPrint Value=#OrgGid#>');
+  }
+  else
+  {
+    location.replace('##HDNet_AppName##/__ExplainModule?Url=SysOrgRtMod&UsrGid=<HDPrint Value=#UsrGid#>&OrgGid=<HDPrint Value=#OrgGid#>&OrgLayerCode=<HDPrint Value=#OrgLayerCode# Replace=#DBField2Js#>&IsEx=1');
+  }
+//  if(window.opener != null) opener.location.reload();
+</script>

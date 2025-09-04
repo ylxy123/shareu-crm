@@ -1,0 +1,52 @@
+[Permission]
+SQL1=select 1 from mail a, mail_out b where a.entgid=b.entgid and a.entgid=__ENTGID__ and a.gid=b.gid and a.gid=##MailGID## and a.sendergid=__USRGID__ and b.abolished <> 2
+Remind1=您要查看的已发信件信息不存在！
+
+
+[Master]
+
+[Detail]
+SQL1=select a.gid gid, a.title title, a.alevel alevel, a.content content, to_char(a.sendertime, 'yyyy.mm.dd hh24:Mi:ss') sendertime, to_char(b.lastupddate, 'yyyy.mm.dd hh24:mi') lastupddate,  b.stat stat, b.abolished abolished from mail a, mail_out b where a.entgid=b.entgid and a.entgid=__ENTGID__ and a.gid=b.gid and a.gid=##MailGID## and a.sendergid=__USRGID__
+
+LoopSQL1=select usrgidex, usrnameex, usrcodeex from mail_receiver where entgid=__ENTGID__ and gid=##MailGID##
+LoopHDT1=Templates\Mail\MailSentDtl_Usr.hdt
+LoopVAR1=ReceiverInf
+
+LoopSQL2=select title, url, trim(to_char(AttachSize/1024, '99999990.00')) || 'kb' AttachSize from mail_attach where entgid=__ENTGID__ and gid=##MailGID##
+LoopHDT2=Templates\Mail\MailSentDtl_Attach.hdt
+LoopVAR2=AttachInf
+
+[Where]
+1=
+2=
+3=
+4=
+5=
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[LoopSQL]
+
+
+[Title]
+ChangePage=1
+Log=
+PageKind=1
+;文件变成字符串显示
+FileToField1=content
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=

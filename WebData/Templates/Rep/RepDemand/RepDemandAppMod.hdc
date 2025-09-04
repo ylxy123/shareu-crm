@@ -1,0 +1,36 @@
+[Permission]
+SQL=
+
+[Master]
+SQL=select b.gid RepGid, b.name RepName, b.memo RepMemo, b.UnitPrice from Rep_List b where b.gid not in (select repgid from RepDemandApp_Dtl where RepUseStat in ('10', '20') and Num <> ##Num##) and b.RepFlag = '20' and b.gid not in (select RepGid from Rep_rt a, V_Org_usr b where a.usrgidex = b.orggid and b.usrgid = __USRGID__)
+
+Count=select 1 from dual
+
+
+[Detail]
+LoopSQL1=select RepGid, LimitMonths, BDate, EDate from RepDemandApp_Dtl where EntGid = __ENTGID__ and Num = ##Num##
+LoopHDT1=Templates\Rep\RepDemand\RepDemandOtherInfo.hdt
+LoopVAR1=RepDemandOtherInfo
+
+
+[Where]
+1= 
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+
+
+[Title]
+Text1=点菜式报表申请
+
+;要增加权限
+[Link]
+URL1=
+URL2=

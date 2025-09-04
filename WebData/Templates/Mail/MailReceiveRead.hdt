@@ -1,0 +1,116 @@
+<script>
+function btnSubmit(object)
+{
+  //提交的不同页面
+  if (event.srcElement.name=="btnABOLISH")
+  {
+    if (!confirm("注意：本项操作不能还原。\n您确定删除这条信件吗？")) return false;
+
+    object.hdMailID.value = object.hdMailID.value + ' ';
+    object.method="post";
+    object.target="_self";
+    object.action="##HDNet_AppName##/__ExplainModule?url=MailReceiveAbolish&UsrGid=<HDPrint Value=#UsrGid#>";
+    object.submit();
+
+  }
+
+  if (event.srcElement.name=="btnDel")
+  {
+    if (!confirm("注意：本项操作不能还原。\n您确定永久删除这条信件吗？")) return false;
+
+    object.hdMailID.value = object.hdMailID.value + ' ';
+    object.method="post";
+    object.target="_self";
+    object.action="##HDNet_AppName##/MailReceiveDel?UsrGid=<HDPrint Value=#UsrGid#>&SendUrl=MailReceiveRead&DelType=2";
+    object.submit();
+  }
+  if (event.srcElement.name=="btnReStore")
+  {
+    object.hdMailID.value = object.hdMailID.value + ' ';
+    object.method="post";
+    object.target="_self";
+    object.action="##HDNet_AppName##/__ExplainModule?url=MailReceiveReStore&UsrGid=<HDPrint Value=#UsrGid#>";
+    object.submit();
+  }
+  if (event.srcElement.name=="btnChange")
+  {
+    object.hdMailID.value = object.hdMailID.value + ' ';
+    object.method="post";
+    object.target="_self";
+    object.action="##HDNet_AppName##/MailReceiveChange?UsrGid=<HDPrint Value=#UsrGid#>";
+    object.submit();
+  }
+}
+</script>
+<form name="frmLetterMod" method="post" action="">
+  <table class="Newtb" align="center" cellpadding="0" cellspacing="1"  >
+    <colgroup>
+      <col style="padding-left:4px; width:15%">
+      <col style="padding-left:4px; width:35%">
+      <col style="padding-left:4px; width:15%">
+      <col style="padding-left:4px; width:35%">
+    </colgroup>
+    <tr>
+      <td colspan="4" class="newtd1" ><B>阅读信件</B></td>
+    </tr>
+    <tr >
+      <td nowrap class="newtd1">信件标题</td>
+      <td colspan=3 class=newtd3><HDPrint Value=#title# Replace=#DBField2Text#></td>
+    </tr>
+
+    <tr>
+      <td class=newtd1 valign="top" >发件人</td>
+      <td class=newtd3 colspan="3"><HDPrint Value=#sendername# Replace=#DBField2Text#>[<HDPrint Value=#sendercode# Replace=#DBField2Text#>]</td>
+    </tr>
+    <tr>
+      <td nowrap class=newtd1>收信时间</td>
+      <td class=newtd3><HDPrint Value=#sendertime#></td>
+      <td nowrap class=newtd1>信件级别</td>
+      <td class=newtd3><HDIF Equal(<HDPrint Value=#alevel#>,5)>普通</HDIF><HDIF Equal(<HDPrint Value=#alevel#>,10)><FONT COLOR="red">重要</FONT></HDIF></td>
+    </tr>
+    <tr>
+      <td class=newtd1 valign="top">收件人</td>
+      <td class=newtd3 colspan="3"><HDPrint Value=#ReceiverInf# Replace=#None#></td>
+    </tr>
+    <tr>
+      <td class=newtd1 valign="top">状态</td>
+      <td class=newtd3 colspan="3">
+        <HDIF Equal(<HDPrint Value=#stat#>,2)><b>未阅读</b></HDIF>
+        <HDIF Equal(<HDPrint Value=#stat#>,3)>已阅读</HDIF>
+        <HDIF Equal(<HDPrint Value=#stat#>,5)>
+        <font color="red">已撤回</font></HDIF>
+      </td>
+    </tr>
+    <tr>
+      <td class=newtd1 valign="top">附件</td>
+      <td class=newtd3 colspan="3"><HDPrint Value=#AttachInf# Replace=#None#>&nbsp;</td>
+    </tr>
+    <tr >
+      <td class=newtd1><br>信<br>件<br>内<br>容<br><br><br><br></td>
+      <td valign=top class=newtd3 colspan="3"><HDPrint Value=#content# Replace=#DBField2Text#></td>
+    </tr>
+  </table>
+  <br>
+  <table class="newtb" align="center" cellpadding="0" cellspacing="0">
+    <tr>
+      <td class="newtd1">
+        <input type="hidden" name="hdMailID" Value=" '<HDPrint Value=#MailGID# Replace=#DBField2Input#>'">
+        <input type="button" value=" 关闭 " class="NormalSbt" onclick="window.close();">
+        <HDIF Equal(<HDPrint Value=#chkRtID1#>, 1)>
+          <INPUT TYPE="button" NAME="btnReStore" value=" 回复 " class="NormalSbt" onclick="btnSubmit(this.form)">
+        </HDIF>
+        <HDIF Equal(<HDPrint Value=#chkRtID2#>, 1)>
+          <INPUT TYPE="button" NAME="btnChange" value=" 转发 " class="NormalSbt" onclick="btnSubmit(this.form)">
+        </HDIF>
+        <HDIF Equal(<HDPrint Value=#abolished#>, 0)>
+          <HDIF Equal(<HDPrint Value=#chkRtID3#>, 1)>
+            <INPUT TYPE="button" NAME="btnABOLISH" value=" 删除 " class="NormalSbt" onclick="btnSubmit(this.form)">
+          </HDIF>
+        </HDIF>
+        <HDIF Equal(<HDPrint Value=#chkRtID4#>, 1)>
+          <INPUT TYPE="button" NAME="btnDel" value=" 永久删除 " class="NormalSbt" onclick="btnSubmit(this.form)">
+        </HDIF>
+      </td>
+    </tr>
+  </table>
+</form>

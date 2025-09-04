@@ -1,0 +1,53 @@
+[Permission]
+SQL1=select 1 from Ent where Gid =##Gid## 
+Remind1=您所指定的企业信息不存在！<script language="JavaScript">alert('您所指定的企业信息不存在！'); window.close();</script>
+
+SQL2=select 1 from Ent where Gid =##Gid## and stat <>30
+Remind2=您要修改的企业已被删除，不能修改！<script language="JavaScript">alert('您要修改的企业已被删除，不能修改！'); window.close();</script>
+
+[Master]
+
+
+[Detail]
+;ENT表中当前企业的信息
+SQL1=select Code, Name, to_char(LimitBDate,'yyyy.mm.dd hh24:mi') LimitBDate, to_char(LimitEDate,'yyyy.mm.dd hh24:mi') LimitEDate,LimitSpace/1024/1024/1024 LimitSpace, UseSpace/1024/1024/1024 UseSpace, Url EntUrl, a.* from Ent a where Gid = ##Gid## 
+
+;查找管理员
+SQL3=select a.name AdminName from usr a  where EntGid = ##Gid## and alevel = 20
+
+;全部权限
+LoopSQL1=select atype, name,  min(aorder) from rt where  alevel <> '20' and alevel > '10' group by name, atype order by min(aorder)
+LoopHDT1=Templates\Sys\SysEnt\SysEntInfo\EntRtID.hdt
+LoopVAR1=EntRtID
+
+;这个企业所拥有的权限
+LoopSQL2=select distinct a.Atype RTAtype, a.Name RTName from rt a, ent_rt b where a.id=b.rtid and b.entgid=##Gid## 
+LoopHDT2=Templates\Sys\SysEnt\SysEntInfo\EntSelectedRt.hdt
+LoopVAR2=EntSelectedRt
+
+[Where]
+1=
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[Title]
+Text1=系统-企业权限修改
+
+PageKind=2
+ChangePage=0
+
+[Link]
+URL1=sysentmod
+URL2=sysentrtmod
+URL3=sysentadmin
+URL4=sysentdel
+

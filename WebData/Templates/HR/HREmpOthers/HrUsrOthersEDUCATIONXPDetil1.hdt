@@ -1,0 +1,13 @@
+<HDLoop>
+  <tr>
+    <td class=newtd3>&nbsp;<HDPrint Value=#SCHOOL#></td>
+    <td class=newtd3>&nbsp;<HDPrint Value=#TYPE#></td>
+    <td class=newtd3>&nbsp;<HDPrint Value=#STARTDATE#></td>
+    <td class=newtd3>&nbsp;<HDPrint Value=#ENDDATE#></td>
+    <td class=newtd3>&nbsp;<HDPrint Value=#MAJOR#></td>
+    <td class=newtd3>&nbsp;<HDPrint Value=#CERTIFICATION#></td>
+    <td class=newtd3>&nbsp;<HDPrint Value=#PROVE_PERSON#></td>
+    <td class=newtd3>&nbsp;<HDPrint Value=#PHONE#></td>
+    <td class=newtd3>&nbsp;<HDPrint Value=#MEMO#></td>
+  </tr>
+</HDLoop>

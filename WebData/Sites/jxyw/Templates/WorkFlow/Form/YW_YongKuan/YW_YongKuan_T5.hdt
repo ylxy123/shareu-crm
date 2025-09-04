@@ -1,0 +1,181 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+
+<form name="frmDo" method="Post" action="##HDNet_AppName##/WFFlowPage?Url=YW_YongKuan_T5Save&UsrGid=<HDPrint Value=#UsrGid#>">
+<table class="newtb" cellspacing="1" cellpadding="0">
+  <col style="padding-left:4px;width:15%" valign="top">
+  <col style="padding-left:4px;width:35%" valign="top">
+  <col style="padding-left:4px;width:15%" valign="top">
+  <col style="padding-left:4px;width:35%" valign="top">
+  <tr>
+    <td class="newtd1" colspan="4"><B>财务审批用款申请单 - 单号：<HDPrint Value=#Num#> [审批中]</B></td>
+  </tr>
+  <tr>
+    <td class="newtd2">申请人</td>
+    <td class="newtd3">[<HDPrint Value=#FillUsrCode#>]<HDPrint Value=#FillUsrName#></td>
+    <td class="newtd2">申请时间</td>
+    <td class="newtd3"><HDPrint value=#CreateDate#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">用款金额（合计）</td>
+    <td class="newtd3" colspan="3"><HDPrint value=#TotalAmount#>元</td>
+  </tr>
+  </table>
+  <B>用款明细</B>
+  <table class="listtb" cellspacing="1" cellpadding="0" id="tb_dtl">
+    <col style="padding-left:4px;width:40" valign="top">
+    <col style="padding-left:4px;width:60" valign="top">
+    <col style="padding-left:4px;width:60" valign="top">
+    <col style="padding-left:4px;width:180" valign="top">
+    <tr class="listtr1">
+      <td align="center">序号</td>
+      <td nowrap>金额（元）</td>
+      <td nowrap>内容</td>
+      <td nowrap>说明</td>
+    </tr>
+    <HDLoop>
+    <tr>
+      <td class="newtd3" align="center"><HDPrint value=#iOrder#></td>
+      <td class="newtd3"><HDPrint value=#Amount#></td>
+      <td class="newtd3"><HDPrint value=#Atype#></td>
+      <td class="newtd3"><HDPrint value=#Memo#></td>
+    </tr>
+    </HDLoop>
+  </table>
+  <br>
+  <table class="listtb" cellspacing="1" cellpadding="0">
+    <col style="padding-left:4px;width:15%" valign="top">
+    <col style="padding-left:4px;width:85%" valign="top">
+    <tr>
+      <td class="newtd2">备注</td>
+      <td class="newtd3" colspan="3"><HDPrint value=#FillUsrMemo#></td>
+    </tr>
+    <HDIF EqualNot(<HDPrint Value=#DMName# Replace=#None#>,)>
+      <tr>
+        <td class="newtd2">部门经理审批信息</td>
+        <td class="newtd3" colspan="3">
+          <table class="newtb" cellspacing="1" cellpadding="0">
+            <col style="padding-left:4px;width:13%" valign="top">
+            <col style="padding-left:4px;width:37%" valign="top">
+            <col style="padding-left:4px;width:13%" valign="top">
+            <col style="padding-left:4px;width:37%" valign="top">
+            <tr>
+              <td class="newtd2">审批人信息</td>
+              <td class="newtd3"><HDPrint Value=#DMName#>&nbsp;</td>
+              <td class="newtd2">审批时间</td>
+              <td class="newtd3"><HDPrint Value=#DMDate#>&nbsp;</td>
+            </tr>
+            <tr>
+              <td class="newtd2">审批结果</td>
+              <td class="newtd3" colspan="3">已<HDPrint Value=#DMOption#>&nbsp;</td>
+            </tr>
+            <tr>
+              <td class="newtd2">备注</td>
+              <td class="newtd3" colspan="3"><HDPrint Value=#DMMemo#>&nbsp;</td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </HDIF>
+    <HDIF EqualNot(<HDPrint Value=#DDName# Replace=#None#>,)>
+      <tr>
+        <td class="newtd2">部门总监审批信息</td>
+        <td class="newtd3" colspan="3">
+          <table class="newtb" cellspacing="1" cellpadding="0">
+            <col style="padding-left:4px;width:13%" valign="top">
+            <col style="padding-left:4px;width:37%" valign="top">
+            <col style="padding-left:4px;width:13%" valign="top">
+            <col style="padding-left:4px;width:37%" valign="top">
+            <tr>
+              <td class="newtd2">审批人信息</td>
+              <td class="newtd3"><HDPrint Value=#DDName#>&nbsp;</td>
+              <td class="newtd2">审批时间</td>
+              <td class="newtd3"><HDPrint Value=#DDDate#>&nbsp;</td>
+            </tr>
+            <tr>
+              <td class="newtd2">审批结果</td>
+              <td class="newtd3" colspan="3">已<HDPrint Value=#DDOption#>&nbsp;</td>
+            </tr>
+            <tr>
+              <td class="newtd2">备注</td>
+              <td class="newtd3" colspan="3"><HDPrint Value=#DDMemo#>&nbsp;</td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </HDIF>
+    <HDIF EqualNot(<HDPrint Value=#ZJBName# Replace=#None#>,)>
+    <tr>
+      <td class="newtd2">总经办审批信息</td>
+      <td class="newtd3" colspan="3">
+        <table class="newtb" cellspacing="1" cellpadding="0">
+          <col style="padding-left:4px;width:13%" valign="top">
+          <col style="padding-left:4px;width:37%" valign="top">
+          <col style="padding-left:4px;width:13%" valign="top">
+          <col style="padding-left:4px;width:37%" valign="top">
+          <tr>
+            <td class="newtd2">审批人信息</td>
+            <td class="newtd3"><HDPrint Value=#ZJBName#>&nbsp;</td>
+            <td class="newtd2">审批时间</td>
+            <td class="newtd3"><HDPrint Value=#ZJBDate#>&nbsp;</td>
+          </tr>
+          <tr>
+            <td class="newtd2">审批结果</td>
+            <td class="newtd3" colspan="3">已<HDPrint Value=#ZJBOption#>&nbsp;</td>
+          </tr>
+          <tr>
+            <td class="newtd2">备注</td>
+            <td class="newtd3" colspan="3"><HDPrint Value=#ZJBMemo#>&nbsp;</td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+    </HDIF>
+    <tr>
+      <td class="newtd2">审批备注 <BR><FONT COLOR="gray">(500汉字以内)</FONT></td>
+      <td class="newtd3" colspan="3"><TEXTAREA NAME="FinMemo" id="FinMemo" ROWS="5" style="width:100%"></TEXTAREA></td>
+    </tr>
+    <tr>
+      <td class="newtd2">审批选项 </td>
+      <td class="newtd3" colspan="3"><input type="radio" name="FinOption" class="newradio" value="同意" checked>同意<input type="radio" class="newradio" name="FinOption" value="否决">否决</td>
+    </tr>
+    <tr>
+      <td class= "newtd1" colspan="4">
+        <INPUT TYPE="hidden" name="ModelGid" value="<HDPrint Value=#ModelGid#>">
+        <INPUT TYPE="hidden" name="FlowGid" value="<HDPrint Value=#FlowGid#>">
+        <INPUT TYPE="hidden" name="FillUsrName" value="<HDPrint Value=#FillUsrName#>">
+        <select name="selCC" multiple style="display:none;">
+          <HDPrint value=#CCList# Replace=#None#>
+        </select>
+        <INPUT TYPE="button" name="btnAddSave" id="btnAddSave" value=" 提交 " class="normalsbt" onclick="return check()">
+      </td>
+    </tr>
+  </table>
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+  function check()
+  {
+    if (document.getElementById('FinMemo').value.length > 500)
+    {
+      alert('审批备注的内容不能超过500汉字，请检查！');
+      document.getElementById('FinMemo').focus();
+      return false;
+    }
+
+    if (!(confirm('你确定要提交用款申请单审批意见吗？')))
+    {
+      return false;
+    }
+    else
+    {
+      for (i = 0; i < frmDo.selCC.length; i++)
+      {
+        frmDo.selCC.options[i].selected=true;
+      }
+
+      frmDo.submit();
+      document.getElementById('btnAddSave').disabled = true;
+      return true;
+    }
+  }
+</SCRIPT>

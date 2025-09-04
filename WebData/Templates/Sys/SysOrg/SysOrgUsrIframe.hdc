@@ -1,0 +1,49 @@
+[Permission]
+SQL1=select 1 from Org where EntGid = __ENTGID__ and Gid = '^^OrgGid^^'
+Remind1=您所指定的组织信息不存在！<script language="JavaScript">alert('您所指定的组织信息不存在！'); history.back();</script>
+
+default1=selChkUsr
+defaultvalue1=Gid in (select UsrGid from Org_Usr where EntGid = __ENTGID__ and OrgGid = ##OrgGid##)
+
+default2=selStoped
+defaultvalue2=20
+
+[Master]
+SQL=select Gid UsrGid, Code UsrCode, Name UsrName, Stat, Stoped, decode(Alevel, 10, '系统管理员', 20, '企业管理员', 30, '企业用户') Alevel from usr a where EntGid = __ENTGID__ and Stat <> '20'
+
+Count=select Count(1) from Usr where EntGid = __ENTGID__ and Stat <> '20'
+
+[Detail]
+
+;LoopSQL1=select UsrGid from Org_Usr where EntGid = __ENTGID__ and OrgGid = ##OrgGid##
+;LoopHDT1=Templates\Sys\SysOrg\SysOrgInfo\OrgUsr.hdt
+;LoopVAR1=OrgUsr
+
+
+[Where]
+1=and Code like '%' || ##txtCode## || '%'
+2=and Name like '%' || ##txtName## || '%'
+3=and ^^selChkUsr^^
+4=and Stoped = ##selStoped##
+
+
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+1=
+
+
+
+[DefaultOrderBy]
+DefaultOrderBy=Stoped desc, Code
+
+[GroupBy]
+
+[Title]
+Text1=系统-组织用户设置
+
+ChangePageRow=10
+PageKind=2
+ChangePage=1

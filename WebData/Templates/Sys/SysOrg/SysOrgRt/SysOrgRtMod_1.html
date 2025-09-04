@@ -1,0 +1,113 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<script src="##GetWebRootPath(/Scripts/Sys/SysUsr/SysUsr.js)##"></script> 
+<script language="javascript">
+function GetAllClass()
+{
+	if (event.srcElement.checked)
+	{
+		for (i=0;i<frmSysOrgRtMod.chkRT.length;i++)
+			if (frmSysOrgRtMod.chkRT(i).id == event.srcElement.id) frmSysOrgRtMod.chkRT(i).checked= true;
+	}
+	else
+	{
+		for (i=0;i<frmSysOrgRtMod.chkRT.length;i++)
+			if (frmSysOrgRtMod.chkRT(i).id == event.srcElement.id) frmSysOrgRtMod.chkRT(i).checked= false;
+	}
+}
+
+function GetClass()
+{
+	if (!event.srcElement.checked)
+		for (i=0;i<frmSysOrgRtMod.chkRTGroup.length;i++)
+			if (frmSysOrgRtMod.chkRTGroup(i).id == event.srcElement.id) 
+			{
+				frmSysOrgRtMod.chkRTGroup(i).checked= false;
+				break;
+			}
+	if (event.srcElement.checked) 
+	{
+		for (i=0;i<frmSysOrgRtMod.chkRT.length;i++)
+		{
+			if (frmSysOrgRtMod.chkRT(i).id == event.srcElement.id && frmSysOrgRtMod.chkRT(i).checked== false) return false;
+		}
+		for (i=0;i<frmSysOrgRtMod.chkRTGroup.length;i++)
+			if (frmSysOrgRtMod.chkRTGroup(i).id == event.srcElement.id) 
+			{
+				frmSysOrgRtMod.chkRTGroup(i).checked= true;
+				break;
+			}
+	}
+}
+</SCRIPT>
+<form name="frmSysOrgRtMod" method="post" action="##HDNet_AppName##/SysOrgRtModSave?UsrGid=##param6##">
+<table cellpadding="0" cellspacing="1" style="width:100%" align="center">
+	<col style="padding-left:4px" width="100">
+	<col style="padding-left:4px">
+	<col style="padding-left:4px" width="100">
+	<col style="padding-left:4px">
+	<tr class="NewTr1">
+		<td colspan="4"><B>组织对象权限设置</B></td>
+	</tr>
+	<tr class="NewTr3">
+		<td class="NewTd2">组织代码：</td>
+		<td class="NewTd3">##param2##<input type="hidden" name="hdGid" value="##param1##"></td>
+		<td class="NewTd2">组织名称：</td>
+		<td class="NewTd3">##param3##</td>
+	</tr>
+	<tr class="NewTr3">
+		<td class="NewTd2">对象类型：</td>
+		<td class="NewTd3" colspan="3">##param4##</TD>
+	</tr>
+	<tr class="NewTr1">
+		<td colspan="4" align="center">组织操作权限</td>
+	</tr>
+	<tr>
+		<td align="center" colspan="4" style="padding:0;background-color:#ffffff">
+			<div style="BORDER-BOTTOM: 2px inset; BORDER-LEFT: 2px inset; BORDER-RIGHT: 2px inset; BORDER-TOP: 2px inset; HEIGHT: 270px; OVERFLOW-Y: scroll; WIDTH: 100%">
+				<table class="NewTb" cellpadding="0" cellspacing="0" border="0" width="100%">##param5##</table>
+			</div>
+		</td>
+	</tr>
+	<tr class="NewTr1">
+		<td colspan="4">
+		<input type="button" value="&nbsp;全选&nbsp;" class="NormalSbt" onclick="btnSelectAllClick(frmSysOrgRtMod)">&nbsp;&nbsp;
+		<input type="button" value="&nbsp;全否&nbsp;" class="NormalSbt" onclick="btnSelectNullClick(frmSysOrgRtMod)">&nbsp;&nbsp;
+		<input type="submit" name="sbtOrgRt" value="&nbsp;保存&nbsp;" class="NormalSbt">&nbsp;&nbsp;
+		<input type="button" name="rstOrgRt" value="&nbsp;重置&nbsp;" onclick="window.location.reload();" class="NormalSbt">&nbsp;&nbsp;
+		<input type="button" name="rstOrgRt" value="&nbsp;返回&nbsp;" onclick="history.back();" class="NormalSbt"></td>
+	</tr>
+</table>
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+	var CanCheck = false;
+	var RtGroupIDStr = '';
+	var RtGroupID = '';
+
+	//把权限都选择的类别ID放在字符串变量中
+	for (j=0;j<frmSysOrgRtMod.chkRT.length;j++)
+	{
+		if (frmSysOrgRtMod.chkRT(j).id != RtGroupID) 
+		{
+			if (CanCheck)
+			{
+				RtGroupIDStr = RtGroupIDStr + '((' + frmSysOrgRtMod.chkRT(j - 1).id + '))';
+			}
+			CanCheck = true;
+			RtGroupID = frmSysOrgRtMod.chkRT(j).id;
+		}
+		if (frmSysOrgRtMod.chkRT(j).checked == false) CanCheck=false;
+	}
+	if (CanCheck)
+	{
+		RtGroupIDStr = RtGroupIDStr + '((' + frmSysOrgRtMod.chkRT(j - 1).id + '))';
+	}
+
+	//如果权限大类在字符串变量中，则选择
+	for (i=0;i<frmSysOrgRtMod.chkRTGroup.length;i++)
+	{
+		if (RtGroupIDStr.search('((' + frmSysOrgRtMod.chkRTGroup(i).id + '))') != -1) 
+			frmSysOrgRtMod.chkRTGroup(i).checked= true;
+	}
+
+</SCRIPT>

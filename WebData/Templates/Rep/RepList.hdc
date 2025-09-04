@@ -1,0 +1,52 @@
+[Permission]
+SQL=
+
+[Master]
+SQL=select decode(a.RepFlag, 10, '普通', 20, '点菜式') RepFlagPrint, decode(a.UnitPrice, '', '', '(' || a.UnitPrice || '元/月)') UnitPricePrint, a.* from Rep_List a where a.EntGid=__ENTGID__
+Count=select count(*) from Rep_List a where a.EntGid=__ENTGID__
+
+[Detail]
+SQL1=
+
+SQL2=
+
+[Where]
+1= and lower(a.Name) like lower('%' || ##txtName## || '%')
+2= and lower(a.Classify) like lower('%' || ##txtClassify## || '%')
+3= and ^^selStat^^
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=a.Classify, a.Name
+
+[GroupBy]
+
+[AddtionalSQL]
+SQL1=
+SQL2=
+SQL3=
+SQL4=
+SQL5=
+SQL6=
+SQL7=
+SQL8=
+SQL9=
+
+[Title]
+Text1=报表管理列表
+Text2=
+Text3=
+Text4=
+Text5=
+
+[Link]
+URL1=repadd
+URL2=repright
+URL3=
+URL4=
+URL5=

@@ -1,0 +1,14 @@
+<SCRIPT LANGUAGE="JavaScript">
+  if ('<HDPrint Value=#Type#>' == '带薪假期')
+  {
+    alert('带薪假期年度初始化设置成功！');
+    if (window.opener != null) window.opener.location.reload();
+    window.close();
+  }
+  else
+  {
+    alert('节假日调休年度初始化设置成功！');
+    if (window.opener != null) window.opener.location.reload();
+    window.close();
+  }
+</SCRIPT>

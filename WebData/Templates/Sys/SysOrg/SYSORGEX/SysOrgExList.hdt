@@ -1,0 +1,86 @@
+
+<form name="frmSysOrgExList" method="POST" action="">
+  <table class="SearchTb" cellpadding="0" cellspacing="0">
+    <col style="padding-left:4px" width="9%">
+    <col style="padding-left:4px" width="15%">
+    <col style="padding-left:4px" width="9%">
+    <col style="padding-left:4px" width="15%">
+    <col style="padding-left:4px" width="9%">
+    <col style="padding-left:4px" width="15%">
+    <col style="padding-left:4px" width="9%">
+    <col style="padding-left:4px" width="15%">
+    <tr class="SearchTr2">
+      <td colspan="8">组织信息查询</td>
+    </tr>
+    <tr class="SearchTr3">
+      <td>组织代码</td>
+      <td><input name="txtCode" maxlength="16" width="120"></td>
+      <td>组织名称</td>
+      <td><input name="txtName" maxlength="16" width="120"></td>
+      <td>排序方式</td>
+      <td colspan=3>
+        <select NAME="selOrderBy" style="width:120">
+          <option value="a.code desc">代码(逆序)</option>
+          <option value="a.code" selected>代码(顺序)</option>
+          <option value="a.name desc">名称(逆序)</option>
+          <option value="a.name">名称(顺序)</option>
+        </select>
+      </td>
+    </tr>
+    <tr class="SearchTr1">
+      <td colspan="7"></td>
+      <td class="SearchTd">
+        <input type="submit" value=" 查询 " class="NormalSbt">
+        <input type="reset" value=" 默认 " class="NormalSbt">
+      </td>
+    </tr>
+  </table>
+  <br>
+
+  <script language="JavaScript">
+    frmSysOrgExList.txtCode.value = '<HDPrint value=#txtCode# Replace=#DBField2Js#>';
+    frmSysOrgExList.txtName.value = '<HDPrint value=#txtName# Replace=#DBField2Js#>';
+    if('<HDPrint value=#selOrderBy# Replace=#DBField2Js#>' != '')
+      frmSysOrgExList.selOrderBy.value = '<HDPrint value=#selOrderBy# Replace=#DBField2Js#>';
+    else
+      frmSysOrgExList.selOrderBy.value = 'a.code';
+  </script>
+
+  <HDPageBar>
+  <table id="tb_content" class="ListTb" cellpadding="0" cellspacing="1">
+    <col width="2%">
+    <col width="23%" style="padding-left:4px">
+    <col width="30%" style="padding-left:4px">
+    <col width="15%" align="center" style="padding-left:4px">
+    <col width="15%" align="center" style="padding-left:4px">
+    <col width="15%" align="center" style="padding-left:4px">
+    <tr class="ListTr1">
+      <td>&nbsp;</td>
+      <td class="ListTd">组织代码</td>
+      <td class="ListTd">组织名称</td>
+      <td class="ListTd">权限关系</td>
+      <td class="ListTd">组织类别</td>
+      <td class="ListTd">对象类别</td>
+    </tr>
+    <HDLoop>
+      <tr class="ListTr3">
+        <td>
+          <input type="radio" name="OrgGid" value="<HDPrint Value=#OrgGid#>">
+          <input type="hidden"name="txtLayerCode" value="<HDPrint Value=#LayerCode#>">
+          <input type="hidden" name="txtOrgCode" value="<HDPrint Value=#OrgCode#>">
+        </td>
+        <td class="ListTd"><a href="##HDNet_AppName##/__ExplainModule?Url=SysOrgTreeEx&UsrGid=<HDPrint value=#UsrGid#>&OrgLayerCode=<HDPrint Value=#LayerCode#>&OrgGid=<HDPrint Value=#OrgGid#>" target="_blank"><HDPrint Value=#OrgCode#></a></td>
+        <td class="ListTd"><HDPrint Value=#OrgName#></td>
+        <td class="ListTd"><HDPrint Value=#AType#></td>
+        <td class="ListTd"><HDPrint Value=#OrgID#></td>
+        <td class="ListTd"><HDPrint Value=#SortID#></td>
+      </tr>
+    </HDLoop>
+    <tr class="ListTr2">
+      <td align="center" colspan="6">
+        <input type="button" class="NormalSbt" value=" 刷新 " onclick="location.reload()">
+      </td>
+    </tr>
+  </table>
+</form>
+

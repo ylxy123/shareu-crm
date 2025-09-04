@@ -1,0 +1,10 @@
+<form name="frmBBS" method="Post" action="">
+<TABLE>
+<TR>
+	<TD id="Content"><HDPrint Value=#Content#></TD>
+</TR>
+</TABLE>
+<SCRIPT LANGUAGE="JavaScript">
+	window.parent.document.all.tdC_<HDPrint Value=#Gid#>.innerHTML = document.all.Content.innerHTML;
+</SCRIPT>
+</form>

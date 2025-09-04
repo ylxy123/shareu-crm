@@ -1,0 +1,62 @@
+<script src="##GetWebRootPath(/Scripts/common.js)##"></script>
+<form method="post" name="frmAliasAdd" action="##HDNet_AppName##/SYSAliasAddSave?UsrGid=##param5##">
+<table class="NewTb"  cellpadding="0" cellspacing="1">
+<col width="25%">
+<col width="75%">
+	<tr class="NewTr1">
+		<td colspan=4><b>新增用户别名</b>
+			<input type="hidden" name="Gid" value="##param1##">
+		</td>
+	</tr>
+	<tr class="NewTr3">
+		<td class="NewTd2">别名代码：</td>
+		<td class="NewTd3"><input type="text" NAME="txtAliasCode" maxlength="64" size=12>&nbsp;<font color="#FF0000">*</font>&nbsp;别名代码前##param3##增加“##param2##_”</td>
+	</tr>
+	<tr class="NewTr3">
+		<td class="NewTd2">别名密码：</td>
+		<td class="NewTd3"><input type="password" NAME="psdAliasPassword" maxlength="64" value="123456" size=12>&nbsp;密码的默认值为123456</td>
+	</tr>
+	<tr class="NewTr3">
+		<td class="NewTd2">令牌：</td>
+		<td class="NewTd3">必须使用</td>
+	</tr>
+	<tr class="NewTr3">
+		<td class="NewTd2">令牌序列号：</td>
+		<td class="NewTd3"><input type="text" NAME="txtTokenSn" maxlength="16">&nbsp;<font color="#FF0000">*</font></td>
+	</tr>
+	<tr class="NewTr3">
+		<td class="NewTd2">令牌PIN码：</td>
+		<td class="NewTd3"><input type="password" NAME="txtTokenPin" maxlength="6" value="123456">&nbsp;PIN码的默认值为123456</td>
+	</tr>
+	<tr class="NewTr1">
+		<td colspan=4>
+			<input type="hidden" name="hdUseUsrCode" value="##param3##">
+			<input type="hidden" name="hdUsrCode" value="##param2##">
+			<input type="submit" value="&nbsp;保存&nbsp;" class="NormalSbt" onclick="return CheckSubmit()">
+			<input type="button" value="&nbsp;取消&nbsp;" class="NormalSbt" onclick="window.parent.Cancel()">
+		</td>
+	</tr>
+</TABLE>
+</FORM>
+
+<SCRIPT LANGUAGE="JavaScript">
+frmAliasAdd.txtAliasCode.focus();
+function CheckSubmit()
+{
+	if (isNull(frmAliasAdd.txtAliasCode,'用户别名代码')) return false;
+
+	if (!isCode(frmAliasAdd.txtAliasCode,'用户别名代码')) return false;
+	if (isNull(frmAliasAdd.psdAliasPassword,'用户别名密码')) return false;
+
+	if (frmAliasAdd.psdAliasPassword.value.length < 6) 
+	{
+		alert("请确定用户别名密码密码大于6位！");
+		frmAliasAdd.psdAliasPassword.focus();
+		return false;
+	}
+
+	if (!isCode(frmAliasAdd.txtTokenSn,'电子令牌序列号')) return false;
+	if (isNull(frmAliasAdd.txtTokenSn,'电子令牌序列号')) return false;
+	if (isNull(frmAliasAdd.txtTokenPin,'电子令牌PIN码')) return false;
+}
+</SCRIPT>

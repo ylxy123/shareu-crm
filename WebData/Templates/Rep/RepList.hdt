@@ -1,0 +1,114 @@
+<form name="frmRep" method="Post" action="">
+<table class=searchtb cellspacing="0" cellpadding="1">
+  <col style="padding-left:4px;width:10%">
+  <col style="padding-left:4px;width:15%">
+  <col style="padding-left:4px;width:10%">
+  <col style="padding-left:4px;width:15%">
+  <col style="padding-left:4px;width:10%">
+  <col style="padding-left:4px;width:15%">
+  <col style="padding-left:4px;width:10%">
+  <col style="padding-left:4px;width:15%">
+  <tr class="searchtr2">
+    <td colspan="8">报表管理列表</td>
+  </tr>
+  <tr class="searchtr3">
+    <td>报表名称</td>
+    <td><INPUT TYPE="text" NAME="txtName" maxlength="16" style="width:100%"></td>
+    <td>报表分类</td>
+    <td><INPUT TYPE="text" NAME="txtClassify" maxlength="16" style="width:100%"></td>
+    <td>报表属性</td>
+    <td>
+      <select style="width:120px;" name="selStat">
+        <option value="1=1">全部</option>
+        <option value="a.RepFlag=10" >普通报表</option>
+        <option value="a.RepFlag=20" >点菜式报表</option>
+      </select>
+    </td>
+    <td align="right" colspan="2" nowrap>
+      <INPUT TYPE="submit" name="btnSearch" value=" 查询 " onclick="return check()" class="NormalSbt">
+      <INPUT TYPE="reset" value=" 清除 " class="NormalSbt">
+    </td>
+  </tr>
+</table>
+<BR>
+<SCRIPT LANGUAGE="JavaScript">
+document.all.txtName.value = '<HDPrint Value=#txtName# Replace=#DBField2Input#>';
+document.all.txtClassify.value = '<HDPrint Value=#txtClassify# Replace=#DBField2Input#>';
+if('<HDPrint Value=#selStat# Replace=#DBField2Js#>' != '')
+  document.all.selStat.value = '<HDPrint Value=#selStat# Replace=#DBField2Js#>';
+</SCRIPT>
+
+<HDPageBar>
+<table class=listtb cellspacing="1" cellpadding="1">
+  <col style="padding-left:4px;width:25%" valign="top">
+  <col style="padding-left:4px;width:20%" valign="top">
+  <col style="padding-left:4px;width:15%" valign="top">
+  <col style="padding-left:4px;width:25%" valign="top">
+  <col style="padding-left:4px;width:15%" align="center" valign="top">
+  <tr class="listtr1">
+    <td>报表名称</td>
+    <td>报表分类</td>
+    <td>属性</td>
+    <td>说明</td>
+    <td>操作</td>
+  </tr>
+  <HDLoop>
+  <tr class="listtr3">
+    <td><A HREF="##HDNet_AppName##/RepDisplay?UsrGid=<HDPrint Value=#UsrGid#>&Gid=<HDPrint Value=#Gid#>" target="_blank"><HDPrint Value=#Name#></A></td>
+    <td><HDPrint Value=#Classify#></td>
+    <td><HDPrint Value=#RepFlagPrint#><HDPrint Value=#UnitPricePrint#></td>
+    <td><HDPrint Value=#Memo#></td>
+    <td nowrap>
+      [<A HREF="##HDNet_AppName##/__ExplainModule?Url=RepModify&UsrGid=<HDPrint Value=#UsrGid#>&Gid=<HDPrint Value=#Gid#>" target="_blank">修改</A>]
+      [<A HREF="##HDNet_AppName##/__ExplainModule?Url=RepDelete&UsrGid=<HDPrint Value=#UsrGid#>&Gid=<HDPrint Value=#Gid#>" target="_blank" onclick="return confirm('您确定要删除该报表吗？')">删除</A>]
+      [<A HREF="##HDNet_AppName##/__ExplainModule?Url=RepRight1&UsrGid=<HDPrint Value=#UsrGid#>&Gid=<HDPrint Value=#Gid#>&RightType=1" target="_blank">分配权限</A>]
+    </td>
+  </HDLoop>
+
+  <tr class="listtr1">
+    <td colspan=10>
+      <HDIF Equal(<HDPrint Value=#chkRtID1#>, 1)>
+        <INPUT TYPE="button" name="btnAdd" value=" 新增 " class=NormalSbt onclick="return check()">
+      </HDIF>
+      <HDIF Equal(<HDPrint Value=#chkRtID2#>, 1)>
+        <INPUT TYPE="button" name="btnRight" value=" 所有报表权限 " class=NormalSbt onclick="return check()">
+      </HDIF>
+      <INPUT TYPE="button" value=" 刷新 " onclick="location.reload()" class=NormalSbt>
+    </td>
+  </tr>
+</table>
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+function check()
+{
+  if (event.srcElement.name == 'btnSearch')
+  {
+      frmRep.action='##HDNet_AppName##/__ExplainModule?Url=RepList&UsrGid=<HDPrint Value=#UsrGid#>';
+      frmRep.target='_self';
+      frmRep.submit();
+      frmRep.action='';
+      frmRep.target='_self';
+      return true;
+  }
+  if (event.srcElement.name == 'btnAdd')
+  {
+      frmRep.action='##HDNet_AppName##/__ExplainModule?Url=RepAdd&UsrGid=<HDPrint Value=#UsrGid#>';
+      frmRep.target='_blank';
+      frmRep.submit();
+      frmRep.action='';
+      frmRep.target='_self';
+      return true;
+  }
+  if (event.srcElement.name == 'btnRight')
+  {
+      frmRep.action='##HDNet_AppName##/__ExplainModule?Url=RepRight&UsrGid=<HDPrint Value=#UsrGid#>&RightType=2';
+      frmRep.target='_blank';
+      frmRep.submit();
+      frmRep.action='';
+      frmRep.target='_self';
+      return true;
+  }
+}
+
+</SCRIPT>

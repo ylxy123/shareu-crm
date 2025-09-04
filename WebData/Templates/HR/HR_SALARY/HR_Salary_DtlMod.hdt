@@ -1,0 +1,145 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<SCRIPT LANGUAGE="JavaScript">
+
+function checkDaySalary(obj)
+{
+  if (obj.value < 0 || (!isNumber(obj.value))) 
+      {  
+        alert('必须是>=0的数字');
+        obj.focus();
+        return false;
+      }
+}
+
+function check()
+{
+  if (document.all.SalarySTAT.value >= '2')
+  {
+    alert("本次薪资发放已经完成，不能修改员工薪资信息。");
+    return false;
+  }
+  frmDo.submit();
+}
+
+
+</SCRIPT>
+<form name="frmDo" method="Post" action="##HDNet_AppName##/__HrModule?url=HR_Salary_DtlModSave&EmpGid=<HDPrint Value=#EmpGid#>&Gid=<HDPrint Value=#sendGid#>&UsrGid=<HDPrint Value=#UsrGid#>">
+<table class="newtb" cellspacing="1" cellpadding="0" align=center>
+  <col style="padding-left:4px;width:25%" valign=top>
+  <col style="padding-left:4px;width:25%" valign=top>
+  <col style="padding-left:4px;width:25%" valign=top>
+  <col style="padding-left:4px;width:25%" valign=top>
+  <tr>
+    <td class=newtd1 colspan= 4>
+        <B>员工薪资调整</B>
+        <INPUT TYPE = "hidden" name="SalarySTAT" value="<HDPrint Value=#csalarystat#>">
+    </td>
+  </tr>
+  <tr>
+    <TD class=newtd1>工号</TD>
+    <TD class=newtd3><HDPrint Value=#EmpCode# Replace=#DBField2Text#></TD>
+    <TD class=newtd1>姓名</TD>
+    <TD class=newtd3><HDPrint Value=#EmpName# Replace=#DBField2Text#></TD>
+  </TR>
+  <tr>
+    <TD class=newtd1>所属部门</TD>
+    <TD class=newtd3><HDPrint Value=#DeptName# Replace=#DBField2Text#></TD>
+    <TD class=newtd1>状态</TD>
+    <TD class=newtd3>
+    <HDIF Equal(<HDPrint Value=#bempstat#>, 0)>未转正</HDIF>
+    <HDIF Equal(<HDPrint Value=#bempstat#>, 1)>已转正</HDIF>
+    <HDIF Equal(<HDPrint Value=#bempstat#>, 2)>已退休</HDIF>
+    <HDIF Equal(<HDPrint Value=#bempstat#>, 3)>已离职</HDIF>
+    <HDIF Equal(<HDPrint Value=#bempstat#>, 4)>已辞退</HDIF>
+    <HDIF Equal(<HDPrint Value=#bempstat#>, 5)>已死亡</HDIF>
+    <HDIF Equal(<HDPrint Value=#bempstat#>, 6)>学生</HDIF>
+    <HDIF Equal(<HDPrint Value=#bempstat#>, 7)>协保</HDIF>
+    <HDIF Equal(<HDPrint Value=#bempstat#>, 8)>下岗</HDIF>
+    <HDIF Equal(<HDPrint Value=#bempstat#>, 9)>其它</HDIF>
+    </TD>
+  </TR>
+  <tr>
+    <TD class=newtd1>工种（日工资）</TD>
+    <TD class=newtd3><HDPrint Value=#WorkTypeName# Replace=#DBField2Text#>（<HDPrint Value=#DaySalary# Replace=#DBField2Text#>元）</TD>
+    <TD class=newtd1>缺勤天数/本月天数</TD>
+    <TD class=newtd3><HDPrint Value=#AttendDay# Replace=#DBField2Text#>/<HDPrint Value=#WorkDay# Replace=#DBField2Text#></TD>
+  </TR>
+  <tr>
+    <TD class=newtd3></TD>
+  </TR>
+  <tr>
+    <TD class=newtd1>基本工资</TD>
+    <TD class=newtd3>
+      <HDIF Equal(<HDPrint Value=#csalarystat#>,0,1)><input type="text" name="txtSalary_Base" onblur="checkDaySalary(this)" maxlength=9 value="<HDPrint Value=#Salary_Base# Replace=#DBField2Input#>"></HDIF>
+      <HDIF Equal(<HDPrint Value=#csalarystat# Replace=##>, 2)><HDPrint Value=#Salary_Base# Replace=#DBField2Text#></HDIF>
+    </TD>
+    <TD class=newtd1>津贴</TD>
+    <TD class=newtd3>
+      <HDIF Equal(<HDPrint Value=#csalarystat#>,0,1)><input type="text" name="txt5" onblur="checkDaySalary(this)" maxlength=9 value="<HDPrint Value=#Item_5# Replace=#DBField2Input#>"></HDIF>
+      <HDIF Equal(<HDPrint Value=#csalarystat# Replace=##>, 2)><HDPrint Value=#Item_5# Replace=#DBField2Text#></HDIF>
+    </TD>
+  </TR>
+  <tr>
+    <TD class=newtd1>奖金</TD>
+    <TD class=newtd3>
+      <HDIF Equal(<HDPrint Value=#csalarystat#>,0,1)><input type="text" name="txt6" maxlength=9 onblur="checkDaySalary(this)" value="<HDPrint Value=#Item_6# Replace=#DBField2Input#>"></HDIF>
+      <HDIF Equal(<HDPrint Value=#csalarystat# Replace=##>, 2)><HDPrint Value=#Item_6# Replace=#DBField2Text#></HDIF>
+    </TD>
+    <TD class=newtd1>补发</TD>
+    <TD class=newtd3>
+      <HDIF Equal(<HDPrint Value=#csalarystat#>,0,1)><input type="text" name="txt7" maxlength=9 onblur="checkDaySalary(this)" value="<HDPrint Value=#Item_7# Replace=#DBField2Input#>"></HDIF>
+      <HDIF Equal(<HDPrint Value=#csalarystat# Replace=##>, 2)><HDPrint Value=#Item_7# Replace=#DBField2Text#></HDIF>
+    </TD>
+  </TR>
+  <tr>
+    <TD class=newtd1>补扣</TD>
+    <TD class=newtd3>
+      <HDIF Equal(<HDPrint Value=#csalarystat#>,0,1)><input type="text" name="txt8" maxlength=9 onblur="checkDaySalary(this)" value="<HDPrint Value=#Item_8# Replace=#DBField2Input#>"></HDIF>
+      <HDIF Equal(<HDPrint Value=#csalarystat# Replace=##>, 2)><HDPrint Value=#Item_8# Replace=#DBField2Text#></HDIF>
+    </TD>
+    <TD class=newtd3>&nbsp;</TD>
+    <TD class=newtd3>&nbsp; </TD>
+  </TR>
+  <tr>
+    <TD class=newtd1>应发工资</TD>
+    <TD class=newtd3 colspan= 3><HDPrint Value=#sumSalary_Should# Replace=#DBField2Text#></TD>
+    <TD></TD>
+    <TD></TD>
+  </TR>
+  <tr>
+    <TD class=newtd3></TD>
+  </TR>
+  <tr>
+    <TD class=newtd1>养老金</TD>
+    <TD class=newtd3><HDPrint Value=#Item_1# Replace=#DBField2Text#></TD>
+    <TD class=newtd1>公积金</TD>
+    <TD class=newtd3><HDPrint Value=#Item_2# Replace=#DBField2Text#></TD>
+  </TR>
+  <tr>
+    <TD class=newtd1>医保金</TD>
+    <TD class=newtd3><HDPrint Value=#Item_3# Replace=#DBField2Text#></TD>
+    <TD class=newtd1>失业金</TD>
+    <TD class=newtd3><HDPrint Value=#Item_4# Replace=#DBField2Text#></TD>
+  </TR>
+  <tr>
+    <TD class=newtd1>个调税</TD>
+    <TD class=newtd3>
+      <HDIF Equal(<HDPrint Value=#csalarystat#>,0,1)><input type="text" name="txtTax" maxlength=9 onblur="checkDaySalary(this)" value="<HDPrint Value=#Tax# Replace=#DBField2Input#>"></HDIF>
+      <HDIF Equal(<HDPrint Value=#csalarystat# Replace=##>, 2)><HDPrint Value=#Tax# Replace=#DBField2Text#></HDIF>
+    </TD>
+    <TD class=newtd3>&nbsp;</TD>
+    <TD class=newtd3>&nbsp;</TD>
+  </TR>
+  <tr>
+    <TD class=newtd1>实发工资</TD>
+    <TD class=newtd3 colspan= 3><HDPrint Value=#sumSalary_Infact# Replace=#DBField2Text#></TD>
+  </TR>
+  <tr>
+    <td class=newtd1  colspan= 4>
+      <HDIF Equal(<HDPrint Value=#csalarystat#>,0,1)><INPUT TYPE="button" value=" 保存 " class=NormalSbt onclick="return check()"></HDIF>
+      <INPUT TYPE="button" value=" 关闭 " class=NormalSbt onclick="window.close()">
+    </td>
+  </tr>
+</table>
+</form>
+

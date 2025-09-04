@@ -1,0 +1,67 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/DataInterface.js)##"></script>
+<script>
+function Send2OW(aNo,sCode,sName) 
+{
+	frmSysSmsServerSet.hdUsrGid.value = aNo;
+	if (aNo != '')
+	{
+	frmSysSmsServerSet.action='##HDNet_AppName##/SysSmsServerAdminSet?UsrGid=##param1##';
+	frmSysSmsServerSet.submit();
+  frmSysSmsServerSet.action='##HDNet_AppName##/SysSmsServerAdminSetSave?UsrGid=##param1##';
+	}
+}
+function check()      //数据检查
+{
+	if (document.all.hdUsrGid.value =='') {
+		alert('请选择短信服务设置对象！');
+		return false;
+	}
+}
+
+</Script>
+<form name="frmDataInterface_1">
+	<input type="hidden" name="DataInterface_Title" value="组织查询">
+	<!--在实际应用中sql语句应该加密-->
+
+	<input type="hidden" name="DataInterface_Sql" value="select usrcode,usrname,usrmp,usrgid from (select v.code usrcode, v.name usrname, sms.mp usrmp, v.gid usrgid from v_usr v, sms_mp sms where v.entgid = '##param3##' and sms.entgid = '##param3##' and v.gid = sms.usrgid and sms.isuse = 10 and sms.isia = 10 union select v.code usrcode, v.name usrname, v.atype usrmp, v.gid usrgid from v_usr v where v.entgid = '##param3##' and v.atype<>'用户' and v.atype='用户组') v where 1=1 ">
+	<input type="hidden" name="DataInterface_CountSql" value="select count(*) from (select v.code usrcode, v.name usrname, sms.mp usrmp, v.gid usrgid from v_usr v, sms_mp sms where v.entgid = '##param3##' and sms.entgid = '##param3##' and v.gid = sms.usrgid and sms.isuse = 10 and sms.isia = 10 union select v.code usrcode, v.name usrname, v.atype usrmp, v.gid usrgid from v_usr v where v.entgid = '##param3##' and v.atype<>'用户' and v.atype='用户组') v where 1=1 ">
+	<input type="hidden" name="DataInterface_OrderSql" value="order by  v.usrmp,v.usrname">
+	<input type="hidden" name="DataInterface_UsrGid" value="##param1##">
+	<input type="hidden" name="DataInterface_AppName" value="##HDNet_AppName##">
+	<!--在实际应用中sql语句应该加密-->
+	<input type="hidden" name="DataInterface_Cols" value="1^用户代码^left^100">
+	<input type="hidden" name="DataInterface_Cols" value="2^用户名称^left^100">
+	<input type="hidden" name="DataInterface_Cols" value="3^手机号码^left^100">
+	<input type="hidden" name="DataInterface_FieldTo" value="">
+	<input type="hidden" name="DataInterface_FieldBy" value="4^1^2">
+	<input type="hidden" name="DataInterface_CallBckFunc" value="Send2OW">
+	<input type="hidden" name="DataInterface_Close" value="true">
+	<!--查询条件-->
+	<input type="hidden" name="DataInterface_Search" value="v.usrcode^用户代码^1">
+	<input type="hidden" name="DataInterface_Search" value="v.usrname^用户名称^1">
+	<input type="hidden" name="DataInterface_Search_Sql" value="">
+	<input type="hidden" name="DataInterface_Search_Cols" value="1^2">
+</form>
+
+
+<form name="frmSysSmsServerSet" method="post" action="##HDNet_AppName##/SysSmsServerAdminSetSave?UsrGid=##param1##">
+<table class="newtb" align=center cellpadding=0 cellspacing=1>
+	<col style="padding:4px">
+	<col style="padding:8px">
+	<tr class="listtr1" height="30">
+		<td colspan="10" >设置手机短信服务</td>
+	</tr>
+	<tr class="newtd1" height="30">
+		<td class=Newtd1><B>设置对象</B> （<A id="linkSelUsr" HREF="javascript:DataInterface()">选择对象</A>）</td><td colspan="9" >
+##param5##&nbsp;<script>if ('##param6##' != '') document.write('[' + '##param6##' + ']');</script><input type="hidden" name="hdUsrGid" value="##param4##"></td>
+	</tr>
+	##param2##
+	<tr class="listtr1" height=30>
+		<TD Colspan=10>
+			<INPUT TYPE="submit" value="&nbsp;保存&nbsp;" class=normalsbt onclick="return check();"">
+			<INPUT TYPE="button" value="&nbsp;还原&nbsp;" class=normalsbt onclick="window.location.reload();">
+		</TD>
+	</TR>
+</TABLE>
+</form>
+

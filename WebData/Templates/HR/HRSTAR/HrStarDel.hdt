@@ -1,0 +1,4 @@
+<SCRIPT LANGUAGE="JavaScript">
+alert('已经成功删除季度之星！');
+location.replace('##HDNet_AppName##/__HrModule?url=HrStarList&UsrGid=<HDPrint Value=#UsrGid#>')
+</SCRIPT>

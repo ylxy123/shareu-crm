@@ -1,0 +1,40 @@
+<HDLoop>
+<script>
+	var obj,obj1,obj2,obj3,obj4,obj5,obj6,obj7,obj8, tr, str;//TRANSFER
+	obj =tab_hr_transfer;
+	var iColumns = obj.rows.length;
+	//alert(iColumns);
+	str='<table class=newtd cellpadding="1" cellspacing="0" border="0" width="100%" bordercolor="#993300">'
+		+'<col width="12%">'+'<col width="13%">'+'<col width="12%">'+'<col width="13%">'+'<col width="12%">'
+		+'<col width="13%">'+'<col width="12%">'+'<col width="13%">'
+		+'<tr>'
+		+'<td>异动类型</td><td><HDPrint Value=#TransferType#></td>'
+		+'<td>异动性质</td><td><HDIF Equal(<HDPrint Value=#TransferStat#> , 0)>平调</HDIF><HDIF Equal(<HDPrint Value=#TransferStat#>,1)>晋升</HDIF><HDIF Equal(<HDPrint Value=#TransferStat#>,2)>转正</HDIF><HDIF Equal(<HDPrint Value=#TransferStat#>,3)>降职</HDIF><HDIF Equal(<HDPrint Value=#TransferStat#>,4)>退休</HDIF><HDIF Equal(<HDPrint Value=#TransferStat#>,5)>辞职</HDIF><HDIF Equal(<HDPrint Value=#TransferStat#>,6)>辞退</HDIF><HDIF Equal(<HDPrint Value=#TransferStat#>,7)>死亡</HDIF></td>'
+		+'<td>异动前员工状态</td><td><HDIF Equal(<HDPrint Value=#STAT1#>, 0)>未转正</HDIF><HDIF Equal(<HDPrint Value=#STAT1# >,1)>已转正</HDIF><HDIF Equal(<HDPrint Value=#STAT1#>, 2)>已退休</HDIF><HDIF Equal(<HDPrint Value=#STAT1#>,3)>已离职</HDIF><HDIF Equal(<HDPrint Value=#STAT1#>, 4)>已辞退</HDIF><HDIF Equal(<HDPrint Value=#STAT1#>,5)>已死亡</HDIF><HDIF Equal(<HDPrint Value=#STAT1#>, 6)>学生</HDIF><HDIF Equal(<HDPrint Value=#STAT1#>,7)>协保</HDIF><HDIF Equal(<HDPrint Value=#STAT1#>,8)>下岗</HDIF></td>'
+		+'<td>异动后员工状态</td><td><HDIF Equal(<HDPrint Value=#STAT2#>, 0)>未转正</HDIF><HDIF Equal(<HDPrint Value=#STAT2# >,1)>已转正</HDIF><HDIF Equal(<HDPrint Value=#STAT2#>, 2)>已退休</HDIF><HDIF Equal(<HDPrint Value=#STAT2#>,3)>已离职</HDIF><HDIF Equal(<HDPrint Value=#STAT2#>, 4)>已辞退</HDIF><HDIF Equal(<HDPrint Value=#STAT2#>,5)>已死亡</HDIF><HDIF Equal(<HDPrint Value=#STAT2#>, 6)>学生</HDIF><HDIF Equal(<HDPrint Value=#STAT2#>,7)>协保</HDIF><HDIF Equal(<HDPrint Value=#STAT2#>,8)>下岗</HDIF></td>'
+		+'</tr>'
+		+'<tr>'
+		+'<td>调整前部门</td>'+'<td><HDPrint Value=#DEPTGID1#></td>'
+		+'<td>调整后部门</td>'+'<td><HDPrint Value=#DEPTGID2#></td>'
+		+'<td>调整前职级</td>'+'<td><HDPrint Value=#POSITIONLEVEL1#></td>'
+		+'<td>调整后职级</td>'+'<td><HDPrint Value=#POSITIONLEVEL2#></td>'
+		+'</tr>'
+		+'<tr>'
+		+'<td>调整前职务</td>'+'<td><HDPrint Value=#POSITION1#></td>'
+		+'<td>调整后职务</td>'+'<td><HDPrint Value=#POSITIONLEVEL2#></td>'
+		+'<td>离职理由</td>'+'<td><HDPrint Value=#LEAVEREASON#></td>'
+		+'<td>其他</td>'+'<td><HDPrint Value=#WORKTRAN#></td>'
+		+'</tr>'
+		+'<tr>'
+		+'<td> 理由</td>'+'<td><HDPrint Value=#REASON#></td>'
+		+'<td>备注</td>'+'<td><HDPrint Value=#MEMO#</td>'
+		+'<td></td><td></td><td></td><td ></td>'
+		+'</tr>'
+		+'</table>'+ '<hr size="1" color="white">';
+	tr = obj.insertRow();
+	td = tr.insertCell();
+	td.insertAdjacentHTML('afterbegin', str);
+	td.className = 'newtd3';
+	td.colSpan = '10';
+</script>
+</HDLoop>

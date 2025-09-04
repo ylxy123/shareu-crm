@@ -1,0 +1,16 @@
+08:49:10	系统错误:【ORA-00900: 无效 SQL 语句; in ChangePage;  in ParseMaster】。对应Sql：
+
+09:42:08	系统错误:【ORA-00936: 缺失表达式; in ChangePage;  in ParseMaster】。对应Sql：select count(*) from YW_Wage_Dtl a Where a.EntGid = '20000000000000000000000000000001' and a.Stat = 20 and
+
+09:42:35	系统错误:【ORA-00904: "B"."AUSRGID": 标识符无效; in ChangePage;  in ParseMaster】。对应Sql：select count(*) from YW_Wage_Dtl a Where a.EntGid = '20000000000000000000000000000001' and a.Stat = 20 and b.AUsrGid = '2AB4562E76344852956A6AEDEEC4E1AE'
+
+09:48:51	系统错误:【ORA-00900: 无效 SQL 语句; in ChangePage;  in ParseMaster】。对应Sql：sele1ct a.DaysOnDuty, b.*, decode(b.Stat, 10, '未确认', 20, '已确认') DtlStat from YW_Wage a, YW_Wage_Dtl b Where a.EntGid = '20000000000000000000000000000001' and b.EntGid = '20000000000000000000000000000001' and a.Gid = b.WageGid and a.Stat = 20 and b.AUsrGid = '8FAA914F4E9F4C1ABB2861816E24E361' Order By a.WageYear desc, a.WageMonth desc
+
+09:54:20	系统错误:【ORA-00911: 无效字符;  in ParseDetailSQL;  in ParseDetail】。对应Sql：select a.* from YW_Contract a where a.EntGid = '20000000000000000000000000000001' and Gid = ##ConGid##
+
+10:09:44	系统错误:【不能使用空的文件名！;  in GetWebDataRootPath】。对应Sql：select a.DaysOnDuty, b.*, decode(b.Stat, 10, '未确认', 20, '已确认') DtlStat from YW_Wage a, YW_Wage_Dtl b Where a.EntGid = '20000000000000000000000000000001' and b.EntGid = '20000000000000000000000000000001' and a.Gid = b.WageGid and a.Stat = 20 and b.AUsrGid = '8FAA914F4E9F4C1ABB2861816E24E361' Order By a.WageYear desc, a.WageMonth desc
+
+10:10:34	系统错误:【ORA-00911: 无效字符】。对应Sql：select 1 from YW_Wage_Dtl where EntGid = '20000000000000000000000000000001' and Gid = ##WageSGid## and Stat = 20
+
+10:13:34	系统错误:【<script>alert('由于当前工资记录为已确认，无需再确认该工资记录！')</script><script>history.back();</script>由于当前工资记录为已确认，无需再确认该工资记录！】。对应Sql：select 1 from YW_Wage_Dtl where EntGid = '20000000000000000000000000000001' and Gid = '9A120323EA79498C88E9268ABCABA55C' and Stat = 20
+

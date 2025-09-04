@@ -1,0 +1,52 @@
+[Permission]
+SQL=
+
+[Master]
+SQL=select rownum, decode(sign(to_char(sysdate, 'yyyymm') - b.EDate), 0, 'ListTr5ed', 1, 'ListTr4ed', -1, 'ListTr3') rowcolor, b.* from RepDemandApp a, RepDemandApp_Dtl b, Rep_List c where a.EntGid = __ENTGID__ and b.EntGid = __ENTGID__ and c.EntGid = __ENTGID__ and a.Num = b.Num and a.Stat >= 20 and b.RepGid = c.Gid and c.RepFlag = 20 and b.FillUsrGid not in (select usrgidex from Rep_RT where EntGid = __ENTGID__ and RepGid = c.Gid and SourceNum is null)
+Count=select count(*) from RepDemandApp a, RepDemandApp_Dtl b, Rep_List c where a.EntGid = __ENTGID__ and b.EntGid = __ENTGID__ and c.EntGid = __ENTGID__ and a.Num = b.Num and a.Stat >= 20 and b.RepGid = c.Gid and c.RepFlag = 20 and b.FillUsrGid not in (select usrgidex from Rep_RT where EntGid = __ENTGID__ and RepGid = c.Gid and SourceNum is null)
+
+[Detail]
+SQL1=select count(*) RepCount from RepDemandApp a, RepDemandApp_Dtl b, Rep_List c where a.EntGid = __ENTGID__ and b.EntGid = __ENTGID__ and c.EntGid = __ENTGID__ and a.Num = b.Num and a.Stat >= 20 and b.RepGid = c.Gid and c.RepFlag = 20 and b.FillUsrGid not in (select usrgidex from Rep_RT where EntGid = __ENTGID__ and RepGid = c.Gid and SourceNum is null)
+
+SQL2=
+
+[Where]
+1=and b.NAME like '%' || ##txtName## || '%'
+2=and ((b.FillUsrCode like '%' || ##txtFillUsrInfo## || '%') or (b.FillUsrName like '%' || ##txtFillUsrInfo## || '%'))
+3=and b.RepUseStat= ##RepUseStat##
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=b.FillUsrCode, b.NAME
+
+[GroupBy]
+
+[AddtionalSQL]
+SQL1=
+SQL2=
+SQL3=
+SQL4=
+SQL5=
+SQL6=
+SQL7=
+SQL8=
+SQL9=
+
+[Title]
+Text1=审批点菜式报表申请
+Text2=
+Text3=
+Text4=
+Text5=
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=

@@ -1,0 +1,4 @@
+<script>
+alert('您编辑保存信件成功！');
+window.location.replace('##HDNet_AppName##/__ExplainModule?url=MailDraftList&usrgid=<HDPrint Value=#UsrGid#>');
+</script>

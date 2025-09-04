@@ -1,0 +1,68 @@
+[Permission]
+SQL1=select 1 from doc_sort where entgid=__ENTGID__ and ((gid in (select sortgid from doc_rt where entgid=__ENTGID__ and substr(nvl(rtid,'000'),1,1) = '1' and usrgidex in (select orggid from v_org_usr where usrgid=__USRGID__)) and stat = '1')) and display='1' and gid=##selSortGid##
+Remind1=您没有权限访问此功能，请与系统管理员联系。
+
+LIMIT1=selSortGid
+LIMITDesc1=StringSize[,0]
+LIMITRemind1=请选择您要发布公告的分类！
+LIMIT2=txtExpire
+LIMITDesc2=StringSize[,0]
+LIMITRemind2=您没有填写有效日期，请填写！
+LIMIT3=txtTitle
+LIMITDesc3=StringSize[,0]
+LIMITRemind3=您没有填写公告标题，请填写！
+
+[Master]
+
+[Detail]
+SQLForCondition1=
+
+LoopSQL1=
+LoopHDT1=
+LoopVAR1=
+[Where]
+
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+
+
+[DefaultOrderBy]
+
+
+[GroupBy]
+
+[AddtionalSQL]
+SQL1=insert into doc(entgid, gid, createdate, lastupddate, expiredate, stat, title, content, sendergid, sendercode, sendername, object, read, alevel, attachcount, sortgid) values(__ENTGID__, ##NewGid##, sysdate, sysdate, to_date(##txtExpire##,'yyyy.mm.dd'), 2,##txtTitle##,##txtrContent##, __USRGID__, __USRCODE__, __USRNAME__, (select count(distinct b.usrgid) from v_org_usr b where b.orggid in(select a.usrgidex from doc_rt a where (substr(nvl(a.rtid,'000'),2,1) = '1'or substr(nvl(a.rtid,'000'),3,1) = '1'  ) and a.sortgid=##selSortGid## and a.entgid=__ENTGID__) and b.entgid=__ENTGID__), 0, ##selAlevel##, 0, ##selSortGid##)
+SQL2=delete from doc_attach where entgid=__ENTGID__ and gid=##NewGid## and atype=1
+AttachSqlDel=delete Doc_Attach where EntGid=__ENTGID__ and Gid=##NewGid## and atype=0
+AttachSqlAdd1=insert into Doc_Attach (EntGid, Gid, AttachID, Title, Url, AttachSize) values(__ENTGID__, ##NewGid##, @@AttachID@@, @@FileName@@, @@FilePath@@, @@FileSize@@)
+AttachSqlAdd2=update Doc set AttachCount = AttachCount + 1 where EntGid=__ENTGID__ and Gid=##NewGid##
+
+LoopSQL1=insert into doc_attach (entgid, gid, createdate, lastupddate, attachid, title, atype, url) values(__ENTGID__, ##NewGid##, sysdate, sysdate, (select count(attachid) + 1 from doc_attach where entgid=__ENTGID__ and gid=##NewGid##), ##%txtTitleLink%##, 1, ##%txtLink%##)
+
+
+[Title]
+ChangePage=1
+Log=发布公告[##txtTitle##]成功！
+PageKind=0
+Text1=发布公告信息
+Text2=
+Text3=
+Text4=
+Text5=
+
+FieldToFile1=txtrContent
+FieldToFilePath1=Doc
+
+AttachCtrl=selFileList
+AttachPath=DocAttach
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=

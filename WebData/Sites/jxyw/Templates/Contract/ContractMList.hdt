@@ -1,0 +1,233 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/DateControl.js)##"></script>
+<script language="JavaScript" src="##GetWebRootPath(/Scripts/Ajax/json.js)##"></Script>
+
+<form name="frmDo" method="Post" action="">
+  <table class="searchtb" cellspacing="0" cellpadding="1">
+    <col style="padding-left:4px;width:10%">
+    <col style="padding-left:4px;width:15%">
+    <col style="padding-left:4px;width:10%">
+    <col style="padding-left:4px;width:15%">
+    <col style="padding-left:4px;width:10%">
+    <col style="padding-left:4px;width:15%">
+    <col style="padding-left:4px;width:10%">
+    <col style="padding-left:4px;width:15%">
+    <tr class="searchtr2">
+      <td colspan="8"><b>合同管理列表</b></td>
+    </tr>
+    <tr class="searchtr3">
+      <td nowrap>合同编号</td>
+      <td><input type="text" name="txtConCode" style="WIDTH: 120" maxlength="32"></td>
+      <td nowrap>领用人</td>
+      <td><input type="text" name="txtApplyUsrName" style="WIDTH: 120" maxlength="32"></td>
+      <td nowrap>领用时间>=</td>
+      <td><input type="text" name="txtApplyDate1" onclick="showCalender(this, this, 0)" maxlength="10" onblur="checkDate(this);" style="WIDTH: 120"></td>
+      <td nowrap>领用时间<=</td>
+      <td><input type="text" name="txtApplyDate2" onclick="showCalender(this, this, 0)" maxlength="10" onblur="checkDate(this);" style="WIDTH: 120"></td>
+    </tr>
+    <tr class="searchtr3">
+      <td nowrap>合同状态</td>
+      <td>
+        <select style="width:120" name="selStat">
+          <option value="">全部</option>
+          <option value="未领用">未领用</option>
+          <option value="已领用">已领用</option>
+          <option value="已签单">已签单</option>
+        </select>
+      </td>
+      <td nowrap>排序</td>
+      <td>
+        <select style="width:120" name="selOrderBy">
+          <option value="a.ConCode">合同编号顺序</option>
+          <option value="a.ConCode desc">合同编号逆序</option>
+          <option value="a.ApplyUsrName">领用人顺序</option>
+          <option value="a.ApplyUsrName desc">领用人逆序</option>
+          <option value="a.ApplyDate">领用时间顺序</option>
+          <option value="a.ApplyDate desc" selected>领用时间逆序</option>
+        </select>
+      </td>
+    </tr>
+    <tr class="searchtr1">
+      <td colspan="8" align="right">
+        <INPUT TYPE="hidden" name="NotFirst" value="1">
+        <INPUT TYPE="submit" name="btnSearch" class="NormalSbt" value=" 查询 ">
+        <INPUT TYPE="reset" name="btnSearch" class="NormalSbt" value=" 默认 ">
+      </td>
+    </tr>
+  </table>
+  <SCRIPT LANGUAGE="JavaScript">
+    document.all.txtConCode.value = '<HDPrint Value=#txtConCode# Replace=#DBField2Js#>';
+    document.all.txtApplyUsrName.value = '<HDPrint Value=#txtApplyUsrName# Replace=#DBField2Js#>';
+    document.all.txtApplyDate1.value = '<HDPrint Value=#txtApplyDate1# Replace=#DBField2Js#>';
+    document.all.txtApplyDate2.value = '<HDPrint Value=#txtApplyDate2# Replace=#DBField2Js#>';
+    if('<HDPrint Value=#selStat# Replace=#DBField2Js#>' != '')
+      document.all.selStat.value = '<HDPrint Value=#selStat# Replace=#DBField2Js#>';
+    if('<HDPrint Value=#selOrderBy# Replace=#DBField2Js#>' != '')
+      document.all.selOrderBy.value = '<HDPrint Value=#selOrderBy# Replace=#DBField2Js#>';
+  </SCRIPT>
+  <HDPageBar>
+  <table class="listtb" cellspacing="1" cellpadding="0" id="id_table">
+    <col style="padding-left:4px;width:2">
+    <col style="padding-left:4px;width:80" valign="top">
+    <col style="padding-left:4px;width:80" valign="top">
+    <col style="padding-left:4px;width:100" valign="top">
+    <col style="padding-left:4px;width:80" valign="top">
+    <col style="padding-left:4px;width:100" valign="top">
+    <tr class="listtr1">
+      <td>&nbsp;</td>
+      <td nowrap>合同编号</td>
+      <td nowrap>领用人</td>
+      <td nowrap>领用时间</td>
+      <td nowrap>状态</td>
+      <td nowrap>对应客户</td>
+    </tr>
+    <HDLoop>
+    <tr class="listtr3" valign="top">
+      <td align="center"><INPUT TYPE="radio" NAME="ConGid" Value="<HDPrint Value=#Gid# Replace=#None#>"style="background-color:transparent"></td>
+      <td><a href="##HDNet_AppName##/__ExplainModule?Url=ContractDtl&UsrGid=<HDPrint Value=#UsrGid#>&ConGid=<HDPrint Value=#Gid#>" target ="_blank"><HDPrint Value=#ConCode#></a>&nbsp;</td>
+      <td align="center"><HDPrint Value=#ApplyUsrName#>&nbsp;</td>
+      <td align="center"><HDPrint Value=#ApplyDate#>&nbsp;</td>
+      <td align="center"><HDPrint Value=#Stat#>&nbsp;</td>
+      <td align="center">&nbsp;</td>
+    </tr>
+    </HDLoop>
+    <tr class="listtr1">
+      <td colspan="15" align="center">
+        <HDIF Equal(<HDPrint Value=#chkRtID1#>, 1)>
+        <INPUT TYPE="button" name="btnAdd" value=" 新增 " class="NormalSbt" onclick="return check()" style="display:none;">
+        </HDIF>
+        <HDIF Equal(<HDPrint Value=#chkRtID2#>, 1)>
+        <INPUT TYPE="button" name="btnMod" value=" 修改 " class="NormalSbt" onclick="return check()" style="display:none;">
+        </HDIF>
+        <HDIF Equal(<HDPrint Value=#chkRtID3#>, 1)>
+        <INPUT TYPE="button" name="btnDel" value=" 作废 " class="NormalSbt" onclick="return check()">
+        </HDIF>
+        <INPUT TYPE="button" value=" 刷新 " onclick="location.reload()" class="NormalSbt">
+      </td>
+    </tr>
+  </table>
+</form>
+<SCRIPT LANGUAGE="JavaScript">
+  //判断协议时间格式
+  function checkDate(obj)
+  {
+    if (!isValidDate(obj.value))
+    {
+      alert('请输入正确的日期格式：YYYY.MM.DD');
+      obj.focus();
+      obj.value = '';
+      return false;
+    }
+  }
+
+  function check()
+  {
+    if (event.srcElement.name == 'btnAdd')
+    {
+      frmDo.target='_blank';
+      frmDo.action='##HDNet_AppName##/__ExplainModule?Url=ContractAdd&UsrGid=<HDPrint Value=#UsrGid#>';
+      frmDo.submit();
+      frmDo.target='_self';
+      frmDo.action='';
+      return true;
+    }
+
+    if (document.all.id_table.rows.length > 2)
+    {
+      if(event.srcElement.name == 'btnMod')
+      {
+        if (frmDo.ConGid.length != null)
+        {
+          for (i = 0; i < frmDo.ConGid.length; i++)
+          if (frmDo.ConGid[i].checked)
+          {
+            frmDo.target='_blank';
+            frmDo.action='##HDNet_AppName##/__ExplainModule?Url=ContractMod&UsrGid=<HDPrint Value=#UsrGid#>&ConGid=<HDPrint Value=#ConGid#>';
+            frmDo.submit();
+            frmDo.target='_self';
+            frmDo.action='';
+            return true;
+          }
+        }
+        else
+        {
+          if (frmDo.ConGid.checked)
+          {
+            frmDo.action = '##HDNet_AppName##/__ExplainModule?url=ContractMod&UsrGid=<HDPrint Value=#UsrGid#>&ConGid=<HDPrint Value=#ConGid#>';
+            frmDo.target = '_blank';
+            frmDo.submit();
+            frmDo.target = '_self';
+            frmDo.action = '';
+            return true;
+          }
+        }
+        alert('请选择一条记录！');
+        return false;
+      }
+
+      if(event.srcElement.name == 'btnDel')
+      {
+        if (frmDo.ConGid.length != null)
+        {
+          for (i = 0; i < frmDo.ConGid.length; i++)
+            if (frmDo.ConGid[i].checked)
+            {
+              frmDo.target = '_self';
+              frmDo.action = '##HDNet_AppName##/__ExplainModule?url=ContractDel&UsrGid=<HDPrint Value=#UsrGid#>&ConGid=<HDPrint Value=#ConGid#>';
+              if (!(confirm('你确定要作废该条记录吗？')))
+              {
+                frmDo.action = '';
+                frmDo.target = '_self';
+                return false;
+              }
+              else
+              {
+                frmDo.submit();
+                frmDo.action = '';
+                frmDo.target = '_self';
+                return true;
+              }
+            }
+        }
+        else
+        {
+          if (frmDo.ConGid.checked)
+          {
+            frmDo.action = '##HDNet_AppName##/__ExplainModule?Url=ContractDel&UsrGid=<HDPrint Value=#UsrGid#>&ConGid=<HDPrint Value=#ConGid#>';
+            frmDo.target = '_self';
+            if (!(confirm('你确定要作废该条记录吗？')))
+            {
+              frmDo.action = '';
+              frmDo.target = '_self';
+              return false;
+            }
+            else
+            {
+              frmDo.submit();
+              frmDo.action = '';
+              frmDo.target = '_self';
+              return true;
+            }
+          }
+        }
+        alert('请选择一条记录！');
+        return false;
+      }
+
+      if (frmDo.ConGid.checked) 
+      {
+        frmDo.action = '';
+        frmDo.target = '_self';
+        return true;
+      }
+
+      for (i=0;i<frmDo.ConGid.length;i++)
+      if (frmDo.ConGid[i].checked)
+      {
+        frmDo.action = '';
+        frmDo.target = '_self';
+        return true;
+      }
+    }
+  }
+</script>

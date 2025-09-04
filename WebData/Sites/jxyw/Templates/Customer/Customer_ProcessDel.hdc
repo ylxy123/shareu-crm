@@ -1,0 +1,47 @@
+[Permission]
+SQL1=SELECT 1 from YW_Customer_Process where EntGid = __ENTGID__ and Gid = '^^GID^^' and CustGid = '^^CustGid^^'
+Remind1=您要删除的过程记录不存在！
+
+[Master]
+
+[Detail]
+;得到过程记录类型
+SQL1=select atype from YW_Customer_Process where EntGid = __ENTGID__ and Gid = '^^GID^^' and CustGid = '^^CustGid^^'
+
+[Where]
+
+
+[DefaultWhere]
+
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+;删除过程记录
+SQL1=delete from YW_Customer_Process where EntGid = __ENTGID__ and Gid = '^^GID^^' and CustGid = '^^CustGid^^'
+
+;更新跟进次数
+SQL2=update YW_Customer set recordnum = recordnum - 1 where EntGid = __ENTGID__ and Gid = '^^CustGid^^'
+
+;更新最后跟进记录
+SQL3=update YW_Customer a set (lastusrgid, lastusrcode, lastusrname, lastdate, lastcontent) = (select fillusrgid, fillusrcode, fillusrname, createdate, content from YW_customer_process b where a.Entgid = __ENTGID__ and b.custgid = a.gid and  b.createdate = (select max(createdate) from YW_customer_process c where c.EntGid = __ENTGID__ and c.custgid = b.custgid)) where a.EntGid = __ENTGID__ and Gid = '^^CustGid^^'
+
+AttachSqlDel=delete YW_Customer_Process_Attach where EntGid = __ENTGID__ and Gid = '^^GID^^' and CustGid = '^^CustGid^^'
+
+[Title]
+Text1=过程记录删除
+
+Log=成功删除1条过程记录
+
+AttachCtrl=selFileList
+AttachPath=CustAttach
+
+ChangePage=0
+
+[Link]

@@ -1,0 +1,46 @@
+[Permission]
+SQL1=
+Remind1=
+
+DEFAULT1=
+DEFAULTValue1=
+
+[Master]
+;客户合同列表
+SQL=select a.*, decode(a.ConStat, '进行中', 'blue', '已完成', 'red', '已作废', 'gray', 'black') StatColor from YW_Customer_Con a Where a.EntGid = __ENTGID__ and a.CustGid = '^^CustGid^^'
+Count=select count(*) from YW_Customer_Con a Where a.EntGid = __ENTGID__ and a.CustGid = '^^CustGid^^'
+
+[Detail]
+
+[Where]
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=##selOrderBy##
+
+[DefaultOrderBy]
+DefaultOrderBy=a.BDate desc
+
+[GroupBy]
+
+[AddtionalSQL]
+
+[Title]
+Text1=客户合同列表
+Text2=
+Text3=
+Text4=
+Text5=
+
+PageKind=2
+ChangePage=1
+ChangePageRow=10
+
+[Link]
+URL1=customer_contractadd
+URL2=customer_contractmod
+URL3=customer_contractdel
+
+[Ajax]

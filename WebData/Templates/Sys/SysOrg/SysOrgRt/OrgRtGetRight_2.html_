@@ -1,0 +1,11 @@
+<tr class="ListTr2">
+	<td width=23 class="ListTd">
+		<input type="checkbox" name="##param1##" value="'##param1##'" ##param5## style="background-color:transparent;display:##param6##" onclick="ChkValue()" class="ListRdo">
+	</td>
+	<td width=23 class="ListTd">
+		<input type="checkbox" name="ref##param1##" value="'##param1##'" ##param7## onclick="ChkRefValue()" class="ListRdo">
+	</td>
+	<td class="ListTd">##param2##</td>
+	<td class="ListTd">##param3##</td>
+	<td class="ListTd">##param4##</td>
+</tr>

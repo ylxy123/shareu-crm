@@ -1,0 +1,5 @@
+<script>
+  alert('成功对组织[<HDPrint Value=#OrgName# Replace=#DBField2Js#>]设置操作权限!');
+  location.replace('##HDNet_AppName##/__ExplainModule?Url=SysOrgRtSet&UsrGid=<HDPrint Value=#UsrGid#>&OrgGid=<HDPrint Value=#OrgGid#>');
+
+</script>

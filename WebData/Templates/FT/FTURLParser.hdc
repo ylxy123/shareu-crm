@@ -1,0 +1,9 @@
+;*****************文件管理
+[FTSearch]
+HDC=Templates\FT\FTSearch.hdc
+HDT=Templates\FT\FTSearch.hdt
+
+[FTFileDoc]
+HDC=Templates\FT\FTFileDoc.hdc
+HDT=Templates\FT\FTFileDoc.hdt
+

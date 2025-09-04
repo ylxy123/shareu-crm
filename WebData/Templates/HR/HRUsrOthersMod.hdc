@@ -1,0 +1,92 @@
+[Permission]
+SQL=
+ 
+[Master]
+SQL=
+Count=
+Insert=
+Update=
+
+[Detail]
+SQL=
+LoopSQL1=select * from hr_workxp where entgid=__ENTGID__ and gid=##GID##
+LoopHDT1=Templates\Hr\HrUsrOthers\HrUsrOthersWorkxpDetil.hdt
+LoopVAR1=WORKXPDETAIL
+
+LoopSQL2=select * from  HR_EDUCATIONXP where entgid=__ENTGID__ and gid=##GID##
+LoopHDT2=Templates\Hr\HrUsrOthers\HrUsrOthersEDUCATIONXPDetil.hdt
+LoopVAR2=EDUCATIONXPDETAIL
+
+LoopSQL3=select * from HR_FAMILY where entgid=__ENTGID__ and gid=##GID##
+LoopHDT3=Templates\Hr\HrUsrOthers\HrUsrOthersFAMILYDetil.hdt
+LoopVAR3=FAMILYDETAIL
+
+LoopSQL4=select * from HR_TRAIN where entgid=__ENTGID__ and gid=##GID##
+LoopHDT4=Templates\Hr\HrUsrOthers\HrUsrOthersTRAINDetil.hdt
+LoopVAR4=TRAINDETAIL
+
+LoopSQL5=select * from HR_VACATION where entgid=__ENTGID__ and gid=##GID##
+LoopHDT5=Templates\Hr\HrUsrOthers\HrUsrOthersVACATIONDetil.hdt
+LoopVAR5=VACATIONDETAIL
+
+LoopSQL6=select * from  HR_REWARD where entgid=__ENTGID__ and gid=##GID##
+LoopHDT6=Templates\Hr\HrUsrOthers\HrUsrOthersREWARDDetil.hdt
+LoopVAR6=REWARDDETAIL
+
+LoopSQL7=select * from HR_CONTRACT where entgid=__ENTGID__ and gid=##GID##
+LoopHDT7=Templates\Hr\HrUsrOthers\HrUsrOthersCONTRACTDetil.hdt
+LoopVAR7=CONTRACTDETAIL
+
+LoopSQL8=select * from HR_SIJIN where entgid=__ENTGID__ and gid=##GID##
+LoopHDT8=Templates\Hr\HrUsrOthers\HrUsrOthersSIJINDetil.hdt
+LoopVAR8=SIJINDETAIL
+
+LoopSQL9=select * from HR_SALARY where entgid=__ENTGID__ and gid=##GID##
+LoopHDT9=Templates\Hr\HrUsrOthers\HrUsrOthersSALARYDetil.hdt
+LoopVAR9=SALARYDETAIL
+
+LoopSQL10=select * from HR_PROBATION where entgid=__ENTGID__ and gid=##GID##
+LoopHDT10=Templates\Hr\HrUsrOthers\HrUsrOthersPROBATIONDetil.hdt
+LoopVAR10=PROBATIONDETAIL
+
+LoopSQL11=select * from HR_TRANSFER where entgid=__ENTGID__ and gid=##GID##
+LoopHDT11=Templates\Hr\HrUsrOthers\HrUsrOthersTRANSFERDetil.hdt
+LoopVAR11=TRANSFERDETAIL
+
+[Where]
+
+
+
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+
+
+
+[DefaultOrderBy]
+DefaultOrderBy=  
+
+[GroupBy]
+
+[AddtionalSQL]
+
+
+[Title]
+Text1=
+Text2=
+Text3=
+Text4=
+Text5=
+log=
+ChangePage=1
+PageKind=0
+showsql=
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=

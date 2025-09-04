@@ -1,0 +1,1050 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<style>
+.frame {
+  background-color:#c1d3ea;
+  text-align:center;
+  border:1 solid #76A7DF;
+}
+
+.frame_calendar {
+  background-color:rgb(202,219,238);
+  text-align:center;
+  border:1 solid #76A7DF;
+}
+
+.header {
+  background-color:#E6EDF7;
+  text-align:center;
+  padding:1;
+}
+
+.empinfo {
+  background-color:white;
+  padding-left:5;
+  padding-right:5;
+  padding-top:3;
+  padding-bottom:3;
+  text-align:left;
+}
+
+td.data {
+  background-color:white;
+  padding-left:3;
+  padding-right:3;
+  padding-top:2;
+  padding-bottom:2;
+  text-align:left;
+  border:3 solid white;
+}
+
+td.data_hover {
+  background-color:white;
+  padding-left:3;
+  padding-right:3;
+  padding-top:2;
+  padding-bottom:2;
+  text-align:left;
+  border:3 solid #0080ff;
+}
+
+td.data_qingjia {
+  background-color:#ffffa0;
+  padding-left:3;
+  padding-right:3;
+  padding-top:2;
+  padding-bottom:2;
+  text-align:left;
+  border:3 solid #ffffa0;
+}
+
+td.data_qingjia_hover {
+  background-color:#ffffa0;
+  padding-left:3;
+  padding-right:3;
+  padding-top:2;
+  padding-bottom:2;
+  text-align:left;
+  border:3 solid #0080ff;
+}
+
+td.data_qingjia_partday {
+  background-color:#ffffdd;
+  padding-left:3;
+  padding-right:3;
+  padding-top:2;
+  padding-bottom:2;
+  text-align:left;
+  border:3 solid #ffffdd;
+}
+
+td.data_qingjia_partday_hover {
+  background-color:#ffffdd;
+  padding-left:3;
+  padding-right:3;
+  padding-top:2;
+  padding-bottom:2;
+  text-align:left;
+  border:3 solid #0080ff;
+}
+
+td.data_chuchai {
+  background-color:#ccffcc;
+  padding-left:3;
+  padding-right:3;
+  padding-top:2;
+  padding-bottom:2;
+  text-align:left;
+  border:3 solid #ccffcc;
+}
+
+td.data_chuchai_hover {
+  background-color:#ccffcc;
+  padding-left:3;
+  padding-right:3;
+  padding-top:2;
+  padding-bottom:2;
+  text-align:left;
+  border:3 solid #0080ff;
+}
+
+td.data_chuchai_partday {
+  background-color:#f0fff0;
+  padding-left:3;
+  padding-right:3;
+  padding-top:2;
+  padding-bottom:2;
+  text-align:left;
+  border:3 solid #f0fff0;
+}
+
+td.data_chuchai_partday_hover {
+  background-color:#f0fff0;
+  padding-left:3;
+  padding-right:3;
+  padding-top:2;
+  padding-bottom:2;
+  text-align:left;
+  border:3 solid #0080ff;
+}
+
+a.data {
+  color:black;
+  width:100%;
+  height:100%;
+}
+
+a.data:visited {
+  color:black;
+}
+
+a.data:hover {
+  color:black;
+}
+
+td.calendar {
+  background-color:white;
+  text-align:center;
+  line-height:9pt;
+  border:2 solid white;
+}
+
+td.calendar_hover {
+  background-color:white;
+  text-align:center;
+  line-height:9pt;
+  border:2 solid #0080ff;
+}
+
+td.calendar_notjoin {
+  background-color:#e7e7e7;
+  text-align:center;
+  line-height:9pt;
+  border:2 solid #e7e7e7;
+}
+
+td.calendar_holiday {
+  background-color:#ffe8ff;
+  text-align:center;
+  line-height:9pt;
+  border:2 solid #ffe8ff;
+}
+
+td.calendar_qingjia {
+  background-color:#ffffa0;
+  text-align:center;
+  line-height:9pt;
+  border:2 solid #ffffa0;
+}
+
+td.calendar_qingjia_hover {
+  background-color:#ffffa0;
+  text-align:center;
+  line-height:9pt;
+  border:2 solid #0080ff;
+}
+
+td.calendar_qingjia_partday {
+  background-color:#ffffdd;
+  text-align:center;
+  line-height:9pt;
+  border:2 solid #ffffdd;
+}
+
+td.calendar_qingjia_partday_hover {
+  background-color:#ffffdd;
+  text-align:center;
+  line-height:9pt;
+  border:2 solid #0080ff;
+}
+
+td.calendar_chuchai {
+  background-color:#ccffcc;
+  text-align:center;
+  line-height:9pt;
+  border:2 solid #ccffcc;
+}
+
+td.calendar_chuchai_hover {
+  background-color:#ccffcc;
+  text-align:center;
+  line-height:9pt;
+  border:2 solid #0080ff;
+}
+
+td.calendar_chuchai_partday {
+  background-color:#f0fff0;
+  text-align:center;
+  line-height:9pt;
+  border:2 solid #f0fff0;
+}
+
+td.calendar_chuchai_partday_hover {
+  background-color:#f0fff0;
+  text-align:center;
+  line-height:9pt;
+  border:2 solid #0080ff;
+}
+
+td.calendar_qingjia_chuchai {
+  background-color:#ccff30;
+  text-align:center;
+  line-height:9pt;
+  border:2 solid #ccff30;
+}
+
+td.calendar_qingjia_chuchai_hover {
+  background-color:#ccff30;
+  text-align:center;
+  line-height:9pt;
+  border:2 solid #0080ff;
+}
+</style>
+
+<script>
+//把日期加或减若干月
+function MonthAdd(d, value)
+{
+  var year, month, day;
+
+  year = d.getFullYear();
+  month = d.getMonth();
+  day = d.getDate();
+
+  year = year + parseInt((month + value) / 12);
+  month = (month + value) % 12;
+
+  return new Date(year, month, day);
+}
+
+//把日期加或减若干天
+function DateAdd(d, value)
+{
+  return new Date(d.valueOf() + value * 1000 * 3600 * 24);
+}
+
+//格式化日期：YYYY.MM.DD
+function FormatDate2(d)
+{
+  return d.getFullYear() + '.' + (d.getMonth() + 1) + '.' + d.getDate();
+}
+
+//判断是否假日
+function IsHoliday(d)
+{
+  var i;
+
+  Prop = '';
+  for (i = 0; i < Holiday.length; i++)
+  {
+    if (d - Holiday[i][0] == 0)
+    {
+      Prop = Holiday[i][1];
+      break;
+    }
+  }
+
+  if (Prop == '')
+    return d.getDay() == 0 || d.getDay() == 6;
+  else
+    return Prop == '1';
+}
+
+function data_mouseenter()
+{
+  var i, FlowGid;
+  var STime, ETime, d, td;
+
+  event.srcElement.className = event.srcElement.className + '_hover';
+
+  if (event.srcElement.id == 'joindate')
+  {
+    td = document.all('calendar_' + FormatDate2(StrToDateTime('<HDPrint Value=#JoinDate#> 0:00')));
+    if (td != null)
+    {
+      td.className = td.className + '_hover';
+    }
+    return;
+  }
+
+  FlowGid = event.srcElement.id.substr(5);
+
+  for (i = 0; i < Qingjia.length; i++)
+  {
+    if (Qingjia[i][0] == FlowGid)
+    {
+      STime = StrToDateTime(Qingjia[i][1]);
+      ETime = StrToDateTime(Qingjia[i][2]);
+      break;
+    }
+  }
+
+  if (STime == undefined)
+  {
+    for (i = 0; i < Chuchai.length; i++)
+    {
+      if (Chuchai[i][0] == FlowGid)
+      {
+        STime = StrToDateTime(Chuchai[i][1]);
+        ETime = StrToDateTime(Chuchai[i][2]);
+        break;
+      }
+    }
+  }
+
+  if (STime == undefined)
+  {
+    for (i = 0; i < Out.length; i++)
+    {
+      if (Out[i][0] == FlowGid)
+      {
+        STime = StrToDateTime(Out[i][1]);
+        ETime = StrToDateTime(Out[i][2]);
+        break;
+      }
+    }
+  }
+
+  if ((STime - TruncDate(STime)) / 1000 / 3600 >= 17.5)
+    STime = DateAdd(STime, 1);
+  STime = TruncDate(STime);
+
+  if ((ETime - TruncDate(ETime)) / 1000 / 3600 <= 9)
+    ETime = DateAdd(ETime, -1);
+  ETime = TruncDate(ETime);
+
+  for (d = STime; d <= ETime; d = DateAdd(d, 1))
+  {
+    td = document.all('calendar_' + FormatDate2(d));
+    if (td != null)
+    {
+      if (td.className.indexOf('holiday') == -1)
+        td.className = td.className + '_hover';
+    }
+  }
+}
+
+function data_mouseleave()
+{
+  var s1;
+  var i, FlowGid;
+  var STime, ETime, d, td;
+
+  s1 = event.srcElement.className;
+  s1 = s1.substr(0, s1.indexOf('_hover'));
+  event.srcElement.className = s1;
+
+  if (event.srcElement.id == 'joindate')
+  {
+    td = document.all('calendar_' + FormatDate2(StrToDateTime('<HDPrint Value=#JoinDate#> 0:00')));
+    if (td != null)
+    {
+      s1 = td.className;
+      s1 = s1.substr(0, s1.indexOf('_hover'));
+      td.className = s1;
+    }
+    return;
+  }
+
+  FlowGid = event.srcElement.id.substr(5);
+
+  for (i = 0; i < Qingjia.length; i++)
+  {
+    if (Qingjia[i][0] == FlowGid)
+    {
+      STime = StrToDateTime(Qingjia[i][1]);
+      ETime = StrToDateTime(Qingjia[i][2]);
+      break;
+    }
+  }
+
+  if (STime == undefined)
+  {
+    for (i = 0; i < Chuchai.length; i++)
+    {
+      if (Chuchai[i][0] == FlowGid)
+      {
+        STime = StrToDateTime(Chuchai[i][1]);
+        ETime = StrToDateTime(Chuchai[i][2]);
+        break;
+      }
+    }
+  }
+
+  if (STime == undefined)
+  {
+    for (i = 0; i < Out.length; i++)
+    {
+      if (Out[i][0] == FlowGid)
+      {
+        STime = StrToDateTime(Out[i][1]);
+        ETime = StrToDateTime(Out[i][2]);
+        break;
+      }
+    }
+  }
+
+  if ((STime - TruncDate(STime)) / 1000 / 3600 >= 17.5)
+    STime = DateAdd(STime, 1);
+  STime = TruncDate(STime);
+
+  if ((ETime - TruncDate(ETime)) / 1000 / 3600 <= 9)
+    ETime = DateAdd(ETime, -1);
+  ETime = TruncDate(ETime);
+
+  for (d = STime; d <= ETime; d = DateAdd(d, 1))
+  {
+    td = document.all('calendar_' + FormatDate2(d));
+    if (td != null)
+    {
+      if (td.className.indexOf('holiday') == -1)
+      {
+        s1 = td.className;
+        s1 = s1.substr(0, s1.indexOf('_hover'));
+        td.className = s1;
+      }
+    }
+  }
+}
+
+function GetData(FlowGid)
+{
+  var i, s = '';
+  var tdClassName = 'data';
+
+  for (i = 0; i < Qingjia.length; i++)
+  {
+    if (Qingjia[i][0] != FlowGid)
+      continue;
+
+    s += '<table width=100% cellspacing=0 cellpadding=0>'
+      + '<tr>'
+      + '<td><a href="##HDNet_AppName##/WFFlowPage?UsrGid=<HDPrint Value=#UsrGid#>&Url=HD_QingJiav2&ModelCode=HD_QingJiav2&FlowGid=' + FlowGid + '" target=_blank'
+      + ' class="data">' + Qingjia[i][3] + '&nbsp;<b>' + Qingjia[i][4] + '</b>&nbsp;天</a></td>'
+      + '<td width=65 valign=top height=100%>'
+      + '<a href="##HDNet_AppName##/WFFlowPage?UsrGid=<HDPrint Value=#UsrGid#>&Url=HD_QingJiav2&ModelCode=HD_QingJiav2&FlowGid=' + FlowGid + '" target=_blank'
+      + ' class="data">';
+
+    if (Qingjia[i][5] == '')
+      s += '<font color=red><b>(尚未审批)</b></font>';
+
+    s += '</a></td></tr></table>';
+
+    if (Qingjia[i][4] < 1)
+      tdClassName = 'data_qingjia_partday';
+    else
+      tdClassName = 'data_qingjia';
+  }
+
+  for (i = 0; i < Chuchai.length; i++)
+  {
+    if (Chuchai[i][0] != FlowGid)
+      continue;
+
+    if (Chuchai[i][7] == '0')
+    {
+      s += '<table width=100% cellspacing=0 cellpadding=0>'
+        + '<tr>'
+        + '<td><a href="##HDNet_AppName##/WFFlowPage?UsrGid=<HDPrint Value=#UsrGid#>&Url=HD_ChuChai&ModelCode=HD_ChuChai&FlowGid=' + FlowGid + '" target=_blank'
+        + ' class="data">出差&nbsp;<b>' + Chuchai[i][5] + '</b>&nbsp;天<br>'
+        + '地点: ' + Chuchai[i][3] + '<br>'
+        + '客户: ' + Chuchai[i][4] + '<br>'
+        + '</a></td>'
+        + '<td width=65 valign=top height=100%>'
+        + '<a href="##HDNet_AppName##/WFFlowPage?UsrGid=<HDPrint Value=#UsrGid#>&Url=HD_Chuchai&ModelCode=HD_ChuChai&FlowGid=' + FlowGid + '" target=_blank'
+        + ' class="data">';
+
+      if (Chuchai[i][6] == '')
+        s += '<font color=red><b>(尚未审批)</b></font>';
+        
+      s += '</a></td></tr></table>';
+    }
+    else
+    {
+      s += '<table width=100% cellspacing=0 cellpadding=0>'
+        + '<tr>'
+        + '<td>出差&nbsp;<b>' + Chuchai[i][5] + '</b>&nbsp;天<br>'
+        + '地点: ' + Chuchai[i][3] + '<br>'
+        + '客户: ' + Chuchai[i][4] + '<br>'
+        + '</td>'
+        + '<td width=65 valign=top height=100%>'
+
+      if (Chuchai[i][6] == '')
+        s += '<font color=red><b>(尚未审批)</b></font>';
+        
+      s += '</td></tr></table>';
+    }
+
+    if (Chuchai[i][5] < 1)
+      tdClassName = 'data_chuchai_partday';
+    else
+      tdClassName = 'data_chuchai';
+  }
+
+  for (i = 0; i < Out.length; i++)
+  {
+    if (Out[i][0] != FlowGid)
+      continue;
+
+    s += '<table width=100% cellspacing=0 cellpadding=0>'
+      + '<tr>'
+      + '<td><a href="##HDNet_AppName##/WFFlowPage?UsrGid=<HDPrint Value=#UsrGid#>&Url=HD_OutRegister&ModelCode=HD_OutRegister&FlowGid=' + FlowGid + '" target=_blank'
+      + ' class="data">外出&nbsp;<b>' + Out[i][4] + '</b>&nbsp;天<br>'
+      + '地点: ' + Out[i][3] + '<br>'
+      + '</a></td>'
+      + '<td width=65 valign=top height=100%>'
+      + '<a href="##HDNet_AppName##/WFFlowPage?UsrGid=<HDPrint Value=#UsrGid#>&Url=HD_OutRegister&ModelCode=HD_OutRegister&FlowGid=' + FlowGid + '" target=_blank'
+
+      if (Out[i][5] == '')
+        s += '<font color=red><b>(尚未审批)</b></font>';
+        
+      s += '</a></td></tr></table>';
+
+    if (Out[i][4] < 1)
+      tdClassName = 'data_chuchai_partday';
+    else
+      tdClassName = 'data_chuchai';
+  }
+
+  return '<td id="data_' + FlowGid + '" class="' + tdClassName + '" '
+    + ' onmouseenter="data_mouseenter()" '
+    + ' onmouseleave="data_mouseleave()" '
+    + '>' + s + '</td>';
+}
+
+function GetYearList()
+{
+  var i, s = '';
+
+  for (i = 2001 ; i <= new Date().getFullYear() + 1; i++)
+    s += '<option value="' + i + '">' + i + '年</option>';
+
+    return s;
+}
+
+function GetMonthList()
+{
+  var i, s = '';
+
+  for (i = 1 ; i <= 12; i++)
+    s += '<option value="' + i + '">' + i + '月</option>';
+
+    return s;
+}
+
+function go_click()
+{
+  frmQuery.StartDate.value = frmQuery.StartYear.value + '.' + frmQuery.StartMonth.value + '.1';
+  frmQuery.EndDate.value = FormatDate2(DateAdd(MonthAdd(StrToDateTime(frmQuery.EndYear.value + '.' + frmQuery.EndMonth.value + '.1 0:00'), 1), -1));
+
+  if (StrToDateTime(frmQuery.StartDate.value + ' 0:00') > StrToDateTime(frmQuery.EndDate.value + ' 0:00'))
+  {
+    alert('开始日期不能大于结束日期');
+    return false;
+  }
+
+  return true;
+}
+
+function CalendarDay_mouseover()
+{
+  var i, s, FlowGid;
+
+  event.srcElement.className = event.srcElement.className + '_hover';
+
+  for (s = event.srcElement.children[0].innerText; s != ''; s = s.substr(s.indexOf(';') + 1))
+  {
+    FlowGid = s.substr(0, s.indexOf(';'));
+    document.all('data_' + FlowGid).className = document.all('data_' + FlowGid).className + '_hover';
+  }
+}
+
+function CalendarDay_mouseleave()
+{
+  var i, s, s1, FlowGid;
+
+  s = event.srcElement.className;
+  if (s.indexOf('_hover') != -1)
+  {
+    s = s.substr(0, s.indexOf('_hover'));
+    event.srcElement.className = s;
+  }
+
+  for (s = event.srcElement.children[0].innerText; s != ''; s = s.substr(s.indexOf(';') + 1))
+  {
+    FlowGid = s.substr(0, s.indexOf(';'));
+    s1 = document.all('data_' + FlowGid).className;
+    s1 = s1.substr(0, s1.indexOf('_hover'));
+    document.all('data_' + FlowGid).className = s1;
+  }
+}
+
+function GetCalendarDay(d)
+{
+  var dStart = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 9);
+  var dEnd = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 17, 30);
+  var QingjiaSTime, QingjiaETime, QingjiaExist;
+  var ChuchaiSTime, ChuchaiETime, ChuchaiExist;
+  var OutSTime, OutETime, OutExist;
+  var EmpJoinDate, FullDayQingjia, FullDayChuchai, FullDayOut;
+  var s, tdClassName, FlowGidList = '';
+
+  EmpJoinDate = StrToDateTime('<HDPrint Value=#JoinDate#> 0:00');
+
+  //处理请假数据
+  QingjiaExist = false;
+  for (i = 0; i < Qingjia.length; i++)
+  {
+    QingjiaSTime = StrToDateTime(Qingjia[i][1]);
+    QingjiaETime = StrToDateTime(Qingjia[i][2]);
+
+    if ((QingjiaSTime <= dStart && QingjiaETime > dStart)
+      || (QingjiaSTime < dEnd && QingjiaETime >= dEnd)
+      || (QingjiaSTime >= dStart && QingjiaETime <= dEnd))
+    {
+      QingjiaExist = true;
+      FullDayQingjia = (QingjiaSTime <= dStart && QingjiaETime >= dEnd);
+      FlowGidList += Qingjia[i][0] + ';'
+    }
+  }
+
+  //处理出差数据
+  ChuchaiExist = false;
+  for (i = 0; i < Chuchai.length; i++)
+  {
+    ChuchaiSTime = StrToDateTime(Chuchai[i][1]);
+    ChuchaiETime = StrToDateTime(Chuchai[i][2]);
+
+    if ((ChuchaiSTime <= dStart && ChuchaiETime > dStart)
+      || (ChuchaiSTime < dEnd && ChuchaiETime >= dEnd)
+      || (ChuchaiSTime >= dStart && ChuchaiETime <= dEnd))
+    {
+      ChuchaiExist = true;
+      FullDayChuchai = (ChuchaiSTime <= dStart && ChuchaiETime >= dEnd);
+      FlowGidList += Chuchai[i][0] + ';'
+    }
+  }
+
+  //处理外出数据
+  OutExist = false;
+  for (i = 0; i < Out.length; i++)
+  {
+    OutSTime = StrToDateTime(Out[i][1]);
+    OutETime = StrToDateTime(Out[i][2]);
+
+    if ((OutSTime <= dStart && OutETime > dStart)
+      || (OutSTime < dEnd && OutETime >= dEnd)
+      || (OutSTime >= dStart && OutETime <= dEnd))
+    {
+      OutExist = true;
+      FullDayOut = (OutSTime <= dStart && OutETime >= dEnd);
+      FlowGidList += Out[i][0] + ';'
+    }
+  }
+
+  if (d < EmpJoinDate)
+    tdClassName = 'calendar_notjoin';
+  else if (!ChuchaiExist && !OutExist && IsHoliday(d))
+    tdClassName = 'calendar_holiday';
+  else if ((ChuchaiExist || OutExist) && !QingjiaExist)
+  {
+    if (FullDayChuchai || FullDayOut)
+      tdClassName = 'calendar_chuchai';
+    else
+      tdClassName = 'calendar_chuchai_partday';
+  }
+  else if (!ChuchaiExist && !OutExist && QingjiaExist)
+  {
+    if (FullDayQingjia)
+      tdClassName = 'calendar_qingjia';
+    else
+      tdClassName = 'calendar_qingjia_partday';
+  }
+  else if ((ChuchaiExist || OutExist) && QingjiaExist)
+    tdClassName = 'calendar_qingjia_chuchai';
+  else if (!ChuchaiExist && !OutExist && !QingjiaExist)
+    tdClassName = 'calendar';
+
+  s = '<td id="calendar_' + FormatDate2(d) + '" class="' + tdClassName + '" ';
+
+  if (tdClassName.indexOf('qingjia') != -1 || tdClassName.indexOf('chuchai') != -1)
+    s += ' onmouseover="CalendarDay_mouseover()" '
+      + ' onmouseleave="CalendarDay_mouseleave()" ';
+
+  if (TruncDate(d) - TruncDate(new Date()) == 0)
+    s += ' style="font-weight:bold;text-decoration:underline" ';
+
+  s += '>' + d.getDate();
+
+  s += '<div style="display:none">' + FlowGidList + '</div>'
+    + '</td>';
+  return s;
+}
+
+function GetCalendar(Year, Month)
+{
+  var dStart, dEnd;
+  var s = '', d, w, i, j, iCol, iRow;
+  
+  s += '<table class="frame_calendar" width=100% cellpadding=0 cellspacing=1>'
+    + '<col width=14.2857%>'
+    + '<col width=14.2857%>'
+    + '<col width=14.2857%>'
+    + '<col width=14.2857%>'
+    + '<col width=14.2857%>'
+    + '<col width=14.2857%>'
+    + '<col width=14.2857%>'
+    + '<tr><td class="header" colspan=7><b>' + Year + '年' + Month + '月</b></td></tr>'
+    + '<tr>'
+    + '<td class="header">一</td>'
+    + '<td class="header">二</td>'
+    + '<td class="header">三</td>'
+    + '<td class="header">四</td>'
+    + '<td class="header">五</td>'
+    + '<td class="header">六</td>'
+    + '<td class="header">日</td>';
+    
+  dStart = new Date(Year, Month - 1, 1);
+  dEnd = DateAdd(MonthAdd(dStart, 1), -1);
+
+  iCol = 0;
+  iRow = 0;
+
+  //日历上部空白部分
+  w = dStart.getDay();
+  if (w == 0)
+    w = 7;
+  if (w > 1)
+  {
+    s += '<tr>';
+    iRow++;
+  }
+  for (i = 0; i < w - 1; i++)
+  {
+    s += '<td class="calendar">&nbsp;</td>';
+    iCol ++;
+  }
+
+  //日历主体
+  for (d = dStart; d <= dEnd; d = DateAdd(d, 1))
+  {
+    if (iCol == 0)
+    {
+      s += '<tr>';
+      iRow++;
+    }
+      
+    s += GetCalendarDay(d);
+    iCol ++;
+    
+    if (iCol == 7)
+    {
+      s += '</tr>';
+      iCol = 0;
+    }
+  }
+
+  //日历下部空白部分
+  w = dEnd.getDay();
+  if (w == 0)
+    w = 7;
+  for (i = 0; i < 7 - w; i++)
+  {
+    s += '<td class="calendar">&nbsp;</td>';
+    iCol ++;
+  }
+  
+  if (iRow < 6)
+  {
+    for (i = 0; i < 6 - iRow; i++)
+    {
+      s += '<tr>';
+      for (j = 0; j < 7; j++)
+        s += '<td class="calendar">&nbsp;</td>';
+      s += '</tr>';
+    }
+  }
+
+  s += '</table>';
+
+  return s;
+}
+
+var i;
+
+//请假数据
+var Qingjia = new Array();
+i = 0;
+<HDPrint Value=#Qingjia# Replace=#None#>
+/*
+[0] QingjiaFlowGid
+[1] QingjiaSTime
+[2] QingjiaETime
+[3] QingjiaSort
+[4] QingjiaDay
+[5] QingjiaKaoPingUsrAssign
+*/
+
+//出差数据
+var Chuchai = new Array();
+i = 0;
+<HDPrint Value=#Chuchai# Replace=#None#>
+/*
+[0] ChuchaiFlowGid
+[1] ChuchaiSTime
+[2] ChuchaiETime
+[3] ChuchaiPlace
+[4] ChuchaiCustomer
+[5] ChuchaiDay
+[6] ChuchaiApproverSign
+[7] CustomerSign
+*/
+
+//外出数据
+var Out = new Array();
+i = 0;
+<HDPrint Value=#OutRegister# Replace=#None#>
+/*
+[0] OutFlowGid
+[1] OutSTime
+[2] OutETime
+[3] OutPlace
+[4] OutDay
+[5] OutApproverSign
+*/
+
+//数据汇总
+var DataIndex = new Array();
+i = 0;
+<HDPrint Value=#DataIndex# Replace=#None#>
+/*
+[0] FlowGid
+[1] STime
+[2] ETime
+*/
+
+//假日数据
+var Holiday = new Array();
+i = 0;
+<HDPrint Value=#Holiday# Replace=#None#>
+/*
+[0] HolidayDate
+[1] HolidayProp
+*/
+
+var StartDate = StrToDateTime('<HDPrint Value=#StartDate#>' + ' 0:00');
+var EndDate = StrToDateTime('<HDPrint Value=#EndDate#>' + ' 0:00');
+</script>
+
+<table border=0 width=100% cellspacing=4 cellpadding=0>
+  <tr>
+    <td width=60% valign=top>
+      <!--------------------- 基本信息 --------------------->
+      <table class="frame" width=100% cellpadding=0 cellspacing=1>
+        <col width=19.1%>
+        <col width=30.9%>
+        <col width=19.1%>
+        <col width=30.9%>
+        <col>
+        <tr>
+          <td class="header" colspan=4>基本信息</td>
+          <td class="empinfo" style="text-align:center" rowspan=5>
+            <img id="EmpPhoto" width=90 height=120>
+            <script>
+            if ('<HDPrint Value=#Photo# Replace=#DBField2Js#>' == '')
+              document.all.EmpPhoto.src = "##GetWebRootPath(/images/default.gif)##?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Js#>";
+            else
+              document.all.EmpPhoto.src = "<HDPrint Value=#Photo# Replace=#DBField2Js#>?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Js#>";
+            </script>
+          </td>
+        </tr>
+        <tr>
+          <td class="header">姓名</td><td class="empinfo"><HDPrint Value=#Name#></td>
+          <td class="header">性别</td><td class="empinfo"><HDPrint Value=#Sex#></td>
+        </tr>
+        <tr>
+          <td class="header">部门</td><td class="empinfo"><HDPrint Value=#DeptName#></td>
+          <td class="header">职务</td><td class="empinfo"><HDPrint Value=#Position#></td>
+        </tr>
+        <tr>
+          <td class="header">公司电话</td><td class="empinfo"><HDPrint Value=#Phone#></td>
+          <td class="header">手机</td><td class="empinfo"><HDPrint Value=#MobilePhone#></td>
+        </tr>
+        <tr>
+          <td class="header">电子邮件</td><td class="empinfo" colspan=3><HDPrint Value=#Email#></td>
+        </tr>
+        <tr>
+          <td class="header">备注</td><td class="empinfo" colspan=4><HDPrint Value=#TheMemo#></td>
+        </tr>
+      </table>
+      <!--------------------- 状态历史 --------------------->
+      <br style="line-height:4px">
+      <table class="frame" width=100% cellpadding=0 cellspacing=1>
+        <col width=38.2%>
+        <col width=61.8%>
+        <tr>
+          <td class="header" colspan=4>状态历史</td>
+        </tr>
+<script>
+//显示进入公司
+if (StrToDateTime('<HDPrint Value=#JoinDate#> 0:00') >= StartDate && StrToDateTime('<HDPrint Value=#JoinDate#> 0:00') <= EndDate)
+{
+  document.write('<tr><td class="header"><HDPrint Value=#JoinDate#></td>'
+    + '<td class="data" id="joindate" '
+    + ' onmouseenter="data_mouseenter()" '
+    + ' onmouseleave="data_mouseleave()" '
+    + '>进入公司</td></tr>');
+}
+
+//状态历史数据
+for (i = 0; i < DataIndex.length; i++)
+{
+  document.write('<tr><td class="header">' + DataIndex[i][1] + ' ~ ' + DataIndex[i][2] + '</td>');
+  document.write(GetData(DataIndex[i][0]));
+  document.write('</tr>');
+}
+
+</script>
+      </table>
+
+    </td>
+    <td width=40% valign=top>
+
+      <!--------------------- 查询面板 --------------------->
+      
+      <table align=center cellspacing=0 cellpadding=0>
+      <form name="frmQuery" method="get" action="##HDNet_AppName##/__ExplainModule">
+      <input type="hidden" name="url" value="HrEmpStateHistory">
+      <input type="hidden" name="usrgid" value="<HDPrint Value=#UsrGid#>">
+      <input type="hidden" name="Gid" value="<HDPrint Value=#Gid#>">
+      <input type="hidden" name="StartDate">
+      <input type="hidden" name="EndDate">
+        <tr>
+          <td>
+            <select name="StartYear">
+              <script>document.write(GetYearList());</script>
+            </select>
+            <select name="StartMonth">
+              <script>document.write(GetMonthList());</script>
+            </select>
+            <b>~</b>
+            <select name="EndYear">
+              <script>document.write(GetYearList());</script>
+            </select>
+            <select name="EndMonth">
+              <script>document.write(GetMonthList());</script>
+            </select>
+            <input type="submit" name="go" value="Go!" style="width:34;height:22;font-weight:bold;" onclick="return go_click()">
+          </td>
+        </tr>
+      </form>
+      </table>
+
+<!-- 初始化查询面板 -->
+<script>
+frmQuery.StartYear.value = StartDate.getFullYear();
+frmQuery.StartMonth.value = StartDate.getMonth() + 1;
+frmQuery.EndYear.value = EndDate.getFullYear();
+frmQuery.EndMonth.value = EndDate.getMonth() + 1;
+</script>
+
+      
+      
+<!--------------------- 日历 --------------------->
+
+<table width=100% cellspacing=4 cellpadding=0>
+<col width=50% valign=top>
+<col width=50% valign=top>
+
+<script>
+var CurrentDate, CurrentYear, CurrentMonth, iCol = 0;
+for (CurrentDate = StrToDateTime(StartDate.getFullYear() + '.' + (StartDate.getMonth() + 1) + '.1 0:00'); CurrentDate <= EndDate; CurrentDate = MonthAdd(CurrentDate, 1))
+{
+  if (iCol == 0)
+    document.write('<tr>');
+  CurrentYear = CurrentDate.getFullYear();
+  CurrentMonth = CurrentDate.getMonth() + 1;
+  document.write('<td>' + GetCalendar(CurrentYear, CurrentMonth) + '</td>');
+  iCol++;
+  if (iCol == 2)
+  {
+    iCol = 0;
+    document.write('</tr>');
+  }
+}
+</script>
+
+</table>
+
+
+      <!--------------------- 图例 --------------------->
+
+      <br style="line-height:4px">
+      <table align=center cellpadding=0 cellspacing=0>
+        <tr><td><b>图例:</b></td></tr>
+        <tr height=24>
+          <td width=68 style="border:1 solid #c1d3ea;" class="calendar_holiday">法定假日</td>
+          <td width=8></td>
+          <td width=90 style="border:1 solid #c1d3ea" class="calendar_chuchai">全天出差/外出</td>
+          <td width=8></td>
+          <td width=68 style="border:1 solid #c1d3ea" class="calendar_qingjia">全天请假</td>
+          <td width=8></td>
+          <td width=78 style="border:1 solid #c1d3ea" class="calendar_qingjia_chuchai">请假出差并存</td>
+        </tr>
+        <tr height=6><td></td></tr>
+        <tr height=24>
+          <td width=68 align=center style="border:1 solid #c1d3ea">&nbsp;正常&nbsp;</td>
+          <td width=8></td>
+          <td width=90 align=center style="border:1 solid #c1d3ea" class="calendar_chuchai_partday">非全天出差/外出</td>
+          <td width=8></td>
+          <td width=68 align=center style="border:1 solid #c1d3ea" class="calendar_qingjia_partday">非全天请假</td>
+          <td width=8></td>
+          <td width=78 align=center style="border:1 solid #c1d3ea" class="calendar_notjoin">尚未进入公司</td>
+          <td width=8></td>
+        </tr>
+      </table>
+
+    </td>
+  </tr>
+</table>
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           

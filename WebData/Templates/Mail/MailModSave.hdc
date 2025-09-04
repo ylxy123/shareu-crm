@@ -1,0 +1,85 @@
+[Permission]
+SQL1=select 1 from mail a, mail_out b where a.entgid=b.entgid and a.entgid=__ENTGID__ and a.gid=b.gid and a.gid=##Gid## and b.stat=0 and b.abolished=0
+Remind1=您选择编辑的信件已作废或者已发送，不能被编辑保存！
+
+LIMIT1=Gid
+LIMITDesc1=StringSize[,0]
+LIMITRemind1=您没有通过正常途径使用本功能，请与系统管理员联系！
+
+LIMIT2=txtTitle
+LIMITDesc2=StringSize[,0]
+LIMITRemind2=请填写信件标题！
+
+LIMIT3=txtTitle
+LIMITDesc3=StringSize[120,]
+LIMITRemind3=您填写的信件标题过长，请重新填写！
+
+;LIMIT4=hdReceiveUsr
+;LIMITDesc4=StringSize[,0]
+;LIMITRemind4=请选择需要发送对象！
+
+;LIMIT5=Content
+;LIMITDesc5=StringSize[,0]
+;LIMITRemind5=请填写信件内容！
+
+[Master]
+SQL=
+Count=
+
+[Detail]
+SQL21=select cfg_size, cur_size from mail_config where entgid =__ENTGID__ and usrgid = __USRGID__
+SQL22=select sum(attachsize) from mail_attach where entgid=__ENTGID__ and gid=##Gid##
+SQLForCondition1=select count(*) countusr from (select distinct gid,code,name from usr where entgid=__ENTGID__ and gid in (select distinct usrgid from v_org_usr where entgid=__ENTGID__ and orggid in (^^hdReceiveUsr^^)))
+
+[Where]
+1=
+2=
+3=
+4=
+5=
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1= 
+
+[DefaultOrderBy]
+DefaultOrderBy= 
+
+[GroupBy]
+
+[AddtionalSQL]
+SQL1=update mail set lastupddate=sysdate, title=##txtTitle##, object=##COUNTUSR##, alevel=##selAlevel##, attachcount=0 where entgid=__ENTGID__ and sendergid=__USRGID__ and gid=##Gid##
+SQL2=delete from mail_receiver where entgid=__ENTGID__ and gid=##Gid## 
+SQL3=insert into mail_receiver(entgid, gid, createdate, lastupddate, usrgidex, usrcodeex,usrnameex) select __ENTGID__, ##Gid##, sysdate, sysdate, gid, code, name from v_usr where gid in (^^hdReceiveUsr^^)
+;发送的信件不计算空间
+;SQL4=update mail_config set cur_size=cur_size + ^^CurAttachSizeCount^^ - ^^OldAttachSizeCount^^ where entgid=__ENTGID__ and usrgid=__USRGID__
+
+AttachSqlDel=delete mail_attach where entgid=__ENTGID__ and gid=##Gid##
+AttachSqlAdd1=insert into mail_attach (entGid, gid, attachid, title, Url, AttachSize) values(__ENTGID__, ##Gid##, @@AttachID@@, @@FileName@@, @@FilePath@@, @@FileSize@@)
+AttachSqlAdd2=update mail set AttachCount = AttachCount + 1 where EntGid=__ENTGID__ and Gid=##Gid##
+
+
+[Title]
+ChangePage=0
+Log=成功编辑信件[##Gid##]！
+PageKind=0
+Text1=
+Text2=
+Text3=
+Text4=
+Text5=
+
+FieldToFile1=Content
+FieldToFilePath1=Mail
+FieldToFileName1=^^Gid^^.dic
+
+AttachCtrl=selFileList
+AttachPath=MailAttach
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=

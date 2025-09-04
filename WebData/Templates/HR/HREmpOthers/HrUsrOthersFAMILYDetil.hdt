@@ -1,0 +1,18 @@
+<HDLoop>
+<script>
+	var iColumns = tab_family.rows.length;	
+	add_tr(tab_family,
+		'<INPUT TYPE="text" NAME="NAME_'+(iColumns-1)+'" size=8 maxlength="32" value="<HDPrint Value=#NAME# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="EDUCATION_'+(iColumns-1)+'" maxlength="32" size=8 value="<HDPrint Value=#EDUCATION# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="BIRTHYEAR_'+(iColumns-1)+'" maxlength="10" size=8 value="<HDPrint Value=#BIRTHYEAR# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="BIRTHDAY_'+(iColumns-1)+'" maxlength="10" size=8 value="<HDPrint Value=#BIRTHDAY# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="RELATION_'+(iColumns-1)+'" maxlength="8" size=8 value="<HDPrint Value=#RELATION# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="UNIT_'+(iColumns-1)+'" maxlength="32" size=20 value="<HDPrint Value=#WORK_UNIT# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="POSITION_'+(iColumns-1)+'" maxlength="32" size=8 value="<HDPrint Value=#POSITION# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="PHONE_'+(iColumns-1)+'" maxlength="32" size=8 value="<HDPrint Value=#PHONE# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="IDCARD_'+(iColumns-1)+'" maxlength="18" size=8 value="<HDPrint Value=#IDCARD# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="MARRIEDDATE_'+(iColumns-1)+'" maxlength="10" size=8 value="<HDPrint Value=#MARRIEDDATE# Replace=#DBField2Input#>">');
+	
+</script>
+
+</HDLoop>

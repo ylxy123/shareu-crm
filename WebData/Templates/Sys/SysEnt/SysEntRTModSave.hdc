@@ -1,0 +1,58 @@
+[Permission]
+SQL1=select 1 from Ent where Gid ='^^Gid^^' 
+Remind1=您所指定的企业信息不存在！<script language="JavaScript">alert('您所指定的企业信息不存在！'); history.back();</script>
+
+SQL2=select 1 from Ent where Gid ='^^Gid^^' and stat <>30
+Remind2=您要修改的企业已被删除，不能修改！<script language="JavaScript">alert('您要修改的企业已被删除，不能修改！'); history.back();</script>
+
+SQL2=select 1 from org  where EntGid ='^^Gid^^' and code = 'Admin_Grp'
+Remind2=您要修改的企业管理员组不存在！<script language="JavaScript">alert('您要修改的企业管理员组不存在！'); history.back();</script>
+[Master]
+SQL=
+Count=
+
+[Detail]
+SQLForCondition1=select Code txtCode1 from Ent where Gid = ##Gid## 
+SQLForCondition2=select Gid Admin_GrpGid from Org where EntGid = ##Gid## and code = 'Admin_Grp'
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[AddtionalSQL]
+
+;删除当前企业全部权限
+SQL1=delete from Ent_Rt where EntGid = ##Gid## and RTID not in (select id from rt where alevel = 10 or alevel = 20)
+
+;添加企业权限
+LoopSQL1=insert into Ent_Rt (EntGid, RTID) select ##Gid##, ID from RT where Atype || name = ##%chkRT%## and alevel <> 20 and alevel <> 10
+
+SQL2=delete from Org_RT where EntGid = ##Gid## and OrgGid = ##Admin_GrpGid## and RTID not in (select id from rt where alevel = 10 or alevel = 20)
+SQL3=delete from Org_RT_All where EntGid = ##Gid## and OrgGid = ##Admin_GrpGid## and RTID not in (select id from rt where alevel = 10 or alevel = 20)
+
+LoopSQL2=insert into Org_RT(EntGid, OrgGid, RTID, Atype) select ##Gid##, ##Admin_GrpGid##, ID , 10 from RT where Atype || name = ##%chkRT%## and alevel <> 20 and alevel <> 10
+
+LoopSQL3=insert into Org_RT_All (EntGid, OrgGid, RTID, Atype) select ##Gid##, ##Admin_GrpGid##, ID , 10 from RT where Atype || name = ##%chkRT%## and alevel <> 20 and alevel <> 10
+
+;删除当前企业被删除的权限
+LoopSQL4=delete from Usr_RT where EntGid = ##Gid## and RTID not in (select RTID from Ent_Rt where EntGid = ##%EntGid%##)
+
+LoopSQL5=delete from Org_RT where EntGid = ##Gid## and RTID not in (select RTID from Ent_Rt where EntGid = ##%EntGid%##)
+
+LoopSQL6=delete from Org_RT_All where EntGid = ##Gid## and RTID not in (select RTID from Ent_Rt where EntGid = ##%EntGid%##)
+
+[Title]
+Text1=系统-企业权限修改保存
+Log=成功修改企业[^^txtCode1^^]权限!
+
+PageKind=0
+ChangePage=0
+
+[Interface]
+;企业权限修改时，删除当前企业UsrMenu下的INF文件。
+Name1=DeleteFolder(^^WebDataRoot^^Files\^^txtCode1^^\UsrMenu)

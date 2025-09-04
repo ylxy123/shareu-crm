@@ -1,0 +1,11 @@
+<SCRIPT LANGUAGE="JavaScript">
+alert('成功申请点菜式报表，单号: <HDPrint Value=#NewNum# Replace=#DBField2Js#>, 申请人:<HDPrint Value=#CurUsrName# Replace=#DBField2Js#>！！');
+if (window.opener != null)
+  window.opener.location.reload();
+if ('<HDPrint Value=#IsSubmit# Replace=#DBField2Js#>' == '10')
+{
+  location.replace('##HDNet_AppName##/__ExplainModule?Url=RepDemandAppMod&UsrGid=<HDPrint Value=#UsrGid#>&Num=<HDPrint Value=#NewNum# Replace=#DBField2Js#>');
+}
+else window.close();
+
+</SCRIPT>

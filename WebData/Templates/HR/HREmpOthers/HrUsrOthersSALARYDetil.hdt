@@ -1,0 +1,11 @@
+<HDLoop>
+<script>
+	var iColumns = tab_salary.rows.length;
+	add_tr(tab_salary,
+		'<INPUT TYPE="text" NAME="SALARYSALARY1_'+(iColumns-1)+'" style="width:100%" maxlength=12 value="<HDPrint Value=#SALARY1# Replace=#DBField2Input#>" onblur="isPositiveNumber(this)">',
+		'<INPUT TYPE="text" NAME="SALARYADJUST1_'+(iColumns-1)+'" style="width:100%" maxlength=2 value="<HDPrint Value=#ADJUST# Replace=#DBField2Input#>" onblur="checksalary(this)">',
+		'<INPUT TYPE="text" NAME="SALARYADJUSTDATE_'+(iColumns-1)+'" style="width:100%" maxlength=10 value="<HDPrint Value=#ADJUSTDATE# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="SALARYSALARY2_'+(iColumns-1)+'" style="width:100%" maxlength=12 value="<HDPrint Value=#SALARY2# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="SALARYMEMO_'+(iColumns-1)+'" style="width:100%" maxlength=256 value="<HDPrint Value=#MEMO# Replace=#DBField2Input#>">');
+</script>
+</HDLoop>

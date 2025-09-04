@@ -1,0 +1,28 @@
+[Permission]
+SQL6=
+Remind6=
+
+
+[Master]
+SQL=
+Count=
+[Detail]
+SQL1=
+
+SQL2=
+
+
+[AddtionalSQL]
+
+;插入RepDemandApp表：
+SQL1=insert into RepDemandApp (EntGid, Num, stat) values(__ENTGID__, ##NewNum##, ##IsSubmit##)
+
+;插入RepDemandApp_Dtl表
+LoopSQL1=insert into RepDemandApp_Dtl (ENTGID, Num, RepGid, NAME, Memo, FillUsrGid, FillUsrCode, FillUsrName, RepUseStat, UnitPrice, LimitMonths, BDate, EDate) select __ENTGID__, ##NewNum##, gid, name, memo, __USRGID__, __USRCODE__, __USRNAME__, 10, UnitPrice, ##%LimitMonths%##, ##BDate##, ##%EDate%## from Rep_List where EntGid = __ENTGID__ and gid = ##%chkRepGid%## and ##%chkChecked%## = 1
+
+
+[Title]
+Text1=点菜式报表申请保存
+
+Log=成功申请点菜式报表，单号：##NewNum##。
+

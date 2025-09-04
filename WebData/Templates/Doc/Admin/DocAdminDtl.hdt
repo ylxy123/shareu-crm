@@ -1,0 +1,113 @@
+<SCRIPT LANGUAGE="JavaScript">
+	var Attach_Atype = 'None';
+</SCRIPT>
+
+<form name="frmDoc" method="post" action="##HDNet_AppName##/__ExplainModule?url=DocAdd&UsrGid=<HDPrint Value=#UsrGid#>">
+<table class="NewTb" cellpadding="0" cellspacing="1">
+	<col style="padding-left:4px;width:20%" valign="top">
+	<col style="padding-left:4px;width:30%" valign="top">
+	<col style="padding-left:4px;width:20%" valign="top">
+	<col style="padding-left:4px;width:30%" valign="top">
+	<tr class="Newtr1">
+		<td colspan="4">公告系统管理</td>
+	</tr>
+	<tr> 
+		<td class="newtd1">公告标题</td>
+		<td colspan=3 class=newtd3>
+			<B><HDPrint Value=#title#></B>
+			
+		</td>
+	</tr>
+	<tr> 
+		<td class="newtd1">公告分类</td>
+		<td colspan=3 class=newtd3>
+			<HDPrint Value=#SortName#>
+			<HDIF Equal(<HDPrint Value=#Display#>, 0)><FONT COLOR="Gray">[停止使用]</FONT></HDIF>
+			<HDIF Equal(<HDPrint Value=#Display#>, &nbsp;)><FONT COLOR="Gray">[分类遗失]</FONT></HDIF>
+		</td>
+	</tr>
+	<tr> 
+		<td class="newtd1">公告状态</td>
+		<td class=newtd3>
+      <HDIF Equal(<HDPrint Value=#stat#>, 5)><font color="red">已作废</font></HDIF>
+      <HDIF EqualNot(<HDPrint Value=#stat#>, 5)><HDIF EqualLess(<HDPrint Value=#timeout#>, 0)><font color="red">已过期</font></HDIF></HDIF>
+      <HDIF EqualNot(<HDPrint Value=#stat#>, 5)><HDIF EqualLess(0, <HDPrint Value=#timeout#>)><HDIF Equal(<HDPrint Value=#stat#>, 2)>已发布</HDIF></HDIF></HDIF>
+		</td>
+		<td class=newtd1>公告级别</td>
+		<td class=newtd3>
+			<HDIF Equal(<HDPrint Value=#alevel#>, 5)>普通</HDIF>
+			<HDIF Equal(<HDPrint Value=#alevel#>, 10)>重要</HDIF>
+		</td>
+	</tr>
+	<tr >
+		<td class=newtd1>发布日期</td>
+		<td class=newtd3> <HDPrint Value=#createdate# Replace=#DBField2Text#></td>
+		<td class=newtd1>有效日期</td>
+		<td class=newtd3> <HDPrint Value=#expiredate# Replace=#DBField2Text#></td>
+	</tr>
+	<tr>
+		<td class=newtd1 valign="top">发布用户</td>
+		<td class=newtd3 valign="top" colspan=3><HDPrint Value=#SenderName# Replace=#DBField2Text#></td>
+	</tr>
+	<tr>
+		<td class=newtd1 style="height:100">公告内容</td>
+		<td colspan=3  valign=top class=newtd3>
+			<Div style="border:1px inset;width:100%;height:100%;line-height:11pt;overflow-y:scroll;padding-left:4pt">
+				<HDPrint Value=#content#>
+			</Div>
+		</td>
+	</tr>
+	<tr>
+		<td class=newtd1 valign="top">附件链接</td>
+		<td class=newtd3 colspan=3>
+			<HDLoop>
+				<SCRIPT LANGUAGE="JavaScript">
+					if (Attach_Atype != '<HDPrint Value=#Atype#>')
+					{
+						if (Attach_Atype == '0') document.write('<BR>');
+						Attach_Atype = '<HDPrint Value=#Atype#>';
+						if (Attach_Atype == '0') document.write('附件：');
+						if (Attach_Atype == '1') document.write('链接：');
+					}
+				</SCRIPT>
+				<A HREF="<HDPrint Value=#url# Replace=#DBField2Input#>?UsrGid=<HDPrint Value=#UsrGid#>" target="_blank"><HDPrint Value=#title#></A>&nbsp;
+			</HDLoop>
+			&nbsp;
+		</td>
+	</tr>
+</table>
+
+<br>
+<table class="newtb" width=100%  cellpadding="0" cellspacing="0">
+<tr class=listtr2><td>&nbsp发布对象列表</td></tr>
+<tr id="td_DOCSendUserList" height="300">
+	<td>
+		<IFRAME id="DOCSendUserList" FRAMEBORDER=NO width="100%" height="100%" src="/Bin/BQNet.dll/__ExplainModule?Url=DOCAdminReadList&UsrGid=<HDPrint Value=#UsrGid#>&Gid=<HDPrint Value=#Gid#>&SortGid=<HDPrint Value=#SortGid#>" SCROLLING="NO"></IFRAME>
+	</td>
+</tr>
+</table>
+<BR>
+
+<table class="NewTb" cellpadding="0" cellspacing="1">
+	<tr class="Newtr1">
+		<td colspan="4">
+			<INPUT TYPE="button" NAME="btnDel" value=" 作废 " class="NormalSbt" onclick="return btnSubmit()">
+			<input type="button" value=" 关闭 " onclick="window.close()" class="NormalSbt">
+		</td>
+	</tr>
+</table>
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+function btnSubmit()
+{	//提交的不同页面
+	if (event.srcElement.name=="btnDel")
+	{
+			if (!confirm("注意：本项操作不能还原。您确定作废这条公告吗？")) return false;
+			frmDoc.method="post";
+			frmDoc.target="_self";
+			frmDoc.action="##HDNet_AppName##/__ExplainModule?url=DocAdminAbolish&UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Js#>&hdDocID='<HDPrint Value=#hdDocID# Replace=#DBField2Js#>'";
+			frmDoc.submit();
+	}
+}
+</SCRIPT>

@@ -1,0 +1,94 @@
+<script src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<script>
+function check()
+{
+  if (!confirm("本次薪资开始发放，可能需要几分钟时间，是否现在开始发薪？"))
+  return false; 
+  frmBegin.action='##HDNet_AppName##/__hrmodule?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Input#>&url=HR_Salary_AddSave';
+  frmBegin.submit();
+}
+function changeDate()
+{
+  var sTmp,s;
+  s='';
+  stmp=0;
+  sTmp=document.all.selMonth.value-1;
+  if (sTmp==0) sTmp=12;
+  if (sTmp<10) sTmp='0'+sTmp;
+  //应该使用某个函数，但是没有找到
+  document.all.ShowMsg.innerText=sTmp+'月<HDPrint Value=#Bdate# Replace=#DBField2Text#>日--'+document.all.selMonth.value+'月<HDPrint Value=#Edate# Replace=#DBField2Text#>日';
+}
+
+</script>
+<form name="frmBegin" method="post" action="">
+
+<table class="NewTb1" cellpadding="0" cellspacing="1" align="center">
+  <col width="100" style="padding-left:4px">
+  <col width="100" style="padding-left:4px">
+  <col width="100" style="padding-left:4px">
+  <col width="100" style="padding-left:4px">
+  <tr class="NewTr1">
+    <td colspan=4 align="center"><B>薪资发放</B></td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd2">年份</td>
+    <td class="NewTd3">
+        <SELECT NAME="selYear" style="width:100">
+        <option value="">--请选择--</option>
+        <option value="2000">2000</option>
+        <option value="2001">2001</option>
+        <option value="2002">2002</option>
+        <option value="2003">2003</option>
+        <option value="2004">2004</option>
+        <option value="2005">2005</option>
+        <option value="2006">2006</option>
+        <option value="2007">2007</option>
+        <option value="2008">2008</option>
+        <option value="2009">2009</option>
+        <option value="2010">2010</option></td>
+    <td class="NewTd2">月份</td>
+    <td class="NewTd3">
+       <SELECT NAME="selMonth" style="width:100" onchange=changeDate();>
+        <option value="">--请选择--</option>
+        <option value="01">1</option>
+        <option value="02">2</option>
+        <option value="03">3</option>
+        <option value="04">4</option>
+        <option value="05">5</option>
+        <option value="06">6</option>
+        <option value="07">7</option>
+        <option value="08">8</option>
+        <option value="09">9</option>
+        <option value="10">10</option>
+        <option value="11">11</option>
+        <option value="12">12</option></td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd2">发放日期</td>
+    <td class="NewTd3" colspan=3 id="ShowMsg" ><HDPrint Value=#LastMonth# Replace=#DBField2Text#>月<HDPrint Value=#Bdate# Replace=#DBField2Text#>日--<HDPrint Value=#Curmonth# Replace=#DBField2Text#>月<HDPrint Value=#Edate# Replace=#DBField2Text#>日</td>
+  </tr>
+  <tr class="NewTr1">
+  <td colspan=4>
+    <INPUT TYPE="button" name="btnBegin" value=" 开始发放 " class=NormalSbt onclick="check()"> 
+    <INPUT TYPE="button" name="btnClose" value="  关闭  " class=NormalSbt onclick="javaScript:window.close()"> 
+  </td>
+</tr>
+</table>
+<script>
+   if ('<HDPrint Value=#selYear# Replace=#DBField2Js#>' != '')
+  {
+    document.all.selYear.value = "<HDPrint Value=#selYear# Replace=#DBField2Js#>";
+  }
+  else
+  {
+    document.all.selYear.value = "<HDPrint Value=#Curyear# Replace=#DBField2Js#>";
+  }
+  if ('<HDPrint Value=#selMonth# Replace=#DBField2Js#>' != '')
+  {
+    document.all.selMonth.value = "<HDPrint Value=#selMonth# Replace=#DBField2Js#>";
+  }
+  else
+  {
+    document.all.selMonth.value = "<HDPrint Value=#Curmonth# Replace=#DBField2Js#>";
+  }
+</script>

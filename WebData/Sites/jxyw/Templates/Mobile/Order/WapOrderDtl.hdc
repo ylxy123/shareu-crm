@@ -1,0 +1,73 @@
+[Permission]
+SQL1=select 1 from HQ_Basic_Wage where EntGid = ##EntGid## and AUsrGid = '^^AUsrGid^^' and Ayear = '^^Ayear^^' and Amonth = '^^Amonth^^'
+Remind1=<script>alert('您没有选择正确的工资信息！')</script><script>history.back();</script>您没有选择正确的工资信息！
+
+[Master]
+
+
+[Detail]
+;基础工资表
+SQL1=select a.*, b.WorkAddress, b.Position from HQ_Basic_Wage a, Hr_Emp b where a.EntGid = ##EntGid## and b.EntGid = __ENTGID__ and a.AUsrGid = b.UsrGid and a.AUsrGid = ##AUsrGid## and a.Ayear = ##Ayear## and a.Amonth = ##Amonth##
+
+;奖金表
+SQL2=select b.Merit_Base, b.Merit_Score bMerit_Score, b.Attendance bAttendance, b.Merit_Bonus, b.Driving_Allowance bDriving_Allowance, b.Extra_Merit, b.Grid_Wage, b.Other bOther, b.Bonus_Amount from HQ_Bonus b where b.EntGid = ##EntGid## and b.AUsrGid = ##AUsrGid## and b.Ayear = ##Ayear## and b.Amonth = ##Amonth##
+
+;网格工资表
+SQL3=select c.Pre_Check_Wage, c.Pay_Basic_Merit, c.Driving_Allowance cDriving_Allowance, c.Other cOther, c.Merit_Score cMerit_Score, c.Attendance cAttendance, c.Grid_Ratio, c.Grid_Merit, c.Check_Deduction, c.Grid_Amount from HQ_Grid_Wage c where c.EntGid = ##EntGid## and c.AUsrGid = ##AUsrGid## and c.Ayear = ##Ayear## and c.Amonth = ##Amonth##
+
+;判断现在有无奖金表记录
+SQL4=select count(1) flag1 from HQ_Bonus d where d.EntGid = ##EntGid## and d.AUsrGid = ##AUsrGid## and d.Ayear = ##Ayear## and d.Amonth = ##Amonth##
+
+;判断现在有无网格工资表
+SQL5=select count(1) flag2 from HQ_Grid_Wage e where e.EntGid = ##EntGid## and e.AUsrGid = ##AUsrGid## and e.Ayear = ##Ayear## and e.Amonth = ##Amonth##
+
+[Where]
+1= 
+2= 
+3= 
+4= 
+5= 
+6= 
+7= 
+8= 
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+
+
+SQL2=
+SQL3=
+SQL4=
+SQL5=
+SQL6=
+SQL7=
+SQL8=
+SQL9=
+
+[Title]
+Text1=工资明细
+Text2=
+Text3=
+Text4=
+Text5=
+PageKind=0
+ChangePage=0
+
+[Link]
+URL1=customeradd
+URL2=customer_process
+URL3=customer_contract
+URL4=
+URL5=
+URL6=
+URL7=

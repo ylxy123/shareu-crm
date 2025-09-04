@@ -1,0 +1,41 @@
+[Permission]
+SQL1=select 1 from usr where EntGid = __ENTGID__ and Gid = '^^Gid^^' and Stat = '10'
+Remind1=您所指定的用户信息不存在！<SCRIPT LANGUAGE="JavaScript">alert('您所指定的用户信息不存在！'); window.close(); </SCRIPT>
+
+[Master]
+
+[Detail]
+
+SQLForCondition1=select a.code Code, a.logintimes logintime from usr a, usr_alias b where a.entGid = b.entGid and a.Gid = b.Gid and a.code = b.code and a.entGid = __ENTGID__ and a.Gid = ##Gid##
+
+[Where]
+
+
+[AddtionalSQL]
+;如果用户登录次数为0,从usr表中删除
+SQL1=delete from usr where EntGid = __ENTGID__ and Gid = ##Gid## and ##logintime## = 0
+;如果用户登录次数>0，修改usr表
+SQL2=update usr set Code = 'del_' || Code, Stat = 20, LASTUPDDATE = sysdate where EntGid = __ENTGID__ and Gid = ##Gid## and ##logintime## > 0
+SQL3=delete from usr_alias where EntGid = __ENTGID__ and Gid = ##Gid##
+SQL4=delete from usr_authmode where EntGid = __ENTGID__ and UsrGid = ##Gid##
+SQL5=delete from usr_rt where EntGid = __ENTGID__ and UsrGid = ##Gid##
+SQL6=delete from org_usr where EntGid = __ENTGID__ and UsrGid = ##Gid##
+SQL7=delete from usr_usr where (ENTGidMAIN = __ENTGID__ and UsrGidMAIN = ##Gid##) or (ENTGidBY = __ENTGID__ and UsrGidBY = ##Gid##)
+SQL8=delete from ssn where UsrGid = ##Gid##
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[Title]
+Text1=系统-用户信息删除
+
+Log=成功删除用户[^^Code^^], Gid: ^^Gid^^
+

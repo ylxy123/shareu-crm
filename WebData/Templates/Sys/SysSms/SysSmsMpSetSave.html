@@ -1,0 +1,20 @@
+<SCRIPT LANGUAGE="JavaScript">
+	if ('##param3##' == '10')
+	{
+		if ('##param4##' == '20')
+		{	
+			alert('请您接收短信，您在5分钟之内将收到认证编码，并在页面中输入。\n只有认证编码输入正确，才能开启您的短信服务。');
+			location.replace('##HDNet_AppName##/SysSmsMpSet?UsrGid=##param1##');
+		}
+		else
+		{
+			alert('您的短信服务已经启用，您可以开始设置所需的服务种类了。');
+			location.replace('##HDNet_AppName##/SysSmsServerSet?UsrGid=##param1##');
+		}
+	}
+	else
+	{
+		alert('您的手机号码：##param2##，已经设置成功！');
+		location.replace('##HDNet_AppName##/SysSmsMpSet?UsrGid=##param1##');
+	}
+</SCRIPT>

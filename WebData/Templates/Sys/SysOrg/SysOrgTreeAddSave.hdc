@@ -1,0 +1,62 @@
+[Permission]
+SQL6=select 1 from Org where EntGid = __ENTGID__ and lower(Code) = lower('^^txtCode^^')
+Remind6=您填写的根组织代码在本组织中已存在，请重新填写！<script language="JavaScript"> alert('您填写的根组织代码在本组织中已存在，请重新填写！'); history.back();</script>
+
+DEFAULT1=chkIsDel
+DEFAULTValue1=20
+
+DEFAULT2=chkIsUsr
+DEFAULTValue2=20
+
+DEFAULT3=txtMemo
+DEFAULTValue3=0
+
+[Master]
+SQL=
+Count=
+
+[Detail]
+;方法一　通过层级代码得到下级组织的层级代码
+;SQLForCondition1=select substr(max(layercode), 0, length(##OrgLayerCode##)+ 4) RootLayerCode from Org where EntGid = __ENTGID__ and substr(LayerCode, 0, length(##OrgLayerCode##)) = ##OrgLayerCode##
+;SQLForCondition2=select ##RootLayerCode## || '0000' SubLayerCode from dual where length(##RootLayerCode##) = length(##OrgLayerCode##)
+;SQLForCondition3=select substr(##RootLayerCode##, 0, length(##RootLayerCode##)-4) || trim(to_char(substr(##RootLayerCode##, length(##RootLayerCode##)-3, length(##RootLayerCode##)) + 1, '0000')) SubLayerCode from dual where length(##RootLayerCode##) <> length(##OrgLayerCode##)
+
+;方法二　通过父组织GID得到下级组织的层级代码
+SQLForCondition1=select nvl(substr(max('1' || layercode) + 1, 2, 256), ##OrgLayerCode## || '0000') SubLayerCode from org where EntGid = __ENTGID__ and parentgid= ##ParentGid##
+
+SQL1=select ##NewGid## OrgGid, ##SubLayerCode## OrgLayerCode1 from dual
+
+[Where]
+1=
+
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[AddtionalSQL]
+SQL1=insert into org(EntGid, Gid, layercode, code, name, isdel, isusr, isroot, rootsortid, sortid, parentgid, childcount, createdate) values(__ENTGID__, ##NewGid##, ##SubLayerCode##, ##txtCode##, ##txtName##, ##chkIsDel##, ##chkIsUsr##, '20', ##RootGroupSort##, ##selOrgSort##, ##ParentGid##, '0', sysdate)
+
+SQL2=insert into org_rt_relation(EntGid, OrgGid, Atype) select __ENTGID__, ##NewGid##, ATYPE from org_rt_relation where OrgGid = ##ParentGid##
+
+SQL3=insert into org_dept(EntGid, Gid, Code, Name, SortID, DeptType, Address, Phone, Faxno, Contactor) select __ENTGID__, ##NewGid##, ##txtCode##, ##txtName##, '2001', ##selDeptType##, ##txtAddress##, ##txtPhone##, ##txtFaxNo##, ##txtContactor## from dual where ##RootGroupSort## = '2000'
+
+SQL4=insert into org_common(EntGid, Gid, Code, Name, SortID, Memo) select __ENTGID__, ##NewGid##, ##txtCode##, ##txtName##, ##selOrgSort##, ##txtMemo## from dual where ##RootGroupSort## <> '2000'
+
+SQL5=update Org set LastUpdDate = sysdate, ChildCount = (ChildCount + 1) where EntGid = __ENTGID__ and LayerCode = ##OrgLayerCode##
+
+;对通过组织扩展增加的下级组织，对新增的下级组织与其本身对其父组织拥有相同的权限。
+SQL6=insert into ORG_EX (ENTGID, OrgGid, OrgLayerCode, UsrGidEx, RTID) select __ENTGID__, ##NewGid##, ##SubLayerCode##, __USRGID__, a.RTID from ORG_EX a, v_Usr b where a.EntGid = __ENTGID__ and b.EntGid = __ENTGID__ and a.UsrGidEX = b.Gid and b.gid = __USRGID__ and a.OrgGid = ##ParentGid## and  '^^IsEx^^' = '1'
+
+
+[Title]
+Text1=系统-组织信息新增保存
+
+Log=成功新增组织[^^txtCode^^]^^txtName^^!
+
+

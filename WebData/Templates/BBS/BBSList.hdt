@@ -1,0 +1,199 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<form name="frmBBS" method="Post" action="">
+<table class=searchtb cellspacing="0" cellpadding="1">
+  <col style="padding-left:4px;width:9%">
+  <col style="padding-left:4px;width:16%">
+  <col style="padding-left:4px;width:9%">
+  <col style="padding-left:4px;width:16%">
+  <col style="padding-left:4px;width:9%">
+  <col style="padding-left:4px;width:16%">
+  <col style="padding-left:4px;width:9%">
+  <col style="padding-left:4px;width:16%">
+  <tr class=searchtr2>
+    <td colspan=10>
+      <div id="divTitle">
+      论坛系统
+      </div>
+      <!--input type="hidden" name="hdSortGid" value="<HDPrint Value=#SortGid# Replace=#DBField2Js#>"-->
+    </td>
+  </tr>
+  <tr class=searchtr3>
+    <td id="tdSortSearchLable">论坛分类</td>
+    <td id="tdSortSearch">
+      <select Name="SortGid" style="width:100%">
+        <option value="" selected>全部分类</option>
+        <HDPrint Value=#SortOptions# Replace=#None#>
+      </select>
+      <input type="hidden" Name="GroupGid" style="display:none" value="<HDPrint Value=#GroupGid# Replace=#DBField2Input#>">
+      <input type="hidden" Name="BBSSearchType" style="display:none" value="<HDPrint Value=#BBSSearchType# Replace=#DBField2Input#>">
+      <input type="hidden" Name="Stat" style="display:none" value="<HDPrint Value=#Stat# Replace=#DBField2Input#>">
+    </td>
+    <td>标题搜索</td>
+    <td><INPUT TYPE="text" NAME="txtTitle" maxlength=128 style="width:100%"></td>
+    <td>发贴人</td>
+    <td><INPUT TYPE="text" NAME="txtUsr" maxlength=32 style="width:100%"></td>
+    <td>参与人</td>
+    <td><INPUT TYPE="text" NAME="txtUsrPar" maxlength=32 style="width:100%"></td>
+  </tr>
+  <tr class=searchtr3>
+    <td>发表日期从</td>
+    <td><INPUT TYPE="text" NAME="txtCreateDate1" maxlength=10 style="width:100%"></td>
+    <td>至</td>
+    <td><INPUT TYPE="text" NAME="txtCreateDate2" maxlength=10 style="width:100%"></td>
+    <td>更新日期</td>
+    <td><INPUT TYPE="text" NAME="txtLastUpdDate1" maxlength=10 style="width:100%"></td>
+    <td>至</td>
+    <td><INPUT TYPE="text" NAME="txtLastUpdDate2" maxlength=10 style="width:100%"></td>
+  </tr>
+  <tr class=searchtr1>
+    <td colspan=7></td>
+    <td>
+      <INPUT TYPE="submit" name="btnSearch" value=" 查询 " onclick="return check()" class=normalsbt>
+      <INPUT TYPE="reset" value=" 清除 " class=normalsbt>
+    </td>
+  </tr>
+</table>
+<BR>
+<SCRIPT LANGUAGE="JavaScript">
+
+document.all.Stat.value = '<HDPrint Value=#Stat# Replace=#DBField2Input#>';
+document.all.txtTitle.value = '<HDPrint Value=#txtTitle# Replace=#DBField2Input#>';
+document.all.txtUsr.value = '<HDPrint Value=#txtUsr# Replace=#DBField2Input#>';
+document.all.txtUsrPar.value = '<HDPrint Value=#txtUsrPar# Replace=#DBField2Input#>';
+document.all.txtCreateDate1.value = '<HDPrint Value=#txtCreateDate1# Replace=#DBField2Input#>';
+document.all.txtCreateDate2.value = '<HDPrint Value=#txtCreateDate2# Replace=#DBField2Input#>';
+document.all.txtLastUpdDate1.value = '<HDPrint Value=#txtLastUpdDate1# Replace=#DBField2Input#>';
+document.all.txtLastUpdDate2.value = '<HDPrint Value=#txtLastUpdDate2# Replace=#DBField2Input#>';
+
+var GroupGid = '<HDPrint Value=#GroupGid# Replace=#DBField2Js#>';
+var SortGid = '<HDPrint Value=#SortGid# Replace=#DBField2Js#>';
+var SearchType = '<HDPrint Value=#BBSSearchType# Replace=#DBField2Js#>';
+
+//从列表获得论坛组及分类的名称，更新查询面板标题
+if (GroupGid != '' && SortGid == '')
+{
+  for (i = 0; i<document.all.SortGid.length; i++)
+    if (document.all.SortGid.options(i).alt == GroupGid)
+    {
+      document.all.divTitle.innerHTML = '论坛系统' + ' → ' + document.all.SortGid.options(i).title;
+      break;
+    }
+}
+else if (SortGid != '')
+{
+  for (i = 0; i<document.all.SortGid.length; i++)
+    if (document.all.SortGid.options(i).value == SortGid)
+    {
+      document.all.divTitle.innerHTML = document.all.divTitle.innerHTML + ' →' + document.all.SortGid.options(i).text;
+      break;
+    }
+}
+
+//隐藏或修改分类下拉列表
+if (SearchType == '1')
+{
+  document.all.tdSortSearch.style.display = 'none';
+  document.all.tdSortSearchLable.style.display = 'none';
+}
+else if (GroupGid != '')
+{
+  //如果GroupGid不为空，则修改分类下拉列表，只留下属于当前Group的分类
+  for (i = document.all.SortGid.length - 1; i > 0; i--)
+    if (document.all.SortGid.options(i).alt != GroupGid)
+    {
+      document.all.SortGid.options(i).removeNode();
+    }
+}
+
+document.all.SortGid.value = SortGid;
+
+</SCRIPT>
+
+<HDPageBar>
+<table class=listtb cellspacing="1" cellpadding="1">
+  <col style="padding-left:4px;">
+  <col style="padding-left:4px;width:80" align=center>
+  <col style="padding-left:4px;width:70">
+  <col style="padding-left:4px;width:120" align=center>
+  <col style="padding-left:4px;width:70">
+  <col style="padding-left:4px;width:120" align=center>
+  <tr class="listtr1">
+    <td>标题</td>
+    <td>回复/点击</td>
+    <td>发贴人</td>
+    <td>发贴时间</td>
+    <td>最后回复</td>
+    <td>回复时间</td>
+  </tr>
+  <HDLoop>
+  <tr class="listtr3">
+    <td>
+      <A HREF="##HDNet_AppName##/BBSRead?UsrGid=<HDPrint Value=#CurUsrGid#>&Gid=<HDPrint Value=#Gid#>" target="_blank"><HDPrint Value=#Title#></A>
+      <HDIF Equal(<HDPrint Value=#Stat#>, 1)><FONT COLOR="red">[精华]</FONT></HDIF>
+      <HDIF Equal(<HDPrint Value=#UpStat#>, 1)><FONT COLOR="red">[置顶]</FONT></HDIF>
+    </td>
+    <td><HDPrint Value=#ReplyCount#>/<HDPrint Value=#ViewCount#></td>
+    <td><HDPrint Value=#UsrName#></td>
+    <td><HDPrint Value=#CreateDate#></td>
+    <td><HDPrint Value=#ReplyName#></td>
+    <td><HDPrint Value=#LastUpdDate#></td>
+  </HDLoop>
+
+  <tr class="listtr1">
+    <td colspan=10>
+      <HDIF EqualNot(<HDPrint Value=#count1#>, 0)><INPUT TYPE="button" name="btnAdd" value=" 发贴 " class=normalsbt onclick="return check()"></HDIF>
+      <INPUT TYPE="button" value=" 刷新 " onclick="location.reload()" class=normalsbt>
+    </td>
+  </tr>
+</table>
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+function check()
+{
+  if (event.srcElement.name == 'btnSearch')
+  {
+    if (!isValidDate(frmBBS.txtCreateDate1.value))
+    {
+      alert("日期格式不正确,请您输入正确的日期形式YYYY.MM.DD");
+      frmBBS.txtCreateDate1.focus();
+      return false;
+    }
+    if (!isValidDate(frmBBS.txtCreateDate2.value))
+    {
+      alert("日期格式不正确,请您输入正确的日期形式YYYY.MM.DD");
+      frmBBS.txtCreateDate2.focus();
+      return false;
+    }
+    if (!isValidDate(frmBBS.txtLastUpdDate1.value))
+    {
+      alert("日期格式不正确,请您输入正确的日期形式YYYY.MM.DD");
+      frmBBS.txtLastUpdDate1.focus();
+      return false;
+    }
+    if (!isValidDate(frmBBS.txtLastUpdDate2.value))
+    {
+      alert("日期格式不正确,请您输入正确的日期形式YYYY.MM.DD");
+      frmBBS.txtLastUpdDate2.focus();
+      return false;
+    }
+    frmBBS.action='##HDNet_AppName##/__ExplainModule?Url=BBSList&UsrGid=<HDPrint Value=#UsrGid#>';
+    frmBBS.target='_self';
+    frmBBS.submit();
+    frmBBS.action='';
+    frmBBS.target='_self';
+    return true;
+  }
+
+  if (event.srcElement.name == 'btnAdd')
+  {
+    frmBBS.action='##HDNet_AppName##/__ExplainModule?Url=BBSAdd&UsrGid=<HDPrint Value=#UsrGid#>';
+    frmBBS.target='_blank';
+    frmBBS.submit();
+    frmBBS.action='';
+    frmBBS.target='_self';
+    return true;
+  }
+}
+
+</SCRIPT>

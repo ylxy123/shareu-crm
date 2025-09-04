@@ -1,0 +1,7 @@
+<script>
+  alert('成功修改派单信息：[<HDPrint Value = #CustName# >]!');
+  location.replace('##HDNet_AppName##/__ExplainModule?Url=CustomerPList&UsrGid=<HDPrint Value=#UsrGid#>');
+  if(window.opener != null) 
+    opener.location.reload();
+  window.close();
+</script>

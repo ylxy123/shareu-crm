@@ -1,0 +1,75 @@
+[Permission]
+SQL1=
+Remind1=
+
+
+[Master]
+SQL=
+Count=
+
+[Detail]
+
+
+[Where]
+1= 
+2= 
+3= 
+4= 
+5= 
+6= 
+7= 
+
+[DefaultWhere]
+DefaultWhere = 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy= 
+[GroupBy]
+
+[AddtionalSQL]
+
+;带薪假期初始化
+SQL1=delete from HD_HrHoliday where ENTGID = __ENTGID__ and Ayear = ##CurYear## and '^^Type^^' = '带薪假期'
+;未转正
+SQL2=insert into HD_HrHoliday (ENTGID,GID,Ayear,HoEmpGid,Fate1,Fate2,Fate3,Fate4,Fate5,Fate6,Fate7,Fate8,Fate9) select __ENTGID__,sys_guid(),##CurYear##,a.gid EmpUsrGid, decode(to_char((select min(STARTDATE) from HR_CONTRACT where ENTGID = __ENTGID__ and gid = a.gid),'mm'),'01',4,'02',4,'03',4,'04',3,'05',3,'06',3,'07',2,'08',2,'09',2,'10',1,'11',1,'12',1,0), 0, 0, 0, 0, 0, 0, 0, 0 from hr_emp a, org b where a.deptgid = b.gid and a.entgid = __ENTGID__ and b.entgid = __ENTGID__ and a.stat in (0,6,7) and b.sortid = '2001' and a.code <> 'Heading' and '^^Type^^' = '带薪假期' and ( ##CurYear## - to_char((select min(STARTDATE) from HR_CONTRACT where ENTGID = __ENTGID__ and gid = a.gid),'yyyy')) = '1' 
+
+;转正(转正10年之内且转正2年以上)
+SQL3=insert into HD_HrHoliday (ENTGID,GID,Ayear,HoEmpGid,Fate1,Fate4,Fate8,Fate9) select __ENTGID__,sys_guid(),##CurYear##,a.gid EmpUsrGid, ( ##CurYear## - to_char((select min(STARTDATE) from HR_CONTRACT where ENTGID = __ENTGID__ and gid = a.gid),'yyyy') - 1) + 4, 7, 0, 0 from hr_emp a, org b where a.deptgid = b.gid and a.entgid = __ENTGID__ and b.entgid = __ENTGID__ and a.stat = 1 and b.sortid = '2001' and a.code <> 'Heading' and '^^Type^^' = '带薪假期' and ( ##CurYear## - to_char((select min(STARTDATE) from HR_CONTRACT where ENTGID = __ENTGID__ and gid = a.gid),'yyyy') - 1) <= '10' and ( ##CurYear## - to_char((select min(STARTDATE) from HR_CONTRACT where ENTGID = __ENTGID__ and gid = a.gid),'yyyy')) > '1' 
+
+;转正(转正10年之内且转正1年)
+SQL4=insert into HD_HrHoliday (ENTGID,GID,Ayear,HoEmpGid,Fate1,Fate4,Fate8,Fate9) select __ENTGID__,sys_guid(),##CurYear##,a.gid EmpUsrGid, decode(to_char((select min(STARTDATE) from HR_CONTRACT where ENTGID = __ENTGID__ and gid = a.gid),'mm'),'01',4,'02',4,'03',4,'04',3,'05',3,'06',3,'07',2,'08',2,'09',2,'10',1,'11',1,'12',1,0), 7, 0, 0 from hr_emp a, org b where a.deptgid = b.gid and a.entgid = __ENTGID__ and b.entgid = __ENTGID__ and a.stat = 1 and b.sortid = '2001' and a.code <> 'Heading' and '^^Type^^' = '带薪假期' and ( ##CurYear## - to_char((select min(STARTDATE) from HR_CONTRACT where ENTGID = __ENTGID__ and gid = a.gid),'yyyy')) = '1' 
+
+;(工作10年以外)
+SQL5=insert into HD_HrHoliday (ENTGID,GID,Ayear,HoEmpGid,Fate1,Fate4,Fate8,Fate9) select __ENTGID__,sys_guid(),##CurYear##,a.gid EmpUsrGid, 15, 7, 0, 0 from hr_emp a, org b where a.deptgid = b.gid and a.entgid = __ENTGID__ and b.entgid = __ENTGID__ and a.stat = 1 and b.sortid = '2001' and a.code <> 'Heading' and '^^Type^^' = '带薪假期' and ( ##CurYear## - to_char((select min(STARTDATE) from HR_CONTRACT where ENTGID = __ENTGID__ and gid = a.gid),'yyyy') - 1) > '10'
+
+;更新相关假期(将上一年的信息附带到今年来，项目休假，学车假，产前检查天数，哺乳假天数 ，是否申请学车假，是否申请婚假，是否申请产前检查，是否申请产假，是否申请陪产假，是否申请哺乳假)
+SQL6=update HD_HrHoliday a set a.Fate2 = (select b.Fate8 from HD_HrHoliday b where b.entgid = __ENTGID__ and a.hoempgid = b.hoempgid and b.Ayear = ##CurYear## - 1),a.Fate3 = (select b.Fate9 from HD_HrHoliday b where b.entgid = __ENTGID__ and a.hoempgid = b.hoempgid and b.Ayear = ##CurYear## - 1), a.Fate5 = (select b.Fate5 from HD_HrHoliday b where b.entgid = __ENTGID__ and a.hoempgid = b.hoempgid and b.Ayear = ##CurYear## - 1), a.Fate6 = (select b.Fate6 from HD_HrHoliday b where b.entgid = __ENTGID__ and a.hoempgid = b.hoempgid and b.Ayear = ##CurYear## - 1), a.Fate7 = (select b.Fate7 from HD_HrHoliday b where b.entgid = __ENTGID__ and a.hoempgid = b.hoempgid and b.Ayear = ##CurYear## - 1),a.IsBeing1 = (select b.IsBeing1 from HD_HrHoliday b where b.entgid = __ENTGID__ and a.hoempgid = b.hoempgid and b.Ayear = ##CurYear## - 1),a.IsBeing2 = (select b.IsBeing2 from HD_HrHoliday b where b.entgid = __ENTGID__ and a.hoempgid = b.hoempgid and b.Ayear = ##CurYear## - 1),a.IsBeing3 = (select b.IsBeing3 from HD_HrHoliday b where b.entgid = __ENTGID__ and a.hoempgid = b.hoempgid and b.Ayear = ##CurYear## - 1),a.IsBeing4 = (select b.IsBeing4 from HD_HrHoliday b where b.entgid = __ENTGID__ and a.hoempgid = b.hoempgid and b.Ayear = ##CurYear## - 1),a.IsBeing5 = (select b.IsBeing5 from HD_HrHoliday b where b.entgid = __ENTGID__ and a.hoempgid = b.hoempgid and b.Ayear = ##CurYear## - 1),a.IsBeing6 = (select b.IsBeing6 from HD_HrHoliday b where b.entgid = __ENTGID__ and a.hoempgid = b.hoempgid and b.Ayear = ##CurYear## - 1),a.LastDate1 = (select b.LastDate1 from HD_HrHoliday b where b.entgid = __ENTGID__ and a.hoempgid = b.hoempgid and b.Ayear = ##CurYear## - 1),a.LastDate2 = (select b.LastDate2 from HD_HrHoliday b where b.entgid = __ENTGID__ and a.hoempgid = b.hoempgid and b.Ayear = ##CurYear## - 1),a.LastDate3 = (select b.LastDate3 from HD_HrHoliday b where b.entgid = __ENTGID__ and a.hoempgid = b.hoempgid and b.Ayear = ##CurYear## - 1),a.LimitTimes = (select b.LimitTimes from HD_HrHoliday b where b.entgid = __ENTGID__ and a.hoempgid = b.hoempgid and b.Ayear = ##CurYear## - 1) where a.entgid = __ENTGID__ and a.Ayear = ##CurYear## and a.hoempgid in (select hoempgid from HD_HrHoliday where Ayear = ##CurYear## - 1) and '^^Type^^' = '带薪假期'
+
+;更新个别转正员工病假(更新那些在没有做当年初始化前，当年转正的人员)
+SQL7=update HD_HrHoliday a set a.fate4 = nvl((select ROUND((13-round(to_char(b.zhuanzhengdate,'mm'),0))/12*7,2) from HR_Emp b where a.entgid = __ENTGID__ and b.entgid = __ENTGID__ and b.entgid = a.entgid and a.hoempgid = b.gid and to_char(b.zhuanzhengdate,'yyyy') = ##CurYear##),a.fate4) where a.Ayear = ##CurYear## and '^^Type^^' = '带薪假期'
+
+
+[Title]
+Text1=假期年度初始化设置
+Text2=
+Text3=
+Text4=
+Text5=
+
+ChangePage=0
+Log=^^CurUsrName^^[^^CurUsrCode^^]成功执行假期年度初始化！
+PageKind=0
+
+[Link]
+URL2=
+URL3=
+URL4=
+URL5=
+URL6=
+URL7=
+URL8=
+URL9=
+URL10=

@@ -1,0 +1,188 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/DataInterface.js)##"></script>
+<script language="javascript">
+
+function GetSingle(aNo,obj2)
+{
+  //return true;
+  //保证被选择对象只被选择一次
+  //OBJ1,OBJ2的内容同上
+  var i;
+  for (i=0;i<obj2.length ;i++ )
+  {
+    if (obj2.options(i).value == aNo)
+    {
+      alert('请勿重复选择');
+      return false;
+    }
+  }
+  return true;
+}
+
+function CallBackFun(aNo,aText, aText1)
+{
+  if (GetSingle(aNo,frmMailMod.selRelease))
+  {
+    var oOption = document.createElement("OPTION");
+    oOption.text=aText1 + '[' + aText + ']';
+    oOption.value=aNo;
+    frmMailMod.selRelease.add(oOption);
+  }
+}
+function DelClick(obj)
+{
+  if (obj.selectedIndex >= 0)
+    obj.remove(obj.selectedIndex);
+}
+function AddAttach(sFileName)
+{
+  if (sFileName == '') return false;
+
+  var oOption=document.createElement("OPTION");
+  oOption.text=sFileName
+  oOption.value=sFileName
+
+  for (j=0; j < document.all.selFileList.length; j++)
+  {
+    if (document.all.selFileList.options[j].value == oOption.value)
+    {
+      alert('已经存在该附件！');
+      return false
+    }
+  }
+  document.all.selFileList.add(oOption);
+}
+
+function Check(obj, sUrl) {
+  var i;
+  var iCount;
+  //判断标题
+  if (obj.txtTitle.value.length < 1) {
+    alert('标题必须填写');
+    obj.txtTitle.focus();
+    return false;
+  }
+  if (obj.Content.value.length > 10000) {
+    alert('文章内容过长，请删除部分内容，或使用附件发布');
+    obj.txtrContent.focus();
+    return false;
+  }
+  //收件人
+  if (event.srcElement.name == "Send")
+  {
+    if (obj.selRelease.length < 1) {
+      alert('请选择收件人！');
+      obj.selRelease.focus();
+      return false;
+    }
+  }
+  //选择所有收件人
+  iCount = 0;
+  obj.selRelease.disabled = false;
+  obj.hdReceiveUsr.value = '';
+  for (i = 0; i < obj.selRelease.length; i++) {
+    obj.hdReceiveUsr.value = obj.hdReceiveUsr.value + "," + " '" +  obj.selRelease.options(i).value + "'";
+    iCount = iCount + 1;
+  }
+  obj.hdReceiveUsr.value = obj.hdReceiveUsr.value.substr(1) + ' ';
+  if (obj.hdReceiveUsr.value == ' ') obj.hdReceiveUsr.value = "  '' ";
+
+  obj.hdUsrCount.value=iCount;
+  //合并文件名称
+  //合并文件名称
+  for (i = 0; i < obj.selFileList.length; i++)
+    obj.selFileList.options(i).selected = true;
+
+  obj.action = '##HDNet_AppName##/' + sUrl + '?UsrGid=<HDPrint Value=#UsrGid#>'
+  return true;
+}
+</script>
+<form name="frmDataInterface_1">
+  <input type="hidden" name="DataInterface_Title" value="对象导入列表">
+  <!--在实际应用中sql语句应该加密-->
+  <input type="hidden" name="DataInterface_Sql" value="select gid, code, name, atype from v_usr where EntGid = '<HDPrint Value=#EntGid#>' and atype like '用户%'">
+  <input type="hidden" name="DataInterface_CountSql" value="select count(*) from v_usr where EntGid = '<HDPrint Value=#EntGid#>' and atype like '用户%'">
+  <input type="hidden" name="DataInterface_OrderSql" value="order by SortID, Atype, code,name">
+  <input type="hidden" name="DataInterface_UsrGid" value="<HDPrint Value=#UsrGid#>">
+  <input type="hidden" name="DataInterface_AppName" value="##HDNet_AppName##">
+  <!--在实际应用中sql语句应该加密-->
+  <input type="hidden" name="DataInterface_Cols" value="2^对象代码^left^300">
+  <input type="hidden" name="DataInterface_Cols" value="3^对象名称^left^150">
+  <input type="hidden" name="DataInterface_Cols" value="4^对象类型^left^150">
+  <input type="hidden" name="DataInterface_FieldTo" value="">
+  <input type="hidden" name="DataInterface_FieldBy" value="1^2^3">
+  <input type="hidden" name="DataInterface_CallBckFunc" value="CallBackFun">
+  <input type="hidden" name="DataInterface_Close" value="false">
+
+  <input type="hidden" name="DataInterface_Search" value="code^用户代码^1">
+  <input type="hidden" name="DataInterface_Search" value="name^用户名称^1">
+  <input type="hidden" name="DataInterface_Search" value="">
+  <input type="hidden" name="DataInterface_Search_Sql" value="">
+  <input type="hidden" name="DataInterface_Search_Cols" value="">
+</form>
+
+<form name="frmMailMod" method="post" action="">
+<table class="NewTb" cellpadding="0" cellspacing="1"  >
+  <colgroup>
+    <col style="padding-left:4px; width:15%">
+    <col style="padding-left:4px; width:35%">
+    <col style="padding-left:4px; width:15%">
+    <col style="padding-left:4px; width:35%">
+  </colgroup>
+  <tr >
+    <td colspan="4" class="newtd1"><B>收件回复</B></td>
+  </tr>
+  <tr >
+    <td class="newtd1">信件标题 <font color="red">*</font></td>
+    <td class="newtd3" colspan=3>
+      <input type="text" name="txtTitle" style="width:100%" maxlength="120" value="<HDPrint Value=#title# Replace=#DBField2Input#>">
+      <input type="hidden" name="hdGid" value="<HDPrint Value=#gid# Replace=#DBField2Input#>">
+    </td>
+  </tr>
+  <tr >
+    <td class="newtd1">信件级别 <font color="red">*</font></td>
+    <td class="newtd3" colspan=3>
+      <select name="selAlevel" style="width:200">
+        <option value="5">普通</option>
+        <option value="10" style="color:red">重要</option>
+      </select>
+    </td>
+  </tr>
+  <tr height=100 >
+    <td class="newtd1" valign="top"><BR><a href="javascript:DataInterface()">选择收件人<BR>【请点击】</a><br><br>双击可删除</td>
+    <td class=newtd3>
+      <select name="selRelease" size="10" style="width:100%" multiple ondblclick="DelClick(frmMailMod.selRelease)">
+        <option value="<HDPrint Value=#sendergid# Replace=#DBField2Text#>">
+          <HDPrint Value=#sendername# Replace=#DBField2Text#>[<HDPrint Value=#sendercode# Replace=#DBField2Input#>]
+        </option>
+      </select>
+      <input type="hidden" name="hdUsrCount"><input type="hidden" name="hdReceiveUsr">
+    </td>
+    <td class="newtd1" valign="top"><BR>添加附件<br><br><BR>双击可删除</td>
+    <td class=newtd3>
+      <SELECT NAME="selFileList" size="8" style="width:100%" multiple ondblclick="DelClick(frmMailMod.selFileList)">
+      </SELECT>
+      <input type="hidden" name="HDTempPath" value="<HDPrint Value=#NewGid#>">
+      <iframe FRAMEBORDER=0 SCROLLING=NO src="/bin/FileUpload.dll?UploadPath=<HDPrint Value=#NewGid#>&CallBackFun=AddAttach" height=28></iframe>
+    </td>
+  </tr>
+  <tr >
+    <td class=newtd1>信<br>件<br>内<br>容</td>
+    <td colspan=3 valign=top class=newtd3>
+      <textarea rows=10 name="Content" style="width:100%;">－－来信内容－－&#10;&#10;<HDPrint Value=#content# Replace=#DBField2InputField#></textarea>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="4"  class="newtd1">
+    <input type="submit" name="Save" value="保存到草稿箱" onclick="return Check(frmMailMod, 'MailReceiveReStoreSave')" class="NormalSbt">
+    <input type="submit" name="Send" value=" 回复 " onclick="return Check(frmMailMod, 'MailReceiveReStoreSendSave')" class="NormalSbt">
+    <input type="Button" value=" 返回 " class="NormalSbt" onclick="javascript:history.back();">
+    </td>
+  </tr>
+</table>
+<INPUT TYPE="hidden" NAME="hdTempFilePath" value="">
+</form>
+
+<script>
+  frmMailMod.selAlevel.value='<HDPrint Value=#alevel# Replace=#DBField2Js#>';
+</script>

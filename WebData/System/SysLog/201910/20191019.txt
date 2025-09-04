@@ -1,0 +1,9 @@
+09:50:17	系统错误:【不能使用空的文件名！;  in GetWebDataRootPath】。对应Sql：
+10:19:51	系统错误:【ORA-00911: 无效字符; in ChangePage】。对应Sql：select count(1) from YW_Customer a, YW_Customer_Con b Where a.EntGid = __ENTGID__ and b.EntGid = __ENTGID__ and a.Gid = b.CustGid and a.Stat = 40 and b.DeStat <> '已完成' and b.PStat = '未派单' and b.SignUsrGid = '2AB4562E76344852956A6AEDEEC4E1AE'
+
+10:20:19	系统错误:【ORA-00911: 无效字符; in ChangePage】。对应Sql：select count(1) from YW_Customer a, YW_Customer_Con b Where a.EntGid = __ENTGID__ and b.EntGid = __ENTGID__ and a.Gid = b.CustGid and a.Stat = 40 and b.DeStat <> '已完成' and b.PStat = '未派单' and b.SignUsrGid = '2AB4562E76344852956A6AEDEEC4E1AE'
+
+11:19:34	系统错误:【ORA-00911: 无效字符; in ParseAddtionalSQL; in ParseAddtional】。对应Sql：insert into WF_YW_ContractApply(EntGid, FlowGid, Num, CreateDate, LastUpdDate, Stat, ConType, FillUsrGid, FillUsrCode, FillUsrName, FillUsrMemo) select '20000000000000000000000000000001', '68C94710BF624E1C99428D92BD04185B', '20191019111900640933', sysdate, sysdate, 2, ##ConType##, '2AB4562E76344852956A6AEDEEC4E1AE', 'admin', '管理员', '备注备注' from dual
+
+12:29:31	系统错误:【您指定的合同申领单没有找到。<script>alert('您指定的合同申领单没有找到。');window.close()</script>】。对应Sql：select 1 from WF_YW_ContractApply where EntGid = '20000000000000000000000000000001' and FlowGid = '8418D1BB7FB6422D8FB0B4FCA1D039D0'
+

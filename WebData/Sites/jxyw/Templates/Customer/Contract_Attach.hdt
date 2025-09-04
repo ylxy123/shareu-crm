@@ -1,0 +1,5 @@
+<SCRIPT LANGUAGE="JavaScript">
+  <HDLoop>
+    document.write('<A HREF="<HDPrint Value=#AttachUrl# Replace=#DBField2Js#>" target="_blank"><HDPrint Value=#AttachTitle# Replace=#DBField2Js#> (<HDPrint Value=#AttachSize# Replace=#DBField2Js#>b)</A>; ');
+  </HDLoop>
+</SCRIPT>

@@ -1,0 +1,403 @@
+<style>
+  .hrObjSize
+  {
+    width:100%;
+  }
+</style>
+<script language="JavaScript" src="##GetWebRootPath(/Scripts/Common.js)##"></Script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/DataInterface.js)##"></script>
+<SCRIPT LANGUAGE="JavaScript" src="##GetWebRootPath(/Scripts/CheckEmail.js)##"></script>
+<SCRIPT LANGUAGE="JavaScript" src="##GetWebRootPath(/Scripts/HR/HRFunctions.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/DateControl.js)##"></script>
+
+<form name="frmDataInterface_1">
+  <input type="hidden" name="DataInterface_Title" value="部门导入列表">
+  <!--在实际应用中sql语句应该加密-->
+  <input type="hidden" name="DataInterface_Sql" value="select a.code2, a.name, a.gid from dept a where a.entgid='<HDPrint Value=#EntGid#>'">
+  <input type="hidden" name="DataInterface_CountSql" value="select count(*) from dept a where a.entgid='<HDPrint Value=#EntGid#>'">
+  <input type="hidden" name="DataInterface_OrderSql" value="order by a.code1 ,code2">
+  <input type="hidden" name="DataInterface_UsrGid" value="<HDPrint Value=#UsrGid#>">
+  <input type="hidden" name="DataInterface_AppName" value="##HDNet_AppName##">
+  <!--在实际应用中sql语句应该加密-->
+  <input type="hidden" name="DataInterface_Cols" value="1^组织代码^left^200">
+  <input type="hidden" name="DataInterface_Cols" value="2^组织名称^left^200">
+  <input type="hidden" name="DataInterface_FieldTo" value="NewDEPTGID^DEPTNAME">
+  <input type="hidden" name="DataInterface_FieldBy" value="3^2">
+  <input type="hidden" name="DataInterface_CallBckFunc" value="">
+  <input type="hidden" name="DataInterface_Close" value="true">
+  <!-查询条件-->
+  <input type="hidden" name="DataInterface_Search" value="a.code2^组织代码^1">
+  <INPUT TYPE="hidden" name="DataInterface_Search" value="a.name^组织名称^1">
+  <input type="hidden" name="DataInterface_Search_Sql" value="">
+  <input type="hidden" name="DataInterface_Search_Cols" value="">
+</form>
+<form method="post" name="frmEmp" action="##HDNet_AppName##/__ExplainModule?url=HrEmpModSave&UsrGid=<HDPrint Value=#UsrGid#>">
+<table width="100%" cellpadding="0" cellspacing="0" border="0">
+  <tr class="listtr1" align="center">
+    <td><B>基本资料修改</B></td>
+  </tr>
+</table>
+
+<table class="newtb" cellpadding="0" cellspacing="1" id="part1">
+  <col style="width:20%">
+  <col style="width:30%">
+  <col style="width:20%">
+  <col style="width:30%">
+  <tr>
+    <td class="newtd2">工号<font color="red">*</font></td>
+    <td class="newtd3">
+      <input name="CODE" maxlength="32" class="hrObjSize" value="<HDPrint Value=#code# Replace=#DBField2Input#>">
+      <input name="usrgid2" type=hidden value="<HDPrint Value=#usrgid2#>">
+      <input TYPE="hidden" name="GID"value="<HDPrint Value=#GID# Replace=#DBField2Input#>">
+    </td>
+    <td class="newtd2" rowspan=7>照片</td>
+    <td class="newtd3" rowspan=7>
+      <img src="" id="empimg" width=90 height=120>
+      <script>
+        if ('<HDPrint Value=#Photo# Replace=#DBField2Js#>' == '')
+          document.all.empimg.src = '##GetWebRootPath(/images/default.gif)##?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Js#>';
+        else
+          document.all.empimg.src = '<HDPrint Value=#Photo# Replace=#DBField2Js#>?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Js#>';
+      </script>
+      <input type="hidden" name="HDTempPath" value="<HDPrint Value=#NewGid# Replace=#DBField2Input#>">
+      <input type="hidden" name="Photo" value="<HDPrint Value=#Photo# Replace=#DBField2Input#>">
+      <br>
+      <INPUT TYPE="text" NAME="Pt" style="border-style:none;" disabled>
+      <iframe style="width:100%;"id="ifrmPhoto" FRAMEBORDER=0 SCROLLING=NO src="/bin/FileUpload.dll?UploadPath=<HDPrint Value=#NewGid#>&CallBackFun=AddAttach" height=30></iframe>
+    </td>
+  </tr>
+  <tr>
+    <td class="newtd2">姓名<font color=red>*</font></td>
+    <td class="newtd3"><input name="NAME" maxlength="32" class="hrObjSize" value="<HDPrint Value=#NAME# Replace=#DBField2Input#>"></td>
+  </tr>
+  <tr>
+    <td class="newtd2"><a href="javascript:DataInterface(frmDataInterface_1)">所属部门</a><font color=red>*</font></td>
+    <td class="newtd3"><input class="hrObjSize" readonly name="DEPTNAME" value="<HDPrint Value=#DEPTNAME# Replace=#DBField2Input#>" >
+    <input type="hidden" name="NewDEPTGID" value="<HDPrint Value=#OLDDEPTGID# Replace=#DBField2Input#>">
+    <INPUT TYPE="hidden" name="DEPTGID" value="<HDPrint Value=#DEPTGID#>"><!-- 从部门结构树传过来的部门GID -->
+    <INPUT TYPE="hidden" name="OldDeptGid" value="<HDPrint Value=#OldDeptGid#>">
+    </td>
+  </tr>
+  <tr>
+    <td class="newtd2">性别</td>
+    <td class="newtd3">
+      <select class="hrObjSize" name="SEX">
+        <option value="">--请选择--</option>
+        <option value="男">男</option>
+        <option value="女">女</option>
+      </select>
+    <SCRIPT LANGUAGE="JavaScript">
+      if ('<HDPrint Value=#SEX# Replace=#DBField2Js#>' != '')
+         document.all.SEX.value = '<HDPrint Value=#sex# Replace=#DBField2Js#>';
+    </SCRIPT>
+    </td>
+  </tr>
+  <tr>
+    <td class="newtd2">职务</td>
+    <td class="newtd3"><input name="POSITION" maxlength="64" class="hrObjSize" value="<HDPrint Value=#POSITION# Replace=#DBField2Input#>"></td>
+  </tr>
+  <tr>
+    <td class="newtd2">工作地点</td>
+    <td class="newtd3"><input name="WORKADDRESS" maxlength="64" class="hrObjSize" value="<HDPrint Value=#WORKADDRESS# Replace=#DBField2Input#>"></td>
+  </tr>
+  <tr>
+    <td class="newtd2">状态<font color=red>*</font></td>
+    <td class="newtd3">
+      <select class="hrObjSize" name="STAT">
+        <option value="">--请选择--</option>
+        <option value="0">未转正</option>
+        <option value="1">已转正</option>
+        <option value="2">已退休</option>
+        <option value="3">已离职</option>
+        <option value="4">已辞退</option>
+        <option value="6">实习</option>
+        <option value="7">学生</option>
+        <option value="8">下岗</option>
+        <option value="9">其它</option>
+      </select>
+      <SCRIPT LANGUAGE="JavaScript">
+        if ('<HDPrint Value=#STAT# Replace=#DBField2Js#>' != '')
+            document.all.STAT.value = '<HDPrint Value=#STAT# Replace=#DBField2Js#>';
+      </SCRIPT>
+    </td>
+  </tr>
+  <tr>
+    <td class="newtd2">手机号码</td>
+    <td class="newtd3"><input name="MOBILEPHONE" maxlength="16" class="hrObjSize" value="<HDPrint Value=#MOBILEPHONE# Replace=#DBField2Input#>"></td>
+    <td class="newtd2">排序</td>
+    <td class="newtd3"><input name="IORDER" maxlength="10" value="<HDPrint value=#iorder# Replace=#DBField2Input#>" class="hrObjSize"onblur="CheckInt(this)"></td>
+  </tr>
+  <tr>
+    <td class="newtd2">出生年月日</td>
+    <td class="newtd3"><input name="BIRTHDAY" maxlength="10" class="hrObjSize" value="<HDPrint Value=#BIRTHDAY# Replace=#DBField2Input#>" onclick="showCalender(this, this, 0)" onblur="checkDate(this);"></td>
+    <td class="newtd2">身份证号</td>
+    <td class="newtd3"><input name="IDCARD" maxlength="18" class="hrObjSize" value="<HDPrint Value=#IDCARD# Replace=#DBField2Input#>"></td>
+  </tr>
+  <tr>
+    <td class="newtd2">最高学历</td>
+    <td class="newtd3">
+      <select class="hrObjSize" name="EDUCATION">
+        <option value="">--请选择--</option>
+        <option value="5">博士</option>
+        <option value="4">硕士</option>
+        <option value="3">本科</option>
+        <option value="2">大专</option>
+        <option value="1">高中/中专</option>
+        <option value="0">初中及初中以下</option>
+      </select>
+      <SCRIPT LANGUAGE="JavaScript">
+        if ('<HDPrint Value=#EDUCATION# Replace=#DBField2Js#>' != '')
+            document.all.EDUCATION.value = '<HDPrint Value=#EDUCATION# Replace=#DBField2Js#>';
+      </SCRIPT>
+    </td>
+    <td class="newtd2">入职日期</td>
+    <td class="newtd3"><input name="JOINDATE" maxlength="10" class="hrObjSize" value="<HDPrint Value=#JOINDATE# Replace=#DBField2Input#>" onclick="showCalender(this, this, 0)" onblur="checkDate(this);"></td>
+  </tr>
+  <tr>
+    <td class="newtd2">离职日期</td>
+    <td class="newtd3" colspan="3"><input name="LEAVEDATE" maxlength="10" class="hrObjSize" value="<HDPrint Value=#LEAVEDATE# Replace=#DBField2Input#>" onclick="showCalender(this, this, 0)" onblur="checkDate(this);"></td>
+  </tr>
+  <tr>
+	<td class="newtd2">备注</td>
+    <td class="newtd3" colspan="3"><input name="MEMO" maxlength="128" class="hrObjSize" value="<HDPrint Value=#MEMO# Replace=#DBField2Input#>"></td>
+  </tr>
+</table>
+<table width="100%" cellpadding="0" cellspacing="0" border="0">
+  <tr class="ListTr1">
+    <td align=center colspan=4>
+	  <input type="hidden" name="POSITIONLEVEL" value="">
+	  <input type="hidden" name="EMAIL" value="">
+	  <input type="hidden" name="SCHOOL" value="">
+	  <input type="hidden" name="PHONE" value="">
+	  <input type="hidden" name="BP" value="">
+	  <input type="hidden" name="WORKRELATION" value="">
+	  <input type="hidden" name="OLDORG" value="">
+	  <input type="hidden" name="OLDORGADDRESS" value="">
+	  <input type="hidden" name="OLDORGTEL" value="">
+	  <input type="hidden" name="OLDORGDATE" value="">
+	  <input type="hidden" name="FILECODE" value="">
+	  <input type="hidden" name="DOCADDRESS" value="">
+	  <input type="hidden" name="DOCTIME" value="">
+	  <input type="hidden" name="WORKSTARTDATE" value="">
+	  <input type="hidden" name="LEAVEREASON" value="">
+	  <input type="hidden" name="PROBATION" value="">
+	  <input type="hidden" name="SALARYCARD" value="">
+	  <input type="hidden" name="HEALTHCARD" value="">
+	  <input type="hidden" name="OLDAGECARD" value="">
+	  <input type="hidden" name="PUBLICCARD" value="">
+	  <input type="hidden" name="ACCOUNTCARD" value="">
+	  <input type="hidden" name="SALARY" value="">
+	  <input type="hidden" name="CURRENCY" value="">
+	  <input type="hidden" name="PAYTYPE" value="">
+	  <input type="hidden" name="TAX" value="">
+	  <input type="hidden" name="SHIFT" value="">
+	  <input type="hidden" name="VACATION" value="">
+	  <input type="hidden" name="ZHUANZHENGDATE" value="">
+	  <input type="hidden" name="JOINMETHOD" value="">
+	  <input type="hidden" name="RCMNAME" value="">
+	  <input type="hidden" name="RCMTEL" value="">
+	  <input type="hidden" name="RCMRLT" value="">
+	  <input type="hidden" name="URGENCY" value="">
+	  <input type="hidden" name="FULI" value="">
+	  <input type="hidden" name="FULI_STARTDATE" value="">
+	  <input type="hidden" name="COMPANY_NAME" value="">
+	  <input type="hidden" name="COMPANY_SHEBAO" value="">
+	  <input type="hidden" name="COMPANY_NONGBAO" value="">
+	  <input type="hidden" name="COMPANY_XUHAO" value="">
+	  <input type="hidden" name="FULI_ENDDATE" value="">
+	  <input type="hidden" name="ENAME" value="">
+	  <input type="hidden" name="STATURE" value="">
+	  <input type="hidden" name="MARRIEDDATE" value="">
+	  <input type="hidden" name="POLITICAL" value="">
+	  <input type="hidden" name="DRIVECARD" value="">
+	  <input type="hidden" name="PASSPORT" value="">
+	  <input type="hidden" name="OLDNAME" value="">
+	  <input type="hidden" name="HOMETOWN" value="">
+	  <input type="hidden" name="HOMEPLACE" value="">
+	  <input type="hidden" name="HEALTH" value="">
+	  <input type="hidden" name="RTDAY" value="">
+	  <input type="hidden" name="RDDAY" value="">
+	  <input type="hidden" name="NATION" value="">
+	  <input type="hidden" name="LIVEADDRESS" value="">
+	  <input type="hidden" name="DOMICILE" value="">
+	  <input type="hidden" name="ZIPCODE" value="">
+	  <input type="hidden" name="PERSONALTEL" value="">
+	  <input type="hidden" name="CURHK" value="">
+	  <input type="hidden" name="CURHKZIPCODE" value="">
+	  <input type="hidden" name="HOBBY" value="">
+	  <input type="hidden" name="ISMARRIED" value="">
+	  <input type="hidden" name="MAJOR" value="">
+	  <input type="hidden" name="GRDATE" value="">
+	  <input type="hidden" name="LANGUAGE" value="">
+	  <input type="hidden" name="HOWINLANGUAGE" value="">
+	  <input type="hidden" name="COMPUTER" value="">
+	  <input type="hidden" name="ZHICHENG" value="">
+	  <input type="hidden" name="EVALUATE" value="">
+	  <input type="hidden" name="EXPECT" value="">
+        <!-- 存储员工信息修改前的状态 -->
+      <INPUT TYPE="hidden" name="EmpOldStat" value="<HDPrint Value=#STAT# Replace=#DBField2Input#>">
+      <INPUT TYPE="button" class="NormalSbt" value=" 保存 " onClick="return CheckSubmit()">
+      <INPUT class="NormalSbt" type="button" <HDIF Equal(<HDPrint value = #isClose#>,1)>value=" 关闭 " onclick="window .close();"</HDIF><HDIF Equal(<HDPrint value = #isClose#>,0)>value=" 返回 " onclick="history.back();"</HDIF>>
+    </td>
+  </tr>
+</table>
+</form>
+<SCRIPT LANGUAGE="JavaScript">
+  function filename(str)
+  {
+    if (str.lastIndexOf('/') < 0)
+      return str;
+    s1 = str.substr(str.lastIndexOf('/') + 1, str.length - str.lastIndexOf('/'));
+    return s1;
+  }
+
+  document.all.Photo.value = filename('<HDPrint Value=#Photo# Replace=#DBField2Input#>');
+
+  document.all.ifrmPhoto.src = '/bin/FileUpload.dll?UploadPath=<HDPrint Value=#NewGid#>&CallBackFun=AddAttach';
+
+  //判断协议时间格式
+  function checkDate(obj)
+  {
+    if (!isValidDate(obj.value))
+    {
+      alert('请输入正确的日期格式：YYYY.MM.DD');
+      obj.focus();
+      obj.value = '';
+      return false;
+    }
+  }
+
+  function AddAttach(sFileName)
+  {
+    if (sFileName == '') return false;
+    document.all.Photo.value = sFileName;
+    document.all.Pt.value='照片已上传';
+  }
+
+  //判断整数类型
+  function CheckInt(obj)
+  {
+    if(obj.value != '' && !isInteger(obj.value))
+    {
+      alert('请填写整数类型！');
+      obj.value = '';
+      obj.focus();
+      return false;
+    }
+    return true;
+  }
+
+function CheckSubmit()
+{
+  if (frmEmp.CODE.value == '')
+  {
+    alert('请选填写员工工号！');
+    frmEmp.CODE.focus();  
+    return false;
+  }
+  if (frmEmp.NAME.value == '')
+  {
+    alert('请填写员工姓名！');
+    frmEmp.NAME.focus();
+    return false;
+  }
+  if (frmEmp.DEPTNAME.value == '')
+  {
+    alert('请选择员工所在部门！');
+    frmEmp.DEPTNAME.focus();
+    return false;
+  }
+  if (frmEmp.STAT.value == '')
+  {
+    alert('请选择员工当前状态！');
+    frmEmp.STAT.focus();
+    return false;
+  }
+  if (!CheckEMail(frmEmp.EMAIL))
+  {
+    alert('您填写的电子邮件格式不正确，请重新填写！');
+    frmEmp.EMAIL.focus();
+    return false;
+  }
+  if ((frmEmp.FULI_ENDDATE.value != '') && (!isValidDate(frmEmp.FULI_ENDDATE.value)))
+  {
+    alert('请正确填写退保日期yyyy.mm.dd！');
+    frmEmp.FULI_ENDDATE.focus();
+    return false;
+  }
+  if ((frmEmp.FULI_STARTDATE.value != '') && (!isValidDate(frmEmp.FULI_STARTDATE.value)))
+  {
+    alert('请正确填写参保日期yyyy.mm.dd！');
+    frmEmp.FULI_STARTDATE.focus();
+    return false;
+  }
+  if ((frmEmp.LEAVEDATE.value != '') && (!isValidDate(frmEmp.LEAVEDATE.value)))
+  {
+    alert('请正确填写离职日期yyyy.mm.dd！');
+    frmEmp.LEAVEDATE.focus();
+    return false;
+  }
+  if ((frmEmp.ZHUANZHENGDATE.value != '') && (!isValidDate(frmEmp.ZHUANZHENGDATE.value)))
+  {
+    alert('请正确填写转正时间yyyy.mm.dd！');
+    frmEmp.ZHUANZHENGDATE.focus();
+    return false;
+  }
+  if ((frmEmp.JOINDATE.value != '') && (!isValidDate(frmEmp.JOINDATE.value)))
+  {
+    alert('请正确填写发证日期yyyy.mm.dd！');
+    frmEmp.JOINDATE.focus();
+    return false;
+  }
+  if ((frmEmp.WORKSTARTDATE.value != '') && (!isValidDate(frmEmp.WORKSTARTDATE.value)))
+  {
+    alert('请正确填写最早工作日期yyyy.mm.dd！');
+    frmEmp.WORKSTARTDATE.focus();
+    return false;
+  }
+  if ((frmEmp.OLDORGDATE.value != '') && (!isValidDate(frmEmp.OLDORGDATE.value)))
+  {
+    alert('请正确填写何时同原单位脱离人事关系');
+    frmEmp.OLDORGDATE.focus();
+    return false;
+  }
+  if ((frmEmp.DOCTIME.value != '') && (!isValidDate(frmEmp.DOCTIME.value)))
+  {
+    alert('请正确填写挂靠时间yyyy.mm.dd！');
+    frmEmp.DOCTIME.focus();
+    return false;
+  }
+ if ((frmEmp.MARRIEDDATE.value != '') && (!isValidDate(frmEmp.MARRIEDDATE.value)))
+  {
+    alert('请正确填写结婚纪念日yyyy.mm.dd！');
+    frmEmp.MARRIEDDATE.focus();
+    return false;
+  }
+  if ((frmEmp.BIRTHDAY.value != '') && (!isValidDate(frmEmp.BIRTHDAY.value)))
+  {
+    alert('请正确填写出生年月日yyyy.mm.dd！');
+    frmEmp.BIRTHDAY.focus();
+    return false;
+  }
+  if ((frmEmp.RTDAY.value != '') && (!isValidDate(frmEmp.RTDAY.value)))
+  {
+    alert('请正确填写入团时间yyyy.mm.dd！');
+    frmEmp.RTDAY.focus();
+    return false;
+  }
+  if ((frmEmp.RDDAY.value != '') && (!isValidDate(frmEmp.RDDAY.value)))
+  {
+    alert('请正确填写入党时间yyyy.mm.dd！');
+    frmEmp.RDDAY.focus();
+    return false;
+  }
+  if ((frmEmp.GRDATE.value != '') && (!isValidDate(frmEmp.GRDATE.value)))
+  {
+    alert('请正确填写毕业时间yyyy.mm.dd！');
+    frmEmp.GRDATE.focus();
+    return false;
+  }
+  frmEmp.submit();
+  return true;
+}
+</script>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      

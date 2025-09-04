@@ -1,0 +1,4 @@
+<SCRIPT LANGUAGE="JavaScript">
+	alert('报表分类权限设置成功！')
+	location.replace('##HDNet_AppName##/__ExplainModule?Url=RepRight&UsrGidEx=<HDPrint Value=#UsrGidEx#>&UsrGid=<HDPrint Value=#UsrGid#>')
+</SCRIPT>

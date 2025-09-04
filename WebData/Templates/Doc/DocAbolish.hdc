@@ -1,0 +1,53 @@
+[Permission]
+SQL6=select 1 from doc where entgid=__ENTGID__ and gid =##hdDocID## and sendergid <> __USRGID__
+Remind6=您要作废的公告中，有不是您自己发布的，不能作废！
+
+SQL7=select 1 from doc where entgid=__ENTGID__ and gid = ##hdDocID## and (stat=5 or to_char(expiredate,'yyyy.mm.dd') < to_char(sysdate,'yyyy.mm.dd')) and sendergid=__USRGID__
+Remind7=您选择的公告已作废,或者是已过期， 不能作废！
+
+LIMIT1=hdDocID
+LIMITDesc1=StringSize[,0]
+LIMITRemind1=请选择您要作废的公告！
+
+[Master]
+
+[Detail]
+SQLForCondition1=select  Title from doc where entgid=__ENTGID__ and gid =##hdDocID##
+
+LoopSQL1=
+LoopHDT1=
+LoopVAR1=
+[Where]
+
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+
+
+[DefaultOrderBy]
+
+
+[GroupBy]
+
+[AddtionalSQL]
+SQL1= update doc set  lastupddate=sysdate, stat = 5 where entgid=__ENTGID__ and gid =##hdDocID## and stat=2 and sendergid=__USRGID__
+
+
+[Title]
+ChangePage=1
+Log=作废公告[##TITLE##],[##hdDocID##]成功！
+PageKind=0
+Text1=作废公告信息
+Text2=
+Text3=
+Text4=
+Text5=
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=

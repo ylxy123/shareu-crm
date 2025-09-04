@@ -1,0 +1,5 @@
+<SCRIPT LANGUAGE="JavaScript">
+  alert('员工考勤信息保存成功！');
+  location.replace('##HDNet_AppName##/__ExplainModule?Url=HR_Salary_EmpAttend&UsrGid=<HDPrint Value=#UsrGid#>&hdgid=<HDPrint Value=#hdgid#>')
+  //window.close();
+</SCRIPT>

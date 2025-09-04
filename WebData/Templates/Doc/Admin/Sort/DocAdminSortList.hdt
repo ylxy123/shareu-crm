@@ -1,0 +1,87 @@
+
+<SCRIPT LANGUAGE="JavaScript">
+function Check(obj, sGid) 
+{
+
+  if (event.srcElement.name=="BtnTransfer")
+  {
+      obj.method="post";
+      obj.target="_self";
+      obj.action="##HDNet_AppName##/__ExplainModule?url=DocAdminSortTransfer&UsrGid=<HDPrint Value=#UsrGid#>&Gid=" + sGid;
+      return true;
+  }
+  if (event.srcElement.name=="BtnRight")
+  {
+      obj.method="post";
+      obj.target="_self";
+      obj.action="##HDNet_AppName##/__ExplainModule?url=DocAdminSortRTSet&UsrGid=<HDPrint Value=#UsrGid#>&hdUsrGid=" ;
+      return true;
+  }
+}
+
+</SCRIPT>
+<form name="frmDocAdminSort" method="Post" >
+<table cellpadding="0" cellspacing="1" align="center" class=Newtb>
+  <tr class=Newtd1 height=25>
+    <td colspan=4 ><b>公告系统管理——分类设置</b></td>
+  </tr>
+  
+  <tr>
+    <td class=Newtd2 width=85 valign=top style="padding-top:6px">操作说明</td>
+    <td class=newtd3>
+        1.进入本页面后，可以看到现存的公告分类。<BR>
+        3.若分类没有启用，则用户不能访问该分类的公告。<BR>
+        4.若要修改分类的名称，则请点击旁边的修改按钮。<BR>
+        5.要新增分类，则点击上部的“新增”按钮，并在新出现的输入框中填写分类名称。<BR> 
+        6.若要删除分类，则请点击旁边的删除按钮。<BR>
+        7.若要修改分类权限，则请点击旁边的权限按钮。<BR><BR>
+      
+    </td>
+  </tr>
+  <tr>
+    <td class=Newtd3 colspan=4>&nbsp;</td>
+  </tr>
+  <tr>
+    <td class=Newtd2 width=125 valign=top >
+    公告分类&nbsp;<a href="##HDNet_AppName##/__ExplainModule?url=DocAdminSortAdd&UsrGid=<HDPrint Value=#UsrGid#>" style="display:<HDIF Equal(<HDPrint Value=#chkRtID1#>, 1)>''</HDIF><HDIF Equal(<HDPrint Value=#chkRtID1#>, 0)>'none'</HDIF>">[新增]</A><BR>
+    </td>
+    <td> 
+      <Table class=Newtb id="tabLink" cellpadding=0 cellspacing=1 width=100%>
+        <col width="120">
+        <col width="150">
+        <col width="90">
+        <col width="400">
+        <col width="300">
+        <col >
+        <col  align=center>
+        <tr class=Newtd2>
+          <td >分类编号</td>
+          <td >分类名称</td>
+          <td colspan=2 >分类设置</td>
+          <td colspan=3>分类操作</td>
+        </tr>
+        <HDLoop>
+        <tr height=30 class="Newtd2">
+          <td>&nbsp;<HDPrint Value=#Gid# Replace=#DBField2Text#></td>
+          <td>&nbsp;<HDPrint Value=#sortname# Replace=#DBField2Text#></td>
+          <!-- <td>权限保护<INPUT TYPE="checkbox" NAME="chkSort" 0 value="1" disabled <HDIF Equal(<HDPrint Value=#stat#>,1) >checked</HDIF> class="ListChk"></td> -->
+          <td >启用<INPUT TYPE="checkbox" NAME="chkShow" value="1" <HDIF Equal(<HDPrint Value=#display#>,1)>checked</HDIF> disabled class="ListChk"></td>
+          <td >短信提醒<INPUT TYPE="checkbox" NAME="chkShow1" value="1" <HDIF Equal(<HDPrint Value=#smsremind#>,1)>checked</HDIF> disabled class="ListChk"><HDIF Equal(<HDPrint Value=#smsremind#>,1)><font color=gray>提醒时间 <HDPrint Value=#smsretime#></font></HDIF></td>
+          <td colspan="3"><a href="##HDNet_AppName##/__ExplainModule?url=DocAdminSortMod&UsrGid=<HDPrint Value=#UsrGid#>&Gid=<HDPrint Value=#Gid# Replace=#DBField2Input#>" style="display:<HDIF Equal(<HDPrint Value=#chkRtID2#>, 1)>''</HDIF><HDIF Equal(<HDPrint Value=#chkRtID2#>, 0)>'none'</HDIF>">[修改]</a>&nbsp;&nbsp; <a href="##HDNet_AppName##/__ExplainModule?url=DocAdminSortRtSet1&UsrGid=<HDPrint Value=#UsrGid#>&Gid=<HDPrint Value=#Gid# Replace=#DBField2Input#>" style="display:<HDIF Equal(<HDPrint Value=#chkRtID6#>, 1)>''</HDIF><HDIF Equal(<HDPrint Value=#chkRtID6#>, 0)>'none'</HDIF>">[权限]</a>&nbsp;&nbsp; <a href="##HDNet_AppName##/__ExplainModule?url=DocAdminSortDel&UsrGid=<HDPrint Value=#UsrGid#>&Gid=<HDPrint Value=#Gid# Replace=#DBField2Input#>" style="display:<HDIF Equal(<HDPrint Value=#chkRtID3#>, 1)>''</HDIF><HDIF Equal(<HDPrint Value=#chkRtID3#>, 0)>'none'</HDIF>">[删除]</a></td>
+        </tr>
+        </HDLoop>
+      </Table>
+    </td>
+  </tr>
+</table>
+<br>
+<table class=Newtb cellpadding=0 cellspacing=1 width=100%>
+  <tr class=newtr1 height=25>
+    <td colspan=4 class=newtd2>
+      <INPUT TYPE="submit" name="BtnTransfer" value="&nbsp;分类转移&nbsp;" class="NormalSbt" onclick="return Check(this.form)" style="display:<HDIF Equal(<HDPrint Value=#chkRtID4#>, 1)>''</HDIF><HDIF Equal(<HDPrint Value=#chkRtID4#>, 0)>'none'</HDIF>">
+      <INPUT TYPE="submit" name="BtnRight" value="&nbsp;分类权限&nbsp;" class="NormalSbt" onclick="return Check(this.form)" style="display:<HDIF Equal(<HDPrint Value=#chkRtID5#>, 1)>''</HDIF><HDIF Equal(<HDPrint Value=#chkRtID5#>, 0)>'none'</HDIF>">
+      <INPUT TYPE="button" value="&nbsp;关闭&nbsp;" class="NormalSbt" onclick="window.close()">
+    </td>
+  </tr>
+</table>
+</form>

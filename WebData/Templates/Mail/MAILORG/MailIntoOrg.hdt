@@ -1,0 +1,10 @@
+
+<form NAME="IntoOrg"  method="post" action="##HDNet_AppName##/__ExplainModule?URL=MailOrgList&UsrGid=<HDPrint Value=#UsrGid# Replace=#None#>" target="_self">
+<table><tr><td>
+<input type="text" name="HrefMOrgGid" value="<HDPrint Value=#AllContactGid# Replace=#DBField2Input#>">
+<input type="text" name="SaveOk" value="OK">
+</td></tr></table>
+</form>
+<SCRIPT LANGUAGE="JavaScript">
+    IntoOrg.submit();
+</SCRIPT>

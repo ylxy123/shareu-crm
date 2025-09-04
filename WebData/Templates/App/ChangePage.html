@@ -1,0 +1,81 @@
+<table width="100%" align="center" cellpadding="0" cellspacing="0" id="tb_changePage_bar">
+  <col style="width:60%">
+  <col style="width:40%">
+  <tr valign="bottom">
+    <td style="color:#0C5099">
+      <label id="hd_CP_PageCount_Title">共 ##param1## 条记录，##param2## / ##param3## 页</label>
+      <label id="hd_CP_GoToPage_Title" >
+      &nbsp;&nbsp;<FONT style="font-size:7px">●</FONT> 至&nbsp;
+      <input value="1" name="hd_CP_GoToPage" style="width:30;height:16px; line-height:16px; font-size:12px" maxlength=5 onkeypress="javascript:return CP_GoToPage_Key()" onmouseover="this.select()">
+      <FONT COLOR="" onmouseover="this.style.cursor='hand'" onclick="javascript:return CP_GoToPage()" id="fontGO"><B>GO↙</B></FONT>
+      </label>
+
+      <input type="hidden" name="hd_CP_RecordCount" value="##param1##"><!--保存总记录数-->
+      <input type="hidden" name="hd_CP_PageNum" value="##param2##"><!--保存当前页码-->
+      <input type="hidden" name="hd_CP_PageCount" value="##param3##"><!--保存总页数-->
+      <input type="hidden" name="hd_CP_isCP" value=""><!--是否翻页-->
+      <input type="hidden" name="hd_CP_Param" value="##param6##"><!-- 保存查询条件参数 -->
+      
+	  <input type="hidden" name="hd_CP_Conditions" title="">
+      ##param7##
+	  <input type="hidden" name="hd_CP_Conditions" title="">
+    <span id="curPage" style="display:none;">##param2##</span>
+    </td>
+    <td style="color:#0C5099" align="right">
+	  <font color="#AAAAAA">##param4## ##param5##</font> 
+    </td>
+  </tr>
+</table>
+
+<script language="JavaScript">
+function CP_ChangePage(iPageNum)
+{
+	//构造翻页的查询条件，翻页时根据原来的查询，而不理睬现有的查询。
+	for (i = 0; i < document.all.hd_CP_Conditions.length; i++)
+	{
+		if (document.all.hd_CP_Conditions[i].title == '') continue;
+		
+		//更改查询条件的控间名称
+		if (eval('document.all.' + document.all.hd_CP_Conditions[i].title + ' != null'))
+		{
+			//是否有多个相同名称的该控间,单独的Select控间出外
+			if (eval('document.all.' + document.all.hd_CP_Conditions[i].title + '.tagName == null')) continue;
+
+			eval('document.all.' + document.all.hd_CP_Conditions[i].title + '.value = document.all.hd_CP_Conditions[i].value');
+		}
+	}
+
+	document.all.hd_CP_PageNum.value = iPageNum;
+	document.all.hd_CP_isCP.value = 1;
+	document.forms[0].submit();
+}
+
+function CP_GoToPage()
+{
+  var iPageNum;
+  iPageNum = document.all.hd_CP_GoToPage.value;
+
+  //判断是否是正整数
+  if (iPageNum == '') return false;
+  if (isNaN(iPageNum)) {document.all.hd_CP_GoToPage.value = '##param2##'; return false;}
+  if (iPageNum <= 0) {document.all.hd_CP_GoToPage.value = '##param2##'; return false;}
+  if (iPageNum != Math.round(iPageNum)) {document.all.hd_CP_GoToPage.value = '##param2##'; return false;}
+
+  //判断不能转到当页，不能转到大于总页数的一页
+  if (iPageNum == document.all.hd_CP_PageNum.value) return false;
+  if (parseInt(iPageNum) > parseInt(document.all.hd_CP_PageCount.value)) {document.all.hd_CP_GoToPage.value = '##param2##'; return false;}
+
+  //转到指定页面
+  CP_ChangePage(iPageNum)
+
+}
+
+function CP_GoToPage_Key()
+{
+  if (event.keyCode == 13)
+  {
+    document.all.fontGO.click();
+    return false;
+  }
+}
+</script>

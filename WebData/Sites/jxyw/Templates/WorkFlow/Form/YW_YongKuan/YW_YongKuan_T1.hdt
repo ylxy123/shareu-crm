@@ -1,0 +1,204 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<SCRIPT LANGUAGE="JavaScript">
+  var iRow = 2;
+  var iNo = 2;
+</SCRIPT>
+
+<form name="frmDo" method="Post" action="##HDNet_AppName##/WFFlowPage?Url=YW_YongKuan_T1Save&UsrGid=<HDPrint Value=#UsrGid#>">
+  <table class="newtb" cellspacing="1" cellpadding="0">
+    <col style="padding-left:4px;width:15%" valign="top">
+    <col style="padding-left:4px;width:35%" valign="top">
+    <col style="padding-left:4px;width:15%" valign="top">
+    <col style="padding-left:4px;width:35%" valign="top">
+    <tr>
+      <td class="newtd1" colspan="4"><B>用款申请单 - 单号：<HDPrint Value=#NewNum#><INPUT TYPE="hidden" NAME="Num" value="<HDPrint Value=#NewNum# Replace=#DBField2Input#>"> [填写中]</B></td>
+    </tr>
+    <tr>
+      <td class="newtd2">申请人</td>
+      <td class="newtd3">[<HDPrint Value=#CurUsrCode#>]<HDPrint Value=#CurUsrName#></td>
+      <td class="newtd2">申请时间</td>
+      <td class="newtd3"><HDPrint value=#CurDate#>&nbsp;<HDPrint value=#CurTime#></td>
+    </tr>
+    <tr>
+      <td class="newtd2">用款金额（合计）</td>
+      <td class="newtd3" colspan="3"><span id="ta_show">0</span>元<input type="hidden" name="TotalAmount" value="0" readonly> <font color="gray">（合计金额根据用款明细自动计算）</font></td>
+    </tr>
+  </table>
+  <B>用款明细<a href="javascript: AddDtl();">【新增】</a></B>
+  <table class="listtb" cellspacing="1" cellpadding="0" id="tb_dtl">
+    <col style="padding-left:4px;width:40" valign="top">
+    <col style="padding-left:4px;width:60" valign="top">
+    <col style="padding-left:4px;width:60" valign="top">
+    <col style="padding-left:4px;width:180" valign="top">
+    <col style="padding-left:4px;width:40" valign="top">
+    <tr class="listtr1">
+      <td align="center">序号</td>
+      <td nowrap>金额（元）<font color="red">*</font></td>
+      <td nowrap>内容<font color="red">*</font></td>
+      <td nowrap>说明<font color="red">*</font></td>
+      <td align="center">操作</td>
+    </tr>
+    <tr>
+      <td class="newtd3" align="center">1<input type="hidden" name="iOrder_1" id="iOrder_1" value="1"></td>
+      <td class="newtd3"><input type="text" style="width:100%" name="Amount_1" id="Amount_1" value="0" maxlength="10" onblur="calculate(this)"></td>
+      <td class="newtd3">
+        <select style="width:100%" name="Atype_1" id="Atype_1">
+          <option value="">请选择</option>
+          <option value="办公用品">办公用品</option>
+          <option value="差旅费">差旅费</option>
+          <option value="招待费">招待费</option>
+          <option value="其他">其他</option>
+        </select>
+      </td>
+      <td class="newtd3"><input type="text" style="width:100%" name="Memo_1" id="Memo_1" maxlength="64"></td>
+      <td class="newtd3" align="center"><font color="gray">删除</font></td>
+    </tr>
+  </table>
+  <br>
+  <table class="listtb" cellspacing="1" cellpadding="0">
+    <col style="padding-left:4px;width:15%" valign="top">
+    <col style="padding-left:4px;width:85%" valign="top">
+    <tr>
+      <td class="newtd2">备注 <BR><FONT COLOR="gray">(500汉字以内)</FONT></td>
+      <td class="newtd3" colspan="3"><TEXTAREA NAME="FillUsrMemo" id="FillUsrMemo" ROWS="5" style="width:100%"></TEXTAREA></td>
+    </tr>
+    <tr>
+      <td class= "newtd1" colspan="4">
+        <INPUT TYPE="hidden" name="ModelGid" value="<HDPrint Value=#ModelGid#>">
+        <INPUT TYPE="hidden" name="FlowGid" value="<HDPrint Value=#FlowGid#>">
+        <INPUT TYPE="hidden" name="Num" value="<HDPrint Value=#NewNum#>">
+        <INPUT TYPE="hidden" name="IsGroup" value="<HDPrint Value=#IsGroup#>">
+        <INPUT TYPE="hidden" name="IsLeader" value="<HDPrint Value=#IsLeader#>">
+        <INPUT TYPE="hidden" name="NextApply" value="<HDPrint Value=#NextApply#>">
+        <INPUT TYPE="button" name="btnAddSave" id="btnAddSave" value=" 提交 " class="normalsbt" onclick="return check()">
+      </td>
+    </tr>
+  </table>
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+  //增加明细
+  function AddDtl()
+  {
+    var tr,td;
+
+    tr = document.all.tb_dtl.insertRow();
+
+    td = tr.insertCell();
+    td.insertAdjacentHTML('afterbegin', iRow+'<input type="hidden" name="iOrder_'+iNo+'" id="iOrder_'+iNo+'" value="'+iRow+'">');
+    td.className="newtd3";
+    td.align="center"
+
+    td = tr.insertCell();
+    td.insertAdjacentHTML('afterbegin','<input type="text" style="width:100%" name="Amount_'+iNo+'" id="Amount_'+iNo+'" value="0" maxlength="10" onblur="calculate(this)">');
+    td.className="newtd3";
+
+    td = tr.insertCell();
+    td.insertAdjacentHTML('afterbegin','<select style="width:100%" name="Atype_'+iNo+'" id="Atype_'+iNo+'"><option value="">请选择</option><option value="办公用品">办公用品</option><option value="差旅费">差旅费</option><option value="招待费">招待费</option><option value="其他">其他</option></select>');
+    td.className="newtd3";
+
+    td = tr.insertCell();
+    td.insertAdjacentHTML('afterbegin','<input type="text" style="width:100%" name="Memo_'+iNo+'" id="Memo_'+iNo+'" maxlength="64">');
+    td.className="newtd3";
+
+    td = tr.insertCell();
+    td.insertAdjacentHTML('afterbegin','<a href="javascript:void(0);" onclick="DelDtl(this)">删除</a>');
+    td.className="newtd3";
+    td.align="center";
+
+    iRow++;
+    iNo++;
+
+  }
+
+  //删除明细
+  function DelDtl(obj)
+  {
+    iRow--;
+    try{obj.parentElement.parentElement.removeNode(true)}catch(err){obj.parentElement.parentElement.remove()}
+    for(i=1; i < document.all.tb_dtl.rows.length; i++)
+    {
+      document.all.tb_dtl.rows[i].cells[0].innerHTML = i + '<input type="hidden" name="iOrder_'+i+'" id="iOrder_'+i+'" value="'+i+'">';
+    }
+  }
+
+  //计算总金额
+  function calculate(obj)
+  {
+    if(obj.value != '' && !isNumber(obj.value))
+    {
+      alert('请填写数字类型！');
+      obj.value = '';
+      obj.focus();
+      return false;
+    }else{
+      var total = 0;
+      for (i = 0; i < frmDo.length; i++ )
+      {
+        if (frmDo[i].name.substring(0,7) == 'Amount_')
+        {
+          if (frmDo[i].value != '')
+          {
+            total = numAdd(total, parseFloat(frmDo[i].value));
+          }
+        }
+      }
+      document.getElementById('ta_show').innerHTML = total;
+      document.getElementById('TotalAmount').value = total;
+    }
+  }
+
+
+function check()
+{
+  for (i = 0; i < frmDo.length; i++ )
+  {
+    if (frmDo[i].name.substring(0,7) == 'Amount_')
+    {
+      if (frmDo[i].value == '')
+      {
+        alert('请填写金额！');
+        frmDo[i].focus();
+        return false;
+      }
+    }
+    if (frmDo[i].name.substring(0,6) == 'Atype_')
+    {
+      if (frmDo[i].value == '')
+      {
+        alert('请选择内容！');
+        frmDo[i].focus();
+        return false;
+      }
+    }
+    if (frmDo[i].name.substring(0,5) == 'Memo_')
+    {
+      if (frmDo[i].value == '')
+      {
+        alert('请填写说明！');
+        frmDo[i].focus();
+        return false;
+      }
+    }
+  }
+
+
+  if (document.getElementById('FillUsrMemo').value.length > 500)
+  {
+    alert('备注的内容不能超过500汉字，请检查！');
+    document.getElementById('FillUsrMemo').focus();
+    return false;
+  }
+
+  if (!(confirm('你确定要提交用款申请单吗？')))
+  {
+    return false;
+  }
+  else
+  {
+    frmDo.submit();
+    document.getElementById('btnAddSave').disabled = true;
+    return true;
+  }
+}
+</SCRIPT>

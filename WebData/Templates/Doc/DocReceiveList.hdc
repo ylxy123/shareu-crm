@@ -1,0 +1,59 @@
+[Permission]
+SQL1=
+Remind1=
+
+[Master]
+SQL=select distinct decode(d.usrcode,'','未阅读','已阅读' ) usrread,a.gid gid, to_char(a.createdate,'yyyy.mm.dd') createdate,a.createdate createdated, to_char(a.expiredate, 'yyyy.mm.dd') expiredate , (to_date(to_char(a.expiredate,'yyyy.mm.dd'),'yyyy.mm.dd') - to_date(to_char(sysdate,'yyyy.mm.dd'),'yyyy.mm.dd')) timeout, a.attachcount attachcount, a.title title, a.alevel alevel, b.sortname sortname from doc a, doc_sort b,doc_rt c,doc_read d ,v_org_usr e where a.entgid=__ENTGID__ and b.entgid=__ENTGID__ and c.entgid=__ENTGID__ and c.sortgid=b.gid and d.entgid(+)=__ENTGID__ and  d.usrgid(+)=__USRGID__ and  e.entgid=__ENTGID__ and e.usrgid=__USRGID__ and a.gid=d.gid(+) and c.usrgidex=e.ORGGID and (substr(c.rtid,3,1) = '1'or substr(c.rtid,2,1)='1') and b.display='1' and b.gid=a.sortgid and b.stat='1'and a.stat in (2,6)
+
+Count=select count(distinct a.gid) from doc a, doc_sort b,doc_rt c, doc_read d ,v_org_usr e where a.entgid=__ENTGID__ and b.entgid=__ENTGID__ and c.entgid=__ENTGID__ and c.sortgid=b.gid and d.entgid(+)=__ENTGID__ and  d.usrgid(+)=__USRGID__ and  e.entgid=__ENTGID__ and e.usrgid=__USRGID__ and a.gid=d.gid(+) and c.usrgidex=e.ORGGID and ( substr(c.rtid,3,1) = '1'or substr(c.rtid,2,1)='1') and b.display='1' and b.gid=a.sortgid and b.stat='1'and a.stat in (2,6)
+
+[Detail]
+LoopSQL1=select gid, sortname from doc_sort where entgid=__ENTGID__ and ((gid in (select sortgid from doc_rt where entgid=__ENTGID__ and ( substr(rtid,3,1) = '1'or substr(rtid,2,1)='1') and usrgidex in (select orggid from v_org_usr where usrgid=__USRGID__)) and stat = 1) or stat=0) and display=1
+LoopHDT1=Templates\Doc\Option_Sort.hdt
+LoopVAR1=SortInf
+SQL=
+;/这块需要取出一些东西
+Count=
+Insert=
+Update=
+Delete=
+
+[Where]
+1= and lower(a.title) like '%' || lower(##txtTitle##) || '%'
+2= and a.alevel = ##selAlevel##
+3= and lower(a.sendername) like lower(##txtSenderName##) || '%'
+4= and a.expiredate >= to_date(##txtBCreateDate##, 'yyyy.mm.dd')
+5= and a.expiredate <= to_date(##txtECreateDate##, 'yyyy.mm.dd')
+6= and a.sortgid=##DocSortGid##
+7= and (^^selStat^^)
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1= ##selOrderBy##
+
+[DefaultOrderBy]
+DefaultOrderBy= a.createdate desc
+
+[GroupBy]
+
+[LoopSQL]
+
+
+[Title]
+ChangePage=1
+Log=
+PageKind=0 
+Text1=
+Text2=
+Text3=
+Text4=
+Text5=
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=

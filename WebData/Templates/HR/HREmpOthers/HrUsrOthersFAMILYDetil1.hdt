@@ -1,0 +1,15 @@
+
+<HDLoop>
+  <tr>
+    <td class=newtd3>&nbsp;<HDPrint Value=#NAME#></td>
+    <td class=newtd3>&nbsp;<HDPrint Value=#EDUCATION#></td>
+    <td class=newtd3>&nbsp;<HDPrint Value=#BIRTHYEAR#></td>
+    <td class=newtd3>&nbsp;<HDPrint Value=#BIRTHDAY#></td>
+    <td class=newtd3>&nbsp;<HDPrint Value=#RELATION#></td>
+    <td class=newtd3>&nbsp;<HDPrint Value=#WORK_UNIT#></td>
+    <td class=newtd3>&nbsp;<HDPrint Value=#POSITION#></td>
+    <td class=newtd3>&nbsp;<HDPrint Value=#PHONE#></td>
+    <td class=newtd3>&nbsp;<HDPrint Value=#IDCARD#></td>
+    <td class=newtd3>&nbsp;<HDPrint Value=#MARRIEDDATE#></td>
+  </tr>
+</HDLoop>

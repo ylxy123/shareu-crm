@@ -1,0 +1,43 @@
+[Permission]
+SQL1=SELECT 1 FROM HR_EMP A, ORG_DEPT B WHERE B.GID=A.DEPTGID AND A.ENTGID=B.ENTGID AND A.GID='^^Gid^^' and a.entgid=__ENTGID__ and a.Stat not in (2,3,4,5)
+Remind1= 您察看的员工不是在职人员<SCRIPT LANGUAGE="JavaScript">alert('您察看的员工不是在职人员'); window.close;</SCRIPT>
+;我在以前的基础上增加了个entgid我想这个是应该进行检查的
+
+
+[Master]
+SQL=
+Count=
+
+[Detail]
+SQL1=SELECT A.*, B.NAME DEPTNAME FROM HR_EMP A, ORG_DEPT B WHERE B.GID=A.DEPTGID AND A.ENTGID=B.ENTGID AND A.GID=##GID##
+
+[Where]
+
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+SQl=
+SQL1=
+SQL2=
+
+
+[Title]
+Text1=员工信息明细
+
+ChangePage=0
+PageKind=0
+
+
+
+[Link]
+URL1=

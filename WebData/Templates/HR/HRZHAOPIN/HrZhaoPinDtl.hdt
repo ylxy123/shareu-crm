@@ -1,0 +1,321 @@
+ 
+<form name="frmRep" method="Post" action="">
+<br>
+<div align=center><font size=5><b>招聘进度信息反馈表</b></font></div>
+<br>
+<table class=listtb cellspacing="1" cellpadding="1">
+<tr   class=newtr1>
+  <td>招聘概要信息</td>
+</tr>
+<tr>
+  <td >
+  <table class=listtb cellspacing="1" cellpadding="1">
+  <col style="padding-left:4px;width:8%">
+  <col style="padding-left:4px;width:12%">
+  <col style="padding-left:4px;width:8%">
+  <col style="padding-left:4px;width:12%">
+  <col style="padding-left:4px;width:8%">
+  <col style="padding-left:4px;width:12%">
+    <tr> 
+      <td class=newtd2>应聘岗位：</td>
+      <td class=newtd3><HDPrint Value=#WORK# >&nbsp;</td>
+      <td class=newtd2>招聘信息创建时间：</td>
+      <td class=newtd3><HDPrint Value=#CREATEDATE# >&nbsp;</td>
+      <td class=newtd2>目前处理结果：</td>
+      <td class=newtd3>&nbsp;</td>
+     </tr>
+     <tr>
+      <td class=newtd2>覆盖时间：</td>
+      <td class=newtd3><HDPrint Value=#coverdate# >&nbsp;</td>
+      <td class=newtd2>覆盖次数：</td>
+      <td class=newtd3><HDPrint Value=#covercount# >&nbsp;</td>
+      <td class=newtd2>应聘渠道：</td>
+      <td class=newtd3><HDPrint Value=#HIREFROM# > <HDPrint Value=#HIREFROMDTL# >&nbsp;</td>
+    </tr>
+  </table>
+  </td>
+</tr>
+<tr class=newtr1>
+  <td >招聘者提供的详细信息</td>
+</tr>
+<tr>
+  <td class=newtd3>
+  <div align=center><strong>基　本　资　料</strong></div> 
+  <table width="750" border="1" align="center" cellpadding="1" cellspacing="1" bordercolor="#999999" >
+    <tr valign="top"> 
+      <td width="9%"><div align="center"><strong>姓　名</strong></div></td>
+      <td width="11%">&nbsp;<HDPrint Value=#NAME# >&nbsp;</td>
+      <td width="10%"><div align="center"><strong>出生年月</strong></div></td>
+      <td width="11%"> &nbsp;<HDPrint Value=#BIRTHDAY# >&nbsp;</td>
+      <td width="11%"> <div align="center"><strong>大学干部</strong></div></td>
+      <td width="14%"> &nbsp;<HDPrint Value=#ISLEADER# >&nbsp;</td>
+      <td width="34%" rowspan="3"><div align="center"> <img src="" id="empimg" width="100" height="130"></div>
+      <script>
+          if ('<HDPrint Value=#CONTENTHREF# Replace=#DBField2Js#>' == '')
+            document.all.empimg.src = '##GetWebRootPath(/images/default.gif)##?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Js#>'; 
+          else 
+            document.all.empimg.src = '/Files/haidingintra/zhaopin/images/<HDPrint Value=#CONTENTHREF# Replace=#DBField2Js#>?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Js#>';
+
+      </script>
+
+        </td>
+    </tr>
+    <tr valign="top"> 
+      <td><div align="center"><strong>性　别</strong></div></td>
+      <td>&nbsp;<HDPrint Value=#SEX# > &nbsp;</td>
+      <td><div align="center"><strong>生长地</strong></div></td>
+      <td> &nbsp;<HDPrint Value=#PLACE# >&nbsp;</td>
+      <td><div align="center"><strong>政治面貌</strong></div></td>
+      <td> &nbsp;<HDPrint Value=#POLITY# >&nbsp;</td>
+    </tr>
+    <tr valign="top"> 
+      <td><div align="center"><strong>血　型 </strong></div></td>
+      <td> &nbsp;<HDPrint Value=#BLOOD# >&nbsp;</td>
+      <td><div align="center"><strong>户口所在地</strong></div></td>
+      <td> &nbsp;<HDPrint Value=#REGIST# >&nbsp;</td>
+      <td><div align="center"><strong>婚姻状况</strong></div></td>
+      <td> &nbsp;<HDPrint Value=#MARRIAGE# >&nbsp;</td>
+    </tr>
+  </table>
+  <br>
+   <div align=center><strong>教　育　经　历 </strong></div>  
+  <table width="750" border="1" cellpadding="1" cellspacing="1" bordercolor="#999999" align=center>
+    <tr valign="top"> 
+      <td width="11%"><div align="center"><strong>初中学校</strong></div></td>
+      <td colspan="2">&nbsp;<HDPrint Value=#MSchool# >&nbsp;</td>
+      <td width="12%"><div align="center"><strong>高中学校</strong></div></td>
+      <td width="41%" colspan="3">&nbsp;<HDPrint Value=#HSchool# >&nbsp;</td>
+    </tr>
+    <tr valign="top"> 
+      <td height="18"  colspan="2"> <div align="center"><strong>本科毕业学校</strong></div></td>
+      <td width="13%"><div align="center"><strong>毕业时间</strong></div></td>
+      <td colspan="4"><div align="center"><strong>专业及研究方向</strong></div></td>
+    </tr>
+    <tr valign="top"> 
+      <td colspan="2">&nbsp;<HDPrint Value=#BSchool# >&nbsp;</td>
+      <td >&nbsp;<HDPrint Value=#BTime# >&nbsp;</td>
+      <td colspan="4">&nbsp;<HDPrint Value=#BContent# >&nbsp;</td>
+    </tr>
+    <tr valign="top"> 
+      <td colspan="2"><div align="center"><strong>研究生毕业学校</strong></div></td>
+      <td ><div align="center"><strong>毕业时间</strong></div></td>
+      <td colspan="4"><div align="center"><strong>专业及研究方向</strong></div></td>
+    </tr>
+    <tr valign="top"> 
+      <td height="20" colspan="2"><strong>（硕士）</strong> &nbsp;<HDPrint Value=#SSchool# >&nbsp;</td>
+      <td >&nbsp;<HDPrint Value=#STime# >&nbsp;</td>
+      <td colspan="4">&nbsp;<HDPrint Value=#SContent# >&nbsp;</td>
+    </tr>
+    <tr valign="top"> 
+      <td colspan="2"><strong>（博士）</strong> &nbsp;<HDPrint Value=#BOSchool# >&nbsp;</td>
+      <td >&nbsp;<HDPrint Value=#BOTime# >&nbsp;</td>
+      <td colspan="4">&nbsp;<HDPrint Value=#BOContent# >&nbsp;</td>
+    </tr>
+    <tr valign="top"> 
+      <td colspan="2"><div align="left"><strong>近2－3年是否有继续深造或出国打算</strong> </div></td>
+      <td colspan="5" > <HDIF Equal(<HDPrint Value=#IsOut# Replace=#None#>,1)>是</HDIF><HDIF Equal(<HDPrint Value=#IsOut# Replace=#None#>,1)>否</HDIF>&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;<strong>原因：</strong> <HDPrint Value=#Reason# >&nbsp;</td>
+    </tr>
+  </table>
+  <br>
+   <div align=center><strong>工　作　经　历 </strong></div>  
+  <table width="750" border="1" cellpadding="1" cellspacing="1" bordercolor="#999999" align=center>
+    <tr valign="top"> 
+      <td width="14%" height="26"><div align="center"><strong>时间段</strong></div></td>
+      <td width="19%"><div align="center"><strong>工作单位</strong></div></td>
+      <td width="10%"><div align="center"><strong>实习/工作</strong></div></td>
+      <td width="9%"><div align="center"><strong>岗位</strong></div></td>
+      <td width="16%"><div align="center"><strong>公司/团队规模</strong></div></td>
+      <td width="32%"><div align="center"><strong>离开原因</strong></div></td>
+    </tr>
+    <tr valign="top"> 
+      <td>&nbsp;<HDPrint Value=#WTime1# >&nbsp;</td>
+      <td>&nbsp;<HDPrint Value=#WUnit1# >&nbsp;</td>
+      <td>&nbsp;<HDPrint Value=#WType1# >&nbsp;</td>
+      <td>&nbsp;<HDPrint Value=#WPost1# >&nbsp;</td>
+      <td>&nbsp;<HDPrint Value=#WTeam1# >&nbsp;</td>
+      <td>&nbsp;<HDPrint Value=#WReason1# >&nbsp;</td>
+    </tr>
+    <tr valign="top"> 
+      <td>&nbsp;<HDPrint Value=#WTime2# >&nbsp;</td>
+      <td>&nbsp;<HDPrint Value=#WUnit2# >&nbsp;</td>
+      <td>&nbsp;<HDPrint Value=#WType2# >&nbsp;</td>
+      <td>&nbsp;<HDPrint Value=#WPost2# >&nbsp;</td>
+      <td>&nbsp;<HDPrint Value=#WTeam2# >&nbsp;</td>
+      <td>&nbsp;<HDPrint Value=#WReason2# >&nbsp;</td>
+    </tr>
+    <tr valign="top"> 
+      <td>&nbsp;<HDPrint Value=#WTime3# >&nbsp;</td>
+      <td>&nbsp;<HDPrint Value=#WUnit3# >&nbsp;</td>
+      <td>&nbsp;<HDPrint Value=#WType3# >&nbsp;</td>
+      <td>&nbsp;<HDPrint Value=#WPost3# >&nbsp;</td>
+      <td>&nbsp;<HDPrint Value=#WTeam3# >&nbsp;</td>
+      <td>&nbsp;<HDPrint Value=#WReason3# >&nbsp;</td>
+    </tr>
+    <tr valign="top"> 
+      <td>&nbsp;<HDPrint Value=#WTime4# >&nbsp;</td>
+      <td>&nbsp;<HDPrint Value=#WUnit4# >&nbsp;</td>
+      <td>&nbsp;<HDPrint Value=#WType4# >&nbsp;</td>
+      <td>&nbsp;<HDPrint Value=#WPost4# >&nbsp;</td>
+      <td>&nbsp;<HDPrint Value=#WTeam4# >&nbsp;</td>
+      <td>&nbsp;<HDPrint Value=#WReason4# >&nbsp;</td>
+    </tr>
+  </table>
+  <br>
+   <div align=center><strong>参　与　项　目　描　述 </strong></div> 
+  <table width="750" border="1" cellpadding="1" cellspacing="1" bordercolor="#999999" align=center>
+    <tr valign="top"> 
+      <td width="14%" height="26"><div align="center"><strong>时间段</strong></div></td>
+      <td width="37%"><div align="center"><strong>项目名称 </strong></div></td>
+      <td width="49%"><div align="center"><strong>工作描述</strong></div></td>
+    </tr>
+    <tr valign="top"> 
+      <td>&nbsp;<HDPrint Value=#XTime1# >&nbsp;</td>
+      <td>&nbsp;<HDPrint Value=#XName1# >&nbsp;</td>
+      <td>&nbsp;<HDPrint Value=#XMemo1# >&nbsp;</td>
+    </tr>
+    <tr valign="top"> 
+      <td>&nbsp;<HDPrint Value=#XTime2# >&nbsp;</td>
+      <td>&nbsp;<HDPrint Value=#XName2# >&nbsp;</td>
+      <td>&nbsp;<HDPrint Value=#XMemo2# >&nbsp;</td>
+    </tr>
+    <tr valign="top"> 
+      <td>&nbsp;<HDPrint Value=#XTime3# >&nbsp;</td>
+      <td>&nbsp;<HDPrint Value=#XName3# >&nbsp;</td>
+      <td>&nbsp;<HDPrint Value=#XMemo3# >&nbsp;</td>
+    </tr>
+    <tr valign="top"> 
+      <td>&nbsp;<HDPrint Value=#XTime4# >&nbsp;</td>
+      <td>&nbsp;<HDPrint Value=#XName4# >&nbsp;</td>
+      <td>&nbsp;<HDPrint Value=#XMemo4# >&nbsp;</td>
+    </tr>
+  </table>
+  <br>
+   <div align=center><strong>专　 业　信　息 </strong></div> 
+  <table width="750" border="1" cellpadding="1" cellspacing="1" bordercolor="#999999" align=center>
+    <tr valign="top"> 
+      <td width="9%" height="26"><div align="center"><strong>专业背景</strong></div></td>
+      <td width="13%"><div align="center"><strong>技术</strong></div></td>
+      <td width="18%"><div align="center"><strong>版本/使用时长（月）</strong></div></td>
+      <td width="11%"> <div align="center"><strong>技术</strong></div></td>
+      <td width="19%"><div align="center"><strong>版本/使用 时长（月）</strong></div></td>
+      <td width="11%"><div align="center"><strong>技术</strong></div></td>
+      <td width="19%"><div align="center"><strong>版本/使用 时长（月）</strong></div></td>
+    </tr>
+    <tr valign="top"> 
+      <td rowspan="4"><div align="center">请详实填写，将根据您提供的信息安排面试</div></td>
+      <td height="23"><div align="left"><strong>&nbsp;Oracle</strong></div></td>
+      <td>&nbsp;<HDPrint Value=#UMonth1# >&nbsp;</td>
+      <td><div align="left"><strong>&nbsp;Java-J2ee</strong></div></td>
+      <td>&nbsp;<HDPrint Value=#UMonth2# >&nbsp;</td>
+      <td><div align="left"><strong>&nbsp;ASP</strong></div></td>
+      <td>&nbsp;<HDPrint Value=#UMonth3# >&nbsp;</td>
+    </tr>
+    <tr valign="top"> 
+      <td><div align="left"><strong>&nbsp;SQL Sever</strong></div></td>
+      <td>&nbsp;<HDPrint Value=#UMonth4# >&nbsp;</td>
+      <td><div align="left"><strong>&nbsp;Delphi</strong></div></td>
+      <td>&nbsp;<HDPrint Value=#UMonth5# >&nbsp;</td>
+      <td><div align="left"><strong>&nbsp;.NET</strong></div></td>
+      <td>&nbsp;<HDPrint Value=#UMonth6# >&nbsp;</td>
+    </tr>
+    <tr valign="top"> 
+      <td bordercolor="#999999"> <div align="left"><strong>&nbsp;Windows/Unix</strong></div></td>
+      <td>&nbsp;<HDPrint Value=#UMonth7# >&nbsp;</td>
+      <td><div align="left"><strong>&nbsp;C++/VB</strong></div></td>
+      <td>&nbsp;<HDPrint Value=#UMonth8# >&nbsp;</td>
+      <td><div align="left"><strong>&nbsp;Rose/UML</strong></div></td>
+      <td>&nbsp;<HDPrint Value=#UMonth9# >&nbsp;</td>
+    </tr>
+    <tr valign="top"> 
+      <td><div align="left"><strong>&nbsp;其他</strong></div></td>
+      <td colspan="5">&nbsp;<HDPrint Value=#UMemo# >&nbsp;</td>
+    </tr>
+    <tr valign="top"> 
+      <td><div align="center"><strong>外语证书</strong></div></td>
+      <td colspan="3">&nbsp;<HDPrint Value=#UEnglish# >&nbsp;</td>
+      <td><div align="center"><strong>专业培训&amp;证书</strong></div></td>
+      <td colspan="2">&nbsp;<HDPrint Value=#UTrain# >&nbsp;</td>
+    </tr>
+  </table>
+  <br>
+   <div align=center><strong>家　庭　情　况 </strong></div> 
+  <table width="750" border="1" cellpadding="1" cellspacing="1" bordercolor="#999999" align=center>
+    <tr valign="top"> 
+      <td width="8%" height="26"><div align="center"><strong>称谓</strong></div></td>
+      <td width="14%"> <div align="center"><strong>姓名</strong></div></td>
+      <td width="6%"><div align="center"><strong>年龄</strong></div></td>
+      <td width="33%"> <div align="center"><strong>职业（或原职业）</strong></div></td>
+      <td width="39%"><div align="center"><strong>工作单位（或原工作单位）</strong></div></td>
+    </tr>
+    <tr valign="top"> 
+      <td><div align="center">父亲</div></td>
+      <td>&nbsp;<HDPrint Value=#FName1# >&nbsp;</td>
+      <td>&nbsp;<HDPrint Value=#FOld1# >&nbsp;</td>
+      <td>&nbsp;<HDPrint Value=#FWork1# >&nbsp;</td>
+      <td>&nbsp;<HDPrint Value=#FUnit1# >&nbsp;</td>
+    </tr>
+    <tr valign="top"> 
+      <td><div align="center">母亲 </div></td>
+      <td>&nbsp;<HDPrint Value=#FName2# >&nbsp;</td>
+      <td>&nbsp;<HDPrint Value=#FOld2# >&nbsp;</td>
+      <td>&nbsp;<HDPrint Value=#FWork2# >&nbsp;</td>
+      <td>&nbsp;<HDPrint Value=#FUnit2# >&nbsp;</td>
+    </tr>
+  </table>
+  <br>
+   <div align=center><strong>工　作　期 　望 </strong></div>  
+  <table width="750" border="1" cellpadding="1" cellspacing="1" bordercolor="#999999" align=center>
+    <tr valign="top"> 
+      <td width="27%" height="26"><strong>&nbsp;&nbsp;到位时间</strong></td>
+      <td width="73%">&nbsp;<HDPrint Value=#Memo11# >:<HDPrint Value=#Memo1# >&nbsp;</td>
+    </tr>
+    <tr valign="top"> 
+      <td><strong>&nbsp;&nbsp;联系方式（手机&amp;电邮）</strong></td>
+      <td>&nbsp;<HDPrint Value=#Memo2# >&nbsp;</td>
+    </tr>
+    <tr valign="top"> 
+      <td><strong>&nbsp;&nbsp;薪金及其他要求</strong></td>
+      <td>&nbsp;<HDPrint Value=#Memo3# >&nbsp;</td>
+    </tr>
+    <tr valign="top"> 
+      <td><strong>&nbsp;&nbsp;您对海鼎的了解</strong></td>
+      <td>&nbsp;<HDPrint Value=#Memo4# >&nbsp;</td>
+    </tr>
+    <tr valign="top"> 
+      <td><strong>&nbsp;&nbsp;您对海鼎所从事行业的理解认识</strong></td>
+      <td>&nbsp;<HDPrint Value=#Memo9# >&nbsp;</td>
+    </tr>
+    <tr valign="top"> 
+      <td><strong>&nbsp;&nbsp;您的特点在岗位上能发挥的作用</strong></td>
+      <td>&nbsp;<HDPrint Value=#Memo10# >&nbsp;</td>
+    </tr>
+    <tr valign="top"> 
+      <td><strong>&nbsp;&nbsp;您所期望的公司和工作</strong></td>
+      <td>&nbsp;<HDPrint Value=#Memo5# >&nbsp;</td>
+    </tr>
+    <tr valign="top"> 
+      <td><strong>&nbsp;&nbsp;您认为做好工作最重要的因素</strong></td>
+      <td>&nbsp;<HDPrint Value=#Memo6# >&nbsp;</td>
+    </tr>
+    <tr valign="top"> 
+      <td><strong>&nbsp;&nbsp;自我介绍（一句话）</strong></td>
+      <td>&nbsp;<HDPrint Value=#Memo7# >&nbsp;</td>
+    </tr>
+    <tr valign="top"> 
+      <td><strong>&nbsp;&nbsp;兴趣&amp;爱好</strong></td>
+      <td>&nbsp;<HDPrint Value=#Memo8# >&nbsp;</td>
+    </tr>
+  </table>
+    <br>
+   <div align=center><strong>其　他　信　息　上　传</strong></div> 
+  <table width="750" border="1" cellpadding="1" cellspacing="1" bordercolor="#999999" align=center>
+    <tr valign="top"> 
+      <td width="27%" height="26"><strong>&nbsp;&nbsp;上传文件</strong></td>
+      <td width="73%">&nbsp;<a href="/Files/haidingintra/zhaopin/files/<HDPrint Value=#CONTENTHREF2# Replace=#DBField2Js#>?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Js#>"><HDPrint Value=#CONTENTHREF2# ></a>&nbsp;</td>
+    </tr>
+  </table>
+  <br>
+  </td>
+</tr>
+<table>
+</form>

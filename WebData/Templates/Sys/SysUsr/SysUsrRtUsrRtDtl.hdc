@@ -1,0 +1,37 @@
+[Permission]
+
+[Master]
+SQL=select v.RTAtype, v.RTName, v.OrgCode, v.OrgName from (Select a.atype RTAtype, a.name RTName, '' OrgCode, '' OrgName from RT a, Usr_RT b where b.EntGid = __ENTGID__ and a.id = b.rtid and (a.alevel = 11 or a.alevel = 30) and b.usrgid = '^^UserGid^^' and a.id in (select rtid from ent_rt where EntGid = __ENTGID__) Union select a.atype RTAtype, a.name RTName, c.Code OrgCode, c.name OrgName from RT a, org_rt_all b, org c where a.id = b.rtid and b.orggid in (select orggid from Org_Usr where UsrGid = '^^UserGid^^' and entgid = __ENTGID__) and c.gid = b.orggid and (a.alevel = 11 or a.alevel = 30)) v where 1=1
+
+Count=Select count(*) from (Select distinct (a.atype) RTAtype, a.name RTName, '' OrgCode, '' OrgName from RT a, Usr_RT b where b.EntGid = __ENTGID__ and a.id = b.rtid and (a.alevel = 11 or a.alevel = 30) and b.usrgid = '^^UserGid^^' and a.id in (select rtid from ent_rt where EntGid = __ENTGID__) Union select distinct (a.atype) RTAtype, a.name RTName, c.Code OrgCode, c.name OrgName from RT a, org_rt_all b, org c where a.id = b.rtid and b.orggid in (select orggid from Org_Usr where UsrGid = '^^UserGid^^' and entgid = __ENTGID__) and c.gid = b.orggid and (a.alevel = 11 or a.alevel = 30)) v where 1=1
+
+
+[Detail]
+SQL1=select code UsrCode, Name UsrName from v_usr where EntGid = __ENTGID__ and gid = '^^UserGid^^'
+
+
+[Where]
+1=and v.RTAtype like '%' || ##txtRTAtype## || '%'
+2=and v.RTName like '%' || ##txtRTName## || '%'
+3=and ^^selRTSort^^
+
+
+[DefaultWhere]
+DefaultWhere=and OrgCode is Null
+
+[OrderBy]
+
+[DefaultOrderBy]
+DefaultOrderBy=v.RTAtype, v.OrgCode desc
+
+[GroupBy]
+
+[Title]
+Text1=用户权限查询明细
+
+ChangePage=1
+PageKind=2
+ChangePageRow=19
+
+[Link]
+URL1=

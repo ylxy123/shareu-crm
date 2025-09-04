@@ -1,0 +1,85 @@
+[Permission]
+SQL1=select 1 from Org where EntGid = __ENTGID__ and LayerCode = '^^OrgLayerCode^^' and Gid = '^^OrgGid^^'
+Remind1=您所指定的组织信息不存在！<script language="JavaScript">alert('您所指定的组织信息不存在！'); history.back();</script>
+
+DEFAULT1=chkIsDel
+DEFAULTValue1=20
+
+DEFAULT2=chkIsUsr
+DEFAULTValue2=20
+
+[Master]
+SQL=
+Count=
+
+[Detail]
+;取得该组织以及其下级组织的新的层级代码
+SQLForCondition1=select max(substr(layercode, 1, length(##NewParentOrgLayerCode##) + 4)) NewRootLayerCode from Org where EntGid = __ENTGID__ and substr(LayerCode, 0, length(##NewParentOrgLayerCode##)) = ##NewParentOrgLayerCode##
+SQLForCondition2=select ##NewRootLayerCode## || '0000' NewOrgLayerCode from dual where ##NewRootLayerCode## = ##NewParentOrgLayerCode##
+SQLForCondition3=select substr(##NewRootLayerCode##, 0, length(##NewRootLayerCode##)-4) || trim(to_char(substr(##NewRootLayerCode##, length(##NewRootLayerCode##)-3, length(##NewRootLayerCode##)) + 1, '0000')) NewOrgLayerCode from dual where length(##NewRootLayerCode##) <> length(##NewParentOrgLayerCode##)
+
+;取出组织之间的关系( 继承， 包含)
+SQLForCondition4=select Atype OrgAtype from Org_Rt_Relation where EntGid = __ENTGID__ and OrgGid = ##OrgGid##
+
+;取出组织的类别（是否是部门组织）.
+SQLForCondition5=select SORTID OrgSortId from Org where EntGid = __ENTGID__ and Gid = ##OrgGid##
+
+
+[Where]
+1=
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[AddtionalSQL]
+SQL1=update Org set LastUpdDate = sysdate, name = ##txtName##, IsDel = ##chkIsDel##, IsUsr = ##chkIsUsr## where EntGid = __ENTGID__ and Gid = ##OrgGid##
+
+SQL2=update ORG_DEPT set DeptType = ##selDeptType##, Name = ##txtName##, Address = ##txtAddress##, Phone = ##txtPhone##, Faxno = ##txtFaxNo##, Contactor  = ##txtContactor## where EntGid = __ENTGID__ and Gid = ##OrgGid## and SortId = ##selOrgSort## and ##selOrgSort## = '2001'
+
+SQL3=update ORG_COMMON set Memo = ##txtMemo##, Name = ##txtName##, LastUpdDate = sysdate where EntGid = __ENTGID__ and Gid = ##OrgGid## and SortId = ##selOrgSort## and ##selOrgSort## <> '2001'
+
+;新的上层组织子组织数量加1
+SQL4=Update Org set ChildCount = ChildCount + 1, LastUpdDate = sysdate where EntGid = __ENTGID__ and Gid = ##NewParentOrgGid##
+;原来的上层组织子组织数量减1
+SQL5=Update Org set ChildCount = ChildCount - 1, LastUpdDate = sysdate where EntGid = __ENTGID__ and Gid = ##ParentOrgGid##
+
+;修改组织的上层组织GID
+SQL6=Update Org set ParentGid = ##NewParentOrgGid##, LastUpdDate = sysdate where EntGid = __ENTGID__ and Gid = ##OrgGid##
+
+;更新该组织以及其所有下级组织的LayerCode
+SQL7=Update Org set LayerCode = ##NewOrgLayerCode## where EntGid = __ENTGID__ and Gid = ##OrgGid##
+SQL8=Update Org set LayerCode = ##NewOrgLayerCode## || substr(LayerCode, length(##OrgLayerCode##) + 1, length(LayerCode)) where EntGid = __ENTGID__ and LayerCode like ##OrgLayerCode## || '%'
+
+;##OrgAtype## = '20' (继承)
+;删除该组织以及该组织所有下级组织的权限(只删除其本身没有的权限，即继承来的权限)
+SQL12=delete from Org_Rt_All where RTID not in (select RTID from Org_Rt where EntGid = __ENTGID__ and OrgGid in (select Gid from Org where EntGid = __ENTGID__ and LayerCode like ##NewOrgLayerCode## || '%')) and ##OrgAtype## = '20' and OrgGid in (select Gid from Org where EntGid = __ENTGID__ and LayerCode like ##NewOrgLayerCode## || '%')
+
+;再插入新上级组织的Org_RT_All表中的权限(相同的不插)
+SQL13=insert into Org_Rt_All select __ENTGID__, a.Gid, b.RTID, '10' from Org a, Org_Rt_All b where a.EntGid = __ENTGID__ and b.EntGid = __ENTGID__ and a.LayerCode like ##NewOrgLayerCode## || '%' and b.OrgGid = ##NewParentOrgGid## and ##OrgAtype## = '20' and not exists (select 1 from Org_Rt_All where EntGid = __ENTGID__ and OrgGid in (select Gid from Org where EntGid = __ENTGID__ and LayerCode like ##NewOrgLayerCode## || '%') and RTID = b.RTID and Atype = 10)
+
+
+;##OrgAtype## = '30' (包含)
+;删除其原上组织及其上级组织的所有上级组织中其自身没有的权限
+SQL14=delete from Org_Rt_All where RTID not in (select RTID from Org_Rt where EntGid = __ENTGID__ and OrgGid in (select Gid from Org where EntGid = __ENTGID__ and length(LayerCode) < length(##OrgLayerCode##) and ##OrgLayerCode## like LayerCode || '%')) and OrgGid in (select Gid from Org where EntGid = __ENTGID__ and length(LayerCode) < length(##OrgLayerCode##) and ##OrgLayerCode## like LayerCode || '%') and ##OrgAtype## = '30'
+
+;插入新上级组织及其新上级组织的所有上级组织中该组织的Org_RT_All表中的权限(相同的不插)
+SQL15=insert into Org_RT_All select __ENTGID__, a.Gid, b.RTID, '10' from Org a, Org_RT_All b where a.EntGid = __ENTGID__ and b.EntGid = __ENTGID__ and length(a.LayerCode) < length(##NewOrgLayerCode##) and ##NewOrgLayerCode## like a.LayerCode || '%' and b.OrgGid = ##OrgGid## and ##OrgAtype## = '30' and not exists (select 1 from Org_RT_All where EntGid = __ENTGID__ and OrgGid = ##NewParentOrgGid## and RTID = b.RTID)
+
+;******************部门组织的用户与人力资源部分进行统一*******************
+;思路：当将某个组织修改成另一个组织的下级组织时，组织本身的用户数量不变，需做变化的是：
+;1、删除其所有原上级组织中该组织的用户。
+;2、新增其所有新上级组织中该组织的用户。
+
+SQL16=delete from Org_Usr where EntGid = __ENTGID__ and UsrGid in (select UsrGid from Org_Usr where EntGid = __ENTGID__ and OrgGid = ##OrgGid##) and OrgGid in (select Gid from Org where EntGid = __ENTGID__ and length(LayerCode) < length(##OrgLayerCode##) and ##OrgLayerCode## like LayerCode || '%') and ##OrgSortId## = '2001'
+
+SQL17=insert into Org_Usr select __ENTGID__, a.Gid, b.UsrGid from Org a, Org_Usr b where a.EntGid = __ENTGID__ and b.EntGid = __ENTGID__ and length(a.LayerCode) < length(##NewOrgLayerCode##) and ##NewOrgLayerCode## like a.LayerCode || '%' and b.OrgGid = ##OrgGid## and ##OrgSortId## = '2001'
+
+[Title]
+Text1=系统-组织信息修改保存
+Log=成功修改组织[^^txtCode^^]^^txtName^^

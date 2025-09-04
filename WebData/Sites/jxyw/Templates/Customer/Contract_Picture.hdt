@@ -1,0 +1,9 @@
+<SCRIPT LANGUAGE="JavaScript">
+<HDLoop>
+  if ('<HDPrint Value=#ExeName# Replace=#DBField2Js#>' == '.jpg' || '<HDPrint Value=#ExeName# Replace=#DBField2Js#>' == '.gif' || '<HDPrint Value=#ExeName# Replace=#DBField2Js#>' == '.bmp' || '<HDPrint Value=#ExeName# Replace=#DBField2Js#>' == '.png' || '<HDPrint Value=#ExeName# Replace=#DBField2Js#>' == 'jpeg')
+  {
+    document.write('<img style="border:1 solid black" src="<HDPrint Value=#AttachUrl# Replace=#DBField2Input#>?UsrGid=<HDPrint Value=#UsrGid#>" onload="ImgFix()" onmouseover="ImgFix()"><br>');
+  }
+</HDLoop>
+</SCRIPT>
+

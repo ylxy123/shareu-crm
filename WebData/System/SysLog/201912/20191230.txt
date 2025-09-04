@@ -1,0 +1,10 @@
+08:37:35	系统错误:【ORA-00907: 缺失右括号; in ChangePage;  in ParseMaster】。对应Sql：select count(*) from HR_RT a, V_USR b, org_dept c, (select count(*) count,r.EntGid,r.usrgidex from YW_CustRt a, V_USR b, org_dept c, (select count(*) count,r.EntGid,r.usrgidex from HR_RT r group by r.EntGid, r.usrgidex) d where a.ENTGID = '20000000000000000000000000000001' and b.entgid = '20000000000000000000000000000001' and c.entgid = '20000000000000000000000000000001' and d.entgid = '20000000000000000000000000000001' and c.gid = a.DeptGid and a.usrgidex = b.GID and a.usrgidex = d.usrgidex
+
+09:08:51	系统错误:【ORA-00904: "A"."DEPT": 标识符无效; in ChangePage;  in ParseMaster】。对应Sql：select b.name DeptName, b.gid DeptGid from YW_CustRt a, ORG_DEPT b where b.EntGid = '20000000000000000000000000000001' and a.EntGid = '20000000000000000000000000000001' and a.dept = b.gid and a.UsrGidEx = '2AB4562E76344852956A6AEDEEC4E1AE'
+
+09:16:18	系统错误:【该用户信息不存在，不能对其进行操作！<SCRIPT LANGUAGE="JavaScript">alert('该用户信息不存在，不能对其进行操作！'); window.close();</SCRIPT>】。对应Sql：select 1 from YW_CustRt where Entgid='20000000000000000000000000000001'  and UsrGidEx = '^^Gid^^'
+
+09:17:07	系统错误:【该用户（用户组）信息不存在，不能对其进行操作！<SCRIPT LANGUAGE="JavaScript">alert('该用户（用户组）信息不存在，不能对其进行操作！'); window.close();</SCRIPT>】。对应Sql：select 1 from hr_rt where EntGid='20000000000000000000000000000001'  and UsrGidEx = '2AB4562E76344852956A6AEDEEC4E1AE'
+
+09:26:31	系统错误:【ORA-00904: "DEPT": 标识符无效; in ParseAddtionalSQL; in ParseAddtional】。对应Sql：delete from YW_CustRt a where a.entgid='20000000000000000000000000000001' and a.UsrGidEx = '2AB4562E76344852956A6AEDEEC4E1AE' and dept = 'EE627CE483004282920C55664EF6EEF7' and '0' = '0'
+

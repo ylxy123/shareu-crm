@@ -1,0 +1,5 @@
+<SCRIPT LANGUAGE="JavaScript">
+  alert('发起人确认合同作废单！');
+  if (window.opener != null) window.opener.location.reload();
+  window.close();
+</SCRIPT>

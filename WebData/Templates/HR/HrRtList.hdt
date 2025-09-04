@@ -1,0 +1,163 @@
+<SCRIPT LANGUAGE="JavaScript">
+function getselvalue()
+{
+  for(i=0;i<document.all.length;i++)
+  {
+  if (document.all(i).name == 'hdgid' && document.all(i).checked == true)
+    return  document.all(i).value;
+  }
+  return '';
+}
+function sb(url,paramname)
+{
+  var pvalue = getselvalue();
+  if (pvalue == '')
+  {
+  alert('请选择一个用户或用户组！');
+  return '';
+  }
+  {
+  frmUsrList.action = url + paramname + '=' + pvalue;
+  frmUsrList.unknown.value = pvalue;
+  frmUsrList.unknown.name = paramname;
+  frmUsrList.submit();
+  }
+}
+function Add()
+{
+  frmUsrListQuery.action='##HDNet_AppName##/__hrmodule?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Input#>&url=HrRtAdd';
+  frmUsrListQuery.submit();
+  return true;
+}
+
+function Edit(object)
+{
+  var pvalue=''
+  for(i = 0; i < object.length; i++)
+  {
+    if (object(i).name == 'hdGid' && object(i).checked == true)
+      pvalue = object(i).value;
+  }
+  if (pvalue == '')
+  {
+    alert('请选择一个用户！');
+    return false;
+  }
+  frmUsrListQuery.action='##HDNet_AppName##/__hrmodule?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Input#>&GID='+pvalue+'&url=HrRtMod';
+  frmUsrListQuery.submit();
+  frmUsrListQuery.action="";
+}
+
+function  Del(object)
+{
+ var pvalue=''
+ for(i = 0; i < object.length; i++)
+  {
+    if (object(i).name == 'hdGid' && object(i).checked == true)
+      pvalue = object(i).value;
+  } 
+  if (pvalue == '')
+  {
+    alert('请选择一个用户！');
+    return false;
+  }
+ if (!confirm('你确定要删除选中的用户？')) return false;
+ frmUsrListQuery.action='##HDNet_AppName##/__hrmodule?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Input#>&GID='+pvalue+'&url=HrRtDel';
+ frmUsrListQuery.submit();
+ }
+
+function CheckSubmit()
+{
+  frmUsrListQuery.action="##HDNet_AppName##/__hrmodule?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Input#>&url=HrRtMod";
+  frmUsrListQuery.submit();
+}
+</SCRIPT>
+
+<form name="frmUsrListQuery" method="POST" action="">
+<table class=searchtb cellpadding="0" cellspacing="0">
+  <col style="padding-left=6px">
+  <col style="padding-left=6px">
+  <col style="padding-left=6px">
+  <col style="padding-left=6px">
+  <col style="padding-left=6px">
+  <col style="padding-left=6px">
+   <col style="padding-left=6px">
+  <col style="padding-left=6px">
+  <tr class=searchtr2>
+  <td colspan="10">用户应用设置查询</td>
+  </tr>
+  <tr>
+  <td>用户代码</td>
+  <td><input name="txtCODE" maxlength=16 size=16></td>
+  <td>用户姓名</td>
+  <td><input name="txtNAME" maxlength=16 size=16></td>
+  <td>用户类型</td>
+  <td><select name="USRATYPE" style="width:108">
+    <option value="用户组,用户">全部用户（组）</option>
+    <option value="用户组">用户组</option>
+    <option value="用户">用户</option>
+    </select>
+  </td>
+  <td>排序方式</td>
+  <td><SELECT NAME="txtORDERBY" style="width:108">
+    <option value="v.code asc">用户代码顺序</option>
+    <option value="v.code desc">用户代码逆序</option>
+    <option value="v.name">姓名</option>
+    </SELECT>
+  </td>
+  </tr>
+  <tr class=searchtr2>
+  <td colspan="8"></td>
+  <td>
+    <input type="submit" value="&nbsp;查询&nbsp;" class="NormalSbt">
+    <input type="reset" value="&nbsp;默认&nbsp;" class="NormalSbt">
+  </td>
+  </tr>
+</table>
+
+<HDPageBar>
+<table class=listtb cellpadding="0" cellspacing="1">
+  <col width=5%>
+  <col width=19% style="padding-left:6px;padding-right:4px">
+  <col width=19% style="padding-left:6px;padding-right:4px">
+  <col width=19% style="padding-right:4px">
+  <col width=19% width=60 align=center style="padding-right:4px">
+  <col width=19% width=60 align=center style="padding-right:4px">
+  <tr class=listtr1>
+  <td colspan="2">用户代码</td>
+  <td>用户姓名</td>
+  <td>部门名称</td>
+  <td>权限范围</td>
+  <td>权限类型</td>
+  </tr>
+<HDLoop>
+  <tr class="listtr3">
+  <td align=center>
+  <INPUT TYPE="radio" NAME="hdGid"value="<HDPrint Value=#usrgidex# Replace=#DBField2Text#>">
+  <td><HDPrint Value=#CODE# Replace=#DBField2Text#></td>
+  <td><HDPrint Value=#NAME# Replace=#DBField2Text#><INPUT TYPE="hidden" name="SetUsrName"value="<HDPrint Value=#NAME# Replace=#DBField2Text#>"></td>
+  <td><HDPrint Value=#deptname# Replace=#DBField2Text#></td>
+  <td><HDPrint Value=#ATYPE# Replace=#DBField2Text#></td>
+  <td><font color="red"><HDPrint Value=#rtid# Replace=#DBField2Text#></font></td>
+  </tr>
+</HDLoop>
+  <tr class=listtr1>
+  <td align=center colspan=6>
+    <input type="button" value=" 新增 " class="NormalSbt" onclick="Add()">
+    <input type="button" value=" 修改 " class="NormalSbt" onclick="Edit(frmUsrListQuery)">
+    <input type="button" value=" 删除 " class="NormalSbt" onclick="Del(frmUsrListQuery)">
+    <input type="button" value=" 刷新 " class="NormalSbt" onclick="location.reload()">
+  </td>
+  </tr>
+</table>
+</form>
+<SCRIPT LANGUAGE="JavaScript">
+frmUsrListQuery.txtCODE.value = '<HDPrint Value=#txtCODE# Replace=#DBField2Input#>';
+frmUsrListQuery.txtNAME.value = '<HDPrint Value=#txtNAME# Replace=#DBField2Input#>';
+for (i = 0;i<frmUsrListQuery.txtORDERBY.length;i++)
+  if (frmUsrListQuery.txtORDERBY(i).value == '<HDPrint Value=#txtORDERBY# Replace=#DBField2Input#>') 
+    frmUsrListQuery.txtORDERBY(i).selected = true;
+for (i = 0;i<frmUsrListQuery.USRATYPE.length;i++)
+  if (frmUsrListQuery.USRATYPE(i).value == '<HDPrint Value=#USRATYPE# Replace=#DBField2Input#>') 
+      frmUsrListQuery.USRATYPE(i).selected = true;
+</SCRIPT>

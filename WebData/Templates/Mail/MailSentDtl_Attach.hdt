@@ -1,0 +1,3 @@
+<HDLoop>
+  [<a href="<HDPrint Value=#url# Replace=#DBField2Input#>?UsrGid=<HDPrint Value=#UsrGid#>" target="_blank"><HDPrint Value=#title#> (<HDPrint Value=#AttachSize#>)</a>]
+</HDLoop>

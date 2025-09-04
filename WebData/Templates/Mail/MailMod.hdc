@@ -1,0 +1,50 @@
+[Permission]
+SQL2=select 1 from mail a, mail_out b where a.entgid=b.entgid and a.entgid=__ENTGID__ and a.gid=b.gid and a.gid=##hdMailID## and b.stat=0 and abolished=0
+Remind2=您选择编辑的信件已作废或者已发送，不能被编辑！
+
+
+[Master]
+
+[Detail]
+SQL1=select gid, title, alevel, content from mail where entgid=__ENTGID__ and sendergid = __USRGID__ and gid=##hdMailID##
+LoopSQL1=select usrgidex, usrnameex, usrcodeex from mail_receiver where entgid=__ENTGID__ and gid=##hdMailID##
+LoopHDT1=Templates\Mail\Option_Usr.hdt
+LoopVAR1=ReceiverInf
+LoopSQL2=select title from mail_attach where entgid=__ENTGID__ and gid=##hdMailID##
+LoopHDT2=Templates\Mail\Option_Attach.hdt
+LoopVAR2=AttachInf
+
+[Where]
+1=
+2=
+3=
+4=
+5=
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[LoopSQL]
+
+
+[Title]
+ChangePage=1
+Log=
+PageKind=0
+;文件变成字符串显示
+FileToField1=content
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=

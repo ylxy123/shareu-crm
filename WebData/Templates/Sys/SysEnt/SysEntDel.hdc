@@ -1,0 +1,36 @@
+[Permission]
+SQL1=select 1 from ent where Gid = '^^Gid^^'
+Remind1=您所指定的企业信息不存在！<SCRIPT LANGUAGE="JavaScript">alert('您所指定的企业信息不存在！'); window.close(); </SCRIPT>
+
+SQL6=select 1 from ent where Gid = ##Gid## and stat = 30
+Remind6=您要删除的企业已被删除，不能再次删除！<SCRIPT LANGUAGE="JavaScript">alert('您要删除的企业已被删除，不能再次删除！'); history.back(); </SCRIPT>
+SQL7=select 1 from ent where Gid = ##Gid## and atype = 20
+Remind7=您不能删除系统信息！<SCRIPT LANGUAGE="JavaScript">alert('您不能删除系统信息！'); history.back(); </SCRIPT>
+
+
+[Master]
+
+[Detail]
+SQLForCondition1=select name from ent where gid = ##Gid##
+
+[Where]
+
+
+[AddtionalSQL]
+SQL1=update ent set stat = 30 where Gid = ##Gid##
+SQL2=delete from ssn where usrgid in (select gid from usr where entgid = ##Gid##)
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[Title]
+Text1=系统-企业删除页面
+Log=成功删除企业[^^name^^], Gid:[^^Gid^^]

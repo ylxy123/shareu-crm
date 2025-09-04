@@ -1,0 +1,69 @@
+[Permission]
+SQL1=select 1 from WF_YW_ContractCheck where EntGid = __ENTGID__ and FlowGid = '^^FlowGid^^'
+Remind1=您指定的合同核销单没有找到。<script>alert('您指定的合同核销单没有找到。');window.close()</script>
+
+[Master]
+
+[Detail]
+
+
+[Where]
+1= 
+2= 
+3= 
+4= 
+5= 
+6= 
+7= 
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+;更合同核销单状态以及相应审批信息
+SQL1=update WF_YW_ContractCheck set Stat = decode(##SaleOption##, '同意', 12, '否决', 13), LastUpdDate = sysdate, SaleGid = __USRGID__, SaleCode = __USRCODE__, SaleName = __USRNAME__, SaleMemo = ##SaleMemo##, SaleOption = ##SaleOption##, SaleDate = sysdate where EntGid = __ENTGID__ and FlowGid = ##FlowGid##
+
+;如果审批同意，更新合同状态，以及插入客户合同
+SQL2=update YW_Customer set Stat = 40 where EntGid = __ENTGID__ and Gid = ##CustGid## and ##SaleOption## = '同意'
+
+SQL3=update YW_Contract set Stat = '已签单' where EntGid = __ENTGID__ and Gid = ##ConGid## and ##SaleOption## = '同意'
+
+SQL4=insert into YW_Customer_Con(EntGid, CustGid, CreateDate, LastUpdDate, ConGid, ConCode, ConName, ConStat, SignUsrGid, SignUsrCode, SignUsrName, SignDate, ConPrice, BDate, EDate) select __ENTGID__, CustGid, sysdate, sysdate, ConGid, ConCode, ConName, ConStat, SignUsrGid, SignUsrCode, SignUsrName, SignDate, ConPrice, BDate, EDate from WF_YW_ContractCheck where EntGid = __ENTGID__ and FlowGid = ##FlowGid## and ##SaleOption## = '同意'
+
+SQL5=insert into YW_Customer_Con_ATTACH(EntGid, CustGid, ConGid, AttachID, AttachTitle, AttachUrl, AttachSize) select EntGid, CustGid, ##ConGid##, AttachID, AttachTitle, AttachUrl, AttachSize from WF_YW_ContractCheck_ATTACH where EntGid = __ENTGID__ and FlowGid = ##FlowGid## and ##SaleOption## = '同意'
+
+
+[Title]
+Text1=销售总监审批合同核销单
+Text2=
+Text3=
+Text4=
+Text5=
+
+ChangePage=0
+Log=
+PageKind=0
+
+;如果同意
+WF1=WFFlowRun( YW_ContractCheck_T2 | YW_ContractCheck_T3 | null | | )
+
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=
+URL6=
+URL7=
+URL8=
+URL9=
+URL10=

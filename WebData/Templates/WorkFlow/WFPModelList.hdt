@@ -1,0 +1,115 @@
+<script language="JavaScript" src="##GetWebRootPath(/Scripts/Common.js)##"></Script>
+<!-- 日期控件引入 -->
+<script language="javascript" src="##GetWebRootPath(/Scripts/JSCalendar.js)##"></script>
+
+
+
+<form name="frmQueryEmp" method="POST" action="">
+<table class="searchtb" cellpadding="1" cellspacing="0">
+  <col style="padding-left:4px" width="15%">
+  <col style="padding-left:4px" width="18%">
+  <col style="padding-left:4px" width="15%">
+  <col style="padding-left:4px" width="18%">
+  <col style="padding-left:4px" width="15%">
+  <col style="padding-left:4px" width="18%">
+  <tr>
+	<td colspan="8" class=searchtr2>工作流程模型查询</td>
+  </tr>
+  <tr>
+		<td>模型代码</td>
+		<td><input name="code" maxlength=16 style="width:100%"></td>
+		<td>模型名称</td>
+		<td><input name="name" maxlength=16 style="width:100%"></td>
+		<td>模型分类</td>
+		<td><input  name="classify" maxlength=16 style="width:100%"></td>
+  </tr>
+  <tr>
+		<td>更新日期>=</td>
+		<td><input name="lastupddate1" onclick="showCalender(this,this)" maxlength=10 style="width:100%"></td>
+		<td>更新日期<=</td>
+		<td><input name="lastupddate2" onclick="showCalender(this,this)" maxlength=10 style="width:100%"></td>
+		<td></td>
+		<td align=center>
+			<input type="submit" name="sbtRunQuery" value=" 查询 " class="NormalSbt" onclick="return sb();">
+      <INPUT TYPE="reset" value=" 默认 " class="NormalSbt">
+		</td>
+</tr>
+</table>
+<BR>
+<SCRIPT LANGUAGE="JavaScript">
+	//保留查询条件
+	document.all.code.value = '<HDPrint Value=#code# Replace=#DBField2Js#>';
+	document.all.name.value = '<HDPrint Value=#name# Replace=#DBField2Js#>';
+	document.all.classify.value = '<HDPrint Value=#classify# Replace=#DBField2Js#>';
+	document.all.lastupddate1.value = '<HDPrint Value=#lastupddate1# Replace=#DBField2Js#>';
+	document.all.lastupddate2.value = '<HDPrint Value=#lastupddate1# Replace=#DBField2Js#>';
+
+	function sb()
+  {
+		if (!isValidDate(document.all.lastupddate1.value))
+    {
+      alert('您填写的日期格式需要调整为：YYYY.MM.DD');
+      document.all.lastupddate1.focus();
+			return false;
+		}
+		if (!isValidDate(document.all.lastupddate2.value))
+    {
+      alert('您填写的日期格式需要调整为：YYYY.MM.DD');
+      document.all.lastupddate2.focus();
+			return false;
+		}
+		return true;
+	}
+</SCRIPT>
+<HDPageBar>
+<table class="listtb" cellpadding="0" cellspacing="1">
+  <col style="padding-left:6px;padding-right:4px;width:100">
+  <col style="padding-left:6px;padding-right:4px;width:200">
+  <col style="padding-left:6px;padding-right:4px;width:50" align=center>
+  <col style="padding-left:6px;padding-right:4px;width:60" align=center>
+  <col style="padding-left:6px;padding-right:4px;width:120" align=center>
+  <col style="padding-left:6px;padding-right:4px;width:70" align=center>
+  <tr class=listtr1>
+		<td>流程代码</td>
+		<td>流程名称</td>
+		<td>分类</td>
+		<td>状态</td>
+		<td>更新时间</td>
+		<td>实例个数</td>
+  </tr>
+<HDLoop>
+	<tr class=newtd2>
+		
+		<td align=left>
+			<a href="##HDNet_AppName##/__ExplainModule?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Input#>&modelgid=<HDPrint Value=#modelgid# Replace=#DBField2Input#>&url=WFPModelMod" target="_blank"><HDPrint Value=#code#></a>
+		</td>
+		<td align=left>
+			<a href="##HDNet_AppName##/__ExplainModule?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Input#>&modelgid=<HDPrint Value=#modelgid# Replace=#DBField2Input#>&url=WFPModelMod" target="_blank"><HDPrint Value=#name#></a>
+		</td>
+		
+		<td >
+			<HDPrint Value=#classify#>	
+		</td>
+		<td >
+			<HDIF Equal(<HDPrint Value=#stat#>, 0)>未发布</HDIF>
+			<HDIF Equal(<HDPrint Value=#stat#>, 2)>暂停服务</HDIF>
+			<HDIF Equal(<HDPrint Value=#stat#>, 3)><FONT COLOR="blue">服务中</FONT></HDIF>
+			<HDIF Equal(<HDPrint Value=#stat#>, 5)><FONT COLOR="red">已作废</FONT></HDIF>
+		</td>
+		<td >
+			<HDPrint Value=#lastupddate#>	
+		</td>
+		<td >
+			<HDPrint Value=#ap1#>/<HDPrint Value=#ap2#>
+		</td>		
+	</tr>
+</HDLoop>
+
+<tr class="ListTr1">	      
+	<td align="center" colspan="9">	   
+		<input type="button" class="NormalSbt" value=" 刷新 " onClick="location.reload()">
+		<input type="hidden" name="Mysql" >
+	</td>
+</tr>
+</table>
+</form>

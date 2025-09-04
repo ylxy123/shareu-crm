@@ -1,0 +1,133 @@
+
+<script language="JavaScript">
+ var sNum = '';
+ var iNum = 1;
+</script>
+<form name="frmRep" method="Post" action="">
+<table class=searchtb cellspacing="0" cellpadding="1">
+  <col style="padding-left:4px;width:10%">
+  <col style="padding-left:4px;width:30%">
+  <col style="padding-left:4px;width:10%">
+  <col style="padding-left:4px;width:30%">
+  <col style="padding-left:4px;width:20%">
+  <tr class=searchtr2>
+    <td colspan=10>报表申请列表</td>
+  </tr>
+  <tr class=searchtr3>
+    <td>单号</td>
+    <td><INPUT TYPE="text" NAME="txtRepNum" maxlength=32 style="width:150"></td>
+    <td>状态</td>
+    <td>
+      <select name="selStat" style="width:150">
+        <option value="">--全部--</option>
+        <option value="10">未提交</option>
+        <option value="20">已提交</option>
+        <option value="40">已审批</option>
+      </select>
+    </td>
+    <td align=center>
+      <INPUT TYPE="button" name="btnSearch" value=" 查询 " onclick="return check()" class=NormalSbt>
+      <INPUT TYPE="reset" value=" 清除 " class=NormalSbt>
+    </td>
+  </tr>
+</table>
+<BR>
+<SCRIPT LANGUAGE="JavaScript">
+  document.all.txtRepNum.value = '<HDPrint Value=#txtRepNum# Replace=#DBField2Js#>';
+  document.all.selStat.value = '<HDPrint Value=#selStat# Replace=#DBField2Js#>';
+</SCRIPT>
+
+<HDPageBar>
+<table class=listtb cellspacing="1" cellpadding="1">
+  <col style="padding-left:4px;width:40" valign="top">
+  <col style="padding-left:4px;width:20%" valign="top">
+  <col style="padding-left:4px;width:" valign="top">
+  <col style="padding-left:4px;width:15%" align="center" valign="top">
+  <col style="padding-left:4px;width:10%" align="right" valign="top">
+  <col style="padding-left:4px;width:10%" align="center" valign="top">
+  <col style="padding-left:4px;width:8%" align="center" valign="top">
+
+  <tr class="listtr1">
+    <td>行号</td>
+    <td>报表名称</td>
+    <td>报表说明</td>
+    <td>属性</td>
+    <td align="center">期限(月)</td>
+    <td>状态</td>
+    <td>操作</td>
+  </tr>
+  <HDLoop>
+  <tr class="listtr3">
+  <script language="JavaScript">
+    if(sNum != '<HDPrint Value=#Num# Replace=#DBField2Js#>')
+    {
+      iNum = 1;
+      document.write( '<td colSpan=6 class=Newtd3>'
+                    + '<HDIF Equal(<HDPrint Value=#stat# Replace=#DBField2Js#>, 10)>'
+                    + '<a href="##HDNet_AppName##/__ExplainModule?Url=RepDemandAppMod&UsrGid=<HDPrint Value=#UsrGid#>&Num=<HDPrint Value=#Num# Replace=#DBField2Js#>" target="_blank"></HDIF>'
+                    + '<HDPrint Value=#Num#>【<HDPrint Value=#selstat# Replace=#DBField2Js#>】</td>'
+                    + '<HDIF Equal(<HDPrint Value=#stat# Replace=#DBField2Js#>, 10)></a></HDIF>'
+                    + '<td  class=Newtd3>&nbsp;<HDIF Equal(<HDPrint Value=#stat# Replace=#DBField2Js#>, 10)>'
+                    + '<a href="##HDNet_AppName##/__ExplainModule?Url=RepDemandAppDel&UsrGid=<HDPrint Value=#UsrGid#>&Num=<HDPrint Value=#Num# Replace=#DBField2Js#>" target="_blank">【删除】</td></HDIF></tr>');
+
+      sNum = '<HDPrint Value=#Num# Replace=#DBField2Js#>'
+      document.write( '<tr class="listtr3"><td align=right>' + iNum++ +'</td>'
+                    + '<td><HDPrint Value=#name# Replace=#DBField2Js#></td>'
+                    + '<td><HDPrint Value=#Memo# Replace=#DBField2Js#></td>'
+                    + '<td>点菜式(<HDPrint Value=#unitprice# Replace=#DBField2Js#>元/月)</td>'
+                    + '<td><HDPrint Value=#LimitMonths# Replace=#DBField2Js#></td>'
+                    + '<td><HDPrint Value=#Repusestat# Replace=#DBField2Js#></td>'
+                    + '<td>&nbsp;</td>');
+    }
+    else
+    {
+      document.write( '<td align=right>' + iNum++ +'</td>'
+                    + '<td><HDPrint Value=#name# Replace=#DBField2Js#></td>'
+                    + '<td><HDPrint Value=#Memo# Replace=#DBField2Js#></td>'
+                    + '<td>点菜式(<HDPrint Value=#unitprice# Replace=#DBField2Js#>元/月)</td>'
+                    + '<td><HDPrint Value=#LimitMonths# Replace=#DBField2Js#></td>'
+                    + '<td><HDPrint Value=#Repusestat# Replace=#DBField2Js#></td>'
+                    + '<td>&nbsp;</td>');
+    }
+  </script>
+  </tr>
+  </HDLoop>
+
+  <tr class="listtr1">
+    <td colspan=10>
+      <INPUT TYPE="button" name="btnAdd" value=" 新增 " class=NormalSbt onclick="return check()">
+      <INPUT TYPE="button" value=" 刷新 " onclick="location.reload()" class=NormalSbt>
+    </td>
+  </tr>
+</table>
+</form>
+
+<FieldSet style="Font-Family:Tahoma;Font-Size:9pt;">
+  <Legend><font color=red>特别提醒</font></Legend>
+  <li>对于未提交的申请单，可以通过点击“单号”链接，进行申请单的修改或删除该申请的操作。</li>
+  <li>对于已提交的申请单，则不能进行任何操作，等待管理员进行审批，审批通过后，点击“报表查询”菜单，就可以查看该报表了。</li>
+</FieldSet>
+
+<SCRIPT LANGUAGE="JavaScript">
+  function check()
+  {
+    if (event.srcElement.name == 'btnSearch')
+    {
+      frmRep.action='##HDNet_AppName##/__ExplainModule?Url=RepDemandAppList&UsrGid=<HDPrint Value=#UsrGid#>';
+      frmRep.target='_self';
+      frmRep.submit();
+      frmRep.action='';
+      frmRep.target='_self';
+      return true;
+    }
+    if (event.srcElement.name == 'btnAdd')
+    {
+      frmRep.action='##HDNet_AppName##/__ExplainModule?Url=RepDemandAppAdd&UsrGid=<HDPrint Value=#UsrGid#>';
+      frmRep.target='_blank';
+      frmRep.submit();
+      frmRep.action='';
+      frmRep.target='_self';
+      return true;
+    }
+  }
+</SCRIPT>

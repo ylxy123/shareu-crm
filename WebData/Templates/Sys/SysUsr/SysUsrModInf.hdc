@@ -1,0 +1,29 @@
+[Permission]
+SQL1=select 1 from usr where EntGid = __ENTGID__ and gid = '^^Gid^^' and Stat = '10'
+Remind1=您所指定的用户信息不存在！<SCRIPT LANGUAGE="JavaScript">alert('您所指定的用户信息不存在！'); window.close(); </SCRIPT>
+
+[Master]
+SQL=
+Count=
+
+
+[Detail]
+SQL1=select a.gid ugid , a.name name, a.code code, a.phone phone, a.alevel alevel,a.email email, a.stoped stoped, a.locked locked, a.sessionexpire/60 sessionexpire, a.stat stat,to_char(a.limitbdate,'yyyy.mm.dd hh24:mi') limitbdate, to_char(a.limitedate,'yyyy.mm.dd hh24:mi') limitedate,a.memo memo, a.SignPicture SignPicture from usr a, usr_alias b where a.entgid = b.entgid and a.gid = b.gid and a.code = b.code and a.entgid = __ENTGID__ and a.gid = ##Gid##
+
+[Where]
+0=
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[Title]
+Text1=系统-用户信息修改
+

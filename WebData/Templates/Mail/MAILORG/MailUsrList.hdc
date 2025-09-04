@@ -1,0 +1,77 @@
+[Permission]
+DEFAULT1=ConMaster
+DEFAULTValue1=SQL
+
+DEFAULT2=ConCount
+DEFAULTValue2=Count
+
+;标志
+DEFAULT3=HrefMOrgGid
+DEFAULTValue3=Often
+
+DEFAULT4=MOrgGid
+DEFAULTValue4=Often
+
+[Master]
+;MFlag='Mail'通讯录中的记录
+;MFlag='All'所有用户中的记录
+;MFlag='Often'常用联系人的记录
+
+SQL=select GID, CODE, NAME, POSITION, DEPTNAME, DEPTCODE, Phone, MOBILEPHONE, company, birthday from ((select B.USRGID GID, nvl(c.musrcode,B.code) CODE, nvl(c.musrname,B.NAME) NAME, nvl(c.position,B.POSITION) POSITION, nvl(c.deptname,D.NAME) DEPTNAME, nvl(c.deptcode,D.code2) DEPTCODE, NVL(C.phone, B.PHONE) Phone, NVL(C.MOBILEPHONE, B.MOBILEPHONE) MOBILEPHONE, a.gid MOrgGid, c.company, nvl(c.birthday,to_char(b.birthday,'mm.dd')) birthday from MailOrg a, hr_emp b, MailUsr c, DEPT D where a.ENTGID = __ENTGID__ AND B.EntGid = __ENTGID__ and C.Entgid = __ENTGID__ AND D.ENTGID = __ENTGID__ and b.usrgid = c.MUsrGid AND A.GID = C.MOrgGid AND A.USEUSRGID = __USRGID__ AND B.DEPTGID = D.GID and b.stat not in (2, 3, 4, 5)) union (select B.USRGID GID, B.CODE, B.NAME, B.POSITION, D.NAME DEPTNAME, D.code2 DEPTCODE, B.PHONE Phone, B.MOBILEPHONE MOBILEPHONE, 'All' MOrgGid, 'Intra用户' Company, to_char(b.birthday,'mm.dd') birthday from hr_emp b, DEPT D where B.EntGid = __ENTGID__ AND D.ENTGID = __ENTGID__ and b.deptgid = d.gid and b.stat not in (2, 3, 4, 5)) union (select GID, CODE, NAME, POSITION, DEPTNAME, DEPTCODE, Phone, MOBILEPHONE, 'Often' MOrgGid, 'Intra用户' Company, birthday from (select count(*) scount, B.USRGID GID, B.CODE, B.NAME, B.POSITION, D.NAME DEPTNAME, D.code2 DEPTCODE, B.PHONE Phone, B.MOBILEPHONE MOBILEPHONE, to_char(b.birthday,'mm.dd') birthday from mail a, mail_receiver c, hr_emp b, dept d where a.EntGid = __ENTGID__ AND B.EntGid = __ENTGID__ and c.EntGid = __ENTGID__ and d.EntGid = __ENTGID__ and a.gid = c.gid and c.usrgidex = b.usrgid and b.deptgid = d.gid and a.sendergid = __USRGID__ and b.stat not in (2, 3, 4, 5) group by B.USRGID, B.CODE, B.NAME, B.POSITION, D.NAME, D.CODE2, B.PHONE, B.MOBILEPHONE,to_char(b.birthday,'mm.dd') order by scount desc))) where 1 = 1  
+
+
+Count=Select count(*) from ((select B.USRGID GID, B.CODE, B.NAME, B.POSITION, D.NAME DEPTNAME,D.code2 DEPTCODE, NVL(C.phone, B.PHONE) Phone, NVL(C.MOBILEPHONE, B.MOBILEPHONE) MOBILEPHONE, a.gid MOrgGid, c.company from MailOrg a, hr_emp b, MailUsr c, DEPT D where a.ENTGID = __ENTGID__ AND B.EntGid = __ENTGID__ and C.Entgid = __ENTGID__ AND D.ENTGID = __ENTGID__ and b.usrgid = c.MUsrGid AND A.GID = C.MOrgGid AND A.USEUSRGID = __USRGID__ AND B.DEPTGID = D.GID and b.stat not in (2, 3, 4, 5)) union (select B.USRGID GID, B.CODE, B.NAME, B.POSITION, D.NAME DEPTNAME,D.code2 DEPTCODE, B.PHONE Phone, B.MOBILEPHONE MOBILEPHONE, 'All' MOrgGid, 'Intra用户' Company from hr_emp b, DEPT D where B.EntGid = __ENTGID__ AND D.ENTGID = __ENTGID__ and b.deptgid = d.gid and b.stat not in (2, 3, 4, 5)) union (select GID, CODE, NAME, POSITION, DEPTNAME,DEPTCODE, Phone, MOBILEPHONE, 'Often' MOrgGid, 'Intra用户' Company  from (select count(*) scount, B.USRGID GID, B.CODE, B.NAME, B.POSITION, D.NAME DEPTNAME,D.code2 DEPTCODE, B.PHONE Phone, B.MOBILEPHONE MOBILEPHONE from mail a, mail_receiver c, hr_emp b, dept d where a.EntGid = __ENTGID__ AND B.EntGid = __ENTGID__ and c.EntGid = __ENTGID__ and d.EntGid = __ENTGID__ and a.gid = c.gid and c.usrgidex = b.usrgid and b.deptgid = d.gid and a.sendergid = __USRGID__ and b.stat not in (2, 3, 4, 5) group by B.USRGID, B.CODE, B.NAME, B.POSITION, D.NAME,D.CODE2, B.PHONE, B.MOBILEPHONE order by scount desc))) where 1 = 1
+
+[Detail]
+SQL=select CMemo,CName,Dis from (select  '' CMemo,'所有联系人' CName ,'disabled' Dis from dual where '^^HrefMOrgGid^^'='All') union (select '' CMemo,'常用联系人' CName,'disabled' Dis from dual where '^^HrefMOrgGid^^'='Often') union (select CMemo ,CName ,'inline' Dis from MailOrg where gid='^^HrefMOrgGid^^')
+
+LoopSQL2=select decode(length(code1),12,'　',16,'　　',20,'　　　')||name title FROM DEPT WHERE ENTGID = __ENTGID__ order by code1
+LoopHDT2=Templates\Mail\Option_Attach.hdt
+LoopVAR2=DeptOptions
+
+[Where]
+1= and (MOrgGid=##HrefMOrgGid##)
+2= and lower(Position) like  lower('%' || ##ContactPosition## || '%') 
+3= and lower(DeptName) like  lower('%' || ##DeptName## || '%') 
+4= and (lower(CODE) like lower('%' || ##ContactUsrName## || '%') or lower(name) like lower('%' || ##ContactUsrName## || '%') or lower(Phone) like lower('%' || ##ContactUsrName## || '%') or lower(MobilePhone) like lower('%' || ##ContactUsrName## || '%'))
+5= 
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1= 
+
+[DefaultOrderBy]
+DefaultOrderBy=Deptcode,position,code
+
+[GroupBy]
+
+[LoopSQL]
+
+
+[Title]
+ChangePage=1
+ChangePageRow=15
+
+Log=
+PageKind=2
+Text1=通讯录页面
+Text2=
+Text3=
+Text4=
+Text5=
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=
+
+[Ajax]
+Addtional^^Mob^^1=update MailUsr set MOBILEPHONE = '^^MobV^^' where EntGid = __ENTGID__ and MUsrGid = '^^ContactUsrGid^^'
+
+Addtional^^Bir^^2=update MailUsr set BIRTHDAY = '^^BirV^^' where EntGid = __ENTGID__ and MUsrGid = '^^ContactUsrGid^^'
+
+Addtional^^Pho^^3=update MailUsr set Phone = '^^PhoV^^' where EntGid = __ENTGID__ and MUsrGid = '^^ContactUsrGid^^'

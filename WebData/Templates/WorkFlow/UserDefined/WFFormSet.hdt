@@ -1,0 +1,252 @@
+<script language="javascript" src="##GetWebRootPath(/scripts/Common.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/DateControl.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/DataInterface.js)##"></script>
+
+<SCRIPT LANGUAGE="JavaScript">
+  var iNo1 = 0; //供流程页面显示设置区使用
+  //var iNo2 = 0; //供流程页面交互设置区使用
+  var iRow = 0;
+  var arrArray = new Array;
+  var mCount = 0;
+</SCRIPT>
+
+<form method="post" name="frmDo" action="">
+<CENTER class=Title><font size=+2>流程页面设置</font></CENTER>
+
+<table class=newtb cellpadding="0" cellspacing="1" border="0">
+  <col width="13%">
+  <col width="20%">
+  <col width="13%">
+  <col width="20%">
+  <col width="14%">
+  <col width="20%">
+  <tr>
+    <td colspan=6 class=newtd2><B>页面基本信息</B></td>
+  </tr>
+  <tr>
+    <td class=newtd2>页面代码</td>
+    <td class=newtd3>
+      <HDPrint Value=#TaskCode#><INPUT TYPE="hidden" name="TaskCode" value="<HDPrint value=#TaskCode# Replace=#DBField2Input#>">
+    </td>
+    <td class=newtd2>任务名称</td>
+    <td class=newtd3>
+      <HDPrint Value=#TaskName#><INPUT TYPE="hidden" name="TaskName" value="<HDPrint value=#TaskName# Replace=#DBField2Input#>">
+    </td>
+    <td class=newtd2>流程描述</td>
+    <td class=newtd3>
+      <HDPrint Value=#TaskNote#><INPUT TYPE="hidden" name="TaskNote" value="<HDPrint value=#TaskNote# Replace=#DBField2Input#>">
+    </td>
+  </tr>
+  <tr>
+    <td class=newtd2>是否为开始</td>
+    <td class=newtd3>
+      <HDPrint Value=#IsStartPrint#><INPUT TYPE="hidden" name="IsStart" value="<HDPrint value=#IsStart# Replace=#DBField2Input#>">
+    </td>
+    <td class=newtd2>是否为结束</td>
+    <td class=newtd3><HDPrint Value=#IsEndPrint#></td>
+    <td class=newtd2>是否为抄送</td>
+    <td class=newtd3><HDPrint Value=#IsMcfPrint#></td>
+  </tr>
+</table>
+
+<br>
+
+<table class=newtb cellpadding="0" cellspacing="1" border="0">
+  <col style="PADDING-LEFT: 4px; WIDTH: 8%">
+  <col style="PADDING-LEFT: 4px; WIDTH: 20%">
+  <col style="PADDING-LEFT: 4px; WIDTH: 15%">
+  <col style="PADDING-LEFT: 4px; WIDTH: 15%">
+  <col style="PADDING-LEFT: 4px; WIDTH: 30%">
+  <col style="PADDING-LEFT: 4px; WIDTH: 12%">
+  <tr>
+    <td colspan=10 class=newtd2><B>流程页面显示设置区</B>&nbsp;&nbsp;<HDPrint value=#TaskList# Replace=#None#></td>
+  </tr>
+  <tr class=listtr3 align=center>
+    <td nowrap><b>行号</b></td>
+    <td nowrap><b>提示信息/显示信息</b></td>
+    <td nowrap><b>预览显示</b></td>
+    <td nowrap><b>控件信息</b></td>
+    <td nowrap><b>控件设置</b></td>
+    <td nowrap><b>操作</b></td>
+  </tr>
+  <HDLoop>
+  <SCRIPT LANGUAGE="JavaScript">
+    var temp = '';
+    temp = '<tr>'
+         + '<td class=newtd3 align=center>' + (iNo1 + 1) + '<input type="hidden" name="Line_' + iNo1 + '" value="<HDPrint value=#Line# Replace=#DBField2Js#>"><input type="hidden" name="TempFlowGid_1" value="<HDPrint value=#Gid# Replace=#DBField2Js#>"></td>'
+         + '<td class=newtd3><HDPrint value=#Title#><input type="hidden" name="Title_' + iNo1 + '" value="<HDPrint value=#Title# Replace=#DBField2Js#>"><input type="hidden" name="EAtype_' + iNo1 +'" value="<HDPrint value=#AtypePrint# Replace=#DBField2Js#>"><input type="hidden" name="ECode_' + iNo1 + '" value="<HDPrint value=#ECodePrint# Replace=#DBField2Js#>"><input type="hidden" name="FillNum_' + iNo1 + '" value="<HDPrint value=#FillNum# Replace=#DBField2Js#>"><input type="hidden" name="IsNull_' + iNo1 + '" value="<HDPrint value=#IsNull# Replace=#DBField2Js#>"><input type="hidden" name="IsCheckDate_' + iNo1 + '" value="<HDPrint value=#IsCheckDate# Replace=#DBField2Js#>"><input type="hidden" name="Evalue_' + iNo1 + '" value="<HDPrint value=#EvaluePrint# Replace=#DBField2Js#>"></td>'
+         + '<td class=newtd3><input type="image" src="##GetWebRootPath(<HDPrint value=#EShowPrint#>)##" disabled></td>'
+         + '<td class=newtd3><HDPrint value=#ENamePrint#></td>';
+
+    if ('<HDPrint value=#AtypePrint#>' == '1')//若为显示类控件，只提供"显示"复选框供选择
+    {
+      temp = temp + '<td class=newtd3><input type="hidden" name="IsFilled_' + iNo1 + '" value="0">1.<input type="checkbox" name="IsDisplay_' + iNo1 + '" value="<HDPrint value=#isdisplayvalue# Replace=#DBField2Js#>" onclick="return ChangeValue(this)" <HDPrint value=#isdisplaycheck#>>&nbsp;显示&nbsp;</td>';
+    }
+    else if ('<HDPrint value=#AtypePrint#>' == '2')//若为填写类控件，提供"编辑","显示"
+    {
+      temp = temp + '<td class=newtd3>1.<input type="checkbox" name="IsFilled_' + iNo1 +'" value="<HDPrint value=#isfilledvalue# Replace=#DBField2Js#>" onclick="return ChangeValue(this)" <HDPrint value=#isfilledcheck#>>&nbsp;编辑&nbsp;2.<input type="checkbox" name="IsDisplay_' + iNo1 + '" value="<HDPrint value=#isdisplayvalue# Replace=#DBField2Js#>" onclick="return ChangeValue(this)" <HDPrint value=#IsDisplaycheck#>>&nbsp;显示&nbsp;</td>';
+    }
+    temp = temp + '<td class=newtd3 align=center><font color=gray>[上移][下移]</font></td>';
+    document.write(temp);
+    iNo1++;
+  </SCRIPT>
+  </HDLoop>
+</table>
+
+<br>
+
+<!--
+<table class=newtb id="tb_Task" cellpadding="0" cellspacing="1" border="0">
+  <col style="PADDING-LEFT: 4px; WIDTH: 24%">
+  <col style="PADDING-LEFT: 4px; WIDTH: 20%">
+  <col style="PADDING-LEFT: 4px; WIDTH: 44%">
+  <col style="PADDING-LEFT: 4px; WIDTH: 12%">
+  <tr class=listtr1>
+    <td colspan=4>流程页面交互设置区</td>
+  </tr>
+  按钮控件为1;审批按钮为2
+  <tr class=listtr3 align=center>
+    <td colspan=4>
+      <a href="javascript:add_useRecord('1')">[按钮控件]</a>&nbsp;<font color=gray>[审批按钮]</font>
+      <HDPrint value=#NextStep# Replace=#None#>
+    </td>
+    <SCRIPT LANGUAGE="JavaScript">
+      var tempprint = '';//将该步骤所拥有的流转方向存放到该变量中，以便新增一个按钮控件所用
+      for(i = 0; i < iCount; i++)
+      {
+        tempprint = tempprint + arrArray[i];
+      }
+    </SCRIPT>
+  </tr>
+  <tr class=listtr3 align=center>
+    <td><b>按钮名称/交互标题</b></td>
+    <td><b>预览显示</b></td>
+    <td><b>流转方向/执行步骤</b></td>
+    <td><b>操作</b></td>
+  </tr>
+  <HDPrint value=#MutualList# Replace=#None#>
+</table>
+
+<br>
+-->
+<table class=newtb cellpadding="0" cellspacing="1" border="0">
+  <tr>
+    <td class=newtd1>
+      <INPUT TYPE="hidden" name="ModelGid" value="<HDPrint Value=#ModelGid#>">
+      <INPUT TYPE="hidden" name="ModelCode" value="<HDPrint Value=#ModelCode#>">
+      <INPUT TYPE="hidden" name="ModelName" value="<HDPrint Value=#ModelName#>">
+      <INPUT TYPE="hidden" name="taskdefgid" value="<HDPrint Value=#taskdefgid#>">
+      <INPUT TYPE="hidden" name="NextTaskCode" value="<HDPrint Value=#NextTaskCode#>">
+      <INPUT TYPE="hidden" name="NextTaskName" value="<HDPrint Value=#NextTaskName#>">
+      <input type="button" class="NormalSbt" value="&nbsp;保存&nbsp;" onClick="return save(this.form)">
+      <input type="button" class="NormalSbt" value="&nbsp;关闭&nbsp;" onClick="javaScript:window.close(this.form)">
+      <input type="hidden" name="mCount" value="">
+      <!--<input type="hidden" name="jCount" value="">-->
+    </td>
+  </tr>
+</table>
+</form>
+
+<iframe name="test" style="display='none'"></iframe>
+
+<SCRIPT LANGUAGE="JavaScript">
+function ChangeValue(obj)//调用该函数，改变复选框的值
+{
+  if (obj.value == 0)
+  {
+    obj.value = 1;
+  }
+  else if(obj.value == 1)
+  {
+    obj.value = 0;
+  }
+}
+
+/*
+function add_useRecord(str)//新增一行按钮控件信息
+{
+  var tr,td;
+
+  tr = tb_Task.insertRow();
+  tr.vAlign="top";
+
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin','<input type="text" name="MutualName_1" maxlength="32" style="width:100%;">');
+  td.className="newtd3";
+
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin','<input type="image" src="##GetWebRootPath(/Images/WorkFlow/diamond.gif)##" disabled><input type="hidden" name="FlowRunshow_1" value="/Images/WorkFlow/diamond.gif">');
+  td.className="newtd3";
+
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin',tempprint + '<input type="hidden" name="IsUsed_' + iNo2 + '" value=""><input type="text" name="Atype_"' + iNo2 + ' value="' + str + '">');//在这里增加一个隐藏字段，供合并流转方向的使用值
+  td.className="newtd3";
+
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin','<a href="#" onclick="window.parent.Deltr1(this)">删除</a>');
+  td.className="newtd3";
+  td.align="center";
+
+  iNo2++;
+}
+
+function Deltr1(obj)
+{
+  obj.parentElement.parentElement.removeNode(true);
+}
+*/
+function save(obj)
+{
+  /*
+  var TaskCount = parseInt('<HDPrint value=#TaskCount# Replace=#DBField2Js#>');//得到自定义流程的步骤数
+  var TempVar = "";
+  var jCount = 0;
+  var zCount = 0;
+
+  if(TaskCount != 0)
+  {
+    for(i = 0; i < obj.length; i++)
+    {
+      if(obj(i).name == 'boxname')
+      {
+        TempVar = TempVar + obj(i).value;
+        zCount++;
+        if(zCount % TaskCount == 0)
+        {
+          var temp;
+          temp = eval('document.all.IsUsed_' + jCount);
+          temp.value = TempVar;
+          TempVar = "";
+          jCount++;
+        }
+      }
+    }
+  }*/
+
+  //将所有checkbox选中
+  for(i = 0; i < obj.length; i++)
+  {
+    if(obj(i).name.substr(0,9) == 'IsFilled_' || obj(i).name.substr(0,10) == 'IsDisplay_')
+    {
+      obj(i).checked = true;
+    }
+  }
+
+
+  document.all.mCount.value = iNo1;//得到控件总数
+  //document.all.jCount.value = iNo2;//得到交互控件总数
+
+  //调用WFFormSet.pas生成相应的hdc,hdt,save.hdc,dave.hdt页面
+  //frmDo.action = '##HDNet_AppName##/WFFormSet?UsrGid=<HDPrint Value=#UsrGid#>';
+  //frmDo.target = 'test';
+  //frmDo.submit();
+  //frmDo.action = '';
+
+  //调用WFFlowSetForm.pas生成相应的hdc,hdt,save.hdc,dave.hdt页面并将该页面的设置信息保存到数据库中
+  frmDo.action = '##HDNet_AppName##/WFFlowSetForm?url=WFFormSetSave&UsrGid=<HDPrint Value=#UsrGid#>';
+  frmDo.target = '_self';
+  frmDo.submit();
+  frmDo.action = '';
+  return true;
+}
+</script>

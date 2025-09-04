@@ -1,0 +1,9 @@
+<HDLoop>
+  <tr>
+    <td class="newtd3" align=LEFT><HDPrint Value=#Code#>&nbsp;</td>
+    <td class="newtd3" align=LEFT><HDPrint Value=#Name#>&nbsp;</td>
+    <td class="newtd3" align=LEFT><HDPrint Value=#Note#>&nbsp;</td>
+    <td class="newtd3" align=CENTER><A HREF="##HDNet_AppName##/__ExplainModule?UsrGid=<HDPrint Value=#UsrGid#>&url=WFFormSet&modelgid=<HDPrint Value=#modelgid#>&taskdefgid=<HDPrint Value=#TaskDefGid#>" target="_blank">【对应页面设置】</A>&nbsp;</td>
+    <td class="newtd3" align=CENTER><font color="gray">【预览】</font>&nbsp;</td>
+  </tr>
+</HDLoop>

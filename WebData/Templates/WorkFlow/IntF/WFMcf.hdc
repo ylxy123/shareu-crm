@@ -1,0 +1,74 @@
+[Permission]
+SQL1=
+Remind1=
+
+[Master]
+SQL=
+Count=
+[Detail]
+;判断流程实例是否存在
+SQLForCondition1=select CreaterGid CreaterGid from WF_Flow where EntGid=##EntGid## and ModelGid=##ModelGid## and FlowGid=##FlowGid##
+
+;得到来源任务的任务定义Gid，判断是否存在，并且是不是抄送类型
+SQLForCondition2=select TaskDefGid FromTaskDefGid from WF_Task_Define where EntGid=##EntGid## and ModelGid=##ModelGid## and lower(Code)=lower(##FromTaskCode##) and IsMCF=1
+
+
+;判断数据条件
+Sql1=select 1 from dual where 1=1 ^^DataConditions^^
+
+
+[Where]
+1= 
+2= 
+3= 
+4= 
+5= 
+6= 
+7= 
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+;  1.1 更新FromTask的状态为3
+SQL1=update WF_Task set Stat = 3, ETime = sysdate where EntGid=##EntGid## and ModelGid=##ModelGid## and FlowGid=##FlowGid## and TaskDefGid=##FROMTASKDEFGID##  and ExecGid=##UsrGid## and IsMCF=1
+
+;  1.2.将WF_Task表中的该任务信息加入WF_Task_History
+Sql2=insert into WF_Task_History select * from WF_Task where EntGid=##EntGid## and ModelGid=##ModelGid## and FlowGid=##FlowGid## and Stat in (1,2,3, 4, 5,6) and TaskDefGid=##FROMTASKDEFGID##  and ExecGid=##UsrGid## and IsMCF=1
+
+;  1.3.删除流程的任务记录
+Sql3=delete from WF_Task where EntGid=##EntGid## and ModelGid=##ModelGid## and FlowGid=##FlowGid## and Stat in (1,2,3, 4, 5,6) and TaskDefGid=##FROMTASKDEFGID##  and ExecGid=##UsrGid## and IsMCF=1
+
+
+
+
+[Title]
+Text1=
+Text2=
+Text3=
+Text4=
+Text5=
+
+ChangePage=0
+Log=
+PageKind=0
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=
+URL6=
+URL7=
+URL8=
+URL9=
+URL10=

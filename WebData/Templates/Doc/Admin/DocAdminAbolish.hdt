@@ -1,0 +1,4 @@
+<script>
+	alert('作废公告成功！');
+	window.location.replace('##HDNet_AppName##/__ExplainModule?url=DocAdminList&usrgid=<HDPrint Value=#UsrGid#>');
+</script>

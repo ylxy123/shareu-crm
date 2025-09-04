@@ -1,0 +1,5 @@
+<script>
+  alert('工作流程设计页面保存成功！');
+  if(window.opener != null) opener.location.reload();
+  window.location.replace('##HDNet_AppName##/__ExplainModule?UsrGid=<HDPrint Value=#UsrGid#>&url=WFCreateForm&modelgid=<HDPrint Value=#modelgid#>');
+</script>

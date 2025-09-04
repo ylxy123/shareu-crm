@@ -1,0 +1,74 @@
+[Permission]
+DEFAULT1=txtYear
+DEFAULTValue1=^^CurYear^^
+
+
+[Master]
+SQL=select a.usrgid EmpUsrGid,  a.name EmpName,  b.name EmpDeptName,  a.gid EmpGid,  to_char(a.JOINDATE, 'YYYY.MM.DD') EmpJoinDate,  nvl(fate1,0) fate1,  nvl(fate2,0) fate2,  nvl(fate3,0) fate3,  nvl(fate4,0) fate4,  nvl(fate5,0) fate5,  nvl(fate6,0) fate6,  nvl(fate7,0) fate7,  nvl(fate8,0) fate8,  nvl(fate9,0) fate9, decode(to_CHAR(LastDate1,'YYYY.MM.DD'),'','','<br>有效至:'||to_CHAR(LastDate1,'YYYY.MM.DD')) LastDate1,decode(to_CHAR(LastDate2,'YYYY.MM.DD'),'','','<br>有效至:'||to_CHAR(LastDate2,'YYYY.MM.DD')) LastDate2, decode(to_CHAR(LastDate3,'YYYY.MM.DD'),'','','<br>有效至:'||to_CHAR(LastDate3,'YYYY.MM.DD')) LastDate3,  decode(nvl(fate1,0),0,'<font color=gray>0<font>',fate1) Sfate1, decode( nvl(fate2,0),0,'<font color=gray>0<font>',fate2) Sfate2,  decode(nvl(fate3,0),0,'<font color=gray>0<font>',fate3) Sfate3,  decode(nvl(fate4,0),0,'<font color=gray>0<font>',fate4) Sfate4,  decode(nvl(fate5,0),0,'<font color=gray>0<font>',fate5) Sfate5,  decode(nvl(fate6,0),0,'<font color=gray>0<font>',fate6) Sfate6,  decode(nvl(fate7,0),0,'<font color=gray>0<font>',fate7) Sfate7,  decode(nvl(fate8,0),0,'<font color=gray>0<font>',fate8) Sfate8,  decode(nvl(fate9,0),0,'<font color=gray>0<font>',fate9) Sfate9 from hr_emp a, org b,HD_hrholiday c  where a.deptgid = b.gid  and a.gid = c.HoEmpGid(+) and a.entgid = __ENTGID__ and b.entgid = __ENTGID__ and c.entgid(+) = __ENTGID__ and a.stat in (0,1,6,7) and b.sortid = '2001' and a.code <> 'Heading'
+Count=select count(1) from hr_emp a, org b,HD_hrholiday c  where a.deptgid = b.gid  and a.gid = c.HoEmpGid(+) and a.entgid = __ENTGID__ and b.entgid = __ENTGID__ and c.entgid(+) = __ENTGID__ and a.stat in (0,1,6,7) and b.sortid = '2001' and a.code <> 'Heading' 
+
+[Detail]
+;查询部门列表
+LoopSQL1=select name DeptName, LayerCode from org where sortid = '2001' order by layercode
+LoopHDT1=Templates\HR\HREmpState_DeptList.hdt
+LoopVAR1=DeptList
+
+SQL1=select count(*) ModRt from HD_HrHolidayRt a, V_Org_Usr b where  a.entgid=##EntGid## and b.EntGid = ##EntGid## and a.UsrGidEx = b.OrgGid and b.UsrGid = __USRGID__ and a.RTID like '1_'
+
+SQL2=select sum(rt) ModRt2 from (select count(*) rt from USR_RT where EntGid = ##EntGid## and USRGID = __USRGID__ and lower(RTID) = lower('HrEmpHolidaySet') and ATYPE = 10 union select count(*) rt from ORG_RT a, V_Org_Usr b where  a.entgid=##EntGid## and b.EntGid = ##EntGid## and a.ORGGID = b.OrgGid and b.UsrGid = __USRGID__ and lower(RTID) = lower('HrEmpHolidaySet') and ATYPE = 10)
+ 
+SQL3=select count(*) HoRt from HD_HrHolidayRt a, V_Org_Usr b where  a.entgid=##EntGid## and b.EntGid = ##EntGid## and a.UsrGidEx = b.OrgGid and b.UsrGid = __USRGID__ and a.RTID like '_1'
+
+[Where]
+10=and instrb(b.layercode, ##Dept##) = 1
+20=and c.ayear(+) = '^^txtYear^^' 
+
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+
+
+[DefaultOrderBy]
+DefaultOrderBy=b.layercode, a.name
+
+[GroupBy]
+
+[AddtionalSQL]
+SQl=
+SQL1=
+SQL2=
+
+
+[Title]
+Text1=员工假期看板
+Text2=
+Text3=
+Text4=
+Text5=
+log=
+ChangePage=0
+PageKind=0
+
+
+
+[Ajax]
+;如果HD_HrHoliday中没有数据就进行更新
+AddtionalSQL1=insert into HD_HrHoliday(ENTGID, GID, Ayear, HoEmpGid, ^^FateType^^) select __ENTGID__, sys_guid(), '^^Year^^', '^^txtHoUsrGid^^', '^^Fate^^' from dual where not exists (select GID from HD_HrHoliday where HoEmpGid = '^^txtHoUsrGid^^' and ENTGID = __ENTGID__ and Ayear = '^^Year^^')
+
+;如果已有数据的话就更新数据
+AddtionalSQL2=update HD_HrHoliday set ^^FateType^^ = '^^Fate^^' where exists (select count(1) from HD_HrHoliday where HoEmpGid = '^^txtHoUsrGid^^' and ENTGID = __ENTGID__ and Ayear = '^^Year^^') and ENTGID = __ENTGID__ and Ayear = '^^Year^^' and HoEmpGid = '^^txtHoUsrGid^^'
+
+;记录日志
+AddtionalSQL3=insert into LOG(ENTGID, ENTCODE, ENTNAME, USRGID, USRCODE, USRNAME, CREATEDATE, ATYPE, ACONTENT, IP) select __ENTGID__,##EntCode##,Name,##CurUsrGid##,##CurUsrCode##,##CurUsrName##,sysdate,10,##CurUsrName##||'['||##CurUsrCode##||']成功修改假期数据！',sys_context('userenv', 'IP_ADDRESS') from ent where gid = __ENTGID__
+
+
+
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=

@@ -1,0 +1,44 @@
+[Permission]
+SQL6=select 1 from YW_Customer_Con where EntGid = ##EntGid## and CustGid = '^^CustGid^^' and ConGid = ##ConGid## and ConStat = '已完成'
+Remind6=<script>alert('由于当前客户合同状态为已完成，无法作废该合同！')</script><script>history.back();</script>由于当前客户合同状态为已完成，无法作废该合同！
+
+SQL7=select 1 from YW_Customer_Con where EntGid = ##EntGid## and CustGid = '^^CustGid^^' and ConGid = ##ConGid## and ConStat = '已作废'
+Remind7=<script>alert('由于当前客户合同状态为已作废，无需再作废该合同！')</script><script>history.back();</script>由于当前客户合同状态为已作废，无需再作废该合同！
+
+
+[Master]
+
+[Detail]
+SQLForCondition1=select * from YW_Customer where EntGid = ##EntGid## and Gid = ##CustGid##
+
+[Where]
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+;只做逻辑删除，不做物理删除
+SQL1=update YW_Customer_Con set ConStat = '已作废' where EntGid = ##EntGid## and CustGid = ##CustGid## and ConGid = ##ConGid##
+
+[Title]
+Text1=作废客户合同
+Text2=
+Text3=
+Text4=
+Text5=
+Log=成功作废客户合同：[^^CustName^^]
+
+PageKind=0
+
+[Link]
+URL1=
+URL2=
+

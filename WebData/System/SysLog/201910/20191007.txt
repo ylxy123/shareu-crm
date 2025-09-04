@@ -1,0 +1,46 @@
+13:29:57	系统错误:【您所指定的组织是不允许删除的，如果需要删除，请先设置为可删除，然后才能正常删除！<script language="JavaScript">alert('您所指定的组织是不允许删除的，如果需要删除，请先设置为可删除，然后才能正常删除！'); history.back();</script>】。对应Sql：select 1 from Org where EntGid = '20000000000000000000000000000001' and Gid = '7480CF1AF6124A34A393329BFBE98273' and '20' = '20'
+
+14:39:35	系统错误:【对不起，您没有添加该部门员工资料的权限！<SCRIPT LANGUAGE="JavaScript">alert('对不起，您没有添加该部门员工资料的权限！'); window.close();</SCRIPT>】。对应Sql：select 1 from dual where exists (select e.gid from dept e, hr_rt f, v_org_usr g where e.EntGid = '20000000000000000000000000000001' and f.EntGid = '20000000000000000000000000000001' and g.EntGid = '20000000000000000000000000000001' and f.usrgidex = g.ORGGID and g.usrgid = '2AB4562E76344852956A6AEDEEC4E1AE' and e.gid = 'E58988681FA7477DB4DBE5517A196A39' and f.rtid = 2 and ((f.atype = 0 and f.dept = e.Gid) or (f.atype = 1 and f.dept <> e.Gid and e.Gid in (select gid from dept where EntGid = '20000000000000000000000000000001' and Code1 like (select Code1 from dept where EntGid = '20000000000000000000000000000001' and Gid = f.dept) || '%')) or (f.atype = 2 and e.Gid in (select gid from dept where EntGid = '20000000000000000000000000000001' and Code1 like (select Code1 from dept where EntGid = '20000000000000000000000000000001' and Gid = f.dept) || '%')))) and not exists (select e.gid from dept e, hr_rt f, v_org_usr g where e.EntGid = '20000000000000000000000000000001' and f.EntGid = '20000000000000000000000000000001' and g.EntGid = '20000000000000000000000000000001' and f.usrgidex = g.ORGGID and g.usrgid = '2AB4562E76344852956A6AEDEEC4E1AE' and e.gid = 'E58988681FA7477DB4DBE5517A196A39' and f.rtid = 0 and ((f.atype = 0 and f.dept = e.Gid) or (f.atype = 1 and f.dept <> e.Gid and e.Gid in (select gid from dept where EntGid = '20000000000000000000000000000001' and Code1 like (select Code1 from dept where EntGid = '20000000000000000000000000000001' and Gid = f.dept) || '%')) or (f.atype = 2 and e.Gid in (select gid from dept where EntGid = '20000000000000000000000000000001' and Code1 like (select Code1 from dept where EntGid = '20000000000000000000000000000001' and Gid = f.dept) || '%'))))
+
+14:40:07	系统错误:【对不起，您没有添加该部门员工资料的权限！<SCRIPT LANGUAGE="JavaScript">alert('对不起，您没有添加该部门员工资料的权限！'); window.close();</SCRIPT>】。对应Sql：select 1 from dual where exists (select e.gid from dept e, hr_rt f, v_org_usr g where e.EntGid = '20000000000000000000000000000001' and f.EntGid = '20000000000000000000000000000001' and g.EntGid = '20000000000000000000000000000001' and f.usrgidex = g.ORGGID and g.usrgid = '2AB4562E76344852956A6AEDEEC4E1AE' and e.gid = '40000000000000000000000000000001' and f.rtid = 2 and ((f.atype = 0 and f.dept = e.Gid) or (f.atype = 1 and f.dept <> e.Gid and e.Gid in (select gid from dept where EntGid = '20000000000000000000000000000001' and Code1 like (select Code1 from dept where EntGid = '20000000000000000000000000000001' and Gid = f.dept) || '%')) or (f.atype = 2 and e.Gid in (select gid from dept where EntGid = '20000000000000000000000000000001' and Code1 like (select Code1 from dept where EntGid = '20000000000000000000000000000001' and Gid = f.dept) || '%')))) and not exists (select e.gid from dept e, hr_rt f, v_org_usr g where e.EntGid = '20000000000000000000000000000001' and f.EntGid = '20000000000000000000000000000001' and g.EntGid = '20000000000000000000000000000001' and f.usrgidex = g.ORGGID and g.usrgid = '2AB4562E76344852956A6AEDEEC4E1AE' and e.gid = '40000000000000000000000000000001' and f.rtid = 0 and ((f.atype = 0 and f.dept = e.Gid) or (f.atype = 1 and f.dept <> e.Gid and e.Gid in (select gid from dept where EntGid = '20000000000000000000000000000001' and Code1 like (select Code1 from dept where EntGid = '20000000000000000000000000000001' and Gid = f.dept) || '%')) or (f.atype = 2 and e.Gid in (select gid from dept where EntGid = '20000000000000000000000000000001' and Code1 like (select Code1 from dept where EntGid = '20000000000000000000000000000001' and Gid = f.dept) || '%'))))
+
+15:59:48	系统错误:【ORA-00911: 无效字符; in ChangePage;  in ParseMaster】。对应Sql：select gid, name, type, code1 LayerCode, (select COUNT(*) from Dept where EntGid = '' and CODE1 like a.code1||'%' and code1 <> a.code1) ChildCount from DEPT a WHERE EntGid = '' and code1 like ##hqcode1##||'%' Order By code1
+
+16:09:46	系统错误:【您所指定的组织是不允许删除的，如果需要删除，请先设置为可删除，然后才能正常删除！<script language="JavaScript">alert('您所指定的组织是不允许删除的，如果需要删除，请先设置为可删除，然后才能正常删除！'); history.back();</script>】。对应Sql：select 1 from Org where EntGid = '20000000000000000000000000000001' and Gid = 'E58988681FA7477DB4DBE5517A196A39' and '20' = '20'
+
+16:10:11	系统错误:【您所指定的组织是不允许删除的，如果需要删除，请先设置为可删除，然后才能正常删除！<script language="JavaScript">alert('您所指定的组织是不允许删除的，如果需要删除，请先设置为可删除，然后才能正常删除！'); history.back();</script>】。对应Sql：select 1 from Org where EntGid = '20000000000000000000000000000001' and Gid = 'E58988681FA7477DB4DBE5517A196A39' and '20' = '20'
+
+17:17:33	系统错误:【ORA-00904: "A"."CUSTTYPE": 标识符无效; in ChangePage;  in ParseMaster】。对应Sql：select count(*) from YW_Customer a Where a.EntGid = '20000000000000000000000000000001' and a.Stat = 10 and a.CustType = 10
+
+17:19:20	系统错误:【ORA-00904: "A"."CUSTTYPE": 标识符无效; in ChangePage;  in ParseMaster】。对应Sql：select count(*) from YW_Customer a Where a.EntGid = '20000000000000000000000000000001' and a.Stat = 10 and a.CustType = 10
+
+17:20:19	系统错误:【ORA-00904: "A"."CUSTTYPE": 标识符无效; in ChangePage;  in ParseMaster】。对应Sql：select count(*) from YW_Customer a Where a.EntGid = '20000000000000000000000000000001' and a.Stat = 10 and a.CustType = 10
+
+19:02:31	系统错误:【ORA-00904: "A"."CUSTTYPE": 标识符无效; in ChangePage;  in ParseMaster】。对应Sql：select count(*) from YW_Customer a Where a.EntGid = '20000000000000000000000000000001' and a.CustType = 10
+
+19:03:37	系统错误:【ORA-00904: "A"."CUSTTYPE": 标识符无效; in ChangePage;  in ParseMaster】。对应Sql：select count(*) from YW_Customer a Where a.EntGid = '20000000000000000000000000000001' and a.Stat = 10 and a.CustType = 10 and a.AMUsrGid = '2AB4562E76344852956A6AEDEEC4E1AE'
+
+19:04:44	系统错误:【ORA-00942: 表或视图不存在】。对应Sql：select 1 from CT_Customer where EntGid = '20000000000000000000000000000001' and Gid = 'D01AE06B8E434F129D893C006445E900'
+
+19:04:52	系统错误:【ORA-00942: 表或视图不存在】。对应Sql：select 1 from CT_Customer where EntGid = '20000000000000000000000000000001' and Gid = 'D01AE06B8E434F129D893C006445E900'
+
+19:05:16	系统错误:【ORA-00942: 表或视图不存在】。对应Sql：select 1 from CT_Customer where EntGid = '20000000000000000000000000000001' and Gid = 'D01AE06B8E434F129D893C006445E900'
+
+19:21:09	系统错误:【ORA-00904: "A"."CUSTTYPE": 标识符无效; in ChangePage;  in ParseMaster】。对应Sql：select count(*) from YW_Customer a Where a.EntGid = '20000000000000000000000000000001' and a.Stat = 10 and a.CustType = 10 and a.AMUsrGid = '2AB4562E76344852956A6AEDEEC4E1AE'
+
+20:09:21	系统错误:【ORA-00904: "A"."CUSTTYPE": 标识符无效; in ChangePage;  in ParseMaster】。对应Sql：select count(*) from YW_Customer a Where a.EntGid = '20000000000000000000000000000001' and a.Stat = 10 and a.CustType = 10 and a.AMUsrGid = '2AB4562E76344852956A6AEDEEC4E1AE'
+
+20:29:18	系统错误:【ORA-00904: "A"."CUSTTYPE": 标识符无效; in ChangePage;  in ParseMaster】。对应Sql：select count(*) from YW_Customer a Where a.EntGid = '20000000000000000000000000000001' and a.CustType = 10
+
+20:55:36	系统错误:【ORA-00942: 表或视图不存在;  in ParseDetailSQL;  in ParseDetail】。对应Sql：select distinct DeUsrGid, DeUsrCode, DeUsrName from CT_Customer where EntGid = '20000000000000000000000000000001' and Stat = 10 and DeUsrGid is not null order by DeUsrName
+
+21:02:23	系统错误:【ORA-00942: 表或视图不存在;  in ParseDetailSQL;  in ParseDetail】。对应Sql：select distinct DeUsrGid, DeUsrCode, DeUsrName from CT_Customer where EntGid = '20000000000000000000000000000001' and Stat = 10 and DeUsrGid is not null order by DeUsrName
+
+21:36:06	系统错误:【ORA-00942: 表或视图不存在;  in ParseDetailSQL;  in ParseDetail】。对应Sql：select a.*, decode(a.ConStat, '进行中', 'blue', '已完成', 'red', '已作废', 'gray', 'black') StatColor from XJ_Customer_Con a where a.EntGid = '20000000000000000000000000000001' and a.CustGid = '354DF2A83F734EACB637F4B88F27098D' and ConGid = '6B8AC3889A494BCCAB880C0B2DFC0096'
+
+21:43:11	系统错误:【ORA-00942: 表或视图不存在;  in ParseDetailSQL;  in ParseDetail】。对应Sql：select a.*, decode(a.ConStat, '进行中', 'blue', '已完成', 'red', '已作废', 'gray', 'black') StatColor from XJ_Customer_Con a where a.EntGid = '20000000000000000000000000000001' and a.CustGid = '354DF2A83F734EACB637F4B88F27098D' and ConGid = 'A764EEAC39A645E4846200F14F739CD3'
+
+22:04:03	系统错误:【<script>alert('由于当前客户合同状态为已作废，无需再作废该合同！')</script><script>history.back();</script>由于当前客户合同状态为已作废，无需再作废该合同！】。对应Sql：select 1 from YW_Customer_Con where EntGid = '20000000000000000000000000000001' and CustGid = '354DF2A83F734EACB637F4B88F27098D' and ConGid = 'A764EEAC39A645E4846200F14F739CD3' and ConStat = '已作废'
+
+22:04:09	系统错误:【<script>alert('由于当前客户合同状态为已作废，无法修改该合同！')</script><script>history.back();</script>由于当前客户合同状态为已作废，无法修改该合同！】。对应Sql：select 1 from YW_Customer_Con where EntGid = '20000000000000000000000000000001' and CustGid = '354DF2A83F734EACB637F4B88F27098D' and ConGid = 'A764EEAC39A645E4846200F14F739CD3' and ConStat = '已作废'
+

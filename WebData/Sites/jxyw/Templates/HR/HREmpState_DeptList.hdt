@@ -1,0 +1,5 @@
+<HDLoop>
+document.write('<option value="<HDPrint Value=#LayerCode#>">');
+document.write(RepeatString('&nbsp;', String('<HDPrint Value=#LayerCode#>').length - 4) + '<HDPrint Value=#DeptName#>');
+document.write('</option>');
+</HDLoop>

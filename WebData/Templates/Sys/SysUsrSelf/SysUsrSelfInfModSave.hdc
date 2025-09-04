@@ -1,0 +1,44 @@
+[Permission]
+SQL1=select 1 from usr where EntGid = __ENTGID__ and gid = '^^Gid^^'
+Remind1=您要修改的用户不存在！<script language="JavaScript">alert('你要修改的用户不存在！'); window.close();</script>
+
+
+[Master]
+
+
+
+[Detail]
+
+SQL1=
+
+[Where]
+1=
+
+[DefaultWhere]
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+
+SQL1=Update Usr set lastupddate = sysdate, name = ##txtName##, Phone = ##txtPhone##, email = ##txtEmail##, memo = ##txtMemo##, sessionexpire = to_number(##txtSessionExpire##, '99.99') * 60 where EntGid = __ENTGID__ and Gid = ##Gid##
+
+
+AttachSqlDel=update Usr set SignPicture = '' where EntGid = ##EntGid## and Gid = ##GID##
+AttachSqlAdd1=update Usr set SignPicture = @@FilePath@@ where EntGid = ##EntGid## and Gid = ##GID##
+
+[Title]
+Text1=个人信息修改保存
+
+ChangePage=0
+PageKind=2
+
+Log=成功修改个人信息！
+
+AttachCtrl=SignPicture
+AttachPath=SignPicture

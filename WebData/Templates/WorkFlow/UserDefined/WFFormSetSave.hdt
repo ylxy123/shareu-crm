@@ -1,0 +1,5 @@
+<script>
+  alert('成功定制当前页面！');
+  if(window.opener != null) opener.location.reload();
+  window.location.replace('##HDNet_AppName##/__ExplainModule?UsrGid=<HDPrint Value=#UsrGid#>&url=WFFormSet&modelgid=<HDPrint Value=#modelgid#>&taskdefgid=<HDPrint Value=#TaskDefGid#>');
+</script>

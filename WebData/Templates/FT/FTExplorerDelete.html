@@ -1,0 +1,8 @@
+<script>
+
+window.location.replace(window.status);  //恢复暂存在window.status中的地址/window.status = '';
+if ('##param1##' == 0)
+	if (window.parent.treeview != null && window.name != 'treeview')
+		window.parent.treeview.location.reload();
+
+</script>

@@ -1,0 +1,4 @@
+<script>
+  alert("成功设置工作流程任务下一任务！");
+  location.replace("##HDNet_AppName##/__ExplainModule?UsrGid=<HDPrint Value=#UsrGid#>&modelgid=<HDPrint Value=#modelgid#>&url=WFConditionMod&taskdefgid=<HDPrint Value=#taskdefgid#>");
+</script>;

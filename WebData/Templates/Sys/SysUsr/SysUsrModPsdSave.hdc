@@ -1,0 +1,34 @@
+[Permission]
+SQL1=select 1 from usr where EntGid = __ENTGID__ and Gid = '^^Gid^^' and Stat = '10'
+Remind1=您所指定的用户信息不存在！<SCRIPT LANGUAGE="JavaScript">alert('您所指定的用户信息不存在！'); window.close(); </SCRIPT>
+
+[Master]
+
+[Detail]
+
+
+[Where]
+0=
+
+[AddtionalSQL]
+SQL1=update USR set lastupddate = sysdate, PASSWORD = ##psdPassword##, PSDMODDATE = sysdate where EntGid = __ENTGID__ and Gid=##Gid##
+SQL2=update USR_ALIAS set lastupddate = sysdate, PASSWORD = ##psdPassword##, PSDMODDATE = sysdate where EntGid = __ENTGID__ and Gid=##Gid##
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[Title]
+Text1=系统-用户密码修改保存
+
+Log=成功修改用户[^^Code^^]密码
+
+[Link]
+URL1=

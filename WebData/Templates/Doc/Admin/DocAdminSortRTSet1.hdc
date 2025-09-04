@@ -1,0 +1,52 @@
+[Permission]
+SQL1=select 1 from Doc_SORT where entgid=__ENTGID__ and gid = ##gid##
+ReMind1=您指定的公告分类没有找到！
+
+
+[Master]
+SQL=select a.gid gid, a.sortname sortname, nvl(b.rtid,'000') rtid, substr(nvl(b.rtid,'000'), 1, 1) rtid1, substr(nvl(b.rtid,'000'), 2, 1) rtid2,substr(nvl(b.rtid,'000'), 3, 1) rtid3, c.code,c.name usrname,b.usrgidex usrgidex from doc_sort a ,doc_rt b,v_usr c where a.entgid =__ENTGID__ and b.entgid=__ENTGID__ and c.entgid=__ENTGID__ and a.display=1 and a.gid=b.sortgid and c.gid=b.usrgidex and b.sortgid=##gid##  and a.stat = 1
+
+Count=select count(*) from doc_sort a ,doc_rt b,v_usr c where a.entgid =__ENTGID__ and b.entgid=__ENTGID__ and c.entgid=__ENTGID__ and a.display=1 and a.gid=b.sortgid and c.gid=b.usrgidex and b.sortgid=##gid##  and a.stat = 1
+
+
+[Detail]
+SQL1=select decode(DISPLAY,1,'启用',0,'不启用')DISPLAY,sortname ,gid sortgid from Doc_SORT  where entgid=__ENTGID__ and gid=##gid##
+
+[Where] 
+1= 
+2= 
+3= 
+4= 
+5=
+6= 
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=C.SortID,C.Code
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+SQL1=delete from doc_rt where EntGid = ##EntGid## and RTID = '000'
+
+[Title]
+ChangePage=0
+Log=
+PageKind=
+Text1=公告管理：公告分类权限设置
+Text2=
+Text3=
+Text4=
+Text5=
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=

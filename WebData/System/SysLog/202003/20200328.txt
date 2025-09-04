@@ -1,0 +1,2 @@
+13:33:42	系统错误:【ORA-00911: 无效字符;  in ParseDetailSQL;  in ParseDetail】。对应Sql：select a.*, decode(a.stat, 10, '已保存', 20, '已发布', 99, '已作废') StatName from YW_Wage a where a.EntGid = '20000000000000000000000000000001' and a.Gid = ##WageGid##
+

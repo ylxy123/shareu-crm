@@ -1,0 +1,12 @@
+<HDLoop>
+<script>	
+var iColumns = tab_vacation.rows.length;
+	add_tr(tab_vacation,
+		'<INPUT TYPE="text" NAME="VACATIONTYPE_'+(iColumns-1)+'" maxlength="16" size=10 value="<HDPrint Value=#TYPE# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="VACATIONSTARTTIME_'+(iColumns-1)+'" maxlength="10" size=10 value="<HDPrint Value=#STARTDATE# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="VACATIONENDTIME_'+(iColumns-1)+'" maxlength="10" size=10 value="<HDPrint Value=#ENDDATE# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="VACATIONTOTALTIME_'+(iColumns-1)+'" maxlength="10" size=10 value="<HDPrint Value=#TOTALDATE# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="VACATIONWORKTRAN_'+(iColumns-1)+'" maxlength="512" size=31 value="<HDPrint Value=#WORKTRAN# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="VACATIONMEMO_'+(iColumns-1)+'" maxlength="512" size=32 value="<HDPrint Value=#MEMO# Replace=#DBField2Input#>">');
+</script>
+</HDLoop>

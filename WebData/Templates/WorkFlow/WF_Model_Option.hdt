@@ -1,0 +1,4 @@
+<HDLoop>
+  <option value="<HDPrint Value=#ModelGid#>">
+  <HDPrint Value=#Name#><HDPrint Value=#Stat# Replace=#None#>  </option>
+</HDLoop>

@@ -1,0 +1,132 @@
+<form name="frmEntDtl">
+<table class="NewTb" cellpadding="0" cellspacing="1">
+	<col width="115" style="padding-left:4px">
+	<col style="padding-left:4px">
+	<col width="135" style="padding-left:4px">
+	<col style="padding-left:4px">
+	<tr class="NewTr1">
+		<td colspan=4><B>企业信息明细</B></td>
+	</tr>
+	<tr class="NewTr3">
+		<td class="NewTd2">企业代码：</td>
+		<td class="NewTd3">##param2##</td>
+		<td class="NewTd2">海鼎编码：</td>
+		<td class="NewTd3">##param4##</td>
+	</tr>
+	<tr class="NewTr3">
+		<td class="NewTd2">企业名称：</td>
+		<td class="NewTd3" colspan=3>##param3##</td>
+	</tr>
+	<tr class="NewTr3">
+		<td class="NewTd2">企业简称：</td>
+		<td class="NewTd3">##param5##</td>
+		<td class="NewTd2">企业密码：</td>
+		<td class="NewTd3">&nbsp;</td>
+	</tr>
+	<tr class="NewTr3">
+		<td class="NewTd2">联系电话：</td>
+		<td class="NewTd3">##param7##</td>
+		<td class="NewTd2">电子邮件</td>
+		<td class="NewTd3">##param11##</td>
+	</tr>
+	<tr class="NewTr3">
+		<td class="NewTd2">URL</td>
+		<td class="NewTd3" colspan=3>##param8##</td>
+	</tr>
+	<tr class="NewTr3">
+		<td class="NewTd2">登录页面：</td>
+		<td class="NewTd3">##param9##</td>
+		<td class="NewTd2">注销 URL：</td>
+		<td class="NewTd3">##param10##</td>
+	</tr>
+	<tr class="NewTr3">
+		<td class="NewTd2">是否必须使用令牌：</td>
+		<td class="NewTd3"><input type="checkbox" name="chkIsUse" value="10" ##param12## disabled></td>
+		<td class="NewTd2">是否允许令牌重复分配：</td>
+		<td class="NewTd3"><input type="checkbox" name="chkMultiSign" value="10" ##param13## disabled></td>
+	</tr>
+	<tr class="NewTr3">
+		<td class="NewTd2">用户密码提醒周期：</td>
+		<td class="NewTd3">##param14##天</td>
+		<td class="NewTd2">用户别名附加代码：</td>
+		<td class="NewTd3"><input type="checkbox" name="chkUseUsrCode" value="10" ##param15## disabled></td>
+	</tr>
+	<tr class="NewTr3">
+		<td class="NewTd2">用户限制数量：</td>
+		<td class="NewTd3">##param16## </td>
+		<td class="NewTd2">是否启用：</td>
+		<td class="NewTd3"><input type="checkbox" name="chkStat" value="10" ##param20## disabled></td>
+	</tr>
+	<tr class="NewTr3">
+		<td class="NewTd2">可使用空间：</td>
+		<td class="NewTd3">##param22## G</td>
+		<td class="NewTd2">已使用空间：</td>
+		<td class="NewTd3">##param23## G</td>
+	</tr>
+	<tr class="NewTr3">
+		<td class="NewTd2">开始日期：</td>
+		<td class="NewTd3">
+			##param17##
+		</td>
+		<td class="NewTd2">截止日期：</td>
+		<td class="NewTd3">
+			##param18##
+		</td>
+	</tr>
+	<tr class="NewTr3">
+		<td class="NewTd2">备注：</td>
+		<td colspan=3 class="NewTd3">##param19##</td>
+	</tr>
+</table>
+<table width="100%" cellpadding="0" cellspacing="0" class="NewTb"  >
+	<tr class="NewTr1">
+		<td>企业权限信息</td>
+	</tr>
+	<tr>
+		<td align="" colspan="2" class=NewTd3 style="padding:0;background-color:#ffffff" >
+			<div style="BORDER-BOTTOM: 2px inset; BORDER-LEFT: 2px inset; BORDER-RIGHT: 2px inset; BORDER-TOP: 2px inset; HEIGHT: 300px; OVERFLOW-Y: scroll; WIDTH: 100%">
+				<table cellpadding="0" cellspacing="0" border="0" width="">
+				##param24##
+				</table>
+			</div>
+		</td>
+	</tr>
+</table>
+<table width="100%" cellpadding="0" cellspacing="0" class="NewTb">
+	<tr class="NewTr1">
+		<td colspan=4>
+			<input type="button" name="sbtEntAdd" value=" 返 回 " class="NormalSbt" onclick="history.back()"></td>
+	</tr>
+</table>
+<!-- <SCRIPT LANGUAGE="JavaScript">
+	var CanCheck = false;
+	var RtGroupIDStr = '';
+	var RtGroupID = '';
+
+	//把权限都选择的类别ID放在字符串变量中
+	for (j=0;j<frmEntDtl.chkRT.length;j++)
+	{
+		if (frmEntDtl.chkRT(j).id != RtGroupID) 
+		{
+			if (CanCheck)
+			{
+				RtGroupIDStr = RtGroupIDStr + '((' + frmEntDtl.chkRT(j - 1).id + '))';
+			}
+			CanCheck = true;
+			RtGroupID = frmEntDtl.chkRT(j).id;
+		}
+		if (frmEntDtl.chkRT(j).checked == false) CanCheck=false;
+	}
+	if (CanCheck)
+	{
+		RtGroupIDStr = RtGroupIDStr + '((' + frmEntDtl.chkRT(j - 1).id + '))';
+	}
+
+	//如果权限大类在字符串变量中，则选择
+	for (i=0;i<frmEntDtl.chkRTGroup.length;i++)
+	{
+		if (RtGroupIDStr.search('((' + frmEntDtl.chkRTGroup(i).id + '))') != -1) 
+			frmEntDtl.chkRTGroup(i).checked= true;
+	}
+
+</SCRIPT> -->

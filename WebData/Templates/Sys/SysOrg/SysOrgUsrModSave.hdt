@@ -1,0 +1,8 @@
+<script>
+  alert('成功设置组织用户[<HDPrint Value=#OrgCode# Replace=#DBField2Js#>]<HDPrint Value=#OrgName# Replace=#DBField2Js#>!');
+  
+  location.replace('##HDNet_AppName##/__ExplainModule?Url=SysOrgUsrMod&UsrGid=<HDPrint Value=#UsrGid#>&OrgGid=<HDPrint Value=#OrgGid#>&OrgLayerCode=<HDPrint Value=#OrgLayerCode# Replace=#DBField2Js#>&IsEx=<HDPrint Value=#IsEx# Replace=#DBField2Js#>');
+
+  if(window.opener != null) opener.location.reload();
+  window.close();
+</script>

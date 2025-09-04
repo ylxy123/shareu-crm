@@ -1,0 +1,193 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/JSCalendar.js)##"></script>
+
+<form name="frmRep" method="Post" action="">
+<table class="searchtb" cellspacing="0" cellpadding="1">
+  <col style="padding-left:4px;width:8%">
+  <col style="padding-left:4px;width:12%">
+  <col style="padding-left:4px;width:8%">
+  <col style="padding-left:4px;width:12%">
+  <col style="padding-left:4px;width:8%">
+  <col style="padding-left:4px;width:12%">
+  <col style="padding-left:4px;width:8%">
+  <col style="padding-left:4px;width:12%">
+  <col style="padding-left:4px;width:8%">
+  <col style="padding-left:4px;width:12%">
+  <tr class="searchtr2">
+    <td colspan="10">
+      <b>招聘信息查询</b>
+    </td>
+  </tr>
+  <tr class="searchtr3">
+    <td nowrap>应聘岗位</td>
+    <td>
+      <select name="txtWork" style="width:150">
+       <option value="">--请选择--</option>
+       <option value="软件研发" >软件研发</option>
+       <option value="项目经理">项目经理</option>
+       <option value="项目工程师">项目工程师</option>
+       <option value="物流工程师">物流工程师</option>
+       <option value="培训工程师">培训工程师</option>
+       <option value="测试工程师">测试工程师</option>
+       <option value="平面设计">平面设计</option>
+       <option value="市场策划">市场策划</option>
+       <option value="行政助理">行政助理</option>
+       <option value="财务会计">财务会计</option>
+       <option value="客户经理">客户经理</option>
+       <option value="物流软件销售经理">物流软件销售经理</option>
+       <option value="零售软件销售经理">零售软件销售经理</option>
+      </select>
+    </td>
+    <td nowrap>姓名</td>
+    <td><INPUT TYPE="text" NAME="txtName" maxlength="60" style="width:100%"></td>
+    <td nowrap>本科毕业学校</td>
+    <td><INPUT TYPE="text" NAME="txtBSchool" maxlength="60" style="width:100%"></td>
+    <td nowrap>性别</td>
+    <td>
+     <select name="txtSex" style="width:100%">
+       <option value="">--请选择--</option>
+       <option value="男">男</option>
+       <option value="女">女</option>
+     </select>
+    </td>
+    <td>应聘渠道</td>
+    <td>     <select name="txtHirefrom" style="width:100%">
+       <option value="">--请选择--</option>
+       <option value="51job">51job</option>
+       <option value="中华英才网">中华英才网</option>
+       <option value="智联招聘">智联招聘</option>
+       <option value="内部推荐">内部推荐</option>
+       <option value="其他">其他</option>
+     </select></td>
+  </tr>
+  <tr class="searchtr3">
+    <td nowrap>填写时间从</td>
+    <td><INPUT TYPE="text" NAME="txtCREATEDATE1" maxlength="10" onclick="GetDate(txtCREATEDATE1,txtCREATEDATE1,'');return false;"style="width:100%" Onblur="CheckDate(this)"></td>
+    <td nowrap>到</td>
+    <td><INPUT TYPE="text" NAME="txtCREATEDATE2" maxlength="10" onclick="GetDate(txtCREATEDATE2,txtCREATEDATE2,'');return false;" style="width:100%" Onblur="CheckDate(this)"></td>
+    <td nowrap>排序</td>
+    <td>
+      <SELECT NAME="OrderBy" style="width:100%">
+        <option value="">--请选择--</option>
+        <option value="WORK">应聘岗位[顺序]</option>
+        <option value="WORK desc">应聘岗位[逆序]</option>
+        <option value="NAME">姓名顺序]</option>
+        <option value="NAME desc">姓名[逆序]</option>
+        <option value="CREATEDATE">填写时间[顺序]</option>
+        <option value="CREATEDATE desc">填写时间[逆序]</option>
+        <option value="LASTUPDDATE">资料上传时间[顺序]</option>
+        <option value="LASTUPDDATE desc">资料上传时间[逆序]</option>
+      </SELECT>
+    </td>
+    <td nowrap>处理情况</td>
+    <td>
+      <SELECT NAME="txtINTRASTAT" style="width:100%">
+        <option value="">--请选择--</option>
+      </SELECT>
+    </td>
+    <td nowrap>资料有无覆盖</td>
+    <td>
+      <select name="txtCoverDate" style="width:100%">
+       <option value="">--请选择--</option>
+       <option value="and COVERDATE is not null" >有</option>
+       <option value="and COVERDATE is null">无</option>
+      </select>
+    </td>
+  </tr>
+
+  <tr class="searchtr2">
+    <td colspan="10" align="right">
+      <INPUT TYPE="hidden" name="NotFirst" value="1">
+      <INPUT TYPE="submit" name="btnSearch" value=" 查询 " onclick="return check()" class="NormalSbt">
+      <INPUT TYPE="reset" value=" 清除 " class="NormalSbt">
+      <INPUT TYPE="hidden" name="Rep_Download" value="">
+    </td>
+  </tr>
+</table>
+<BR>
+<SCRIPT LANGUAGE="JavaScript">
+  if ('<HDPrint Value=#txtWork# Replace=#DBField2Input#>' != '')
+    document.all.txtWork.value = "<HDPrint Value=#txtWork# Replace=#DBField2Js#>";
+  document.all.txtName.value = '<HDPrint Value=#txtName# Replace=#DBField2Input#>';
+  document.all.txtBSchool.value = '<HDPrint Value=#txtBSchool# Replace=#DBField2Input#>';
+  if ('<HDPrint Value=#txtSex# Replace=#DBField2Input#>' != '')
+    document.all.txtSex.value = "<HDPrint Value=#txtSex# Replace=#DBField2Js#>";
+  document.all.txtCREATEDATE1.value = '<HDPrint Value=#txtCREATEDATE1# Replace=#DBField2Input#>';
+  document.all.txtCREATEDATE2.value = '<HDPrint Value=#txtCREATEDATE2# Replace=#DBField2Input#>';
+  if ('<HDPrint Value=#OrderBy# Replace=#DBField2Input#>' != '')
+    document.all.OrderBy.value = "<HDPrint Value=#OrderBy# Replace=#DBField2Js#>";
+  if ('<HDPrint Value=#txtINTRASTAT# Replace=#DBField2Input#>' != '')
+    document.all.txtWork.value = "<HDPrint Value=#txtINTRASTAT# Replace=#DBField2Js#>";
+  if ('<HDPrint Value=#txtCoverDate# Replace=#DBField2Input#>' != '')
+    document.all.txtCoverDate.value = "<HDPrint Value=#txtCoverDate# Replace=#DBField2Js#>";
+  if ('<HDPrint Value=#txtHirefrom# Replace=#DBField2Input#>' != '')
+    document.all.txtHirefrom.value = "<HDPrint Value=#txtHirefrom# Replace=#DBField2Js#>";
+
+</SCRIPT>
+
+<HDPageBar>
+<table class="listtb" cellspacing="1" cellpadding="1">
+  <col style="padding-left:4px;" align="center">
+  <col style="padding-left:4px;" align="center">
+  <col style="padding-left:4px;" align="center">
+  <col style="padding-left:4px;" align="center">
+  <col style="padding-left:4px;" align="center">
+  <col style="padding-left:4px;" align="center">
+  <col style="padding-left:4px;" align="center">
+  <col style="padding-left:4px;width:15%" align="center">
+  <tr class="listtr1">
+    <td>应聘岗位</td>
+    <td>姓名</td>
+    <td>性别</td>
+    <td>填写时间</td>
+    <td>处理情况</td>
+    <td>应聘渠道</td>
+    <td>覆盖时间</td>
+    <td>覆盖次数</td>
+    <td>操作</td>
+  </tr>
+  <HDLoop>
+  <tr class="listtr3" valign="top">
+    <td><HDPrint Value=#Work# ></td>
+    <td><HDPrint Value=#Name# ></td>
+    <td><HDPrint Value=#Sex# ></td>
+    <td><HDPrint Value=#CREATEDATE# ></td>
+    <td><HDPrint Value=#INTRASTAT# ></td>
+    <td><HDPrint Value=#HIREFROM# > <HDPrint Value=#HIREFROMDTL# ></td>
+    <td><HDPrint Value=#COVERDATE# ></td>
+    <td><HDPrint Value=#COVERCOUNT# ></td>
+    <td>&nbsp;<a HREF="##HDNet_AppName##/__ExplainModule?Url=HrZhaoPinDtl&UsrGid=<HDPrint Value=#UsrGid#>&Gid=<HDPrint Value=#Gid#>" target="_blank">[明细]</a>&nbsp;<a HREF="##HDNet_AppName##/WFFlowPage?Url=HD_ZhaoPin_T1&ModelGid=<HDPrint Value=#ModelGid#>&UsrGid=<HDPrint Value=#UsrGid#>&ApplyUsrGid=<HDPrint Value=#Gid#>&ApplyUsrName=<HDPrint value=#Name#>" target="_blank">[发起流程]</a>&nbsp;</td>
+  </HDLoop>
+  <tr class="listtr1">
+    <td colspan="12">
+      <INPUT TYPE="button" value=" 刷新 " onclick="location.reload()" class="NormalSbt">
+    </td>
+  </tr>
+</table>
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+function CheckDate(obj)
+{
+  if (obj.value != '') 
+  {
+    if (!isValidDate(obj.value))
+    {
+      alert('时间的格式不正确，请使用YYYY.MM.DD格式');
+      obj.focus();
+      return false;
+    }
+  }
+}
+
+function check()
+{
+  if (event.srcElement.name == 'btnSearch')
+  {
+      frmRep.action='';
+      frmRep.target='_self';
+      frmRep.submit();
+      return true;
+  }
+}
+</SCRIPT>

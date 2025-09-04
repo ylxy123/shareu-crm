@@ -1,0 +1,65 @@
+[Permission]
+SQL1=select 1 from dual where exists (select e.gid from dept e, hr_rt f, v_org_usr g where e.EntGid = __ENTGID__ and f.EntGid = __ENTGID__ and g.EntGid = __ENTGID__ and f.usrgidex = g.ORGGID and g.usrgid = ##UsrGid## and e.gid = '^^DEPTGID^^' and f.rtid = 2 and ((f.atype = 0 and f.dept = e.Gid) or (f.atype = 1 and f.dept <> e.Gid and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')) or (f.atype = 2 and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')))) and not exists (select e.gid from dept e, hr_rt f, v_org_usr g where e.EntGid = __ENTGID__ and f.EntGid = __ENTGID__ and g.EntGid = __ENTGID__ and f.usrgidex = g.ORGGID and g.usrgid = ##UsrGid## and e.gid = '^^DEPTGID^^' and f.rtid = 0 and ((f.atype = 0 and f.dept = e.Gid) or (f.atype = 1 and f.dept <> e.Gid and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')) or (f.atype = 2 and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')))) 
+Remind1=对不起，您没有修改该员工部门的权限!<SCRIPT LANGUAGE="JavaScript">alert('对不起，您没有修改该员工部门的权限!'); window.close();</SCRIPT>
+
+SQL6=select 1 from hr_emp where entgid=__ENTGID__ and gid = '^^GID^^' and stat = '5'
+Remind6=当前状态下，不充许修改该员工的状态，若要修改，请联系海鼎系统管理员！<SCRIPT LANGUAGE="JavaScript">alert('当前状态下，不充许修改该员工的状态，若要修改，请联系海鼎系统管理员！'); window.close();</SCRIPT>
+
+SQL7=select 1 from hr_emp where entgid=__ENTGID__ and gid = '^^GID^^' and stat in (2,3,4)
+Remind7=当前状态下，不充许修改该员工的状态，你可以进入明细页面重新录用该员工！<SCRIPT LANGUAGE="JavaScript">alert('当前状态下，不充许修改该员工的状态，你可以进入明细页面重新录用该员工！'); window.close();</SCRIPT>
+
+
+LIMIT6=GID
+LIMITDesc6=StringSize[,0]
+LIMITRemind6=没有通过正常途径使用本功能！
+
+[Master]
+
+
+[Detail]
+SQLForCondition1=select code, name, UsrGid EmpUsrGid from Hr_Emp where EntGid = __ENTGID__ and gid = ##GID##
+
+
+[Where]
+
+
+
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+;当员工状态为2,3,4,5时，将该员工导出的用户状态设置成停用且代码加前缀。
+SQL1=update usr set code = 'lev_'||code, STOPED = '10' where EntGid = __ENTGID__ and gid = (select usrgid from hr_emp where EntGid = __ENTGID__ and gid = ##GID## and ##STAT## in (2,3,4,5))
+
+SQL2=delete from usr_alias where EntGid = __ENTGID__ and gid = ##EmpUsrGid## and ##STAT## in (2,3,4,5)
+
+;修改员工状态为离职时，判断员工是否已导出成用户，若导出，删除OrgUsr表相关信息。
+SQL3=delete from Org_Usr where EntGid = __ENTGID__ and UsrGid = (select usrgid from hr_emp where EntGid = __ENTGID__ and gid = ##GID## and ##STAT## in (2,3,4,5)) and Orggid in (select gid from dept where EntGid = __ENTGID__)
+
+;当员工状态为2,3,4,5时，将该员工代码及用户代码加前缀。
+SQL4=update hr_emp set code = 'lev_' || code, LEAVEDATE = to_date(##LEAVEDATE##, 'yyyy.mm.dd') ,LEAVEREASON = ##LEAVEREASON## where EntGid = __ENTGID__ and gid = ##Gid## and ##STAT## in (2,3,4,5)
+
+;当员工状态为2,3,4,5时，若员工已导出为用户，则用户代码加前缀。
+SQL5=update hr_emp set UsrCode = 'lev_' || UsrCode where EntGid = __ENTGID__ and gid = ##Gid## and ##STAT## in (2,3,4,5) and UsrGid is not null
+
+SQL6=update hr_emp set stat = ##STAT##, LASTUPDDATE = sysdate,zhuanzhengdate = to_date(##zhuanzhengdate##, 'yyyy.mm.dd')  where EntGid = __ENTGID__ and gid = ##Gid##
+
+
+
+[Title]
+Text1=人力资源员工状态修改保存
+
+log=成功修改员工[^^CODE^^]状态信息.
+
+ChangePage=0
+PageKind=0
+

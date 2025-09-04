@@ -1,0 +1,160 @@
+<form name="frmDataInterface_1">
+  <input type="hidden" name="DataInterface_Title" value="用户导入列表">
+  <!--在实际应用中sql语句应该加密-->
+  <input type="hidden" name="DataInterface_Sql" value="select * from (select '**CreateGid**' gid, '**CreateCode**' code, '@发起人@' name, -1 SortID, '特殊' Atype from dual union select '**SpecGid**' gid, '**SpecCode**' code, '@流程中指定@' name, -1 SortID, '特殊' Atype from dual union select gid, code, name, SortID, Atype from V_usr b where entgid='<HDPrint Value=#EntGid#>') where 1=1">
+
+  <input type="hidden" name="DataInterface_CountSql" value="select count(*) from (select '**CreateGid**' gid,'**CreateGid**' name,'**CreateGid**' code from dual union select '**SpecGid**' gid,'**SpecGid**' name,'**SpecGid**' code from dual union select gid,b.name name,code from V_usr b where entgid='<HDPrint Value=#EntGid#>') where 1=1">
+
+  <input type="hidden" name="DataInterface_OrderSql" value="order by SortID, Atype, code,name">
+  <input type="hidden" name="DataInterface_UsrGid" value="<HDPrint Value=#UsrGid# Replace=#DBField2Input#>">
+  <input type="hidden" name="DataInterface_AppName" value="##HDNet_AppName##">
+  <!--在实际应用中sql语句应该加密-->
+  <input type="hidden" name="DataInterface_Cols" value="2^用户代码^left^300">
+  <input type="hidden" name="DataInterface_Cols" value="3^用户名称^left^150">
+  <input type="hidden" name="DataInterface_Cols" value="5^类型^left^150">
+  <input type="hidden" name="DataInterface_FieldTo" value="">
+  <input type="hidden" name="DataInterface_FieldBy" value="1^2^3">
+  <input type="hidden" name="DataInterface_CallBckFunc" value="AddTr">
+  <input type="hidden" name="DataInterface_Close" value="false">
+  <!--查询条件-->
+  <input type="hidden" name="DataInterface_Search" value="code^用户代码^1">
+  <INPUT TYPE="hidden" name="DataInterface_Search" value="name^用户名称^1">
+  <input type="hidden" name="DataInterface_Search_Sql" value="">
+  <input type="hidden" name="DataInterface_Search_Cols" value="">
+</form>
+
+<script language="JavaScript" src="##GetWebRootPath(/Scripts/Common.js)##"></Script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/DataInterface.js)##"></script>
+<form method="post" name="frmDo" action=''>
+<table class=newtb cellpadding="0" cellspacing="1" border="0">
+	<col width="15%">
+	<col width="35%">
+	<col width="15%">
+	<col width="35%">
+	<tr>
+		<td colspan=8 class=newtd1><B>工作流程任务定义描述</B></td>
+	</tr>
+	<tr>
+		<td class=newtd2>任务代码</td>
+		<td class=newtd3><HDPrint Value=#Code#></td>
+		<td class=newtd2>任务名称</td>
+		<td class=newtd3><HDPrint Value=#Name#></td>
+  </tr>
+	<tr>
+		<td class=newtd2>任务描述</td>
+		<td class=newtd3><HDPrint Value=#Note#></td>
+		<td class=newtd2>任务要求权限</td>
+		<td class=newtd3><HDPrint Value=#OrderValue#></td>
+  </tr>
+</table>
+<BR>
+
+<table class=newtb cellpadding="0" cellspacing="1" border="0" id="tb_Task">
+	<col width="30%">
+	<col width="10%">
+	<col width="40%">
+	<col width="20%">
+	<tr>
+		<td colspan=8 class=newtd1><B>执行者设置</B> <A HREF="javascript:DataInterface();void('')">【新增执行者】</A></td>
+	</tr>
+	<tr>
+		<td class=newtd1>执行者</td>
+		<td class=newtd1>执行者拥有的权值</td>
+ 		<td class=newtd1>执行者说明</td>
+		<td class=newtd1>删除</td>
+  </tr>
+  <HDLoop>
+  <tr>
+		<td class=newtd3 align=center>
+      <input type="hidden" name="ExecGidEx_1" value="<HDPrint Value=#ExecGidEx# Replace=#DBField2Input#>">
+      <input type="hidden" name="ExecCodeEx_1" value="<HDPrint Value=#ExecCodeEx# Replace=#DBField2Input#>">
+      <input type="text" readonly name="ExecNameEx_1" size="20" value="<HDPrint Value=#ExecNameEx# Replace=#DBField2Input#>">
+    </td>
+		<td class=newtd3 align=center>
+      <input type="text" name="OwnerValue_1" size="20" maxlength=2 value="<HDPrint Value=#OwnerValue# Replace=#DBField2Input#>" onblur="return checkNum(this)">
+    </td>
+		<td class=newtd3 align=center >
+      <input type="text" name="ExecNote_1"  maxlength=120 value="<HDPrint Value=#ExecNote# Replace=#DBField2Input#>" style="width:100%">
+    </td>
+		<td class=newtd3 align=center>
+      <input type="button" value=" 删除 " class="NormalSbt" onclick="DelTr(this)">
+    </td>
+	</tr>
+  </HDLoop>
+</table>
+<BR>
+<table class=newtb cellpadding="0" cellspacing="1" border="0">
+	<tr>
+		<td  class=newtd1>
+			<input type="button" class="NormalSbt" value="&nbsp;保存&nbsp;" onClick="return save()">
+			<input type="button" class="NormalSbt" value="&nbsp;关闭&nbsp;" onClick="javaScript:window.close()">		
+		</td>
+	</tr>
+</table>
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+function AddTr(sUsrGidEx, sUsrCodeEx, sUsrNameEx)
+{
+  var tr,td;
+  tr = tb_Task.insertRow();
+
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin','<input type="hidden" name="ExecGidEx_1" value="' + sUsrGidEx + '">'
+    + '<input type="hidden" name="ExecCodeEx_1" value="' + sUsrCodeEx + '">'
+    + '<input type="text" readonly name="ExecNameEx_1" size="20" value="' + sUsrNameEx + '">');
+  td.className="newtd3";
+  td.align='center'
+
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin','<input type="text" name="OwnerValue_1" maxlength=2 size="20" value="1" onblur="return checkNum(this)">');
+  td.className="newtd3";
+  td.align='center'
+
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin','<input type="text" name="ExecNote_1" maxlength=120 style="width:100%">');
+  td.className="newtd3";
+  td.align='center'
+
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin','<input type="button" value=" 删除 " class="NormalSbt" onclick="DelTr(this)">');
+  td.className="newtd3";
+  td.align='center'
+}
+
+function DelTr(obj)
+{
+  obj.parentElement.parentElement.removeNode(true);
+}
+
+function checkNum(obj){
+	if (obj.value == '')
+  {
+    alert('必须填写>＝0的数值！')
+    obj.value = 1;
+    obj.focus();
+    return false;
+  }
+  if (!isInteger(obj.value)){
+    alert ('必须填写>＝0的数值！');
+    obj.value = 1;
+    obj.focus();
+    return false;
+  }
+  if (obj.value < 0){
+    alert ('必须填写>＝0的数值！');
+    obj.value = 1;
+    obj.focus();
+    return false;
+  }
+}
+
+function save()
+{
+  frmDo.action='##HDNet_AppName##/__ExplainModule?UsrGid=<HDPrint Value=#UsrGid#>&url=WFPExecerModSave&modelgid=<HDPrint Value=#modelgid#>&taskdefgid=<HDPrint Value=#taskdefgid#>';
+  frmDo.target = '';
+  frmDo.submit();
+  frmDo.action = '';
+  return true
+}
+</script>

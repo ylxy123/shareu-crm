@@ -1,0 +1,74 @@
+[Permission]
+SQL6=select 1 from Ent where lower(Code) = lower('^^txtCode^^')
+Remind6=您填写的企业代码在本组织中已存在，请重新填写！<script language="JavaScript"> alert('您填写的企业代码在本系统中已存在，请重新填写！'); history.back();</script>
+
+DEFAULT1=txtUseUsrCode
+DEFAULTValue1=20
+
+DEFAULT2=txtIsUse
+DEFAULTValue2=20
+
+DEFAULT3=txtMultiAssign
+DEFAULTValue3=20
+
+DEFAULT4=chktxtEc
+DEFAULTValue4=20
+
+
+[AddtionalSQL]
+;新增的企业信息加入到ENT表中
+SQL1=insert into ent(Gid, hdcode, code, name, stat, shortname, password, phone, email, url, urllogin, urllogout, createdate, lastupddate, limitcount, limitbdate, limitedate, limitspace, pwdchangeday, useusrcode) values( ##NewGid1##, ##txtHDCode##, ##txtCode##, ##txtName##, 10, ##txtShortName##, nvl(##txtPassWord##, 'hd123.com'), ##txtPhone##, ##txtEmail##, ##txtURL##, ##txtURLLogIn##, ##txtURLLogOut##, sysdate, sysdate, ^^txtLimitCount^^, to_date(##txtLimitBDate##,'yyyy.mm.dd hh24:mi'), to_date(##txtLimitEDate##,'yyyy.mm.dd hh24:mi'), ^^txtLimitSpace^^*1024*1024*1024, ##txtPWDChangeDay##, ##txtUseUsrCode##)
+
+;添加到ent_authmode表中
+SQL2=insert into ent_authmode(EntGid, Atype, IsUse, MultiAssign) values (##NewGid1##, 10, ##txtIsUse##, ##txtMultiAssign##)
+
+;给新增企业加入基本权限和平台权限
+SQL3=insert into ent_rt(entgid,rtid) select ##NewGid1##, id from rt where (alevel = 10 or alevel = 11)
+
+;为新增企业添加一个系统管理员
+SQL4=insert into usr(entgid, gid, code, name, stat, alevel, createdate, lastupddate, stoped, locked, LimitBdate, limitedate, password) values (##NewGid1##, ##NewGid2##, 'admin', '系统管理员', 10, 20, sysdate, sysdate, 20, 20, to_date(##txtLimitBDate##,'yyyy.mm.dd hh24:mi'), to_date(##txtLimitEDate##,'yyyy.mm.dd hh24:mi'), '123456')
+
+;增加企业管理员别名
+SQL5=insert into usr_alias(entgid, gid, code, password) values (##NewGid1##, ##NewGid2##, 'admin', '123456')
+
+;将"全体用户组（All_Usr_Grp）"和"管理员组（Admin_Grp）"加入到该企业中
+SQL6=insert into org (Entgid, Gid, layercode, code, name, isusr, isdel, isroot, createdate, lastupddate, childcount, sortid, atype, rootsortid) values (##NewGid1##, ##NewGid3##, '0000','All_Usr_Grp', '全体用户组', 10, 20, 10, sysdate, sysdate, 1, 1001, 10, 1000)
+
+SQL7=insert into org (Entgid, Gid, layercode, code, name, isusr, isdel, isroot, createdate, lastupddate, childcount, sortid, atype, rootsortid, parentgid) values (##NewGid1##, ##NewGid4##, '00000000','Admin_Grp', '管理员组', 10, 20, 20, sysdate, sysdate, 0, 1001, 20, 1000, ##NewGid3##)
+
+;将“全体用户组”和“管理员组”加入到　Org_Common 表中
+SQL8=insert into Org_Common (entgid, gid, code, name, sortid, createdate, lastupddate) select ##NewGid1##, gid, code, name, sortid, sysdate, sysdate from Org where EntGid = ##NewGid1## and code in ('All_Usr_Grp', 'Admin_Grp')
+
+;全体用户组和管理员组的权限关系
+SQL9=insert into org_rt_relation (Entgid, atype, OrgGid) select ##NewGid1##, 20, Gid from org where (lower(code) like lower('All_Usr_Grp') or lower(code) like lower('Admin_Grp')) and entgid=##NewGid1##
+
+;插入Org_Rt表,　插入新增组织权限（全体用户组插入alevel=10的权限；管理员组插入企业所有的权限）
+SQL10=insert into Org_Rt(EntGid, OrgGid, atype, Rtid) select ##NewGid1##, ##NewGid4##, 10, rtid from ent_rt where entgid = ##NewGid1##
+
+SQL11=insert into Org_Rt(EntGid, OrgGid, atype, Rtid) select ##NewGid1##, ##NewGid3##, 10, rtid from ent_rt where entgid = ##NewGid1## and rtid in (select  b.rtid from rt a , ent_rt b where a.alevel = 10 and b.rtid =a.id  and b.entgid = ##NewGid1##)
+
+;插入Org_Rt_All表 , 插入新增组织全部权限
+SQL12=insert into Org_Rt_All (EntGid, OrgGid, RTID, atype) select a.EntGid, a.Gid, b.rtid, 10 from org a, org_rt b where lower(code) like lower('All_Usr_Grp') and a.gid = b.orggid and a.entgid=##NewGid1## and b.entgid=##NewGid1## union select a.EntGid,a.Gid, b.rtid, 10 from org a, org_rt b where lower(code) like lower('Admin_Grp') and a.gid = b.orggid and a.entgid=##NewGid1## and b.entgid=##NewGid1##
+
+;把管理员加入到全体用户组和 管理员组
+SQL13=insert into Org_Usr (EntGid, UsrGid, OrgGid) select ##NewGid1##, ##NewGid2##, gid from org where entgid = ##NewGid1## 
+
+;插入FT表，插到文件管理器表中
+SQL14=insert into ft(entgid, gid, vpath, rpath, filename, info)　select ##NewGid1##, 'root', 'root', lower('^^WebRoot^^\Files\^^txtCode^^\ft') , 'Intranet', 'root' from dual 
+
+;插入FT_RT表, 
+SQL15=insert into ft_rt(entgid, ftgid, usrgidex, sec) select ##NewGid1##, 'root', gid, 3 from v_usr where entgid = ##NewGid1## and code = 'Admin_Grp'
+
+;将EC系统用户组插入到org_common与Org　表中
+SQL16=insert into Org_Common (entgid, gid, code, name, sortid, createdate, lastupddate) select  ##NewGid1##, sys_guid(),'Sys_Hq_GRP', '系统_总部组', '1001', sysdate, sysdate from dual where ^^chktxtEc^^ = 10 Union select  ##NewGid1##, sys_guid(),'Sys_Area_GRP', '系统_区域组', '1001', sysdate, sysdate from dual where ^^chktxtEc^^ = 10 Union select ##NewGid1##, sys_guid(),'Sys_Emb_GRP', '系统_门店组', '1001', sysdate, sysdate from dual where ^^chktxtEc^^ = 10 Union select ##NewGid1##, sys_guid(),'Sys_Vdr_GRP', '系统_供应商组', '1001', sysdate, sysdate from dual where ^^chktxtEc^^ = 10
+
+;将EC系统用户组插入到Org表中
+SQL17=insert into Org (EntGid, Gid, code, name, isUsr, isDel, sortid, createdate, lastupddate, layercode ,rootsortid, parentgid, childcount, isroot) select ##NewGid1##, gid, code , name, 20, 20, sortid, sysdate, sysdate, '0000000' || rownum, '1000', ##NewGid3##, 0, 20 from Org_Common where code in ('Sys_Hq_GRP', 'Sys_Area_GRP', 'Sys_Emb_GRP','Sys_Vdr_GRP') and entgid = ##NewGid1## and ^^chktxtEc^^ = 10
+
+;修改Org表，增加全体组子组织数量
+SQL18=update org set childcount = childcount + 4 where code = 'All_Usr_Grp' and entgid = ##NewGid1## and ^^chktxtEc^^ = 10
+
+[Title]
+Text1=系统-企业信息新增保存
+
+Log=成功新增企业[^^txtCode^^]!

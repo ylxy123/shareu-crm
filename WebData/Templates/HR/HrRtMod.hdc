@@ -1,0 +1,60 @@
+[Permission]
+SQL=
+ 
+[Master]
+;SQL=select * from  HR_RT
+;Count=select count(*) from HR_RT
+;SQL=select b.name,b.gid,a.atype,a.rtid from hr_rt a, ORG_DEPT b where b.entgid=__ENTGID__ and a.entgid=__ENTGID__ and a.UsrGidEx=##UsrGidEx## and a.dept=b.gid
+;SQL=select * from org, org_dept where org.gid=org_dept.gid and org.entgid='10000000000000000000000000000000' order by layercode
+;Count=select count(*) from hr_rt a, ORG_DEPT b where b.entgid=__ENTGID__ and a.entgid=__ENTGID__ and a.UsrGidEx=##UsrGidEx## and a.dept=b.gid
+Insert=
+Update=
+
+[Detail]
+LoopSQL1=select b.name,b.gid,a.atype,a.rtid from hr_rt a, ORG_DEPT b where b.entgid=__ENTGID__ and a.entgid=__ENTGID__ and a.UsrGidEx=##GID## and a.dept=b.gid
+LoopHDT1=Templates\Hr\HrEmpOthers\HRRT.hdt
+LoopVAR1=HRRT
+SQL=
+Count=
+Insert=
+Update=
+Delete=
+
+[Where]
+
+
+
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+
+
+
+[DefaultOrderBy]
+DefaultOrderBy=  
+
+[GroupBy]
+
+[AddtionalSQL]
+
+
+[Title]
+Text1=
+Text2=
+Text3=
+Text4=
+Text5=
+log=
+ChangePage=1
+PageKind=0
+showsql=
+
+[Link]
+;URL1=HrUsrAdd
+;URL2=HrUsrMod
+;URL3=HrUsrDelete
+
+URL4=
+URL5=

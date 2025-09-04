@@ -1,0 +1,17 @@
+<script>
+  alert('永久删除信件成功！');
+  if ('<HDPrint Value=#SendUrl#>' == 'MailSendList'){ 
+    window.location.replace('##HDNet_AppName##/__ExplainModule?url=MailSendList&usrgid=<HDPrint Value=#UsrGid#>');
+  }
+  else if ('<HDPrint Value=#SendUrl#>' == 'MailDraftList')
+  {
+    window.location.replace('##HDNet_AppName##/__ExplainModule?url=MailDraftList&usrgid=<HDPrint Value=#UsrGid#>');
+  }else if ('<HDPrint Value=#SendUrl#>' == 'MailSendDelList')
+  {
+    window.location.replace('##HDNet_AppName##/__ExplainModule?url=MailSendDelList&usrgid=<HDPrint Value=#UsrGid#>');
+  }else
+  {
+    window.opener.location.reload();
+    window.close();
+  }
+</script>

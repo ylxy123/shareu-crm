@@ -1,0 +1,95 @@
+[Permission]
+SQL1=
+Remind1=
+
+[Master]
+SQL=
+Count=
+[Detail]
+;判断流程实例是否存在
+SQLForCondition1=select CreaterGid CreaterGid from WF_Flow where EntGid=##EntGid## and ModelGid=##ModelGid## and FlowGid=##FlowGid##
+
+;得到当前的流程终止任务的Gid，判断是否存在
+SQLForCondition2=select TaskDefGid EndTaskDefGid from WF_Task_Define where EntGid=##EntGid## and ModelGid=##ModelGid## and IsEnd=1
+
+;得到来源任务的任务定义Gid，判断是否存在
+SQLForCondition3=select TaskDefGid FromTaskDefGid from WF_Task_Define where EntGid=##EntGid## and ModelGid=##ModelGid## and lower(Code)=lower(##FromTaskCode##) and IsMcf=0
+
+
+;判断任务的执行条件定义中是否存在FromTaskDefGid -> EndTaskDefGid
+SQL1=select 1 from WF_Task_Define_Condition where EntGid=##EntGid## and ModelGid=##ModelGid## and FromTaskDef=##FROMTASKDEFGID## and ToTaskDef=##ENDTASKDEFGID##
+
+;判断所有TaskDefGid=FromTaskDefGid 并且 Stat=3 的任务的OwnerValue之和是否>= ToTask的OrderValue了
+SQL2=select (select sum(OwnerValue) from Wf_Task where EntGid = ##EntGid## and ModelGid = ##ModelGid## and FlowGid = ##FlowGid## and TaskDefGid = ##FROMTASKDEFGID## and Stat = 3) Sum_OwnerValue, decode((select OrderValue from Wf_Task_Define where EntGid = ##EntGid## and ModelGid = ##ModelGid## and TaskDefGid = ##ENDTASKDEFGID##), 99, (select sum(OwnerValue) from Wf_Task where EntGid = ##EntGid## and ModelGid = ##ModelGid## and FlowGid = ##FlowGid## and TaskDefGid = ##FROMTASKDEFGID##)) OrderValue from dual
+
+;判断数据条件
+Sql3=select 1 from dual where 1=1 ^^DataConditions^^
+
+
+[Where]
+1= 
+2= 
+3= 
+4= 
+5= 
+6= 
+7= 
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+;  1.1 更新FromTask的状态为3
+SQL1=update WF_Task set Stat = 3, ETime = sysdate where EntGid=##EntGid## and ModelGid=##ModelGid## and FlowGid=##FlowGid## and TaskDefGid=##FROMTASKDEFGID##  and ExecGid=##UsrGid## and IsMcf=0
+
+;  1.2 更新流程的实例状态
+Sql2=update WF_Flow set Stat=3, LastUpdDate=sysdate, FinishDate=sysdate where EntGid=##EntGid## and ModelGid=##ModelGid## and FlowGid=##FlowGid##
+
+;  1.3 更新流程的实例中所有未完成任务的状态
+SQL3=update WF_Task set Stat = 4, ETime = sysdate where EntGid=##EntGid## and ModelGid=##ModelGid## and FlowGid=##FlowGid## and Stat < 3 and IsMcf=0
+
+;  1.4 创建流程结束任务
+SQL4=insert into WF_Task (EntGid, ModelGid, FlowGid, TaskDefGid, TaskGid, Code, Name, Note, Stat, ExecGid, ExecCode, ExecName, OrderValue) select ##EntGid## , ##ModelGid## , ##FlowGid## , ##ENDTASKDEFGID## , sys_guid(), Code, Name, Note, 3, __USRGID__, __USRCODE__, __USRNAME__, OrderValue from WF_Task_Define where EntGid = ##EntGid## and ModelGid = ##ModelGid## and TaskDefGid = ##ENDTASKDEFGID## 
+
+;  2. WF_Model.Ap2 - 1;WF_Model.Ap1 + 1
+Sql5=update WF_Model set Ap2 = Ap2-1, Ap1 = Ap1+1, LastUpdDate = sysdate where EntGid=##EntGid## and ModelGid=##ModelGid##
+
+;  3.将WF_Task表中的该实例信息加入WF_Task_History，删除WF_Task表中的该实例信息
+Sql6=insert into WF_Task_History select * from WF_Task where EntGid=##EntGid## and ModelGid=##ModelGid## and FlowGid=##FlowGid## and Stat in (1,2,3, 4, 5,6) and IsMcf=0
+
+;  4.删除流程的任务记录
+Sql7=delete from WF_Task where EntGid=##EntGid## and ModelGid=##ModelGid## and FlowGid=##FlowGid## and IsMcf=0
+
+
+
+
+[Title]
+Text1=
+Text2=
+Text3=
+Text4=
+Text5=
+
+ChangePage=0
+Log=
+PageKind=0
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=
+URL6=
+URL7=
+URL8=
+URL9=
+URL10=

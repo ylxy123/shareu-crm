@@ -1,0 +1,140 @@
+<form name="frmDo" method="Post" action="">
+<table class="newtb" cellspacing="1" cellpadding="0">
+  <col style="padding-left:4px;width:15%" valign="top">
+  <col style="padding-left:4px;width:35%" valign="top">
+  <col style="padding-left:4px;width:15%" valign="top">
+  <col style="padding-left:4px;width:35%" valign="top">
+  <tr>
+    <td class="newtd1" colspan="4"><B>合同申领单 - 单号：<HDPrint Value=#Num#> [<HDPrint Value=#statshow#>] </B></td>
+  </tr>
+  <tr>
+    <td class="newtd2">填写人</td>
+    <td class="newtd3">[<HDPrint Value=#FillUsrCode#>]<HDPrint Value=#FillUsrName#></td>
+    <td class="newtd2">合同类型</td>
+    <td class="newtd3"><HDPrint Value=#ConType#>&nbsp;</td>
+  </tr>
+  <tr>
+    <td class="newtd2">备注</td>
+    <td class="newtd3" colspan="3"><HDPrint Value=#FillUsrMemo#>&nbsp;</td>
+  </tr>
+  <HDIF EqualMore(<HDPrint Value=#Stat#>, 10)>
+  <tr>
+    <td class="newtd2">合同管理员审批信息</td>
+    <td class="newtd3" colspan="3">
+      <table class="newtb" cellspacing="1" cellpadding="0">
+        <col style="padding-left:4px;width:13%" valign="top">
+        <col style="padding-left:4px;width:37%" valign="top">
+        <col style="padding-left:4px;width:13%" valign="top">
+        <col style="padding-left:4px;width:37%" valign="top">
+        <tr>
+          <td class="newtd2">审批人信息</td>
+          <td class="newtd3"><HDPrint Value=#AdminName#>&nbsp;</td>
+          <td class="newtd2">审批时间</td>
+          <td class="newtd3"><HDPrint Value=#AdminDate#>&nbsp;</td>
+        </tr>
+        <tr>
+          <td class="newtd2">审批结果</td>
+          <td class="newtd3">已<HDPrint Value=#AdminOption#>&nbsp;</td>
+          <td class="newtd2">合同编号</td>
+          <td class="newtd3"><HDPrint Value=#ConCode#>&nbsp;</td>
+        </tr>
+        <tr>
+          <td class="newtd2">备注</td>
+          <td class="newtd3" colspan="3"><HDPrint Value=#AdminMemo#>&nbsp;</td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  </HDIF>
+  <HDIF EqualMore(<HDPrint Value=#Stat#>, 20)>
+  <HDIF Equal(<HDPrint Value=#AdminOption#>, 同意)>
+  <tr>
+    <td class="newtd2">销售总监审批信息</td>
+    <td class="newtd3" colspan="3">
+      <table class="newtb" cellspacing="1" cellpadding="0">
+        <col style="padding-left:4px;width:13%" valign="top">
+        <col style="padding-left:4px;width:37%" valign="top">
+        <col style="padding-left:4px;width:13%" valign="top">
+        <col style="padding-left:4px;width:37%" valign="top">
+        <tr>
+          <td class="newtd2">审批人信息</td>
+          <td class="newtd3"><HDPrint Value=#SaleName#>&nbsp;</td>
+          <td class="newtd2">审批时间</td>
+          <td class="newtd3"><HDPrint Value=#SaleDate#>&nbsp;</td>
+        </tr>
+        <tr>
+          <td class="newtd2">审批结果</td>
+          <td class="newtd3" colspan="3">已<HDPrint Value=#SaleOption#>&nbsp;</td>
+        </tr>
+        <tr>
+          <td class="newtd2">备注</td>
+          <td class="newtd3" colspan="3"><HDPrint Value=#SaleMemo#>&nbsp;</td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  </HDIF>
+  </HDIF>
+  <tr>
+    <td class= "newtd1" colspan="4">
+      <INPUT TYPE="hidden" name="ModelGid" value="<HDPrint Value=#ModelGid#>">
+      <INPUT TYPE="hidden" name="FlowGid" value="<HDPrint Value=#FlowGid#>">
+      <INPUT TYPE="button" name="btnClose" value=" 关闭 " class="normalsbt" onclick="window.close();">
+    </td>
+  </tr>
+</table>
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+//实现赋值
+var sXZID = '<HDPrint Value=#xzoption# Replace=#DBField2Js#>';
+var aXZID = new Array;
+for (i = 1; i <= 7; i++)
+{
+  aXZID[i] = sXZID.substr(i-1, 1);
+  if(aXZID[i] == 1)
+  {
+    document.getElementById('chkXZ'+i).style.color = 'red';
+    document.getElementById('chkXZFont'+i).style.color = 'black';
+  }
+  else
+  {
+    document.getElementById('chkXZ'+i).style.color = 'white';
+    document.getElementById('chkXZFont'+i).style.color = '999999';
+  }
+}
+
+var sYYID = '<HDPrint Value=#yhoption# Replace=#DBField2Js#>';
+var aYYID = new Array;
+for (i = 1; i <= 9; i++)
+{
+  aYYID[i] = sYYID.substr(i-1, 1);
+  if(aYYID[i] == 1)
+  {
+    document.getElementById('chkYY'+i).style.color = 'red';
+    document.getElementById('chkYYFont'+i).style.color = 'black';
+  }
+  else
+  {
+    document.getElementById('chkYY'+i).style.color = 'white';
+    document.getElementById('chkYYFont'+i).style.color = '999999';
+  }
+}
+
+var sFWID = '<HDPrint Value=#fwoption# Replace=#DBField2Js#>';
+var aFWID = new Array;
+for (i = 1; i <= 6; i++)
+{
+  aFWID[i] = sFWID.substr(i-1, 1);
+  if(aFWID[i] == 1)
+  {
+    document.getElementById('chkFW'+i).style.color = 'red';
+    document.getElementById('chkFWFont'+i).style.color = 'black';
+  }
+  else
+  {
+    document.getElementById('chkFW'+i).style.color = 'white';
+    document.getElementById('chkFWFont'+i).style.color = '999999';
+  }
+}
+</SCRIPT>

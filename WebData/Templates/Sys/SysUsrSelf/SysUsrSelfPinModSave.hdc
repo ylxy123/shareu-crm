@@ -1,0 +1,40 @@
+[Permission]
+SQL1=select 1 from  usr_authmode where EntGid = __ENTGID__ and UsrGid = ##UsrGid## and UsrCode = __USRALIASCODE__ and PIN = '^^psdTkPinOld^^'
+Remind1=你输入的原始令牌保护码不正确，请重新输入！<script language="JavaScript">alert('你输入的原始令牌保护码不正确，请重新输入！'); history.back();</script>
+
+
+[Master]
+
+
+
+[Detail]
+
+SQL1=
+
+[Where]
+1=
+
+[DefaultWhere]
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+
+SQL1=Update usr_authmode set pin = ##psdTkPinNew## where EntGid = __ENTGID__ and UsrGid = ##UsrGid## and isUse = 10 and UsrCode = __USRALIASCODE__
+
+
+
+
+[Title]
+Text1=令牌保护码修改保存
+
+ChangePage=0
+PageKind=2
+
+Log=成功修改[^^CurUsrCode^^]^^CurUsrName^^电子令牌保护码！

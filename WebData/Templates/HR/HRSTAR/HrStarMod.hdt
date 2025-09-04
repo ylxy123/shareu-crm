@@ -1,0 +1,108 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/DataInterface.js)##"></script>
+<form name="frmDataInterface_1">
+	<input type="hidden" name="DataInterface_Title" value="对象导入列表">
+  <!--在实际应用中sql语句应该加密-->
+	<input type="hidden" name="DataInterface_Sql" value="select gid, code, name from v_usr where EntGid = '<HDPrint Value=#EntGid#>' and atype like '用户%' and SortID=1">
+  <input type="hidden" name="DataInterface_CountSql" value="select count(*) from v_usr where EntGid = '<HDPrint Value=#EntGid#>' and atype like '用户%' and SortID=1">
+  <input type="hidden" name="DataInterface_OrderSql" value="order by code,name">
+  <input type="hidden" name="DataInterface_UsrGid" value="<HDPrint Value=#UsrGid#>">
+  <input type="hidden" name="DataInterface_AppName" value="##HDNet_AppName##">
+  <!--在实际应用中sql语句应该加密-->
+  <input type="hidden" name="DataInterface_Cols" value="2^对象代码^left^300">
+  <input type="hidden" name="DataInterface_Cols" value="3^对象名称^left^150">
+	<input type="hidden" name="DataInterface_FieldTo" value="txtGUsrGid^txtGUsrCode^txtGUsrName">
+  <input type="hidden" name="DataInterface_FieldBy" value="1^2^3">
+  <input type="hidden" name="DataInterface_CallBckFunc" value="">
+  <input type="hidden" name="DataInterface_Close" value="true">
+	
+	<input type="hidden" name="DataInterface_Search" value="code^用户代码^1">
+  <input type="hidden" name="DataInterface_Search" value="name^用户名称^1">
+	<input type="hidden" name="DataInterface_Search" value="">
+	<input type="hidden" name="DataInterface_Search_Sql" value="">
+	<input type="hidden" name="DataInterface_Search_Cols" value="">
+</form>
+
+<form name="frmDo" method="Post" action="##HDNet_AppName##/__HrModule?url=HrStarModSave&UsrGid=<HDPrint Value=#UsrGid#>">
+<table class=newtb1 cellspacing="1" cellpadding="0" align=center>
+  <col style="padding-left:4px;width:100" valign=top>
+  <col style="padding-left:4px;width:100">
+  <tr>
+    <td class=newtd1 colspan=2><B>修改季度之星</B><input type="hidden" name="Gid" value="<HDPrint Value=#Gid#>"><input type="hidden" name="Count" value="<HDPrint Value=#Count#>"></td>
+  </tr>
+  <tr>
+    <td class=newtd2>季度之星分类</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="txtSortName" value="<HDPrint Value=#SortName#>"maxlength=64 size=80> <FONT COLOR="red">*</FONT></td>
+  </tr>
+  <tr>
+    <td class=newtd2>季度之星<a href="javascript:DataInterface()" onclick="return true">[选择]</a></td>
+    <td class=newtd3><INPUT TYPE="text" NAME="txtGUsrName" value="<HDPrint Value=#GUsrName#>" maxlength=64 size=80> <FONT COLOR="red">*</FONT><INPUT TYPE="hidden" NAME="txtGUsrCode" value="<HDPrint Value=#GUsrCode#>"><INPUT TYPE="hidden" NAME="txtGUsrGid" value="<HDPrint Value=#GUsrGid#>"></td>
+  </tr>
+	<tr>
+		<td class=newtd2>显示时间段</td>
+		<td class=newtd3>
+			从 <input type="text" name="txtStartTime" size=15 maxlength="10" value="<HDPrint Value=#BeginDate#>"> <FONT COLOR="red">*</FONT>
+      到 <input type="text" name="txtEndTime" size=15 maxlength="10" value="<HDPrint Value=#EndDate#>"> <FONT COLOR="red">*</FONT>
+		</td>
+	</tr>
+	<tr>
+		<td class=newtd2>链接地址</td>
+		<td class=newtd3><input NAME="txtLink" ROWS="10" maxlength=512 size=80 value="<HDPrint Value=#link#>"> <FONT COLOR="red">*</FONT></td>
+	</tr>
+
+  <tr>
+    <td class= newtd1 colspan=2>
+      <INPUT TYPE="submit" name="btnAddSave" value=" 保存 " onclick="return check()" class=normalsbt>
+      <INPUT TYPE="reset" value=" 重填 " class=normalsbt>
+      <INPUT TYPE="button" value=" 关闭 " onclick="javascript:window.close();" class=normalsbt>
+    </td>
+  </tr>
+</table>
+</form>
+<FieldSet style="Font-Family:Tahoma;Font-Size:9pt;width=600px;" valign="top" align=center>
+  <Legend><font color=red>说明</font></Legend>
+  <li> 创建人：[<HDPrint Value=#UsrCode#>]<HDPrint Value=#UsrName#></li>
+  <li> 最后修改人：[<HDPrint Value=#LastUsrCode#>]<HDPrint Value=#LastUsrName#></li>
+  <li> 修改次数：<HDPrint Value=#count#></li>
+</FieldSet>
+
+<SCRIPT LANGUAGE="JavaScript">
+
+function check()
+{
+	if (document.all.txtSortName.value == '')
+	{
+		alert("分类必须填写");
+		document.all.txtSortName.focus();
+		return false;
+	}
+	if (document.all.txtGUsrName.value == '')
+	{
+		alert("季度之星对象必须填写");
+		document.all.txtGUsrName.focus();
+		return false;
+	}
+
+if(!isValidDate(document.all.txtStartTime.value)) 
+    {
+      alert('请您输入正确的时间格式：YYYY.MM.DD'); 
+      document.all.txtStartTime.focus();
+      return false;
+     }
+if(!isValidDate(document.all.txtEndTime.value)) 
+    {
+      alert('请您输入正确的时间格式：YYYY.MM.DD'); 
+      document.all.txtEndTime.focus();
+      return false;
+     }
+  if (document.all.txtLink.value == '')
+  {
+    alert("链接地址必须填写");
+    document.all.txtLink.focus();
+    return false;
+  }
+}
+
+
+</SCRIPT>
+

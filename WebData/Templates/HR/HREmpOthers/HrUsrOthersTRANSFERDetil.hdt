@@ -1,0 +1,57 @@
+<HDLoop>
+<script>
+	var obj,obj1,obj2,obj3,obj4,obj5,obj6,obj7,obj8, tr, str;//TRANSFER		
+	obj =tab_hr_transfer;
+	var iColumns = obj.rows.length;
+	//alert(iColumns);
+	str='<table class=newtd cellpadding="1" cellspacing="0" border="0" width="100%" bordercolor="#993300">'
+		+'<col width="12%">'+'<col width="13%">'+'<col width="12%">'+'<col width="13%">'+'<col width="12%">'
+		+'<col width="13%">'+'<col width="12%">'+'<col width="13%">'
+		+'<tr>'
+		+'<td>异动类型</td>'+'<td><select NAME="TRANSFERTYPE_'+iColumns+'" style="width:100%"><option value="异动单">异动单</option><option value="离职单">离职单</option></select></td>'
+		+'<td>异动性质</td>'+'<td><select NAME="TRANSFERSTATE_'+iColumns+'" style="width:100%" ><option value="0">平调</option><option value="1">晋升</option><option value="2">转正</option><option value="3">降职</option><option value="4">退休</option><option value="5">辞职</option><option value="6">辞退</option><option value="7">死亡</option></select></td>'
+		+'<td>异动前员工状态</td>'+'<td><select name="TRANSFERSTAT1_'+iColumns+'"style="width:100%" ><option value="">--请选择--</option><option value="0">未转正</option><option value="1">已转正</option><option value="2">已退休</option><option value="3">已离职</option><option value="4">已辞退</option><option value="5">已死亡</option><option value="6">学生</option><option value="7">协保</option><option value="8">下岗</option><option value="9">其它</option></select></td>'
+		+'<td>异动后员工状态</td>'+'<td><select name="TRANSFERSTAT2_'+iColumns+'"style="width:100%"><option value="">--请选择--</option><option value="0">未转正</option><option value="1">已转正</option><option value="2">已退休</option><option value="3">已离职</option><option value="4">已辞退</option><option value="5">已死亡</option><option value="6">学生</option><option value="7">协保</option><option value="8">下岗</option><option value="9">其它</option></select></td>'
+		+'</tr>'	
+		+'<tr>'
+		+'<td>调整前部门</td>'+'<td><INPUT TYPE="text" NAME="TRANSFERDEPTGID1_'+iColumns+'" maxlength="20" style="width:100%" value="<HDPrint Value=#DEPTGID1# Replace=#DBField2Input#>"></td>'
+		+'<td>调整后部门</td>'+'<td><INPUT TYPE="text" NAME="TRANSFERDEPTGID2_'+iColumns+'" maxlength="20" style="width:100%" value="<HDPrint Value=#DEPTGID2# Replace=#DBField2Input#>" ></td>'
+		+'<td>调整前职级</td>'+'<td><select name="TRANSFERPOSITIONLEVEL1_'+iColumns+'"style="width:100%"><option value="">--请选择--</option><option value="T2">T2</option><option value="T1">T1</option><option value="MS3">MS3</option><option value="MS2">MS2</option><option value="MS1">MS1</option><option value="M3">M3</option><option value="M2">M2</option><option value="M1">M1</option><option value="SJ3">SJ3</option><option value="SJ2">SJ2</option><option value="SJ1">SJ1</option><option value="O3">O3</option><option value="O2">O2</option><option value="O1">O1</option><option value="W3">W3</option><option value="W2">W2</option><option value="W1">W1</option><option value="WT">WT</option></select></td>'
+		+'<td>调整后职级</td>'+'<td><select name="TRANSFERPOSITIONLEVEL2_'+iColumns+'"style="width:100%"><option value="">--请选择--</option><option value="T2">T2</option><option value="T1">T1</option><option value="MS3">MS3</option><option value="MS2">MS2</option><option value="MS1">MS1</option><option value="M3">M3</option><option value="M2">M2</option><option value="M1">M1</option><option value="SJ3">SJ3</option><option value="SJ2">SJ2</option><option value="SJ1">SJ1</option><option value="O3">O3</option><option value="O2">O2</option><option value="O1">O1</option><option value="W3">W3</option><option value="W2">W2</option><option value="W1">W1</option><option value="WT">WT</option></select></td>'
+		+'</tr>'
+		+'<tr>'
+		+'<td>调整前职务</td>'+'<td><select  name="TRANSFERPOSITION1_'+iColumns+'"style="width:100%"><option value="">--请选择--</option><option value="督导">督导</option><option value="店长">店长</option><option value="店员">店员</option><option value="地区经理">地区经理</option><option value="部门经理">部门经理</option><option value="经理">经理</option><option value="主管">主管</option>	<option value="助理">助理</option><option value="信息维护员">信息维护员</option><option value="网点发展员">网点发展员</option><option value="办公室主任">办公室主任</option><option value="会计">会计</option><option value="出纳">出纳</option></select></td>'
+		+'<td>调整后职务</td>'+'<td><select  name="TRANSFERPOSITION2_'+iColumns+'"style="width:100%"  value="<HDPrint Value=#POSITION12# Replace=#DBField2Input#>"><option value="">--请选择--</option><option value="督导">督导</option><option value="店长">店长</option><option value="店员">店员</option><option value="地区经理">地区经理</option><option value="部门经理">部门经理</option><option value="经理">经理</option><option value="主管">主管</option>	<option value="助理">助理</option><option value="信息维护员">信息维护员</option><option value="网点发展员">网点发展员</option><option value="办公室主任">办公室主任</option><option value="会计">会计</option><option value="出纳">出纳</option></select></td>'
+		+'<td>离职理由</td>'+'<td><INPUT TYPE="text" NAME="TRANSFERLEAVEREASON_'+iColumns+'" maxlength="20" style="width:100%" value="<HDPrint Value=#LEAVEREASON# Replace=#DBField2Input#>"></td>'
+		+'<td>其他</td>'+'<td><INPUT TYPE="text" NAME="TRANSFERWORKTRAN_'+iColumns+'" maxlength="20" style="width:100%" value="<HDPrint Value=#WORKTRAN# Replace=#DBField2Input#>"></td>'
+		+'</tr>'
+		+'<tr>'
+		+'<td>理由</td>'+'<td><INPUT TYPE="text" NAME="TRANSFERREASON_'+iColumns+'" maxlength="20" style="width:100%" value="<HDPrint Value=#REASON# Replace=#DBField2Input#>"></td>'
+		+'<td>备注</td>'+'<td><INPUT TYPE="text" NAME="TRANSFERMEMO_'+iColumns+'" maxlength="20" style="width:100%" value="<HDPrint Value=#MEMO# Replace=#DBField2Input#>"></td>'
+		+'<td></td><td></td><td></td><td ><input class="NormalSbt" type="button" value="删除" onclick="javascript:del_tr1()"></td>'
+		+'</tr>'
+		+'</table>'+ '<hr size="1" color="white">';	
+	tr = obj.insertRow();
+	td = tr.insertCell();
+	td.insertAdjacentHTML('afterbegin', str);
+	td.className = 'newtd1';
+	td.colSpan = '10';
+	obj1=eval('frmEmp.TRANSFERTYPE_'+(iColumns));
+	obj1.value = "<HDPrint Value=#TransferType# Replace=#DBField2Input#>";
+	obj2=eval('frmEmp.TRANSFERSTATE_'+(iColumns));
+	obj2.value = "<HDPrint Value=#TransferStat# Replace=#DBField2Input#>";
+	obj3=eval('frmEmp.TRANSFERSTAT1_'+(iColumns));
+	obj3.value = "<HDPrint Value=#STAT1# Replace=#DBField2Input#>";
+	obj4=eval('frmEmp.TRANSFERSTAT2_'+(iColumns));
+	obj4.value = "<HDPrint Value=#STAT2# Replace=#DBField2Input#>";
+	obj5=eval('frmEmp.TRANSFERPOSITIONLEVEL1_'+(iColumns));
+	obj5.value = "<HDPrint Value=#POSITIONLEVEL1# Replace=#DBField2Input#>";
+	obj6=eval('frmEmp.TRANSFERPOSITIONLEVEL2_'+(iColumns));
+	obj6.value = "<HDPrint Value=#POSITIONLEVEL2# Replace=#DBField2Input#>";
+	obj7=eval('frmEmp.TRANSFERPOSITION1_'+(iColumns));
+	obj7.value = "<HDPrint Value=#POSITION1# Replace=#DBField2Input#>";
+	obj8=eval('frmEmp.TRANSFERPOSITION2_'+(iColumns));
+	obj8.value = "<HDPrint Value=#POSITION2# Replace=#DBField2Input#>";
+
+</script>
+</HDLoop>

@@ -1,0 +1,9 @@
+  <vml:polyline mfrID='##param1##'  filled='False' source='##param2##' title='##param4##' object='##param3##' points='' style='position:absolute; display:none;z-index:2' coordsize='21600,21600' >
+  <vml:stroke endarrow='block' endarrowlength='Long'></vml:stroke>
+  </vml:polyline>
+
+<!--
+param1 id 
+param2 来源任务
+param3 目标任务
+--!>

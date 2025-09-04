@@ -1,0 +1,24 @@
+<script language="JavaScript" src="##GetWebRootPath(/Scripts/Common.js)##"></Script>
+<script language="JavaScript" src="##GetWebRootPath(/Scripts/WorkFlow/WorkFlow_Graphi.js)##"></Script>
+<script>
+function ReplaceBR(src) 
+{
+    while (src.title.search('<br>')!=-1)
+     src.title = src.title.replace('<br>', '\n');
+    return;
+}
+</script>
+<HTML xmlns:vml="urn:schemas-microsoft-com:vml">
+<HEAD>
+<title>工作流程流程图</title>
+<OBJECT id="vmlRender" classid="CLSID:10072CEC-8CC1-11D1-986E-00A0C955B42E" VIEWASTEXT></OBJECT>
+<style>vml\:* { FONT-SIZE: 12px; BEHAVIOR: url(#VMLRender) }
+</style>
+</HEAD>
+<body leftMargin="2" topMargin="2" onmousedown="SetSel();">
+##param1##
+<!--
+可以用polyline实现多段画线,这个问题基本解决
+--!>
+</body>
+</HTML>

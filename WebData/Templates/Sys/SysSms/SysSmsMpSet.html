@@ -1,0 +1,65 @@
+<BR><BR>
+<form name="frmSmsMpSet" method="post" action="##HDNet_AppName##/SysSmsMpSetSave?UsrGid=##param1##">
+<table class="listtb" align=center cellpadding=0 cellspacing=1 style="width:400">
+	<tr class="listtr1" height="30">
+		<td colspan="2" >设置用户手机短信</td>
+	</tr>
+	<TR>
+		<TD class=newtd1 WIDTH="150">&nbsp;您的手机号码</TD>
+		<TD class=newtd3>&nbsp;<INPUT TYPE="text" Name="txtMP" size=20 maxlength="11" value="##param2##">
+		</TD>
+	</TR>
+	<TR>
+		<TD class=newtd1 WIDTH="150">&nbsp;海鼎短信服务</TD>
+		<TD class=newtd3>
+			&nbsp;使用<INPUT TYPE="radio" NAME="rdoIsUse" value="10">
+			&nbsp;不使用<INPUT TYPE="radio" NAME="rdoIsUse" value="20">
+		</TD>
+	</TR>
+	<TR>
+		<TD class=newtd1 WIDTH="150">&nbsp;短信认证情况</TD>
+		<TD class=newtd3>
+			&nbsp;<INPUT TYPE="text" NAME="txtIsIA" size=20 maxlength="6" style="display:none">
+			<script>if ('##param4##' == 20) document.write('<FONT COLOR="blue">未经认证</FONT>');</script>
+			<script>if ('##param4##' == 10) document.write('<FONT COLOR="red">已经认证</FONT>');</script>
+		</TD>
+	</TR>
+	<tr class="listtr1" height=30>
+		<TD Colspan=2>
+			<INPUT TYPE="submit" Name="sbtSysSmsMpSet" Value="&nbsp;提交&nbsp;" onclick="return check()" class=submit>
+		</TD>
+	</TR>
+</TABLE>
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+for (i = 0; i < frmSmsMpSet.rdoIsUse.length; i++)
+{
+	if (frmSmsMpSet.rdoIsUse[i].value == '##param3##')
+		frmSmsMpSet.rdoIsUse[i].checked = true;
+}
+
+if ('##param3##' == '10' && '##param4##' == '20')
+{
+	frmSmsMpSet.txtIsIA.style.display = '';
+}
+
+function check()
+{
+	if (frmSmsMpSet.txtMP.value.length != 11) 
+	{
+		alert('手机号码填写有误，请检查');
+		frmSmsMpSet.txtMP.select();
+		frmSmsMpSet.txtMP.focus();
+		return false;
+	}
+    
+	if (('##param3##' == '10') && ('##param4##' == '10') && (frmSmsMpSet.rdoIsUse[0].checked == true))
+	{
+		alert('您的手机号码已经认证，如果需要修改手机号码，请先将原手机号码改为不使用，再为新号码重新申请！');
+		return false;
+	}
+
+	return true;
+}
+</SCRIPT>

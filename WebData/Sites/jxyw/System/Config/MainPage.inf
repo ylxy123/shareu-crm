@@ -1,0 +1,60 @@
+;*************************设定左右两栏的宽度*****************************************
+[COL_WIDTH]
+COL1=50%
+COL2=50%
+
+;*************************以下是在左边显示的内容**************************************
+[RemindBirthList]
+Title=<a href="javascript:void(0);">本月寿星</a>
+Active=True
+AutoHide=True
+RT=
+RTNoSql=select 1 from org_usr a, org b where a.entgid = '{##entgid##}' and b.entgid = '{##entgid##}' and a.orggid = b.gid and lower(b.code) in ('fin_grp', 'admin_grp') and a.usrgid = '{##UsrGid##}'
+Row=20
+Height=8
+Position=left
+SQL=select replace(A.PHOTO,' ','%20') PHOTO , A.NAME || '（' || trim(leading 0 from to_char(A.BIRTHDAY, 'MM')) || '月' || trim(leading 0 from to_char(A.BIRTHDAY, 'DD')) || '日）',(select name from dept where EntGid = '{##entgid##}' and gid = a.deptgid) from HR_EMP a where a.entgid = '{##entgid##}' and a.stat in (0,1,6,7,8,9) and to_date(to_char(sysdate, 'YYYY') || '.' || to_char(a.BIRTHDAY, 'MM.DD'),'yyyy.mm.dd') between trunc(sysdate,'mm') and last_day(sysdate) order by to_char(a.BIRTHDAY, 'MM-DD'), a.NAME
+Remind=##param2## ##param3##
+RemindDefault=(空)
+
+
+[RemindNeedFollowList1]
+Title=<a href="javascript:void(0);">三天未跟进客户提醒</a>
+Active=True
+AutoHide=True
+RT=customermlist
+RTSql=
+Row=200
+Height=8
+Position=left
+SQL=select a.Gid, a.CustName, a.LinkName, a.Telephone, a.AMUsrName, trunc(sysdate) - trunc(a.lastdate) as NoRecordDays from Yw_Customer a Where a.EntGid = '{##entgid##}' and a.Stat in(20, 30) and trunc(sysdate) - trunc(a.lastdate) > 3 order by NoRecordDays desc
+Remind=<a href="##HDNet_AppName##/__ExplainModule?Url=CustomerDtl&UsrGid={##usrgid##}&CustGid=##param1##" target="_blank">客户：##param2##（##param3## | ##param4##）<span style="color:red;font-weight:bold;">##param6##天</span>未跟进 客户经理：##param5##</a>
+RemindDefault=(空)
+
+
+;***************************以下是在右边显示的内容*****************************************
+[RemindNotice]
+Title=<A href="##HDNet_AppName##/__ExplainModule?Url=NoticeList&UsrGid={##usrgid##}" target="_blank">通知公告</a>
+Active=True
+AutoHide=False
+RT=docreceivelist
+Row=10
+Height=8
+Position=right
+SQL=select a.Gid, a.NTitle, a.CreateUser,to_char(CreateTime,'yyyy.mm.dd') CreateTime from OA_Notice a where a.EntGid = '{##entgid##}' and a.valid=1 and '{##usrgid##}' in (select b.sendusergid from OA_Notice_Info b where b.noticegid = a.gid)
+Remind=<A href="##HDNet_AppName##/__ExplainModule?Url=NoticeDtl&msg=1&UsrGid={##usrgid##}&Gid=##param1##" target="_blank">##param2## - 发布人：##param3##(##param4##)</a>
+RemindDefault=(空)
+
+[RemindWFFlow]
+Title=<a href="##HDNet_AppName##/__ExplainModule?Url=wftodotasklist&usrgid={##usrgid##}">工作流程待执行任务提醒</a>
+Active=True
+AutoHide=False
+RT=wftodotasklist
+Row=10
+Height=8
+Position=right
+Function=
+sql=select a.FlowGid, a.ModelGid, a.Code, a.Name, b.Name, decode(a.memo, null, '', '：' || a.memo) from WF_task a, WF_Model b,wf_flow c where a.EntGid = '{##entgid##}' and b.EntGid = '{##entgid##}' and c.EntGid = '{##entgid##}' and a.ExecGid = '{##usrgid##}' and a.Stat in (1, 2) and nvl(a.DeadLine,SYSDATE) >= sysdate and a.ModelGid = b.ModelGid and a.flowgid = c.flowgid and c.stat < 4 and a.BTime <= sysdate order by a.BTime Desc
+
+Remind=<a href="##HDNet_AppName##/WFFlowPage?UsrGid={##usrgid##}&Url=##param3##&ModelGid=##param2##&FlowGid=##param1##" target="_blank">【##param5##】##param4####param6##</a>
+RemindDefault=(空)

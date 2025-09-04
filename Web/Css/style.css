@@ -1,0 +1,1223 @@
+<style type="text/css">
+.WapTR{
+  cursor:pointer;
+  border-bottom: #E1E6EC;
+}
+.CurMenuTr{
+
+  background-Color: #eaeaea;
+}
+.CurMenu{
+  background-Color: #42c3ea;
+  }
+.listtds{
+font-size:12pt;
+padding-left:2px;
+padding-right:2px;
+background-color: white;
+
+}
+
+/* 基本定义*/
+P
+{
+	FONT-FAMILY: Calibri,宋体;
+	FONT-SIZE: 9pt;
+}
+DIV
+{
+	FONT-FAMILY: Calibri,宋体;
+	FONT-SIZE: 9pt;
+	LINE-HEIGHT: 14pt;
+}
+BODY
+{
+	BACKGROUND-COLOR: #FFFFFF;
+	FONT-FAMILY: Calibri,宋体;
+	FONT-SIZE: 9pt;
+	LINE-HEIGHT: 14pt;
+	scrollbar-face-color: #f5f5f5;
+	scrollbar-highlight-color: #76A7DF;
+	scrollbar-shadow-color: #76A7DF;
+	scrollbar-3dlight-color: white; 
+	scrollbar-arrow-color: #76A7DF;
+	scrollbar-track-color: white;
+	scrollbar-darkshadow-color: white
+}
+TD
+{
+	FONT-FAMILY: Calibri,宋体;
+	FONT-SIZE: 9pt;
+	LINE-HEIGHT: 27px;
+	word-break:break-all;
+}
+SELECT
+{
+	FONT-FAMILY: Calibri,宋体;
+	FONT-SIZE: 9pt;
+	height:24px;
+	line-height:24px;
+	background-color:#ffffff;
+}
+INPUT
+{
+	FONT-FAMILY: Calibri,宋体;
+	FONT-SIZE: 9pt;
+	height:24px;
+	line-height:20px;
+}
+TEXTAREA
+{
+	FONT-FAMILY: Calibri,宋体;
+	FONT-SIZE: 9pt;
+	background-color:#FFFFFF;
+	height:100px;
+	width:100%;
+}
+IMG
+{
+	border-width:0px;
+	border:0px;
+}
+A:visited
+{
+	color: #0C5099;
+	TEXT-DECORATION: none;
+}
+A:link
+{
+	color: #0C5099;
+	TEXT-DECORATION: none;
+}
+A:hover
+{
+	COLOR: red;
+}
+A:active
+{
+	COLOR: red;
+}
+
+/* 链接*/
+a.Menu:visited
+{
+	COLOR:WHITE;
+	TEXT-DECORATION: NONE;
+	LETTER-SPACING:6PX;
+	WIDTH:70%;
+	padding-top:0px;
+	padding-bottom:3px;
+	filter:DropShadow(Color=black, OffX=1, OffY=1, Positive=1)
+}
+a.Menu:link
+{
+	COLOR:WHITE;
+	TEXT-DECORATION: NONE;
+	LETTER-SPACING:6PX;
+	WIDTH:70%;
+	padding-top:0px;
+	padding-bottom:3px;
+	filter:DropShadow(Color=black, OffX=1, OffY=1, Positive=1)
+}
+a.Menu:hover
+{
+	color:white;
+	TEXT-DECORATION: none;
+	LETTER-SPACING:6PX;
+	width:70%;
+	padding-top:0px;
+	padding-bottom:3px;
+	filter:DropShadow(Color=black, OffX=-1, OffY=-1, Positive=1)
+}
+a.Menu:active
+{
+	color:white;
+	TEXT-DECORATION: none;
+	LETTER-SPACING:6PX;
+	width:70%;
+	padding-top:0px;
+	padding-bottom:3px;
+	filter:DropShadow(Color=black, OffX=1, OffY=1, Positive=1)
+}
+a.SubMenu:visited
+{
+	color:#0C5099;
+	TEXT-DECORATION: NONE;
+	WIDTH:80%;
+	padding-top:0px;
+	padding-bottom:0px;
+}
+a.SubMenu:link
+{
+	color:#0C5099;
+	TEXT-DECORATION: NONE;
+	WIDTH:80%;
+	padding-top:0px;
+	padding-bottom:0px;
+}
+a.SubMenu:hover
+{
+	color:red;
+	TEXT-DECORATION: none;
+	width:80%;
+	padding-top:0px;
+	padding-bottom:0px;
+}
+a.SubMenu:active
+{
+	color:#000000;
+	TEXT-DECORATION: none;
+	width:80%;
+	padding-top:0px;
+	padding-bottom:0px;
+}
+
+/* 自定义*/
+/* Form*/
+Input.NormalTxt
+{
+	width:80px;
+}
+Input.NormalSbt
+{
+	height:24px;
+	padding:1px;
+	color:black;
+	cursor:hand;
+}
+Input.PrintSbt
+{
+	height:20;
+  padding-top:1px;
+  padding-left:1px;
+	color:black;
+	cursor:hand;
+}
+Input.ListChk
+{
+	height:20;
+	background-color:#f5f5f5;
+	cursor:hand;
+}
+Input.ListRdo
+{
+	height:20;
+	background-color:#f5f5f5;
+	cursor:hand;
+}
+Input.ListChked
+{
+	height:20;
+	background-color:#EEEEEE;
+	cursor:hand;
+}
+Input.ListRdoed
+{
+	height:20;
+	background-color:#EEEEEE;
+	cursor:hand;
+}
+/* search*/
+.SearchTb
+{
+	border:1px solid #b1b1b1;
+	width:100%;
+	background-color: #ffffff;
+}
+.SearchTb select
+{
+	width:139px;
+	height:24px;
+	line-height:20px;
+}
+.SearchTb select option
+{
+	width:139px;
+	height:24px;
+	line-height:20px;
+}
+.SearchTr1
+{
+	height:27px;
+	background: #f5f5f5;
+	color:#666666;
+	font-weight: bold;
+	text-indent:4px;
+}
+.SearchTr2
+{
+	height:27px;
+	background:#f0f0f0;
+	color:#666666;
+	font-weight: bold;
+	text-indent:4px;
+}
+.SearchTr3
+{
+	height:27px;
+	background:#ffffff;
+	text-indent:4px;
+}
+.SearchTd
+{
+	height:27px;
+	text-align:right;
+	padding-right:6px;
+}
+
+/* changepage*/
+.ChangepageTb
+{
+	width:100%;
+	height:30;
+}
+.ChangepageTd
+{
+	vertical-align:bottom;
+	height:27;
+}
+/* list*/
+.ListTb
+{
+	border:1PX SOLID #b1b1b1;
+	background-color: #cecece;
+	width:100%;
+}
+.ListTb select
+{
+	width:139px;
+	height:24px;
+	line-height:20px;
+}
+.ListTr1
+{
+	height:27px;
+	background-color:#f0f0f0;
+	color:#666666;
+	font-weight: bold;
+	text-align:center;
+}
+.ListTr2
+{
+	height:27px;
+	background-color:#f4f4f4;
+	color:#666666;
+	font-weight: bold;
+}
+.ListTr3
+{
+	height:27px;
+	background-color:#ffffff;
+	text-indent:4px;
+}
+.ListTr3ed
+{
+	height:27px;
+	background-color:#EEEEEE;
+	text-indent:4px;
+}
+.ListTr4ed
+{
+	height:27px;
+	background-color:#FFB0B0;
+	text-indent:4px;
+}
+.ListTr5ed
+{
+	height:27px;
+	background-color:#FFCD9B;
+	text-indent:4px;
+}
+.ListTr6
+{
+	height:27px;
+	background-color:#f5f5f5;
+	color:#666666;
+	font-weight: bold;
+	text-align:center;
+}
+/* detail*/
+.NewTb
+{
+	border:1px solid #b1b1b1;
+	font-size:9pt;
+	WIDTH: 100%;
+}
+.NewTb1
+{
+	border:1px solid #b1b1b1;
+	background-color: #cecece;
+	font-size:9pt;
+	width:600px;
+}
+.NewTr1
+{
+	height:27px;
+	background-color:#e3e3e3;
+	color:#666666;
+	font-weight: bold;
+	text-align:center;
+}
+.NewTr2
+{
+	height:22;
+	background-color:#e3e3e3;
+	color:#666666;
+	font-weight: bold;
+}
+.NewTr3
+{
+	height:22;
+	background-color:#FFFFFF;
+}
+.NewTd1
+{
+	height:27px;
+	padding-left:4px;
+	background-color:#f5f5f5;
+	border:1px solid #f2f2f2;
+	text-align:center;
+}
+.NewTd2
+{
+	height:27px;
+	padding-left:4px;
+	background-color:#f5f5f5;
+	border:1px solid #f2f2f2;
+}
+.NewTd3
+{
+	height:27px;
+	padding-left:4px;
+	background-color:#FFFFFF;
+	border:1px solid #f2f2f2;
+}
+
+/* Report*/
+.ReplistTb
+{
+	width:100%;
+	background-color:#d8d8d8;
+    BORDER:1PX SOLID #76A7DF;
+}
+.ReplistTr1
+{
+	height:22;
+	background-color:#76A7DF;
+	color:#ffffff;
+	font-weight: bold;
+	text-align:center;
+}
+.ReplistTr2
+{
+	height:22;
+	background-color:#76A7DF;
+	color:#ffffff;
+	font-weight: bold;
+}
+.ReplistTr3
+{
+	height:22;
+	background-color:#ffffff;
+	color:#000000;
+	padding-left: 4px;
+}
+.title
+{
+	COLOR: black;
+	FONT-FAMILY: 黑体;
+	FONT-SIZE: 20pt;
+	FONT-WEIGHT: bold;
+	LINE-HEIGHT: 30pt
+}
+/* print*/
+.PrintTb
+{
+	border:3PX double #000000;
+	font-size:9pt;
+	width:100%;
+	background-color:#000000;
+}
+.PrintTr1
+{
+	font-weight: bold;
+	text-align:center;
+	background-color:#FFFFFF;
+}
+.PrintTr2
+{
+	font-weight: bold;
+	background-color:#FFFFFF;
+}
+.PrintTr3
+{
+	background-color:#FFFFFF;
+}
+.PrintTr4
+{
+	height:26;
+	text-align:center;
+	background-color:#FFFFFF;
+}
+.PrintTd
+{
+	height:22;
+	padding-left:4px;
+}
+.PrintHead
+{
+	font-size:15pt;
+	font-weight: bold;
+	text-align:center;
+	height:30;
+}
+
+/*==========新的规范风格=================*/
+.TitleBar
+{ 
+	width: 100%;
+	padding-left:4px;
+	padding-top:6px;
+	padding-bottom:6px;
+	background-color: #76A7DF;
+	border-top: 1px solid #76A7DF;
+	margin-Bottom: 0px;
+
+	font-family : Calibri,宋体; 
+	font-size : 12pt;
+	font-weight: bold;
+
+	background-image:-webkit-gradient(linear,left top, left bottom, color-stop(0, #f5f5f5),color-stop(1, #76A7DF));
+	background: -ms-linear-gradient(top, #f5f5f5 0%, #76A7DF 100%);
+	filter:progid:DXImageTransform.Microsoft.Gradient(startColorStr='#f5f5f5', endColorStr='#76A7DF', gradientType='0');
+
+
+
+}
+.ButtonBar
+{
+  width:100%;
+  border-bottom: 1px solid #76A7DF;
+	padding-left:4px;
+  background-color: #f5f5f5;
+  margin-Bottom: 6px;
+}
+
+.SearchBox
+{
+  border: 1px solid #C0C0C0;
+  width: 100%;
+}
+
+
+.ReadOnlyBox
+{
+  border: 1px solid #C0C0C0;
+  width: 100%;
+  background-color: #FFFFCC;
+}
+
+.MustFillBox
+{
+  border: 1px solid #C0C0C0;
+  width: 100%;
+  background-color: #FFCCCC;
+}
+
+.SearchBar
+{
+  width:100%;
+  border: 1px solid #76A7DF;
+}
+.SearchTr
+{
+  width:100%;
+  height:24;
+  background-color: #f5f5f5;
+  font-weight: bold;
+  padding-left:4px;
+  padding-right:4px;
+}
+
+.ListBar
+{
+  width:100%;
+  background-color: #b1b1b1;
+}
+
+.ListTr
+{
+  width:100%;
+  height:27px;
+  background-color: #e3e3e3;
+  text-align:center;
+  font-weight: bold;
+  cursor: hand;
+  padding-left:4px;
+  padding-right:4px;
+}
+.ListTd
+{
+  padding-left:4px;
+  padding-right:4px;
+  background-color: white;
+}
+
+.ListTdFocus
+{
+  background-color: #FFFFCC;
+  padding-left:4px;
+  padding-right:4px;
+}
+
+
+.DtlBar
+{
+  width:100%;
+  border: 1px solid #76A7DF;
+}
+
+.DtlBarTitle
+{
+  background-color: #f5f5f5;
+}
+
+.SumTr1
+{
+  padding-left:4px;
+  padding-right:4px;
+  background-color: #f5f5f5;
+  font-weight: bold;
+
+}
+.SumTr2
+{
+  width:100%;
+  background-color: #f5f5f5;
+  text-align:center;
+  padding-left:4px;
+  padding-right:4px;
+}
+.IconWing
+{
+  FONT-FAMILY: Wingdings;
+  FONT-SIZE: 14px;
+}
+.IconWeb
+{
+  FONT-FAMILY: Webdings;
+  FONT-SIZE: 14px;
+  Padding-left:15px;
+}
+
+.SubTitleBar
+{ 
+	width: 250px;
+	padding-top:2px;
+	padding-bottom:2px;
+	background-color: #76A7DF;
+	border-top: 1px solid #76A7DF;
+	border-right: 1px solid #76A7DF;
+	border-left: 1px solid #76A7DF;
+	margin-Bottom: 0px;
+	font-family : Calibri,宋体; 
+	font-size : 9pt;
+	font-weight: bold;
+
+	background-image:-webkit-gradient(linear,left top, left bottom, color-stop(0, #f5f5f5),color-stop(1, #76A7DF));
+	background: -ms-linear-gradient(top, #f5f5f5 0%, #76A7DF 100%);
+	filter:progid:DXImageTransform.Microsoft.Gradient(startColorStr='#f5f5f5', endColorStr='#76A7DF', gradientType='0');
+
+
+}
+
+/*JQuery版Style
+/* 文本*/
+/* 整数*/
+/* 非负整数*/
+/* 小数*/
+/* 非负小数*/
+/* 年月框(YYYY.MM)*/
+/* 时间框(HH24:MI) 未实现*/
+/* 日期框(YYYY.MM.DD)*/
+/* 日期框(YYYY.MM.DD HH24:MI)*/
+/* 字符串:A-Z,a-z框*/
+/* 字符串:A-Z框*/
+/* 字符串:a-z框*/
+/* 字符串:0-9,A-Z,a-z框*/
+/* 字符串Code:_,0-9,A-Z,a-z框*/
+/* Email框*/
+/* 身份证框*/
+/* Url框*/
+/* QQ框*/
+/* 固定电话TelePhone*/
+/* 手机MobilePhone*/
+/* 邮编*/
+/* 中文*/
+/* IP*/
+.JQTextFocus
+{
+  border: 1px solid #2ca1b3;
+  width: 100%;
+}
+.JQText,.JQInt,.JQPInt,.JQFloat,.JQPFloat,.JQYM,.JQTime,.JQDate,.JQDateTime,.JQStr,.JQUppStr,.JQLowStr,.JQNumStr,.JQCode,.JQEmail,.JQIdCard,.JQUrl,.JQQQ,.JQTelPhone,.JQPhone,.JQZipCode,.JQCH,.JQIP,.JQBank,.JQMAC
+{
+  border: 1px solid #C0C0C0;
+  width: 100%;
+}
+
+/* 下拉框*/
+.JQSelect
+{
+  width: 100%;
+}
+/* 列表框*/
+.JQList
+{
+  width: 250px;
+}
+/* 单选框*/
+.JQRadio
+{
+
+}
+/* 复选框*/
+.JQCheckBox
+{
+
+}
+/* 必填  width: 100%;
+*/
+.JQMust
+{
+
+}
+/* 只读*/
+.JQReadonly
+{
+  background-color: #FFFFCC;
+}
+
+
+.IconAdd
+{
+  margin:2px 0px 0px 10px;
+  background-image:url(../images/icon/add.png);
+  background-repeat:no-repeat;
+}
+.IconMod
+{
+  margin:2px 0px 0px 10px;
+  background-image:url(../images/icon/mod.png);
+  background-repeat:no-repeat;
+}
+.IconDel
+{
+  margin:2px 0px 0px 10px;
+  background-image:url(../images/icon/del.png);
+  background-repeat:no-repeat;
+}
+.IconCopy
+{
+  margin:2px 0px 0px 10px;
+  background-image:url(../images/icon/copy.png);
+  background-repeat:no-repeat;
+}
+.IconSave
+{
+  margin:2px 0px 0px 10px;
+  background-image:url(../images/icon/save.png);
+  background-repeat:no-repeat;
+}
+.IconCheck
+{
+  margin:2px 0px 0px 10px;
+  background-image:url(../images/icon/check.png);
+  background-repeat:no-repeat;
+}
+.IconSet
+{
+  margin:2px 0px 0px 10px;
+  background-image:url(../images/icon/set.png);
+  background-repeat:no-repeat;
+}
+.IconUpLoad
+{
+  margin:2px 0px 0px 10px;
+  background-image:url(../images/icon/upload.png);
+  background-repeat:no-repeat;
+}
+.IconDownLoad
+{
+  margin:2px 0px 0px 10px;
+  background-image:url(../images/icon/download.png);
+  background-repeat:no-repeat;
+}
+.IconImport
+{
+  margin:2px 0px 0px 10px;
+  background-image:url(../images/icon/import.png);
+  background-repeat:no-repeat;
+}
+.IconExport
+{
+  margin:2px 0px 0px 10px;
+  background-image:url(../images/icon/export.png);
+  background-repeat:no-repeat;
+}
+.IconDefault
+{
+  margin:2px 0px 0px 10px;
+  background-image:url(../images/icon/default.png);
+  background-repeat:no-repeat;
+}
+.IconClose
+{
+  margin:2px 0px 0px 10px;
+  background-image:url(../images/icon/close.png);
+  background-repeat:no-repeat;
+}
+.IconRefresh
+{
+  margin:2px 0px 0px 10px;
+  background-image:url(../images/icon/refresh.png);
+  background-repeat:no-repeat;
+}
+.IconBack
+{
+  margin:2px 0px 0px 10px;
+  background-image:url(../images/icon/back.png);
+  background-repeat:no-repeat;
+}
+.IconNext
+{
+  margin:2px 0px 0px 10px;
+  background-image:url(../images/icon/next.png);
+  background-repeat:no-repeat;
+}
+.IconHome
+{
+  margin:2px 0px 0px 10px;
+  background-image:url(../images/icon/home.png);
+  background-repeat:no-repeat;
+}
+.IconYes
+{
+  margin:2px 0px 0px 10px;
+  background-image:url(../images/icon/yes.png);
+  background-repeat:no-repeat;
+}
+.IconNo
+{
+  margin:2px 0px 0px 10px;
+  background-image:url(../images/icon/no.png);
+  background-repeat:no-repeat;
+}
+.IconEnd
+{
+  margin:2px 0px 0px 10px;
+  background-image:url(../images/icon/end.png);
+  background-repeat:no-repeat;
+}
+.IconRead
+{
+  margin:2px 0px 0px 10px;
+  background-image:url(../images/icon/read.png);
+  background-repeat:no-repeat;
+}
+.IconPrint
+{
+  margin:2px 0px 0px 10px;
+  background-image:url(../images/icon/print.png);
+  background-repeat:no-repeat;
+}
+.IconTcc
+{
+  margin:2px 0px 0px 10px;
+  background-image:url(../images/icon/tcc.png);
+  background-repeat:no-repeat;
+}
+.IconSearch
+{
+  margin:2px 0px 0px 10px;
+  background-image:url(../images/icon/search.png);
+  background-repeat:no-repeat;
+}
+.IconUp
+{
+  background-image:url(../images/icon/up.png);
+  background-repeat:no-repeat;
+}
+.IconDown
+{
+  background-image:url(../images/icon/down.png);
+  background-repeat:no-repeat;
+}
+.IconShow
+{
+  background-image:url(../images/icon/show.png);
+  background-repeat:no-repeat;
+}
+.IconHide
+{
+  background-image:url(../images/icon/hide.png);
+  background-repeat:no-repeat;
+}
+.IconShang
+{
+  background-image:url(../images/icon/shang.png);
+  background-repeat:no-repeat;
+}
+.IconXia
+{
+  background-image:url(../images/icon/xia.png);
+  background-repeat:no-repeat;
+}
+.IconZuo
+{
+  background-image:url(../images/icon/zuo.png);
+  background-repeat:no-repeat;
+}
+.IconYou
+{
+  background-image:url(../images/icon/you.png);
+  background-repeat:no-repeat;
+}
+.IconMove
+{
+  background-image:url(../images/icon/move.png);
+  background-repeat:no-repeat;
+}
+
+.IconMain
+{
+  background-image:url(../images/icon/main.png);
+  background-repeat:no-repeat;
+}
+.IconHelp
+{
+  background-image:url(../images/icon/help.png);
+  background-repeat:no-repeat;
+}
+.IconAbout
+{
+  background-image:url(../images/icon/about.png);
+  background-repeat:no-repeat;
+}
+.IconLogout
+{
+  background-image:url(../images/icon/logout.png);
+  background-repeat:no-repeat;
+}
+.JQTree
+{
+  list-style:none;
+  margin:0px 0px 0px 0px;
+  padding:0px 0px 0px 0px;
+}
+.IconOn
+{
+  background-image:url(../images/icon/on.png);
+  background-repeat:no-repeat;
+}
+.IconOff
+{
+  background-image:url(../images/icon/off.png);
+  background-repeat:no-repeat;
+}
+.JQX1 { 
+  background-image:url("../images/icon/linex1.gif");
+  background-repeat:no-repeat;
+}
+.JQX2 { 
+  background-image:url("../images/icon/linex2.gif");
+  background-repeat:no-repeat;
+}
+.JQY{ 
+  background-image:url("../images/icon/liney.gif");
+  background-repeat:repeat-y;
+}
+
+
+/* Main页面顶栏“欢迎您使用海鼎产品”的背景色以及图片*/
+.JQMainTop
+{
+  background-color:#000000;
+  background-image:url("../Images/Sys/SysApp/Main_TopBG.gif");
+}
+.JQMainBottom
+{
+  background-color:#6b747b;
+}
+
+.JQMain_Menu{
+  /*main和menu中间的渐变浅灰色背景色*/
+  background-image:-webkit-gradient(linear,left top, right top, color-stop(0, #b0b0ae),color-stop(1, #FFFFFF));
+  background: -ms-linear-gradient(left, #b0b0ae 0%, #ffffff 100%);
+  filter:progid:DXImageTransform.Microsoft.Gradient(startColorStr='#b0b0ae', endColorStr='#ffffff', gradientType='1');
+}
+
+
+/* 左侧蓝色背景色 158cd4 */
+/*.JQMenu_BG{
+  background:url('../images/sys/menu_background.png') repeat-y;
+  /*background-color:#158cd4;*/
+/* 浅蓝色背景色
+  background-image:-webkit-gradient(linear,left top, right top, color-stop(0, #669dd0),color-stop(1, #FFFFFF));
+
+  filter:progid:DXImageTransform.Microsoft.Gradient(startColorStr='#669dd0', endColorStr='white', gradientType='1');
+ */
+}
+/* 左侧隐藏边栏 - 黑色背景色 158cd4 */
+/*.JQMenu_left{
+  background-color:#6b747b;
+}*/
+
+.JQMenu_left a {text-align:center;}
+/* 1层节点的两种背景颜色 */
+
+.JQMenuL1_BG1{
+ background-image:url(../images/icon/jqmenul1_bg1.png);
+ background-position:top left;
+ background-repeat:no-repeat;
+  line-height:42px;
+}
+.JQMenuL1_BG2{
+	background-image:url(../images/icon/jqmenul1_bg2.png);
+	background-position:top left;
+	background-repeat:no-repeat;
+  line-height:42px;
+}
+/* 0级菜单，3个标签，选中背景色 */
+.JQMenu_Td1{
+  background-color:#1abc9c;
+  border-top:4px #129a7f solid;
+  border-bottom:4px #34495e solid;
+  padding-top:2px;
+  padding-bottom:2px;
+  line-height:16px;
+  text-align:center;
+}
+/* 0级菜单，3个标签，未选中背景色 */
+.JQMenu_Td2{
+  background-color:#3498db;
+  border-top:4px #1b79b7 solid;
+  border-bottom:4px #34495e solid;
+  padding-top:2px;
+  padding-bottom:2px;
+  line-height:16px;
+  text-align:center;
+}
+ 
+/* 以上为菜单主要颜色调整部分。*/
+a font{
+  position:relative;
+  left:0;
+  -webkit-transition: margin-left .2s linear;
+  -moz-transition: margin-left .2s linear;
+  -o-transition: margin-left .2s linear;
+}
+a.font_1 font{margin-left: 0px;}
+/* 菜单Ul*/
+.JQMenu
+{
+  list-style:none;
+  margin:0px 0px 0px 0px;
+  padding:0px 0px 0px 0px;
+  font-size:16px;
+}
+
+/* 左边 字体 */
+.JQMenu_A{
+  FONT-FAMILY: 宋体;
+  FONT-SIZE: 9pt;
+  letter-spacing:2px;
+}
+/* 2层以下节点的两种背景颜色 */
+.JQMenuL2_BG1{
+  background-color:white;
+  border-top:1px #CFCFCF solid;
+  width:220px;
+}
+.JQMenuL2_BG2{
+  background-color:#f2f2f2;
+  border-top:1px #CFCFCF solid;
+  width:220px;
+}
+
+/* 1层节点的链接字体颜色 */
+A.JQMenuL1_AC:visited 
+{
+  color:#666666; font-weight:bold;
+  TEXT-DECORATION: none;
+}
+A.JQMenuL1_AC:link 
+{
+  color:#666666; font-weight:bold;
+	TEXT-DECORATION: none;
+	display:block;
+}
+A.JQMenuL1_AC:hover 
+{
+  color:#ffffff;
+}
+A.JQMenuL1_AC:active
+{
+  color:#ffffff;
+}
+
+/* 1层以下节点的链接字体颜色 */
+A.JQMenuL2_AC:visited
+{
+  color:black;
+  TEXT-DECORATION: none;
+}
+A.JQMenuL2_AC:link
+{
+  color:black;
+	TEXT-DECORATION: none;
+	display:block;
+}
+A.JQMenuL2_AC:hover
+{
+  color:black;
+}
+A.JQMenuL2_AC:active
+{
+  color:black;
+}
+
+/* 左边0层节点的链接字体颜色 */
+A.JQMenuL0_AC:visited
+{
+  color:#ffffff;
+  TEXT-DECORATION: none;
+}
+A.JQMenuL0_AC:link
+{
+  color:#ffffff;
+	TEXT-DECORATION: none;
+}
+A.JQMenuL0_AC:hover
+{
+  color:#ffffff;
+}
+A.JQMenuL0_AC:active
+{
+  color:#ffffff;
+}
+
+/* 链接前图标两种颜色 */
+.JQMenu_FC1{
+  color:#aaaaaa;
+}
+.JQMenu_FC2{
+  color:#537aa5;
+}
+
+/*新的样式*/
+.topbar {width:100%; height:60px; background:url('../images/app/tb_bg.png') repeat-x;}
+.topbar .leftbar { height:60px;  float:left;}
+.logobar{float:left;width:80px; height:60px;background:url('../images/app/logo.png') no-repeat;background-position:center right;}
+.topbar .leftbar .parmtextf  {height:60px;line-height:60px;float:left;color:#ffffff; font-size:25px; font-weight:bold; text-indent:27px;}
+.topbar .leftbar .parmtexts  {height:60px;line-height:60px;color:#ffffff;font-weight:bold;text-indent:27px;float:left;}
+.topbar .rightbar { height:60px; float:right;}
+.topbar .rightbar .home{width:102px; height:60px; line-height:60px; background:url('../images/app/home.png') no-repeat; background-position:center;text-indent:46px; float:right; color:#ffffff; font-size:14px;}
+.topbar .rightbar .help{width:102px; height:60px; line-height:60px; background:url('../images/app/help.png') no-repeat; background-position:center;text-indent:46px; float:right; color:#ffffff; font-size:14px;}
+.topbar .rightbar .about{width:102px; height:60px; line-height:60px; background:url('../images/app/about.png') no-repeat; background-position:center;text-indent:46px; float:right; color:#ffffff; font-size:14px;}
+.newradio {vertical-align:middle; margin-top:-2px;}
+
+.gzdt {width:100%; height:200px; border:#ddd solid 1px;}
+.gzdt .gzdttitle{width:100%; height:27px; line-height:27px; background:url('../images/Sys/tr-bg.png') repeat-x; font-weight:bold; text-indent:6px; color:#537aa5}
+.gzdt .gzdtcontent{width:100%; height:170px;}
+.gzdt .gzdtcontent .leftc{width:200px; height:170px; float:left; margin-top:10px;}
+.gzdt .gzdtcontent .rightc{width:100%; height:170px; float:right; margin:0 0 0 -200px;}
+.gzdt .gzdtcontent .rightc li{width:400px; height:35px; line-height:35px; float:left; border-bottom:#ddd dashed 1px;}
+
+.div_overlay{
+            display: none;
+            position: fixed;
+            top: 0%;
+            left: 0%;
+            width: 100%;
+            height: 100%;
+            background-color: black;
+            z-index:1010;
+            -moz-opacity: 0.5;
+            opacity:.80;
+            filter: alpha(opacity=80);
+}
+.div_content {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 280px;
+			margin-left:-140px;
+            height: 80px;
+			margin-top:-80px;
+            padding: 0;
+            border: 5px solid #3777BC;
+            background-color: #F0F5F8;
+            _position:absolute;
+            z-index:1011;
+            overflow: hidden;
+}
+
+.div_messageshow
+{
+	height:27px;
+	width:280px;
+	line-height:27px;
+	text-align:center;
+	margin:0 auto;
+	color:#000;
+	font-size:13px;
+	font-weight:bold;
+	overflow:hidden;
+}
+
+.div_main
+{
+	width:100%;
+	margin:0 auto;
+	text-align:center;
+	line-height:25px;
+	height:25px;
+	padding:0;
+}
+.div_li
+{
+	background:#005EAC;
+	margin:0 auto;
+	height:20px;
+	width:60px;
+	border:#B8D4E8 1px solid;
+	color:#FFF;
+	font-size:12px;
+	list-style-type:none;
+	line-height:20px;
+	text-align:center;
+	cursor:pointer;
+}
+
+a.li_link
+{
+	font-size:12px;
+	color:#FFF;
+	text-decoration:none;
+}
+a.li_link:hover
+{
+	font-size:12px;
+	color:#FFF;
+	text-decoration:none;
+}
+
+/*手机版本样式*/
+.mtopbar {width:100%; height:60px; background:url('../images/app/tb_bg.png') repeat-x;}
+.mtopbar .mleftbar { height:60px;  float:left;}
+.mlogobar{float:left;width:50px; height:60px;background:url('../images/wap/mlogo.png') no-repeat;background-position:center right;}
+.mtopbar .mleftbar .mparmtextf  {height:60px;line-height:60px;float:left;color:#ffffff; font-size:16px; font-weight:bold; text-indent:10px;}
+.mtopbar .mleftbar .mparmtexts  {height:60px;line-height:60px;color:#ffffff;font-weight:bold;text-indent:10px;float:left;}
+</style>

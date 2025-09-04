@@ -1,0 +1,5 @@
+<HDLoop>
+  datatemp = datatemp + '<tr class="listtr3">'
+                      + '<td colspan="2"><HDPrint value=#TargetUsrNameEx#></td>'
+                      + '</tr>';
+</HDLoop>

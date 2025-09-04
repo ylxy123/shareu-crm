@@ -1,0 +1,59 @@
+[Permission]
+SQL=
+DEFAULT1=
+DEFAULTValue1=
+
+[Master]
+SQL=select * from HD_RESUME where EntGid=##EntGid## and '^^NotFirst^^' = '1'
+Count=select Count(*) from HD_RESUME where EntGid=##EntGid## and '^^NotFirst^^' = '1'
+
+[Detail]
+SQL1=select ModelGid from WF_Model where EntGid = __ENTGID__ and lower(Code) = 'hd_zhaopin'
+
+[Where]
+140= and lower(Work) = lower(##txtWork##) 
+145= and lower(Name) like lower('%' ||##txtName##|| '%')
+150= and lower(BSchool) like lower('%' || ##txtBSchool##|| '%')
+151= and lower(HIREFROM) like lower('%' ||##txtHIREFROM##|| '%')
+160= and Sex = ##txtSex##
+170= and trunc(createDate) >= to_date(##txtCREATEDATE1##, 'YYYY.MM.DD')
+180= and trunc(createDate) <= to_date(##txtCREATEDATE2##, 'YYYY.MM.DD')
+190= ^^txtCoverDate^^
+
+
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+1=##OrderBy##
+[DefaultOrderBy]
+DefaultOrderBy= COVERDATE Desc
+
+[GroupBy]
+
+[AddtionalSQL]
+SQL1=
+SQL2=
+SQL3=
+SQL4=
+SQL5=
+SQL6=
+SQL7=
+SQL8=
+SQL9=
+
+[Title]
+Text1=ÕÐÆ¸ÐÅÏ¢²éÑ¯
+Text2=
+Text3=
+Text4=
+Text5=
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=
+

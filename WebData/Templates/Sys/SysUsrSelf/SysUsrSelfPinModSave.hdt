@@ -1,0 +1,5 @@
+
+<script>
+  alert('成功修改你的令牌保护码！');
+  window.parent.location.replace('##HDNet_AppName##/Main?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Js#>');
+</script>

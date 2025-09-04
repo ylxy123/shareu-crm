@@ -1,0 +1,48 @@
+[Permission]
+SQL1=select 1 from Org where EntGid = __ENTGID__ and Gid = '^^OrgGid^^'
+Remind1=您所指定的根组织信息不存在！<SCRIPT LANGUAGE="JavaScript">alert('您所指定的根组织信息不存在！'); window.close(); </SCRIPT>
+
+SQL6=select 1 from Org where EntGid = __ENTGID__ and Gid =##OrgGid## and Atype in(10, 20)
+Remind6=您所指定的根组织是系统默认组织，不能删除！<SCRIPT LANGUAGE="JavaScript">alert('您所指定的根组织是系统默认组织，不能删除！'); window.close(); </SCRIPT>
+SQL7=select 1 from Org where EntGid = __ENTGID__ and Gid =##OrgGid## and ISDEL = '20'
+Remind7=您所指定的根组织是不允许删除的，如果需要删除，请先设置为可删除，然后才能正常删除！<SCRIPT LANGUAGE="JavaScript">alert('您所指定的根组织是不允许删除的，如果需要删除，请先设置为可删除，然后才能正常删除！'); window.close(); </SCRIPT>
+
+SQL8=select 1 from Org where EntGid = __ENTGID__ and layercode like ##LayerCode## || '%' and isdel = 20
+Remind8=您所指定的根组织的下级组织中存在着不能删除的组织，不能删除。如果确实需要删除，请先将这些子组织设置为可删除，然后才能正常删除！<SCRIPT LANGUAGE="JavaScript">alert('您所指定的根组织的下级组织中存在着不能删除的组织，不能删除。如果确实需要删除，请先将这些子组织设置为可删除，然后才能正常删除！'); window.close(); </SCRIPT>
+
+SQL9=select 1 from Org_usr where OrgGid in (select Gid from Org where EntGid = __ENTGID__ and layercode like ##LayerCode## || '%')
+Remind9=您所指定的根组织或者下级组织中仍然存在用户，请先把用户从这些组织中去掉，然后再删除组织！<SCRIPT LANGUAGE="JavaScript">alert('您所指定的根组织或者下级组织中仍然存在用户，请先把用户从这些组织中去掉，然后再删除组织！'); window.close(); </SCRIPT>
+
+[Master]
+
+[Detail]
+
+[Where]
+
+
+[AddtionalSQL]
+SQL1=delete from Org_RT_Relation  where EntGid = __ENTGID__ and OrgGid = ##OrgGid##
+SQL2=delete from Org_RT where OrgGid in (select Gid from Org  where EntGid = __ENTGID__ and layercode like ##LayerCode## || '%')
+SQL3=delete from Org_RT_All where OrgGid in (select Gid from Org where EntGid = __ENTGID__ and layercode like ##LayerCode## || '%')
+SQL4=delete from Org_Usr where OrgGid in (select Gid from Org where EntGid = __ENTGID__ and layercode like ##LayerCode## || '%')
+SQL5=delete from Org_Common where Gid in (select Gid from Org where EntGid = __ENTGID__ and layercode like ##LayerCode## || '%')
+SQL6=delete from Org_Dept where Gid in (select Gid from Org where EntGid = __ENTGID__ and layercode like ##LayerCode## || '%')
+SQL7=delete from Org where EntGid = __ENTGID__ and layercode like ##LayerCode## || '%'
+
+
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[Title]
+Text1=系统-根组织信息删除
+Log=成功删除根组织[^^OrgCode^^], OrgGid: ^^OrgGid^^
+

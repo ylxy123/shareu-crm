@@ -1,0 +1,69 @@
+<SCRIPT LANGUAGE="JavaScript">
+function init_Body_Detail()
+{
+	if (document.parentWindow==window.parent) //如果没有框架结构alert('none'); else alert('have');
+	{
+		tbTop_Show_in_BodyPage.style.width='100%';
+		tbTop_Show_in_BodyPage.style.display='';
+		tbMiddle_Show_in_BodyPage.style.width='100%';
+		tbBottom_Show_in_BodyPage.style.width='100%';
+	}
+	else
+	{
+		tbTop_Show_in_BodyPage.style.width='100%';
+		tbTop_Show_in_BodyPage.style.display='none';
+		tbMiddle_Show_in_BodyPage.style.width='100%';
+		tbBottom_Show_in_BodyPage.style.width='100%';
+	}
+
+	//设置底栏的位置
+	if (tbTop_Show_in_BodyPage.style.display!= 'none')
+		tbMiddle_Show_in_BodyPage_Tr.style.height= window.document.body.clientHeight-tbTop_Show_in_BodyPage.height-tbBottom_Show_in_BodyPage.height-38;
+	else
+		tbMiddle_Show_in_BodyPage_Tr.style.height= window.document.body.clientHeight -tbBottom_Show_in_BodyPage.height-38;
+
+}
+</SCRIPT>
+<body bgcolor="white" topmargin="0" leftmargin="5" onload="init_Body_Detail()" onresize="init_Body_Detail()">
+<table width="100%" cellspacing="0" cellpadding="0" border="0" height="22" ID="tbTop_Show_in_BodyPage" style="display:none;" align="center">
+  <tr height="22" style="background-color:#0C5099">
+    <td align="left" width="60%"><font color="white">&nbsp;&nbsp;##param3##：欢迎您使用##param4##</font></a></td>
+    <td align="right" width="35%" nowrap>
+      <a href="##HDNet_AppName##/Main?UsrGid=##param1##" target="_top">
+      <img src="##GetWebRootPath(/Images/App/Home.gif)##" border="0" alt="首页" title="首页" align="absmiddle">
+      <font color="white">首页</font></a>&nbsp;&nbsp;
+      <a href="##HDNet_AppName##/Help?UsrGid=##param1##" target="_blank">
+      <img src="##GetWebRootPath(/Images/App/Help.gif)##" border="0" alt="帮助" title="帮助" align="absmiddle">
+      <font color="white">帮助</font></a>&nbsp;&nbsp;
+      <a href="javascript:window.open('##HDNet_AppName##/Ver?UsrGid=##param1##','Version','height=260,width=400,status=no,toolbar=no,menubar=no,location=no,resizable=no');void('')">
+      <img src="##GetWebRootPath(/Images/App/about.gif)##" border="0" alt="帮助" title="帮助" align="absmiddle">
+      <font color="white">关于</font></a>&nbsp;&nbsp;
+      <a href="##HDNet_AppName##/Logout?UsrGid=##param1##" target="_top">
+      <img src="##GetWebRootPath(/Images/App/Logout.gif)##" border="0" alt="" align="absmiddle">
+      <font color="white">注销</font></a>
+    </td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td background="##GetWebRootPath(/Images/App/Main.gif)##" height="8" colspan="3"></td>
+  </tr>
+</table>
+
+<table ID="tbMiddle_Show_in_BodyPage" width="100%" cellspacing="0" cellpadding="0" align="center" height="90%">
+  <tr style="background-color:white">
+    <td height="10"></td>
+  </tr>
+  <tr ID="tbMiddle_Show_in_BodyPage_Tr" valign="top">
+    <td>##param2##</td>
+  </tr>
+
+  <tr height="35" ID="tbBottom_Show_in_BodyPage"> 
+    <td align="center" valign="bottom">
+      <hr size="1" color="#0C5099">
+      <font color="white">版权所有：优王网络</font><br>
+      <font style="color:#0C5099">优王工作管理平台 V1.0</font>
+    </td>
+  </tr>
+</table>
+</body>
+</html>

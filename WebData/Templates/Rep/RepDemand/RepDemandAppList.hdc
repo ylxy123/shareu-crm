@@ -1,0 +1,37 @@
+[Permission]
+SQL=
+
+[Master]
+SQL=select a.num, a.stat, decode(a.stat, 10, '未提交', 20, '已提交', 40, '已审批') selstat, b.name, b.memo, decode(b.Repusestat, 10, '<font color="blue">未设置</font>', 20, '已启用', 30, '<font color=red>已放弃</font>') Repusestat, b.LimitMonths, b.unitprice from RepDemandApp a, Repdemandapp_Dtl b where a.EntGid=__ENTGID__ and b.EntGid=__ENTGID__ and a.num = b.num and b.fillusrgid = __USRGID__
+Count=select 1 from RepDemandApp a, Repdemandapp_Dtl b where a.EntGid=__ENTGID__ and b.EntGid=__ENTGID__ and a.num = b.num and b.fillusrgid = __USRGID__
+
+[Detail]
+SQL1=
+
+SQL2=
+
+[Where]
+100= and lower(a.num) like lower('%' || ##txtRepNum## || '%')
+110= and lower(a.stat) like lower('%' || ##selStat## || '%')
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=a.num desc
+
+[GroupBy]
+
+[Title]
+Text1=报表申请列表
+
+
+[Link]
+URL1=repadd
+URL2=repright
+URL3=
+URL4=
+URL5=

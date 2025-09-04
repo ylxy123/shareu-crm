@@ -1,0 +1,67 @@
+[Permission]
+SQL1=select 1 from BBS a, BBS_Sort B where a.EntGid=##EntGid## and B.EntGid=##EntGid## and a.Gid='^^Gid^^' and A.SortGid=B.Gid
+Remind1=没有找到您指定的论坛文章。
+
+[Master]
+;显示跟贴
+SQL=select * from BBS where EntGid=##EntGid## and Discuss=##Gid## and Gid <> ##Gid## order by Layer
+Count=select count(*) from BBS where EntGid=##EntGid## and Discuss=##Gid## and Gid <> ##Gid##
+
+[Detail]
+;显示主题
+SQL1=select a.Gid, a.UsrGid BBSUsrGid, a.CreateDate CreateDate, c.GroupName || '--' || b.SortName SortName, a.* from BBS a, BBS_Sort b, BBS_Group c where a.EntGid=##EntGid## and b.EntGid=##EntGid## and c.EntGid=##EntGid## and a.Gid=##Gid## and a.SortGid = b.Gid and B.GroupGid = c.Gid
+
+;权限的显示
+SQL2=
+
+
+;显示附件
+SQLAttach= select gid BBSGid, Title, Url from BBS_Attach where EntGid=##EntGid## and Gid = '@@GID@@'
+
+[Where]
+1= 
+2= 
+3= 
+4= 
+5= 
+6= 
+7= 
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+SQL1=
+
+[Title]
+Text1=论坛管理文章
+Text2=
+Text3=
+Text4=
+Text5=
+
+FileToField1=
+
+ChangePage=0
+Log=
+PageKind=0
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=
+URL6=
+URL7=
+URL8=
+URL9=
+URL10=

@@ -1,0 +1,54 @@
+[Permission]
+SQL1=select 1 from Org where EntGid = __ENTGID__ and LayerCode = ##OrgLayerCode## and Gid = '^^OrgGid^^'
+Remind1=您所指定的组织信息不存在！<script language="JavaScript">alert('您所指定的组织信息不存在！'); history.back();</script>
+
+[Master]
+SQL=
+Count=
+
+[Detail]
+SQLForCondition1=select Code OrgCode, Name OrgName from Org where EntGid = __ENTGID__ and Gid = ##OrgGid##
+SQLForCondition2=select b.Atype RTAtype from Org a, Org_RT_Relation b where a.LayerCode = substr(##OrgLayerCode##, 1, 4)  and a. EntGid = __ENTGID__ and a.Gid = b.OrgGid
+
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[AddtionalSQL]
+SQL1=delete from Org_RT where EntGid = __ENTGID__ and OrgGid = ##OrgGid## and RTID not in (select ID from RT where alevel = '10')
+
+SQL2=update Org set LastUpdDate = sysdate where Gid = ##OrgGid##
+
+
+LoopSQL1=insert into Org_RT (EntGid, OrgGid, RTID, Atype) select __ENTGID__, ##OrgGid##, ID, 10 from RT a where Atype || name = ##%chkRT%## and not exists (select 1 from Org_RT where EntGid = __ENTGID__ and OrgGid = ##OrgGid## and RTID = a.ID and Atype = 10)
+
+
+;修改组织所有权限
+;##RTAtype## = '10' 无关系
+LoopSQL2=delete from Org_RT_All where EntGid = __ENTGID__ and OrgGid = ##%OrgGid%## and ##RTAtype## = '10'
+LoopSQL3=insert into Org_RT_All (EntGid, OrgGid, RTID, Atype) select distinct __ENTGID__, ##OrgGid##, RTID, 10 from Org_RT where EntGid = __ENTGID__ and OrgGid = ##%OrgGid%## and ##RTAtype## = '10'
+
+;##RTAtype## = '20' 继承
+LoopSQL4=delete from Org_RT_All where EntGid = __ENTGID__ and OrgGid = ##%LowerOrgGid%## and ##RTAtype## = '20'
+LoopSQL5=insert into Org_RT_All (EntGid, OrgGid, RTID, Atype) select distinct __ENTGID__, ##%LowerOrgGid%##, RTID, Atype from Org_RT where OrgGid in (select Gid from Org where EntGid = __ENTGID__ and length(LayerCode) <= length(##%LowerLayerCode%##) and ##%LowerLayerCode%## like LayerCode || '%') and ##RTAtype## = '20'
+
+;##RTAtype## = '30' 包含
+LoopSQL6=delete from Org_RT_All where EntGid = __ENTGID__ and OrgGid = ##%UpperOrgGid%## and ##RTAtype## = '30'
+LoopSQL7=insert into Org_RT_All (EntGid, OrgGid, RTID, Atype) select distinct __ENTGID__, ##%UpperOrgGid%##, RTID, Atype from Org_RT where OrgGid in (select Gid from Org where EntGid = __ENTGID__ and LayerCode like ##%UpperLayerCode%## || '%') and ##RTAtype## = '30'
+
+
+[Title]
+Text1=系统-组织权限设置保存
+Log=成功设置组织权限[^^OrgCode^^]^^OrgName^^
+PageKind=2
+ChangePage=0
+
+[Interface]
+;组织权限修改时，删除当前企业UsrMenu下的INF文件。
+Name1=DeleteFolder(^^WebDataRoot^^Files\^^EntCode^^\UsrMenu)

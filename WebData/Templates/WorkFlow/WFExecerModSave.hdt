@@ -1,0 +1,4 @@
+<script>
+  alert("成功设置工作流程任务执行者！");
+  location.replace("##HDNet_AppName##/__ExplainModule?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Input#>&url=WFExecerMod&modelgid=<HDPrint Value=#modelgid#>&taskdefgid=<HDPrint Value=#taskdefgid#>");
+</script>;

@@ -1,0 +1,54 @@
+[Permission]
+SQL1=
+Remind1=
+
+
+[Master]
+SQL=select a.gid gid, to_char(a.sendertime,'yyyy.mm.dd') sendertime, a.attachcount attachcount, a.title title, a.read read, a.object object, a.alevel alevel, b.stat stat, a.sendername sendername, a.sendercode sendercode, a.sendergid sendergid,decode(a.alevel,'10','<font Color="Red">！</font>','') SignDisplay, decode(b.stat,'2','已发送','4','<font Color="Red">已撤回</font>') StatDisplay, decode(a.alevel,'5','普通','10','<font Color="Red">重要</font>') alevelDisplay from mail a, mail_out b where a.entgid = b.entgid and a.entgid = __ENTGID__ and b.stat in (2,4) and a.gid = b.gid
+Count=select count(*) from mail a, mail_out b where a.entgid = b.entgid and a.entgid = __ENTGID__ and b.stat in (2,4) and a.gid = b.gid
+
+[Detail]
+SQL=
+Count=
+Insert=
+Update=
+Delete=
+
+[Where]
+1= and lower(a.title) like '%' || lower(##txtTitle##) || '%'
+2= and (a.sendercode like '%' || lower(##txtUsrInfo##) || '%' or a.sendername like '%' || lower(##txtUsrInfo##) || '%')
+3= and a.alevel = ##selAlevel##
+4= and a.sendertime >= to_date(##txtBSenderTime##, 'yyyy.mm.dd')
+5= and a.sendertime <= to_date(##txtESenderTime##, 'yyyy.mm.dd')
+6= and (a.gid in (select gid from Mail_In where Entgid = __ENTGID__ and Gid = a.gid and lower(UsrCode) like '%'||lower(##txtUsrInfo2##)||'%') or a.gid in (select gid from Mail_In where Entgid = __ENTGID__ and Gid = a.gid and lower(UsrName) like '%'||lower(##txtUsrInfo2##)||'%'))
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1= ##selOrderBy##
+
+[DefaultOrderBy]
+DefaultOrderBy= a.SenderTime desc
+
+[GroupBy]
+
+[LoopSQL]
+
+
+[Title]
+ChangePage=1
+Log=
+PageKind=0
+Text1=用户信件管理列表
+Text2=
+Text3=
+Text4=
+Text5=
+
+[Link]
+URL1=mailusrmanagedel
+URL2=
+URL3=
+URL4=
+URL5=

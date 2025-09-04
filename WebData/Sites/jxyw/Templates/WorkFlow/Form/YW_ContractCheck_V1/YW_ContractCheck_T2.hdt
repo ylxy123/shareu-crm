@@ -1,0 +1,92 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/JSCalendar.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/DataInterface.js)##"></script>
+
+<form name="frmDo" method="Post" action="##HDNet_AppName##/WFFlowPage?Url=YW_ContractCheck_T2Save&UsrGid=<HDPrint Value=#UsrGid#>">
+<table class="newtb" cellspacing="1" cellpadding="0">
+  <col style="padding-left:4px;width:15%" valign="top">
+  <col style="padding-left:4px;width:35%" valign="top">
+  <col style="padding-left:4px;width:15%" valign="top">
+  <col style="padding-left:4px;width:35%" valign="top">
+  <tr>
+    <td class="newtd1" colspan="4"><B>合同管理员审批合同核销单 - 单号：<HDPrint Value=#Num#> [处理中]</B></td>
+  </tr>
+  <tr>
+    <td class="newtd2">申请人</td>
+    <td class="newtd3">[<HDPrint Value=#FillUsrCode#>]<HDPrint Value=#FillUsrName#></td>
+    <td class="newtd2">合同编号</td>
+    <td class="newtd3"><HDPrint value=#ConCode#><INPUT TYPE="hidden" NAME="ConGid" value="<HDPrint value=#ConGid# Replace=#DBField2Input#>"><INPUT TYPE="hidden" NAME="ConCode" value="<HDPrint value=#ConCode# Replace=#DBField2Input#>"></td>
+  </tr>
+  <tr>
+    <td nowrap class="newtd2"> 合同名称</td>
+    <td class="newtd3"><HDPrint value=#ConName#></td>
+    <td nowrap class="newtd2"> 合同状态</td>
+    <td class="newtd3"><HDPrint value=#ConStat#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">对应客户</td>
+    <td class="newtd3"><HDPrint value=#CustName#></td>
+    <td nowrap class="newtd2"> 合同金额</td>
+    <td class="newtd3"><HDPrint value=#ConPrice#></td>
+  </tr>
+  <tr>
+    <td nowrap class="newtd2"> 签订人</td>
+    <td class="newtd3" >[<HDPrint Value=#SignUsrCode#>]<HDPrint Value=#SignUsrName#></td>
+    <td nowrap class="newtd2"> 签订日期</td>
+    <td class="newtd3" ><HDPrint Value=#SignDate#></td>
+  </tr>
+  <tr>
+    <td nowrap class="newtd2"> 开始日期</td>
+    <td class="newtd3" ><HDPrint Value=#BDate#></td>
+    <td nowrap class="newtd2"> 截止日期</td>
+    <td class="newtd3"><HDPrint Value=#EDate#></td>
+  </tr>
+  <tr>
+    <td nowrap class="newtd2"> 相关附件</td>
+    <td class="newtd3" colspan="3"><HDPrint value=#AttachList# Replace=#None#>&nbsp;</td>
+  </tr>
+  <tr>
+    <td class="newtd2">备注</td>
+    <td class="newtd3" colspan="3"><HDPrint Value=#FillUsrMemo#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">审批备注 <BR><FONT COLOR="gray">(500汉字以内)</FONT></td>
+    <td class="newtd3" colspan="3"><TEXTAREA NAME="SaleMemo" id="SaleMemo" ROWS="5" style="width:100%"></TEXTAREA></td>
+  </tr>
+  <tr>
+    <td class="newtd2">审批选项 </td>
+    <td class="newtd3" colspan="3"><input type="radio" name="SaleOption" class="newradio" value="同意" checked>同意<input type="radio" class="newradio" name="SaleOption" value="否决">否决</td>
+  </tr>
+  <tr>
+    <td class= "newtd1" colspan="4">
+      <INPUT TYPE="hidden" name="ModelGid" value="<HDPrint Value=#ModelGid#>">
+      <INPUT TYPE="hidden" name="FlowGid" value="<HDPrint Value=#FlowGid#>">
+      <INPUT TYPE="hidden" name="CustGid" value="<HDPrint Value=#CustGid#>">
+      <INPUT TYPE="button" name="btnAddSave" id="btnAddSave" value=" 提交 " class="normalsbt" onclick="return check()">
+    </td>
+  </tr>
+</table>
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+function check()
+{
+  if (document.getElementById('SaleMemo').value.length > 500)
+  {
+    alert('审批备注的内容不能超过500汉字，请检查！');
+    document.getElementById('SaleMemo').focus();
+    return false;
+  }
+
+  if (!(confirm('你确定要提交合同核销单审批意见吗？')))
+  {
+    return false;
+  }
+  else
+  {
+    frmDo.submit();
+    document.getElementById('btnAddSave').disabled = true;
+    return true;
+  }
+}
+</SCRIPT>

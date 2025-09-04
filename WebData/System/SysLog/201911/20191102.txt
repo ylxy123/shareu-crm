@@ -1,0 +1,43 @@
+14:31:35	系统错误:【不能使用空的文件名！;  in GetWebDataRootPath】。对应Sql：
+17:48:44	系统错误:【ORA-00904: "A"."CODE2": 标识符无效;  in ParseDetailSQL;  in ParseDetail】。对应Sql：select a.UsrGid NextApply from HR_Emp a where a.EntGid = '20000000000000000000000000000001' and a.position = '部门经理' and a.code2 = '^^DeptCode^^' and '0' = '1' and '0' = '0'
+
+18:25:09	系统错误:【ORA-00911: 无效字符; in ParseAddtionalSQL; in ParseAddtional】。对应Sql：insert into WF_YW_ContractCheck(EntGid, FlowGid, Num, CreateDate, LastUpdDate, Stat, ConGid, ConCode, ConName, ConStat, SignUsrGid, SignUsrCode, SignUsrName, SignDate, ConPrice, BDate, EDate, CustGid, CustName, FillUsrGid, FillUsrCode, FillUsrName, FillUsrMemo) select '20000000000000000000000000000001', '6B077C157DFA40AABADCDB50FA0859ED', '20191102182448234817', sysdate, sysdate, 2, ##ConGid##, ##ConCode##, ##ConName##, ##ConStat##, '2AB4562E76344852956A6AEDEEC4E1AE', 'admin', '管理员', to_date(##SignDate##, 'yyyy.mm.dd'), ##ConPrice##, to_date(##BDate##, 'yyyy.mm.dd'), to_date(##EDate##, 'yyyy.mm.dd'), ##CustGid##, ##CustName##, '2AB4562E76344852956A6AEDEEC4E1AE', 'admin', '管理员', '1111' from dual
+
+18:44:04	系统错误:【ORA-00904: "MEMO": 标识符无效; in ChangePage;  in ParseMaster】。对应Sql：select iOrder, Amount, Atype, Memo from WF_YW_BaoXiao where EntGid='20000000000000000000000000000001' and FlowGid='8E303ED9EC1F4BC7A4481E8E4BF1608B' order by iOrder
+
+18:58:25	系统错误:【不能使用空的文件名！;  in GetWebDataRootPath】。对应Sql：select iOrder, Amount, Atype, Memo from WF_YW_BaoXiao_Dtl where EntGid='20000000000000000000000000000001' and FlowGid='8E303ED9EC1F4BC7A4481E8E4BF1608B' order by iOrder
+
+18:58:54	系统错误:【ORA-00942: 表或视图不存在】。对应Sql：select 1 from WF_WF_YW_BaoXiao where EntGid = '20000000000000000000000000000001' and FlowGid = '8E303ED9EC1F4BC7A4481E8E4BF1608B'
+
+20:09:45	系统错误:【配置信息错误.
+URL=YW_BaoXiao_T3
+HDC=Templates\WorkFlow\Form\YW_BaoXiao\YW_BaoXiao_T3.hdc
+HDT=Templates\WorkFlow\Form\YW_BaoXiao\YW_BaoXiao_T3.hdt
+Step=】。对应Sql：update WF_YW_BaoXiao set Stat = decode('同意', '同意', 12, '否决', 13), LastUpdDate = sysdate, DMGid = '26CDD180B2D04171A9FEF7AF90D54B93', DMCode = '004', DMName = '方武彬', DMMemo = '1111', DMOption = '同意', DMDate = sysdate where EntGid = '20000000000000000000000000000001' and FlowGid = '8E303ED9EC1F4BC7A4481E8E4BF1608B'
+
+21:01:13	系统错误:【您指定的合同核销单没有找到。<script>alert('您指定的合同核销单没有找到。');window.close()</script>】。对应Sql：select 1 from WF_YW_ContractCheck where EntGid = '20000000000000000000000000000001' and FlowGid = '8E303ED9EC1F4BC7A4481E8E4BF1608B'
+
+21:04:06	系统错误:【ORA-00911: 无效字符;  in WFFlowRun】。对应Sql：update WF_YW_BaoXiao set Stat = decode('同意', '同意', 22, '否决', 23), LastUpdDate = sysdate, DDGid = '8FAA914F4E9F4C1ABB2861816E24E361', DDCode = '001', DDName = '沈伟', DDMemo = '2222', DDOption = '同意', DDDate = sysdate where EntGid = '20000000000000000000000000000001' and FlowGid = '8E303ED9EC1F4BC7A4481E8E4BF1608B'
+
+21:06:44	系统错误:【ORA-00911: 无效字符;  in WFFlowRun】。对应Sql：update WF_YW_BaoXiao set Stat = decode('同意', '同意', 22, '否决', 23), LastUpdDate = sysdate, DDGid = '8FAA914F4E9F4C1ABB2861816E24E361', DDCode = '001', DDName = '沈伟', DDMemo = '2222', DDOption = '同意', DDDate = sysdate where EntGid = '20000000000000000000000000000001' and FlowGid = '8E303ED9EC1F4BC7A4481E8E4BF1608B'
+
+21:07:47	系统错误:【ORA-00911: 无效字符;  in WFFlowRun】。对应Sql：update WF_YW_BaoXiao set Stat = decode('同意', '同意', 22, '否决', 23), LastUpdDate = sysdate, DDGid = '8FAA914F4E9F4C1ABB2861816E24E361', DDCode = '001', DDName = '沈伟', DDMemo = '2222', DDOption = '同意', DDDate = sysdate where EntGid = '20000000000000000000000000000001' and FlowGid = '8E303ED9EC1F4BC7A4481E8E4BF1608B'
+
+21:26:53	系统错误:【ORA-00911: 无效字符; in ParseAddtionalSQL; in ParseAddtional】。对应Sql：update WF_YW_BaoXiao set Stat = decode(##DDOption##, '同意', 22, '否决', 23), LastUpdDate = sysdate, DDGid = '2AB4562E76344852956A6AEDEEC4E1AE', DDCode = 'admin', DDName = '管理员', DDMemo = ##DDMemo##, DDOption = ##DDOption##, DDDate = sysdate where EntGid = '20000000000000000000000000000001' and FlowGid = '8E303ED9EC1F4BC7A4481E8E4BF1608B'
+
+21:42:22	系统错误:【ORA-00911: 无效字符; in ParseAddtionalSQL; in ParseAddtional】。对应Sql：update WF_YW_BaoXiao set Stat = decode(##ZJBOption##, '同意', 22, '否决', 23), LastUpdDate = sysdate, ZJBGid = '2AB4562E76344852956A6AEDEEC4E1AE', ZJBCode = 'admin', ZJBName = '管理员', ZJBMemo = ##ZJBMemo##, ZJBOption = ##ZJBOption##, ZJBDate = sysdate where EntGid = '20000000000000000000000000000001' and FlowGid = '8E303ED9EC1F4BC7A4481E8E4BF1608B'
+
+22:02:18	系统错误:【ORA-00911: 无效字符; in ParseAddtionalSQL; in ParseAddtional】。对应Sql：update WF_YW_BaoXiao set Stat = decode(##FinOption##, '同意', 42, '否决', 43), LastUpdDate = sysdate, FinGid = 'DB27024874C444BDADFFC8085D34A30D', FinCode = '005', FinName = '徐伟', FinMemo = ##FinMemo##, FinOption = ##FinOption##, FinDate = sysdate where EntGid = '20000000000000000000000000000001' and FlowGid = '8E303ED9EC1F4BC7A4481E8E4BF1608B'
+
+22:02:55	系统错误:【您指定的合同核销单没有找到。<script>alert('您指定的合同核销单没有找到。');window.close()</script>】。对应Sql：select 1 from WF_YW_ContractCheck where EntGid = '20000000000000000000000000000001' and FlowGid = '8E303ED9EC1F4BC7A4481E8E4BF1608B'
+
+23:16:54	系统错误:【配置信息错误.
+URL=YW_BaoXiao_T7
+HDC=Templates\WorkFlow\Form\YW_BaoXiao\YW_BaoXiao_T7.hdc
+HDT=Templates\WorkFlow\Form\YW_BaoXiao\YW_BaoXiao_T7.hdt
+Step=】。对应Sql：update WF_YW_BaoXiao set Stat = decode('否决', '同意', 42, '否决', 43), LastUpdDate = sysdate, FinGid = '2AB4562E76344852956A6AEDEEC4E1AE', FinCode = 'admin', FinName = '管理员', FinMemo = '23423432', FinOption = '否决', FinDate = sysdate where EntGid = '20000000000000000000000000000001' and FlowGid = '7A496D10040B4FB0A484B62C5B510F88'
+
+23:22:04	系统错误:【来源任务代码“YW_YW_BaoXiao_T7”错误，找不到该任务或该任务不是抄送类型。;  in WFMcf】。对应Sql：update WF_YW_BaoXiao set LastUpdDate = sysdate where EntGid = '20000000000000000000000000000001' and FlowGid = '7A496D10040B4FB0A484B62C5B510F88'
+
+23:44:52	系统错误:【目标任务代码“YW_BaoXiao_T2”错误，找不到该任务。;  in WFFlowRun】。对应Sql：insert into WF_YW_BaoXiao_Dtl (EntGid, FlowGid, Gid, iOrder, Amount, Atype, Memo) values ('20000000000000000000000000000001', '89FBEF6ACC5E478E9366A20FC593AADF', sys_guid(), '1', '10', '差旅费', '211231')
+

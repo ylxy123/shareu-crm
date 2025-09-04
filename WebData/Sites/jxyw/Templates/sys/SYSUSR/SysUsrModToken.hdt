@@ -1,0 +1,99 @@
+<script src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+
+<form name="frmSysUsrTokenMod" method="post" action="##HDNet_AppName##/__ExplainModule?Url=SysUsrModTokenSave&UsrGid=<HDPrint Value=#UsrGid#>">
+<table class="NewTb" width="100%" cellpadding="0" cellspacing="1" align="center">
+  <col style="padding-left:4px; width:15%">
+  <col style="padding-left:4px; width:35%">
+  <col style="padding-left:4px; width:15%">
+  <col style="padding-left:4px; width:35%">
+  <tr class="Newtr1">
+    <td colspan=4>电子令牌设置</td>
+  </tr>
+  <tr class="Newtr3">
+    <td class="Newtd2">&nbsp;用户代码：</td>
+    <td class="Newtd3">&nbsp;<HDPrint Value=#Code#></td>
+    <td class="Newtd2">&nbsp;用户姓名：</td>
+    <td class="Newtd3">&nbsp;<HDPrint Value=#Name#></td>
+  </tr>
+  <tr class="Newtr3">
+    <td class="Newtd2">使用令牌：</td>
+    <td class="Newtd3" colspan="3">
+      <input type="checkbox" name="chkIsUse" value="<HDPrint Value=#ISUSE#>" onclick="return ResetValue()" disabled>
+      <font color=red>&nbsp;&nbsp;如果选择使用令牌,则令牌序列号必须填写; 电子令牌序列号仅能包含字母、数字、下划线.</font><br>
+      在海鼎Intra中，只有李振波可以将已经使用令牌的用户取消令牌。
+    </td>
+  </tr>
+  <tr class="Newtr3">
+    <td class="Newtd2">令牌序列号：</td>
+    <td class="Newtd3"><input type="text" name="txtTokenSn" value="<HDPrint Value=#SN# Replace=#DBField2Input#>" size="12" maxlength="8" onchange="return SetCheckBox()"></td>
+    <td class="Newtd2">令牌保护码：</td>
+    <td class="Newtd3"><input type="password" name="psdTokenPin" value="<HDPrint Value=#PIN# Replace=#DBField2Input#>" size="12" maxlength="6" onchange="return SetCheckBox()">&nbsp;&nbsp;<font color="red">*默认为‘123456’</font></td>
+  </tr>
+  <tr class="Newtr1">
+    <td colspan="4">
+      <input type="hidden" name="Gid" value="<HDPrint Value=#Gid# Replace=#DBField2Input#>">
+      <INPUT TYPE="hidden" name="Code" Value="<HDPrint Value=#Code# Replace=#DBField2Input#>">
+      <input type="submit" value=" 保存 " class="NormalSbt" onclick="return CheckSubmit()">
+      <input type="button" value=" 重置 " class="NormalSbt" onclick="return btnReset()">
+      <HDIF Equal(<HDPrint Value=#IsReturn#>, 1)><input TYPE="button" value=" 返回 " class="NormalSbt" onclick="history.back()"></HDIF>
+      <HDIF Equal(<HDPrint Value=#IsReturn#>, 0)><input TYPE="button" value=" 关闭 " class="NormalSbt" onclick="window.close()"></HDIF>
+    </td>
+  </tr>
+</table>
+</form>
+
+<script language="javascript">
+
+if('<HDPrint Value=#ISUSE# Replace=#DBField2Js#>' == '10')
+  document.all.chkIsUse.checked = true;
+
+//在海鼎Intra中，只有李振波可以将已经使用令牌的用户取消令牌。
+if ('<HDPrint Value=#CurUsrCode#>' == 'lb') document.all.chkIsUse.disabled = false;
+if (!document.all.chkIsUse.checked) document.all.chkIsUse.disabled = false;
+//在海鼎Intra中，只有李振波可以将已经使用令牌的用户取消令牌。
+
+function ResetValue()
+{
+  if (frmSysUsrTokenMod.chkIsUse.checked == false)
+  {
+    //document.all.txtTokenSn.value = '';
+    //document.all.psdTokenPin.value = '';
+  }
+  else
+  {
+    //document.all.psdTokenPin.value = '123456';
+  }
+}
+
+function SetCheckBox()
+{
+  if(document.all.txtTokenSn.value != '')
+    document.all.chkIsUse.checked = true;
+  if(document.all.psdTokenPin.value != '')
+    document.all.chkIsUse.checked = true;
+}
+
+function btnReset()
+{
+  frmSysUsrTokenMod.reset();
+  if('<HDPrint Value=#ISUSE# Replace=#DBField2Js#>' == '10')
+    document.all.chkIsUse.checked = true;
+}
+function CheckSubmit()
+{
+  if(document.all.chkIsUse.checked == true)
+    document.all.chkIsUse.value = 10;
+
+  if (!isCode(frmSysUsrTokenMod.txtTokenSn,'电子令牌序列号码')) return false;
+
+  if (frmSysUsrTokenMod.chkIsUse.checked == true)
+  {
+    if (frmSysUsrTokenMod.txtTokenSn.value == '')
+    {
+      alert('请填写令牌序列号！');
+      frmSysUsrTokenMod.txtTokenSn.focus();
+      return false;
+    }
+  }
+}
+</script>

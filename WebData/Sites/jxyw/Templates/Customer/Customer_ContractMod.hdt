@@ -1,0 +1,202 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/DataInterface.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/DateControl.js)##"></script>
+
+<form name="DataInterface_1" method="Post" action="">
+  <INPUT TYPE="hidden" name="DataInterface_Title" value="用户导入">
+
+  <!--在实际应用中应该加密-->
+  <INPUT TYPE="hidden" name="DataInterface_Sql" value="select Gid, Code, Name from usr where EntGid='<HDPrint Value=#EntGid#>'">
+  <INPUT TYPE="hidden" name="DataInterface_CountSql" value="select count(*) from usr where EntGid='<HDPrint Value=#EntGid#>'">
+  <INPUT TYPE="hidden" name="DataInterface_OrderSql" value="order by Code">
+  <!--在实际应用中应该加密-->
+  <INPUT TYPE="hidden" name="DataInterface_UsrGid" value="<HDPrint Value=#UsrGid#>">
+  <INPUT TYPE="hidden" name="DataInterface_AppName" value="##HDNet_AppName##">
+
+  <INPUT TYPE="hidden" name="DataInterface_Cols" value="2^代码^left^100">
+  <INPUT TYPE="hidden" name="DataInterface_Cols" value="3^姓名^left^150">
+
+  <INPUT TYPE="hidden" name="DataInterface_Search" value="Code^代码^1">
+  <INPUT TYPE="hidden" name="DataInterface_Search" value="Name^姓名^1">
+  <input type="hidden" name="DataInterface_Search_Sql" value="">
+  <input type="hidden" name="DataInterface_Search_Cols" value="">
+
+  <INPUT TYPE="hidden" name="DataInterface_FieldTo" value="">
+  <INPUT TYPE="hidden" name="DataInterface_FieldBy" value="1^2^3">
+  <INPUT TYPE="hidden" name="DataInterface_CallBckFunc" value="CallBackFun1">
+  <INPUT TYPE="hidden" name="DataInterface_Close" value="true">
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+  function ImgFix()
+  {
+    if (event.srcElement.clientWidth >600) event.srcElement.style.width = 600;
+  }
+
+  var iNo = 1;
+</SCRIPT>
+
+<form name="frmDo" method="Post" action="" style='keypreview:True'>
+
+  <table class="Newtb" cellpadding="0" cellspacing="1" align="center" >
+    <col width="13%" style="padding-left:4px">
+    <col width="20%" style="padding-left:4px">
+    <col width="13%" style="padding-left:4px">
+    <col width="20%" style="padding-left:4px">
+    <col width="14%" style="padding-left:4px">
+    <col width="20%" style="padding-left:4px">
+    <tr><td class="newtd2" colspan="6"><B>客户合同基本信息</B></td></tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2"> 合同编号 </td>
+      <td class="newtd3" ><input type="text" name="ConCode" value="<HDPrint value=#ConCode# Replace=#DBField2Input#>" maxlength="32"></td>
+      <td nowrap class="newtd2"> 合同名称 </td>
+      <td class="newtd3"><input type="text" name="ConName" value="<HDPrint value=#ConName# Replace=#DBField2Input#>" maxlength="32"></td>
+      <td nowrap class="newtd2"> 合同状态</td>
+      <td class="newtd3">
+        <select style="width:140px" name="ConStat">
+          <OPTION value="">-请选择-</OPTION>
+          <option value="进行中">进行中</option>
+          <option value="已完成">已完成</option>
+        </select>
+        <SCRIPT LANGUAGE="JavaScript">
+          document.all.ConStat.value = '<HDPrint value=#ConStat# Replace=#DBField2Js#>';
+        </SCRIPT>
+      </td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2"> 签订人 <a href="javascript: DataInterface(DataInterface_1)">【选择】</a> </td>
+      <td class="newtd3" ><input type="text" name="SignUsrName" value="<HDPrint value=#SignUsrName# Replace=#DBField2Input#>" Readonly><input type="hidden" name="SignUsrGid" value="<HDPrint value=#SignUsrGid# Replace=#DBField2Input#>"><input type="hidden" name="SignUsrCode" value="<HDPrint value=#SignUsrCode# Replace=#DBField2Input#>"></td>
+      <td nowrap class="newtd2"> 签订日期 </td>
+      <td class="newtd3" ><input type="text" name="SignDate" value="<HDPrint value=#BDate# Replace=#DBField2Input#>" onclick="showCalender(this, this, 0)" maxlength="10" onblur="checkDate(this);"></td>
+      <td nowrap class="newtd2"> 合同金额</td>
+      <td class="newtd3"><input type="text" name="ConPrice" value="<HDPrint value=#ConPrice# Replace=#DBField2Input#>" maxlength="16"></td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2"> 开始日期 </td>
+      <td class="newtd3" ><input type="text" name="BDate" value="<HDPrint value=#BDate# Replace=#DBField2Input#>" onclick="showCalender(this, this, 0)" maxlength="10" onblur="checkDate(this);"></td>
+      <td nowrap class="newtd2"> 截止日期 </td>
+      <td class="newtd3" colspan="3"><input type="text" name="EDate" value="<HDPrint value=#EDate# Replace=#DBField2Input#>" onclick="showCalender(this, this, 0)" maxlength="10" onblur="checkDate(this);"></td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2"> 相关附件 </td>
+      <td class="newtd3" colspan="5">
+        <SELECT NAME="selFileList" size="6" style="width:400px;height:80px;" ondblclick="DelClick(this)" multiple>
+          <HDPrint value=#AttachList# Replace=#None#>
+        </SELECT><br>
+        <input type="hidden" name="HDTempPath" value="<HDPrint Value=#NewGid#>">
+        <iframe FRAMEBORDER="0" SCROLLING="NO" src="/bin/FileUpload.dll?UploadPath=<HDPrint Value=#NewGid#>&CallBackFun=AddAttach" height="28"></iframe>
+        <!--附件Gid-->
+        <input type="hidden" name="Gid" value="<HDPrint Value=#UsrGid# Replace=#DBField2Input#>">
+      </td>
+    </tr>
+    <tr class="listtr1">
+      <td align="center" colspan="6">
+        <HDIF Equal(<HDPrint Value=#chkRtID1#>, 1)></HDIF>
+        <input type="hidden" name="CustGid" value="<HDPrint value=#CustGid# Replace=#DBField2Input#>">
+        <input type="hidden" name="ConGid" value="<HDPrint value=#ConGid# Replace=#DBField2Input#>">
+        <INPUT TYPE="button" name="btnModSave" value=" 保存 " class="NormalSbt" onclick="return check()">
+        <INPUT TYPE="button" value=" 返回 " onclick="history.back();" class="NormalSbt">
+      </td>
+    </tr>
+  </table>
+</FORM>
+<SCRIPT LANGUAGE="JavaScript">
+  window.onload=function()
+  {
+    if(window.top != window.self)
+    {
+      window.parent.document.getElementById(self.name).height = document.body.scrollHeight + 5;
+      window.parent.document.all("table_iframe").style.height = document.body.scrollHeight + 10;
+      window.parent.parent.document.getElementById("iframe_resume").style.height = document.body.scrollHeight + 120;
+    }
+  }
+
+  //判断整数类型
+  function checkInt(obj)
+  {
+    if(obj.value != '' && !isInteger(obj.value))
+    {
+      alert('请填写整数类型！');
+      obj.value = '';
+      obj.focus();
+      return false;
+    }
+  }
+
+  //附件相关操作
+  function AddAttach(sFileName)
+  {
+    if (sFileName == '') return false;
+
+    /*
+    var sExacName = sFileName.substr(sFileName.lastIndexOf('.'),10);
+    if (!(sExacName.toUpperCase() == '.JPG' || sExacName.toUpperCase() == '.JPEG' || sExacName.toUpperCase() == '.GIF' || sExacName.toUpperCase() == '.PNG'))
+    {
+      alert('请上传图片格式文件！');
+      return false;
+    }
+    */
+
+    var oOption=document.createElement("OPTION");
+    oOption.text=sFileName
+    oOption.value=sFileName
+
+    for (i=0; i < document.all.selFileList.length; i++)
+    {
+      if (document.all.selFileList.options[i].value == oOption.value)
+      {
+        alert('已经存在该附件！');
+        return false
+      }
+    }
+    document.all.selFileList.add(oOption);
+  }
+
+  function DelClick(obj)
+  {
+    if (obj.selectedIndex >= 0) 
+      obj.remove(obj.selectedIndex);
+  }
+
+  //判断合同时间格式
+  function checkDate(obj)
+  {
+    if (!isValidDate(obj.value))
+    {
+      alert('请输入正确的日期格式：YYYY.MM.DD');
+      obj.focus();
+      obj.value = '';
+      return false;
+    }
+  }
+
+  function check()
+  {
+    if (event.srcElement.name == 'btnModSave')
+    {
+      //合并附件文件名称
+      for (i = 0; i < frmDo.selFileList.length; i++) 
+      {
+        frmDo.selFileList.options[i].selected = true;
+      }
+
+      frmDo.target='_self';
+      frmDo.action='##HDNet_AppName##/__ExplainModule?Url=Customer_ContractModSave&UsrGid=<HDPrint Value=#UsrGid#>';
+      if (document.all.ConStat.value == '已完成')
+      {
+        if (confirm('合同状态将修改成已完成，已完成状态下该合同将无法再修改，确定提交？'))
+        {
+          frmDo.submit();
+        }
+      }
+      else
+      {
+        frmDo.submit();
+      }
+
+      frmDo.target='_self';
+      frmDo.action='';
+      return true;
+    }
+  }
+</script>

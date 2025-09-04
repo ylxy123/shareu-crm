@@ -1,0 +1,60 @@
+[Permission]
+SQL1=select 1 from Doc_sort where entgid=__ENTGID__ and gid=##selSource##
+Remind1=您要转移的源信件分类不存在，不能转移
+SQL2=select 1 from Doc_sort where entgid=__ENTGID__ and gid=##selTarget##
+Remind2=您要转移的目标信件分类不存在，不能转移
+SQL6=select 1 from Doc_sort where entgid=__ENTGID__ and gid=##selSource## and gid=##selTarget##
+Remind6=您选择的源信件分类和目标信件分类一致，不能转移
+LIMIT1=selSource
+LIMITDesc1=StringSize[,0]
+LIMITRemind1=请选择源信件分类
+LIMIT2=selTarget
+LIMITDesc2=StringSize[,0]
+LIMITRemind2=请选择目标信件分类
+
+[Master]
+SQL=
+Count=
+
+[Detail]
+SQLForCondition1=select sortname sourcesortname from doc_sort where entgid=__ENTGID__ and gid=##selSource##
+SQLForCondition2=select sortname targetsortname from doc_sort where entgid=__ENTGID__ and gid=##selTarget##
+
+[Where]
+1= 
+2= 
+3= 
+4= 
+5=
+6= 
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+SQL1=update doc set sortgid=##selTarget## where entgid=__ENTGID__ and sortgid=##selSource##
+
+[Title]
+ChangePage=0
+Log=转移公告分类[##SOURCESORTNAME##]到[##TARGETSORTNAME##]成功！
+PageKind=
+Text1=公告分类转移设置保存
+Text2=
+Text3=
+Text4=
+Text5=
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=

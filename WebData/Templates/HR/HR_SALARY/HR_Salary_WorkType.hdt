@@ -1,0 +1,153 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<SCRIPT LANGUAGE="JavaScript">
+function add_TR(object)
+{
+    var tr,td;
+    var TRNo;
+    tr = object.insertRow();
+    td = tr.insertCell();
+    td.insertAdjacentHTML('afterbegin','<input type="hidden" name="Gid_" value=""><INPUT TYPE="text" NAME="txtWorkType_" size=25 maxlength=32 onBlur="return checkWorkType2(this)">');
+    td = tr.insertCell();
+    td.insertAdjacentHTML('afterbegin','0');
+    td = tr.insertCell();
+    td.insertAdjacentHTML('afterbegin', '<INPUT TYPE="text" NAME="txtDaySalary_" size=25 maxlength=15 STYLE="text-align:right" onBlur="return checkDaySalary(this)">');
+    td = tr.insertCell();
+    td.insertAdjacentHTML('afterbegin', '<input type="button" value=" 删除 " "STYLE="button-align:center" onclick="return delTR(0)" class="NormalSbt">');
+    tr.vAlign="top";
+
+}
+function delTR(svalue)
+{
+  if (svalue > 0)
+    alert('尚有员工使用该工种信息，不能删除。');
+  else
+  {   
+    tr = event.srcElement.parentElement.parentElement;
+    tr.removeNode(true);
+  }
+}
+
+
+function checkWorkType1(obj)
+{
+  for (i=0 ;i<frmDo.length;i++ )
+  { 
+    s=frmDo(i).name;
+    if (s =='') continue;
+    if (s.substr(0,11)=='txtWorkType')
+    {
+      if ((obj.value !='')&&(obj.value==frmDo(i).value)&& (obj != frmDo(i)))
+      {  
+        alert('该工种名称已存在，请重新填写');
+        obj.focus();
+        return false;
+      }
+    }
+  }
+  if (obj.value == '')
+  {
+    alert("工种名称必须填写");
+    obj.focus();
+    return false;
+  }
+}
+
+function checkWorkType2(obj)
+{
+  for (i=0 ;i<frmDo.length;i++ )
+  { 
+    s=frmDo(i).name;
+    if (s =='') continue;
+    if (s.substr(0,11)=='txtWorkType')
+    {
+      if ((obj.value !='')&&(obj.value==frmDo(i).value)&& (obj != frmDo(i)))
+      {  
+        alert('该工种名称已存在，请重新填写');
+        obj.focus();
+        return false;
+      }
+    }
+  }
+}
+
+
+function checkDaySalary(obj)
+{
+  if (!isNumber(obj.value) || obj.value < 0) 
+  {  
+    alert('必须是>=0的数字');
+    obj.focus();
+    return false;
+  }
+}
+
+function check()
+{
+  for (i=0 ;i<frmDo.length;i++ )
+  { 
+    s=frmDo(i).name;    
+    if (s.substr(0,11)=='txtWorkType')
+    {
+      if (frmDo(i).value == '')
+        {
+          alert("工种名称必须填写");
+          frmDo(i).focus();
+          return false;
+         }
+    }
+    if (s.substr(0,12)=='txtDaySalary') 
+      {
+        if ( frmDo(i).value =='')
+        {
+          alert("日工资必须填写");
+          frmDo(i).focus();
+          return false;
+        }
+      }
+  }
+frmDo.submit();
+}
+
+
+</SCRIPT>
+<form name="frmDo" method="Post" action="##HDNet_AppName##/__HrModule?url=HR_Salary_WorkTypeSave&UsrGid=<HDPrint Value=#UsrGid#>">
+<table class="newtb" style="width:600px" cellspacing="1" cellpadding="0" align=center>
+  <tr class="NewTr1">
+    <td>工种基本配置</td>
+  </tr>
+</table>
+<BR>
+<table  class="newtb" style="width:600px" cellspacing="1" cellpadding="0" align=center id="table_WorkType1">
+  <col style="padding-left:4px;width:27%" valign=top>
+  <col style="padding-left:9px;width:27%" valign=top>
+  <col style="padding-left:4px;width:27%" valign=top>
+  <col style="padding-left:11px;width:19%" valign=top>
+  <tr class="NewTr1">
+    <TD>工种名称</TD>
+    <TD>当前使用员工数量</TD>
+    <TD>日工资</TD>
+    <TD>操作</TD>
+  </TR>
+<HDLoop>
+  <tr>
+    <TD>
+      <input type="hidden" name="Gid_" value="<HDPrint Value=#Gid# Replace=#DBField2Input>">
+      <INPUT TYPE="text" NAME="txtWorkType_" size=25 maxlength=32 onBlur="return checkWorkType1(this)" value="<HDPrint Value=#WorkType# Replace=#DBField2Input#>" STYLE="text-align:left">
+      </TD>
+    <TD><HDPrint Value=#EmpNum# Replace=#DBField2Input#></TD>
+    <TD><INPUT TYPE="text" NAME="txtDaySalary_" size=25 maxlength=15 onBlur="return checkDaySalary(this)"value="<HDPrint Value=#DaySalary# Replace=#DBField2Input#>"STYLE="text-align:right"></TD>
+    <TD><input type="button" value=" 删除 " onclick="return delTR(<HDPrint Value=#EmpNum# Replace=#DBField2Input#>)" class="NormalSbt">
+    </td>
+  </TR>
+</HDLoop>
+</TABLE>
+<BR>
+<table class="newtb" style="width:600px" cellspacing="1" cellpadding="0" align=center>
+  <tr class="NewTr1">
+    <td>
+      <INPUT TYPE="button" value=" 新增 " class=NormalSbt onclick="add_TR(table_WorkType1)"> 
+      <INPUT TYPE="button" value=" 保存 " class=NormalSbt onclick="return check()"> 
+    </td>
+  </tr>
+</table>
+</form>

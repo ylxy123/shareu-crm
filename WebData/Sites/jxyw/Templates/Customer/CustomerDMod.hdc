@@ -1,0 +1,63 @@
+[Permission]
+SQL1=select 1 from YW_Customer_Con where EntGid = ##EntGid## and ConGid = '^^ConGid^^'
+Remind1=<script>alert('您没有选择正确的结单信息！')</script><script>history.back();</script>您没有选择正确的结单信息！
+
+SQL6=select 1 from YW_Customer_Con where EntGid = ##EntGid## and ConGid = '^^ConGid^^' and DeStat = '已完成'
+Remind6=<script>alert('制作状态为已完成的信息，无法再一次结单！')</script><script>window.close();</script>制作状态为已完成的信息，无法再一次结单！
+
+[Master]
+
+[Detail]
+SQLForCondition1=select a.CustGid from YW_Customer_Con a where a.EntGid = __ENTGID__ and a.ConGid = ##ConGid##
+
+SQL1=select a.Gid CustGid, a.CustName, a.LinkName, a.Telephone, a.AMUsrName, a.Address, a.Industry, a.Email, decode(a.stat, 10, '未保护', 20, '已锁定', 30, '已保护', 40, '已签单') statname, a.Memo, a.Source, b.ConGid, b.ConCode, b.ConName, b.ConStat, b.SignUsrName, b.DeUsrName, b.DeStat, b.PStat, b.SignDate, b.ConPrice, b.BDate, b.EDate from YW_Customer a, YW_Customer_Con b Where a.EntGid = __ENTGID__ and b.EntGid = __ENTGID__ and a.Gid = b.CustGid and b.ConGid = '^^ConGid^^'
+
+;附件相关
+LoopSQL1=select * from YW_Customer_Con_ATTACH where EntGid = __ENTGID__ and CustGid = ##CustGid## and ConGid = ##ConGid##
+LoopHDT1=Templates\Customer\Contract_Attach.hdt
+LoopVAR1=AttachList
+
+[Where]
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+
+
+SQL2=
+SQL3=
+SQL4=
+SQL5=
+SQL6=
+SQL7=
+SQL8=
+SQL9=
+
+[Title]
+Text1=结单
+Text2=
+Text3=
+Text4=
+Text5=
+PageKind=1
+ChangePage=0
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=
+URL6=
+URL7=
+
+[AJAX]

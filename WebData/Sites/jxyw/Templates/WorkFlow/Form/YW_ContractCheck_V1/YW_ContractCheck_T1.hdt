@@ -1,0 +1,256 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/JSCalendar.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/DataInterface.js)##"></script>
+<script language="JavaScript" src="##GetWebRootPath(/Scripts/Ajax/json.js)##"></Script>
+
+<form name="DataInterface_1" method="Post" action="">
+  <INPUT TYPE="hidden" name="DataInterface_Title" value="合同导入列表">
+
+  <!--在实际应用中应该加密-->
+  <INPUT TYPE="hidden" name="DataInterface_Sql" value="select Gid, ConCode, Stat from YW_Contract where entgid = '<HDPrint Value=#EntGid#>' and ApplyUsrGid = '<HDPrint Value=#UsrGid#>' and Stat = '已领用'">
+  <INPUT TYPE="hidden" name="DataInterface_CountSql" value="select count(1) from YW_Contract where entgid = '<HDPrint Value=#EntGid#>' and ApplyUsrGid = '<HDPrint Value=#UsrGid#>' and Stat = '已领用'">
+  <INPUT TYPE="hidden" name="DataInterface_OrderSql" value="order by ConCode">
+
+  <INPUT TYPE="hidden" name="DataInterface_UsrGid" value="<HDPrint Value=#UsrGid#>">
+  <INPUT TYPE="hidden" name="DataInterface_AppName" value="##HDNet_AppName##">
+
+  <INPUT TYPE="hidden" name="DataInterface_Cols" value="2^编号^left^100">
+  <INPUT TYPE="hidden" name="DataInterface_Cols" value="3^状态^left^100">
+
+  <INPUT TYPE="hidden" name="DataInterface_Search" value="ConCode^编号^1">
+  <INPUT TYPE="hidden" name="DataInterface_Search" value="Stat^状态^1">
+
+  <input type="hidden" name="DataInterface_Search_Sql" value="">
+  <input type="hidden" name="DataInterface_Search_Cols" value="">
+
+  <INPUT TYPE="hidden" name="DataInterface_FieldTo" value="ConGid^ConCode">
+  <INPUT TYPE="hidden" name="DataInterface_FieldBy" value="1^2">
+  <INPUT TYPE="hidden" name="DataInterface_CallBckFunc" value="">
+  <INPUT TYPE="hidden" name="DataInterface_Close" value="True">
+</form>
+
+<form name="DataInterface_2" method="Post" action="">
+  <INPUT TYPE="hidden" name="DataInterface_Title" value="客户导入列表">
+
+  <!--在实际应用中应该加密-->
+  <INPUT TYPE="hidden" name="DataInterface_Sql" value="select Gid, CustName, decode(Stat, 10, '未保护', 20, '已锁定', 30, '已保护', 40, '已签单', 99, '已删除') statname from YW_Customer where entgid = '<HDPrint Value=#EntGid#>' and AMUsrGid = '<HDPrint Value=#UsrGid#>' and Stat in(20, 30, 40)">
+  <INPUT TYPE="hidden" name="DataInterface_CountSql" value="select count(1) from YW_Customer where entgid = '<HDPrint Value=#EntGid#>' and AMUsrGid = '<HDPrint Value=#UsrGid#>' and Stat in(20, 30, 40)">
+  <INPUT TYPE="hidden" name="DataInterface_OrderSql" value="order by CustName">
+
+  <INPUT TYPE="hidden" name="DataInterface_UsrGid" value="<HDPrint Value=#UsrGid#>">
+  <INPUT TYPE="hidden" name="DataInterface_AppName" value="##HDNet_AppName##">
+
+  <INPUT TYPE="hidden" name="DataInterface_Cols" value="2^客户名称^left^100">
+  <INPUT TYPE="hidden" name="DataInterface_Cols" value="3^状态^left^100">
+
+  <INPUT TYPE="hidden" name="DataInterface_Search" value="CustName^客户名称^1">
+  <INPUT TYPE="hidden" name="DataInterface_Search" value="statname^状态^1">
+
+  <input type="hidden" name="DataInterface_Search_Sql" value="">
+  <input type="hidden" name="DataInterface_Search_Cols" value="">
+
+  <INPUT TYPE="hidden" name="DataInterface_FieldTo" value="CustGid^CustName">
+  <INPUT TYPE="hidden" name="DataInterface_FieldBy" value="1^2">
+  <INPUT TYPE="hidden" name="DataInterface_CallBckFunc" value="">
+  <INPUT TYPE="hidden" name="DataInterface_Close" value="True">
+</form>
+
+<form name="frmDo" method="Post" action="##HDNet_AppName##/WFFlowPage?Url=YW_ContractCheck_T1Save&UsrGid=<HDPrint Value=#UsrGid#>">
+<table class="newtb" cellspacing="1" cellpadding="0">
+  <col style="padding-left:4px;width:15%" valign="top">
+  <col style="padding-left:4px;width:35%" valign="top">
+  <col style="padding-left:4px;width:15%" valign="top">
+  <col style="padding-left:4px;width:35%" valign="top">
+  <tr>
+    <td class="newtd1" colspan="4"><B>合同核销单 - 单号：<HDPrint Value=#NewNum#><INPUT TYPE="hidden" NAME="Num" value="<HDPrint Value=#NewNum# Replace=#DBField2Input#>"> [填写中]</B></td>
+  </tr>
+  <tr>
+    <td class="newtd2">申请人</td>
+    <td class="newtd3">[<HDPrint Value=#CurUsrCode#>]<HDPrint Value=#CurUsrName#></td>
+    <td class="newtd2">合同编号 <font color="red">*</font> <a href="javascript: DataInterface(DataInterface_1)">【选择】</a></td>
+    <td class="newtd3"><INPUT TYPE="text" NAME="ConCode" value="" id="ConCode"><INPUT TYPE="hidden" NAME="ConGid" value=""></td>
+  </tr>
+  <tr>
+    <td nowrap class="newtd2"> 合同名称 <font color="red">*</font> </td>
+    <td class="newtd3"><input type="text" name="ConName" value="<HDPrint value=#ConName# Replace=#DBField2Input#>" maxlength="32"></td>
+    <td nowrap class="newtd2"> 合同状态</td>
+    <td class="newtd3">
+      <select style="width:140px" name="ConStat" id="ConStat">
+        <option value="进行中">进行中</option>
+        <option value="已结束">已结束</option>
+      </select>
+    </td>
+  </tr>
+  <tr>
+    <td class="newtd2">对应客户 <font color="red">*</font> <a href="javascript: DataInterface(DataInterface_2)">【选择】</a></td>
+    <td class="newtd3"><INPUT TYPE="text" NAME="CustName" value="" id="CustName"><INPUT TYPE="hidden" NAME="CustGid" value=""></td>
+    <td nowrap class="newtd2"> 合同金额 <font color="red">*</font></td>
+    <td class="newtd3"><input type="text" name="ConPrice" id="ConPrice" value="<HDPrint value=#ConPrice# Replace=#DBField2Input#>" maxlength="16"></td>
+  </tr>
+  <tr>
+    <td nowrap class="newtd2"> 签订人</td>
+    <td class="newtd3" >[<HDPrint Value=#CurUsrCode#>]<HDPrint Value=#CurUsrName#></td>
+    <td nowrap class="newtd2"> 签订日期 <font color="red">*</font></td>
+    <td class="newtd3" ><input type="text" name="SignDate" id="SignDate" value="" onclick="showCalender(this, this, 0)" maxlength="10" onblur="checkDate(this);"></td>
+  </tr>
+  <tr>
+    <td nowrap class="newtd2"> 开始日期 <font color="red">*</font></td>
+    <td class="newtd3" ><input type="text" name="BDate" id="BDate" value="" onclick="showCalender(this, this, 0)" maxlength="10" onblur="checkDate(this);"></td>
+    <td nowrap class="newtd2"> 截止日期 <font color="red">*</font></td>
+    <td class="newtd3"><input type="text" name="EDate" id="EDate" value="" onclick="showCalender(this, this, 0)" maxlength="10" onblur="checkDate(this);"></td>
+  </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2"> 相关附件 <font color="red">*</font> </td>
+      <td class="newtd3" colspan="5">
+        <SELECT NAME="selFileList" id="selFileList" size="6" style="width:400px;height:80px;" ondblclick="DelClick(this)" multiple>
+          <HDPrint value=#AttachList# Replace=#None#>
+        </SELECT><br>
+        <input type="hidden" name="HDTempPath" value="<HDPrint Value=#NewGid#>">
+        <iframe FRAMEBORDER="0" SCROLLING="NO" src="/bin/FileUpload.dll?UploadPath=<HDPrint Value=#NewGid#>&CallBackFun=AddAttach" height="28"></iframe>
+        <!--附件Gid-->
+        <input type="hidden" name="Gid" value="<HDPrint Value=#UsrGid# Replace=#DBField2Input#>">
+      </td>
+    </tr>
+  <tr>
+    <td class="newtd2">备注 <BR><FONT COLOR="gray">(500汉字以内)</FONT></td>
+    <td class="newtd3" colspan="3"><TEXTAREA NAME="FillUsrMemo" id="FillUsrMemo" ROWS="5" style="width:100%"></TEXTAREA></td>
+  </tr>
+  <tr>
+    <td class= "newtd1" colspan="4">
+      <INPUT TYPE="hidden" name="ModelGid" value="<HDPrint Value=#ModelGid#>">
+      <INPUT TYPE="hidden" name="FlowGid" value="<HDPrint Value=#FlowGid#>">
+      <INPUT TYPE="hidden" name="Num" value="<HDPrint Value=#NewNum#>">
+      <INPUT TYPE="button" name="btnAddSave" id="btnAddSave" value=" 提交 " class="normalsbt" onclick="return check()">
+    </td>
+  </tr>
+</table>
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+  //附件相关操作
+  function AddAttach(sFileName)
+  {
+    if (sFileName == '') return false;
+
+    /*
+    var sExacName = sFileName.substr(sFileName.lastIndexOf('.'),10);
+    if (!(sExacName.toUpperCase() == '.JPG' || sExacName.toUpperCase() == '.JPEG' || sExacName.toUpperCase() == '.GIF' || sExacName.toUpperCase() == '.PNG'))
+    {
+      alert('请上传图片格式文件！');
+      return false;
+    }
+    */
+
+    var oOption=document.createElement("OPTION");
+    oOption.text=sFileName
+    oOption.value=sFileName
+
+    for (i=0; i < document.all.selFileList.length; i++)
+    {
+      if (document.all.selFileList.options[i].value == oOption.value)
+      {
+        alert('已经存在该附件！');
+        return false
+      }
+    }
+    document.all.selFileList.add(oOption);
+  }
+
+  function DelClick(obj)
+  {
+    if (obj.selectedIndex >= 0) 
+      obj.remove(obj.selectedIndex);
+  }
+
+  //判断协议时间格式
+  function checkDate(obj)
+  {
+    if (!isValidDate(obj.value))
+    {
+      alert('请输入正确的日期格式：YYYY.MM.DD');
+      obj.focus();
+      obj.value = '';
+      return false;
+    }
+  }
+
+function check()
+{
+  if (document.getElementById('ConCode').value == '')
+  {
+    alert('请选择相应合同！');
+    return false;
+  }
+
+  if (document.getElementById('ConName').value == '')
+  {
+    alert('请填写合同名称！');
+    document.getElementById('ConName').focus();
+    return false;
+  }
+
+  if (document.getElementById('CustName').value == '')
+  {
+    alert('请选择对应客户！');
+    return false;
+  }
+
+  if (document.getElementById('ConPrice').value == '')
+  {
+    alert('请填写合同金额！');
+    document.getElementById('ConPrice').focus();
+    return false;
+  }
+
+  if (document.getElementById('SignDate').value == '')
+  {
+    alert('请选择签订日期！');
+    document.getElementById('SignDate').focus();
+    return false;
+  }
+
+  if (document.getElementById('BDate').value == '')
+  {
+    alert('请选择开始日期！');
+    document.getElementById('BDate').focus();
+    return false;
+  }
+
+  if (document.getElementById('EDate').value == '')
+  {
+    alert('请选择截止日期！');
+    document.getElementById('EDate').focus();
+    return false;
+  }
+
+  if (document.getElementById('selFileList').length == 0)
+  {
+    alert('请上传相关附件！');
+    return false;
+  }
+
+  if (document.getElementById('FillUsrMemo').value.length > 500)
+  {
+    alert('备注的内容不能超过500汉字，请检查！');
+    document.getElementById('FillUsrMemo').focus();
+    return false;
+  }
+
+  if (!(confirm('你确定要提交合同核销单吗？')))
+  {
+    return false;
+  }
+  else
+  {
+    //合并附件文件名称
+    for (i = 0; i < frmDo.selFileList.length; i++) 
+    {
+      frmDo.selFileList.options[i].selected = true;
+    }
+
+    frmDo.submit();
+    document.getElementById('btnAddSave').disabled = true;
+    return true;
+  }
+}
+</SCRIPT>

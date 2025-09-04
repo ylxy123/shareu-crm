@@ -1,0 +1,340 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<form name="frmBBS" method="Post" action="">
+<table class=searchtb cellspacing="0" cellpadding="1">
+	<col style="padding-left:4px;width:9%">
+	<col style="padding-left:4px;width:16%">
+	<col style="padding-left:4px;width:9%">
+	<col style="padding-left:4px;width:16%">
+	<col style="padding-left:4px;width:9%">
+	<col style="padding-left:4px;width:16%">
+	<col style="padding-left:4px;width:9%">
+	<col style="padding-left:4px;width:16%">
+	<tr class=searchtr2>
+		<td colspan=10>
+			<b>论坛文章管理</b>
+	</tr>
+	<tr class=searchtr3>
+		<td>论坛分类</td>
+		<td>
+			<select Name="SortGid" style="width:100%">
+				<option value="" selected>全部分类</option>
+				<HDPrint Value=#SortOptions# Replace=#None#>
+			</select>
+		</td>
+		<td>标题搜索</td>
+		<td><INPUT TYPE="text" NAME="txtTitle" maxlength=128 style="width:100%"></td>
+		<td>发贴人</td>
+		<td><INPUT TYPE="text" NAME="txtUsr" maxlength=32 style="width:100%"></td>
+		<td>参与人</td>
+		<td><INPUT TYPE="text" NAME="txtUsrPar" maxlength=32 style="width:100%"></td>
+	</tr>
+	<tr class=searchtr3>
+		<td>发表日期从</td>
+		<td><INPUT TYPE="text" NAME="txtCreateDate1" maxlength=10 style="width:100%"></td>
+		<td>至</td>
+		<td><INPUT TYPE="text" NAME="txtCreateDate2" maxlength=10 style="width:100%"></td>
+		<td>更新日期</td>
+		<td><INPUT TYPE="text" NAME="txtLastUpdDate1" maxlength=10 style="width:100%"></td>
+		<td>至</td>
+		<td><INPUT TYPE="text" NAME="txtLastUpdDate2" maxlength=10 style="width:100%"></td>
+	</tr>
+	<tr class=searchtr1>
+		<td colspan=7></td>
+		<td>
+			<INPUT TYPE="hidden" name="NoOtherUse" value="1">
+			<INPUT TYPE="submit" name="btnSearch" value=" 查询 " onclick="return check()" class=normalsbt>
+			<INPUT TYPE="reset" value=" 清除 " class=normalsbt>
+		</td>
+	</tr>
+</table>
+<BR>
+<SCRIPT LANGUAGE="JavaScript">
+document.all.SortGid.value = '<HDPrint Value=#SortGid# Replace=#DBField2Js#>';
+document.all.txtTitle.value = '<HDPrint Value=#txtTitle# Replace=#DBField2Js#>';
+document.all.txtUsr.value = '<HDPrint Value=#txtUsr# Replace=#DBField2Js#>';
+document.all.txtUsrPar.value = '<HDPrint Value=#txtUsrPar# Replace=#DBField2Js#>';
+document.all.txtCreateDate1.value = '<HDPrint Value=#txtCreateDate1# Replace=#DBField2Js#>';
+document.all.txtCreateDate2.value = '<HDPrint Value=#txtCreateDate2# Replace=#DBField2Js#>';
+document.all.txtLastUpdDate1.value = '<HDPrint Value=#txtLastUpdDate1# Replace=#DBField2Js#>';
+document.all.txtLastUpdDate2.value = '<HDPrint Value=#txtLastUpdDate2# Replace=#DBField2Js#>';
+
+if ('<HDPrint Value=#txtLastUpdDate1# Replace=#DBField2Js#>' == '' && '<HDPrint Value=#NoOtherUse# Replace=#DBField2Js#>' == '')
+{
+  document.all.txtLastUpdDate1.value = '<HDPrint Value=#AmonthAgo# Replace=#DBField2Js#>';
+}
+</SCRIPT>
+
+<HDPageBar>
+<table class=listtb cellspacing="1" cellpadding="1">
+	<col style="padding-left:0px;width:1">
+	<col style="padding-left:4px;">
+	<col style="padding-left:4px;width:140" align=center>
+	<col style="padding-left:4px;width:65" align=center>
+	<col style="padding-left:4px;width:65">
+	<col style="padding-left:4px;width:110" align=center>
+	<col style="padding-left:4px;width:65">
+	<col style="padding-left:4px;width:110" align=center>
+	<tr class="listtr1">
+		<td colspan=2>标题</td>
+		<td>分类</td>
+		<td>回复/点击</td>
+		<td>发贴人</td>
+		<td>发贴时间</td>
+		<td>最后回复</td>
+		<td>回复时间</td>
+	</tr>
+	<HDLoop>
+	<tr class="listtr3">
+		<td><INPUT TYPE="radio" NAME="DiscussGid" value="<HDPrint Value=#Gid#>" style="background:transparent"></td>
+		<td>
+			<A HREF="##HDNet_AppName##/BBSAdminRead?UsrGid=<HDPrint Value=#CurUsrGid#>&Gid=<HDPrint Value=#Gid#>" target="_blank"><HDPrint Value=#Title#></A>
+			<HDIF Equal(<HDPrint Value=#Stat#>, 1)><FONT COLOR="red">[精华]</FONT></HDIF>
+			<HDIF Equal(<HDPrint Value=#UpStat#>, 1)><FONT COLOR="red">[置顶]</FONT></HDIF>
+			<HDIF Equal(<HDPrint Value=#Stat#>, 3)><FONT COLOR="red">[作废]</FONT></HDIF>
+			<HDIF Equal(<HDPrint Value=#SpStat#>, 1)><FONT COLOR="red">[挂起]</FONT></HDIF>
+		</td>
+		<td><HDPrint Value=#GroupName#>--<HDPrint Value=#SortName#></td>
+		<td><HDPrint Value=#ReplyCount#>/<HDPrint Value=#ViewCount#></td>
+		<td><HDPrint Value=#UsrName#></td>
+		<td><HDPrint Value=#CreateDate#></td>
+		<td><HDPrint Value=#ReplyName#></td>
+		<td><HDPrint Value=#LastUpdDate#></td>
+	</HDLoop>
+
+	<tr class="listtr1">
+		<td colspan=10>
+			<input type="hidden" name="Stat" value="">
+			<input type="hidden" name="UpStat" value="">
+			<input type="hidden" name="SpStat" value="">
+
+
+			<INPUT TYPE="button" name="btnUpStat" value=" 置顶 " onclick="return check()" class=normalsbt>
+			<INPUT TYPE="button" name="btnRestore6" value=" 取消置顶 " onclick="return check()" class=normalsbt>
+			<INPUT TYPE="button" name="btnStat1" value=" 精华 " onclick="return check()" class=normalsbt>
+			<INPUT TYPE="button" name="btnRestore4" value=" 取消精华 " onclick="return check()" class=normalsbt>
+			<INPUT TYPE="button" name="btnStat3" value=" 作废 " onclick="return check()" class=normalsbt>
+			<INPUT TYPE="button" name="btnRestore5" value=" 取消作废 " onclick="return check()" class=normalsbt>
+			<INPUT TYPE="button" name="btnSpStat" value=" 挂起 " onclick="return check()" class=normalsbt>
+			<INPUT TYPE="button" name="btnRestore7" value=" 取消挂起 " onclick="return check()" class=normalsbt>
+
+			<INPUT TYPE="button" name="btnTrans" value=" 转移分类 " onclick="return check()" class=normalsbt>
+			<INPUT TYPE="button" value=" 刷新 " onclick="location.reload()" class=normalsbt>
+		</td>
+	</tr>
+</table>
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+function check()
+{
+	var flag = false;
+
+	if (event.srcElement.name == 'btnSearch')
+	{
+		if (!isValidDate(frmBBS.txtCreateDate1.value))
+		{
+			alert("日期格式不正确,请您输入正确的日期形式YYYY.MM.DD");
+			frmBBS.txtCreateDate1.focus();
+			return false;
+		}
+		if (!isValidDate(frmBBS.txtCreateDate2.value))
+		{
+			alert("日期格式不正确,请您输入正确的日期形式YYYY.MM.DD");
+			frmBBS.txtCreateDate2.focus();
+			return false;
+		}
+		if (!isValidDate(frmBBS.txtLastUpdDate1.value))
+		{
+			alert("日期格式不正确,请您输入正确的日期形式YYYY.MM.DD");
+			frmBBS.txtLastUpdDate1.focus();
+			return false;
+		}
+		if (!isValidDate(frmBBS.txtLastUpdDate2.value))
+		{
+			alert("日期格式不正确,请您输入正确的日期形式YYYY.MM.DD");
+			frmBBS.txtLastUpdDate2.focus();
+			return false;
+		}
+		frmBBS.action='##HDNet_AppName##/__ExplainModule?Url=BBSList&UsrGid=<HDPrint Value=#UsrGid#>';
+		frmBBS.target='_self';
+		frmBBS.submit();
+		frmBBS.action='';
+		frmBBS.target='_self';
+		return true;
+	}
+
+	//判断是否有选择
+	if (document.all.DiscussGid == null)
+	{
+		alert('您没任何指定论坛文章，无法操作！');
+		return false;
+	}
+	//判断是否有选择
+	if (document.all.DiscussGid.length == null)
+	{
+		if (document.all.DiscussGid.checked == false)
+		{
+			alert('您没任何指定论坛文章，无法操作！');
+			return false;
+		}
+	}
+	else
+	{
+		for (i = 0; i < document.all.DiscussGid.length; i++)
+		{
+			if (document.all.DiscussGid(i).checked) flag = true;
+		}
+		if (!flag)
+		{
+			alert('您没任何指定论坛文章，无法操作！');
+			return false;
+		}
+	}
+
+	//置顶
+	if (event.srcElement.name == 'btnUpStat')
+	{
+		frmBBS.UpStat.value = '1';
+		frmBBS.Stat.value = '';
+		frmBBS.SpStat.value = '';
+
+		frmBBS.action='##HDNet_AppName##/__ExplainModule?Url=BBSSet&UsrGid=<HDPrint Value=#UsrGid#>';
+		frmBBS.target='_blank';
+		frmBBS.submit();
+		frmBBS.action='';
+		frmBBS.target='_self';
+		frmBBS.UpStat.value = '';
+		return true;
+	}
+
+	//精华
+	if (event.srcElement.name == 'btnStat1')
+	{
+		frmBBS.Stat.value = '1';
+		frmBBS.UpStat.value = '';
+		frmBBS.SpStat.value = '';
+
+		frmBBS.action='##HDNet_AppName##/__ExplainModule?Url=BBSSet&UsrGid=<HDPrint Value=#UsrGid#>';
+		frmBBS.target='_blank';
+		frmBBS.submit();
+		frmBBS.action='';
+		frmBBS.target='_self';
+		frmBBS.Stat.value = '';
+		return true;
+	}
+
+	//作废
+	if (event.srcElement.name == 'btnStat3')
+	{
+		frmBBS.Stat.value = '3';
+		frmBBS.UpStat.value = '';
+		frmBBS.SpStat.value = '';
+
+		frmBBS.action='##HDNet_AppName##/__ExplainModule?Url=BBSSet&UsrGid=<HDPrint Value=#UsrGid#>';
+		frmBBS.target='_blank';
+		frmBBS.submit();
+		frmBBS.action='';
+		frmBBS.target='_self';
+		frmBBS.Stat.value = '';
+		return true;
+	}
+
+	//挂起
+	if (event.srcElement.name == 'btnSpStat')
+	{
+		frmBBS.SpStat.value = '1';
+		frmBBS.UpStat.value = '';
+		frmBBS.Stat.value = '';
+		
+		frmBBS.action='##HDNet_AppName##/__ExplainModule?Url=BBSSet&UsrGid=<HDPrint Value=#UsrGid#>';
+		frmBBS.target='_blank';
+		frmBBS.submit();
+		frmBBS.action='';
+		frmBBS.target='_self';
+		frmBBS.SpStat.value = '';
+		return true;
+	}
+
+	//恢复置顶
+	if (event.srcElement.name == 'btnRestore6')
+	{
+		frmBBS.UpStat.value = '0';
+		frmBBS.Stat.value = '';
+		frmBBS.SpStat.value = '';
+
+		frmBBS.action='##HDNet_AppName##/__ExplainModule?Url=BBSSet&UsrGid=<HDPrint Value=#UsrGid#>';
+		frmBBS.target='_blank';
+		frmBBS.submit();
+		frmBBS.action='';
+		frmBBS.target='_self';
+		frmBBS.Stat.value = '';
+		frmBBS.SpStat.value = '';
+		frmBBS.UpStat.value = '';
+		return true;
+	}
+	//恢复精华
+	if (event.srcElement.name == 'btnRestore4')
+	{
+		frmBBS.Stat.value = '0';
+		frmBBS.UpStat.value = '';
+		frmBBS.SpStat.value = '';
+
+		frmBBS.action='##HDNet_AppName##/__ExplainModule?Url=BBSSet&UsrGid=<HDPrint Value=#UsrGid#>';
+		frmBBS.target='_blank';
+		frmBBS.submit();
+		frmBBS.action='';
+		frmBBS.target='_self';
+		frmBBS.Stat.value = '';
+		frmBBS.SpStat.value = '';
+		frmBBS.UpStat.value = '';
+		return true;
+	}
+	//恢复作废
+	if (event.srcElement.name == 'btnRestore5')
+	{
+		frmBBS.Stat.value = '0';
+		frmBBS.UpStat.value = '';
+		frmBBS.SpStat.value = '';
+
+		frmBBS.action='##HDNet_AppName##/__ExplainModule?Url=BBSSet&UsrGid=<HDPrint Value=#UsrGid#>';
+		frmBBS.target='_blank';
+		frmBBS.submit();
+		frmBBS.action='';
+		frmBBS.target='_self';
+		frmBBS.Stat.value = '';
+		frmBBS.SpStat.value = '';
+		frmBBS.UpStat.value = '';
+		return true;
+	}
+	//恢复挂起
+	if (event.srcElement.name == 'btnRestore7')
+	{
+		frmBBS.SpStat.value = '0';
+		frmBBS.UpStat.value = '';
+		frmBBS.Stat.value = '';
+		
+		frmBBS.action='##HDNet_AppName##/__ExplainModule?Url=BBSSet&UsrGid=<HDPrint Value=#UsrGid#>';
+		frmBBS.target='_blank';
+		frmBBS.submit();
+		frmBBS.action='';
+		frmBBS.target='_self';
+		frmBBS.Stat.value = '';
+		frmBBS.SpStat.value = '';
+		frmBBS.UpStat.value = '';
+		return true;
+	}
+
+	//转移分类
+	if (event.srcElement.name == 'btnTrans')
+	{
+		frmBBS.action='##HDNet_AppName##/__ExplainModule?Url=BBSAdminTrans&UsrGid=<HDPrint Value=#UsrGid#>';
+		frmBBS.target='_blank';
+		frmBBS.submit();
+		frmBBS.action='';
+		frmBBS.target='_self';
+		return true;
+	}
+
+}
+
+</SCRIPT>

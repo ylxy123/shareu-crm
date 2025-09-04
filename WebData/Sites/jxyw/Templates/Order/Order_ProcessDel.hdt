@@ -1,0 +1,4 @@
+<SCRIPT LANGUAGE="JavaScript">
+  alert('成功删除该条过程记录！');
+  location.replace('##HDNet_AppName##/__ExplainModule?Url=Order_Process&UsrGid=<HDPrint Value=#UsrGid#>&OrderGid=<HDPrint Value=#OrderGid#>&atype=10');
+</SCRIPT>

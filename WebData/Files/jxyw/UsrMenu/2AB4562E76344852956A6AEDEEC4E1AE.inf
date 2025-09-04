@@ -1,0 +1,243 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<head>
+<title>企业内部网</title>
+<meta http-equiv="content-type" content="text/html; charset=gb2312">
+<!-- Ajax函数引入 -->
+<!-- JQuery函数引入 -->
+<script language="javascript" src="/Scripts/jquery/jquery-1.x.js"></script>
+<script language="JavaScript" src="/Scripts/JQMenu.js"></Script>
+<link rel="stylesheet" href="/css/style.css" type="text/css"> 
+</head>
+<style>
+html, body{ margin:0; height:100%; }
+</style>
+
+<SCRIPT LANGUAGE="JavaScript">
+  var NAVIGATORTYPE = '';
+  if (navigator.userAgent.indexOf('iPhone') > 0 || navigator.userAgent.indexOf('iPad') > 0 || navigator.userAgent.indexOf('iPod') > 0 || navigator.userAgent.indexOf('Android') > 0){
+    NAVIGATORTYPE = 'WAP';
+  }
+   //由于removenode只有ie浏览器才有效。因此，编制removenode函数
+  if(window.Node&&!window.opera){
+    Node.prototype.removeNode=function(removeChildren){
+      if(removeChildren||!this.hasChildNodes()){
+        return this.parentNode.removeChild(this);
+      }
+      var $parent=this.parentNode;
+      var $nextSibling=this.nextSibling;
+      var $childNodes=$parent.removeChild(this).childNodes;
+      while($childNodes.length){
+        $nextSibling?$parent.insertBefore($childNodes[0],$nextSibling):$parent.appendChild($childNodes[0]);
+      }
+      return this;
+    }
+  }
+
+  //菜单隐藏和显示
+  var sNoteFlag="show";//标记变量：默认显示
+
+  function Main_Body_Menu_ShowAndHide() {
+    
+    /**var Operate_Obj = null;
+    var Menu_Obj = null;
+    var Main_Menu_Obj = null;
+    try
+      {
+        Operate_Obj = document.all.td_Operate_Bar;
+        Menu_Obj = document.all.td_Menu_Bar;
+        //Main_Menu_Obj = document.all.tb_MainMenu;
+        if (Operate_Obj == null || Menu_Obj == null ) {
+          return false;
+        }
+      //由“显示”->“隐藏”
+      if (sNoteFlag == 'show') {
+        window.parent.document.all('MenuPage').style.width = '17px';
+        window.parent.document.all('Menu_TD').style.width = '17px';
+
+        if (NAVIGATORTYPE == 'WAP')
+          window.parent.document.all('Menu_TD2').style.width = '97%';
+        else
+          window.parent.document.all('Menu_TD2').style.width = '99%';
+
+        sNoteFlag = 'hide';
+        Operate_Obj.title = '点击此栏可以显示菜单';
+        Operate_Obj.firstChild.src = '/Images/Sys/SysApp/Menu_LeftRow02.gif';
+
+        return true
+      }
+      //由“隐藏”->“显示”
+      if (sNoteFlag == 'hide') {
+        window.parent.document.all('MenuPage').style.width = '228px';
+        window.parent.document.all('Menu_TD').style.width = '228px';
+        window.parent.document.all('Menu_TD2').style.width = '';
+        sNoteFlag = 'show';
+
+        Operate_Obj.title = '点击此栏可以隐藏菜单';
+        Operate_Obj.firstChild.src = '/Images/Sys/SysApp/Menu_LeftRow01.gif';
+        return true;
+      }
+    }
+    catch (e) {
+      return false;
+    }*/
+  }
+
+  function ChangeImg()
+  {
+    if (sNoteFlag == 'show')
+      document.all.img_MenuShow.src = '/Images/Sys/SysApp/Menu_LeftRow01.gif';
+    else
+      document.all.img_MenuShow.src = '/Images/Sys/SysApp/Menu_LeftRow02.gif';
+  }
+
+  function BackImg()
+  {
+    if (sNoteFlag == 'show')
+      document.all.img_MenuShow.src = '/Images/Sys/SysApp/Menu_LeftRow01.gif';
+    else
+      document.all.img_MenuShow.src = '/Images/Sys/SysApp/Menu_LeftRow02.gif';
+  }
+</SCRIPT>
+
+<body >
+  <table height="100%" cellspacing="0" cellpadding="0" width="100%">
+    <tr>
+      <!-- 第一列,纯颜色列 -->
+      <td class="JQMenu_left" width="20px" style="border-right: 1px #aaaaaa solid;background-color:#34495e;" valign="top" height="100%">
+        <table align="right" width="20px" cellspacing="0"  cellpadding="0" border="0" valign="top" id="tb_Left">
+          <thead><tr height="120px;"><td></td></tr></thead>
+          <tbody></tbody>
+          <!--<tfoot>
+            <tr height="50px" valign="top"><td></td></tr>
+            <tr valign="top">
+              <td id="td_Operate_Bar" style="cursor:hand;"
+                title="点击此栏可以隐藏菜单" 
+                onclick="return Main_Body_Menu_ShowAndHide()"
+                onmouseover="ChangeImg();"
+                onmouseout="BackImg()">
+                <img id="img_MenuShow" src="/Images/Sys/SysApp/Menu_LeftRow01.gif">
+              </td>
+            </tr>
+          </tfoot>-->
+        </table>
+      </td>
+      <td id="td_Menu_Bar" height="100%" style="background-color:#ededed;">
+        <table width="100%" height="100%" class="JQMenu_BG" cellspacing="0" cellpadding="0" >
+          <tr valign="top">
+            <td  ><div class="caidanlogo" style="background-image:url(../../images/icon/caidan.png);background-position: center left;background-repeat:no-repeat;padding:5px;line-height:45px;color:#3b689d;font-weight:bold;FONT-FAMILY: 微软雅黑;FONT-SIZE:18px;letter-spacing:2px;text-indent:45px;"><a href="/bin/tbnet.dll/Main?UsrGid=2AB4562E76344852956A6AEDEEC4E1AE" target="_top">
+                功能菜单
+              </a></div>
+              
+            </td>
+          </tr>
+          <tr height="100%" width="100%">
+            <td valign="top" id="td_Menu" style="overflow:auto;"></td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+
+<SCRIPT LANGUAGE="JavaScript">
+  
+  /*
+  * 类：菜单树
+  */
+  TMenu = function() {
+    this.count = 0;                   //菜单中节点数量
+    this.MenuNum = 0;                 //菜单中最大节点编号
+    this.openedMenuNum = -1;          //菜单中当前被选中的菜单项编号
+    this.FirstMainMenu = 1;           //第一个主菜单
+    this.linkedMenuNum = -1;          //菜单中当前显示内容的菜单项编号
+
+    this.MenuList = new Array();      //菜单中节点对象
+
+    this.UI_MenuTree = document.all.tb_MenuList;        // UI_MenuTree 界面元素：表格
+    this.UI_MainMenu = document.all.tb_MainMenu;        // UI_MainMenu 界面元素：大菜单项目
+  }
+
+  //在知识树中增加一个节点
+  TMenu.prototype.appendMenu = function(Gid, Name, ParentGid, hasChild, iLevel, sLink, sTarget, sIsLine) {
+    JQMenuList(Gid, Name, ParentGid, hasChild, iLevel, sLink, sTarget, sIsLine);
+  }
+</SCRIPT>
+
+  <!-- 实现 -->
+  <SCRIPT LANGUAGE="JavaScript">
+    var MenuTree = new TMenu();
+
+    MenuTree.appendMenu('0','个人应用','','1','0','','','0');
+MenuTree.appendMenu('1','个人信息','0','1','1','','_Self','0');
+MenuTree.appendMenu('2','登录密码修改','1','0','2','/bin/tbnet.dll\/__ExplainModule?Url=SysUsrSelfPswMod&usrgid=2AB4562E76344852956A6AEDEEC4E1AE&UrlFrom=Other','MainPage','0');
+MenuTree.appendMenu('3','我的工资','1','0','2','/bin/tbnet.dll\/__ExplainModule?Url=WageSList&usrgid=2AB4562E76344852956A6AEDEEC4E1AE','MainPage','0');
+MenuTree.appendMenu('4','UBank','1','0','2','/bin/tbnet.dll\/__ExplainModule?Url=UBankShow&usrgid=2AB4562E76344852956A6AEDEEC4E1AE','MainPage','0');
+MenuTree.appendMenu('5','公告栏','0','1','1','','_Self','0');
+MenuTree.appendMenu('6','公告列表','5','0','2','/bin/tbnet.dll\/__ExplainModule?url=DocReceiveList&usrgid=2AB4562E76344852956A6AEDEEC4E1AE','MainPage','0');
+MenuTree.appendMenu('7','新公告','5','0','2','/bin/tbnet.dll\/DocAdd?UsrGid=2AB4562E76344852956A6AEDEEC4E1AE','MainPage','0');
+MenuTree.appendMenu('8','我发的公告','5','0','2','/bin/tbnet.dll\/__ExplainModule?url=DocSendList&usrgid=2AB4562E76344852956A6AEDEEC4E1AE','MainPage','0');
+MenuTree.appendMenu('9','报表查看','0','1','1','','_Self','0');
+MenuTree.appendMenu('10','报表应用','9','0','2','/bin/tbnet.dll\/__ExplainModule?Url=RepAppList&usrgid=2AB4562E76344852956A6AEDEEC4E1AE','MainPage','0');
+MenuTree.appendMenu('11','工作流程','0','1','1','','_Self','0');
+MenuTree.appendMenu('12','发起流程','11','0','2','/bin/tbnet.dll\/__ExplainModule?Url=wfflowadd&usrgid=2AB4562E76344852956A6AEDEEC4E1AE','MainPage','0');
+MenuTree.appendMenu('13','待完成任务','11','0','2','/bin/tbnet.dll\/__ExplainModule?Url=wftodotasklist&usrgid=2AB4562E76344852956A6AEDEEC4E1AE','MainPage','0');
+MenuTree.appendMenu('14','所有任务','11','0','2','/bin/tbnet.dll\/__ExplainModule?Url=wfalltaskList&usrgid=2AB4562E76344852956A6AEDEEC4E1AE','MainPage','0');
+MenuTree.appendMenu('15','------------------','11','0','2','#','_self','1');
+MenuTree.appendMenu('16','流程列表','11','0','2','/bin/tbnet.dll\/__ExplainModule?Url=wfflowlist&usrgid=2AB4562E76344852956A6AEDEEC4E1AE','MainPage','0');
+MenuTree.appendMenu('17','文件管理器','0','1','1','','_Self','0');
+MenuTree.appendMenu('18','文件管理器','17','0','2','/bin/tbnet.dll\/ftexplorer?usrgid=2AB4562E76344852956A6AEDEEC4E1AE','_blank','0');
+MenuTree.appendMenu('19','人力资源','0','1','1','','_Self','0');
+MenuTree.appendMenu('20','员工通讯录','19','0','2','/bin/tbnet.dll\/__ExplainModule?url=Hr&usrgid=2AB4562E76344852956A6AEDEEC4E1AE&hrtarget=HrInfoList&target=emp','_blank','0');
+MenuTree.appendMenu('21','客户中心','','1','0','','','0');
+MenuTree.appendMenu('22','客户管理','21','1','1','','_Self','0');
+MenuTree.appendMenu('23','公海客户','22','0','2','/bin/tbnet.dll\/__ExplainModule?Url=GH_CustomerList&usrgid=2AB4562E76344852956A6AEDEEC4E1AE','MainPage','0');
+MenuTree.appendMenu('24','我的客户','22','1','2','','MainPage','0');
+MenuTree.appendMenu('25','已锁定客户','24','0','3','/bin/tbnet.dll\/__ExplainModule?Url=CustomerSList&usrgid=2AB4562E76344852956A6AEDEEC4E1AE&Stat=20','MainPage','0');
+MenuTree.appendMenu('26','已保护客户','24','0','3','/bin/tbnet.dll\/__ExplainModule?Url=CustomerSList&usrgid=2AB4562E76344852956A6AEDEEC4E1AE&Stat=30','MainPage','0');
+MenuTree.appendMenu('27','已签单客户','24','0','3','/bin/tbnet.dll\/__ExplainModule?Url=CustomerSList&usrgid=2AB4562E76344852956A6AEDEEC4E1AE&Stat=40','MainPage','0');
+MenuTree.appendMenu('28','我的客户','22','0','2','/bin/tbnet.dll\/__ExplainModule?Url=CustomerDList&usrgid=2AB4562E76344852956A6AEDEEC4E1AE','MainPage','0');
+MenuTree.appendMenu('29','派单管理','22','0','2','/bin/tbnet.dll\/__ExplainModule?Url=CustomerPList&usrgid=2AB4562E76344852956A6AEDEEC4E1AE','MainPage','0');
+MenuTree.appendMenu('30','客户管理','22','1','2','','MainPage','0');
+MenuTree.appendMenu('31','全部客户','30','0','3','/bin/tbnet.dll\/__ExplainModule?Url=CustomerMList&usrgid=2AB4562E76344852956A6AEDEEC4E1AE','MainPage','0');
+MenuTree.appendMenu('32','客户权限','30','0','3','/bin/tbnet.dll\/__ExplainModule?Url=CustRtList&usrgid=2AB4562E76344852956A6AEDEEC4E1AE','MainPage','0');
+MenuTree.appendMenu('33','客户拜访','22','0','2','/bin/tbnet.dll\/__ExplainModule?Url=Customer_VisitSList&usrgid=2AB4562E76344852956A6AEDEEC4E1AE','MainPage','0');
+MenuTree.appendMenu('34','客户拜访管理','22','0','2','/bin/tbnet.dll\/__ExplainModule?Url=Customer_VisitMList&usrgid=2AB4562E76344852956A6AEDEEC4E1AE','MainPage','0');
+MenuTree.appendMenu('35','部门管理','22','1','2','','MainPage','0');
+MenuTree.appendMenu('36','客户列表','35','0','3','/bin/tbnet.dll\/__ExplainModule?Url=Customer_DeptList&usrgid=2AB4562E76344852956A6AEDEEC4E1AE','MainPage','0');
+MenuTree.appendMenu('37','拜访记录','35','0','3','/bin/tbnet.dll\/__ExplainModule?Url=Customer_DeptVisitList&usrgid=2AB4562E76344852956A6AEDEEC4E1AE','MainPage','0');
+MenuTree.appendMenu('38','合同管理','21','1','1','','_Self','0');
+MenuTree.appendMenu('39','我的合同','38','0','2','/bin/tbnet.dll\/__ExplainModule?Url=ContractSList&usrgid=2AB4562E76344852956A6AEDEEC4E1AE','MainPage','0');
+MenuTree.appendMenu('40','合同管理','38','0','2','/bin/tbnet.dll\/__ExplainModule?Url=ContractMList&usrgid=2AB4562E76344852956A6AEDEEC4E1AE','MainPage','0');
+MenuTree.appendMenu('41','企业管理','','1','0','','','0');
+MenuTree.appendMenu('42','公告管理','41','1','1','','_Self','0');
+MenuTree.appendMenu('43','公告管理列表','42','0','2','/bin/tbnet.dll\/__ExplainModule?url=DocAdminList&usrgid=2AB4562E76344852956A6AEDEEC4E1AE','MainPage','0');
+MenuTree.appendMenu('44','公告分类管理','42','0','2','/bin/tbnet.dll\/__ExplainModule?url=DocAdminSortList&usrgid=2AB4562E76344852956A6AEDEEC4E1AE','MainPage','0');
+MenuTree.appendMenu('45','报表管理','41','1','1','','_Self','0');
+MenuTree.appendMenu('46','报表管理','45','0','2','/bin/tbnet.dll\/__ExplainModule?Url=RepList&usrgid=2AB4562E76344852956A6AEDEEC4E1AE','MainPage','0');
+MenuTree.appendMenu('47','工作流程管理','41','1','1','','_Self','0');
+MenuTree.appendMenu('48','模型列表','47','0','2','/bin/tbnet.dll\/__ExplainModule?Url=wfmodellist&usrgid=2AB4562E76344852956A6AEDEEC4E1AE','MainPage','0');
+MenuTree.appendMenu('49','工资管理','41','1','1','','_Self','0');
+MenuTree.appendMenu('50','工资管理列表','49','0','2','/bin/tbnet.dll\/__ExplainModule?url=WageList&usrgid=2AB4562E76344852956A6AEDEEC4E1AE','MainPage','0');
+MenuTree.appendMenu('51','基金管理','41','1','1','','_Self','0');
+MenuTree.appendMenu('52','UBANK设置','51','0','2','/bin/tbnet.dll\/__ExplainModule?url=UbankSet&usrgid=2AB4562E76344852956A6AEDEEC4E1AE','MainPage','0');
+MenuTree.appendMenu('53','人力资源管理','41','1','1','','_Self','0');
+MenuTree.appendMenu('54','人力资源列表','53','0','2','/bin/tbnet.dll\/__ExplainModule?url=Hr&usrgid=2AB4562E76344852956A6AEDEEC4E1AE&hrtarget=HrEmpList&target=emp','_blank','0');
+MenuTree.appendMenu('55','人力资源权限','53','0','2','/bin/tbnet.dll\/__ExplainModule?url=HrRtList&usrgid=2AB4562E76344852956A6AEDEEC4E1AE','MainPage','0');
+MenuTree.appendMenu('56','企业部门组','53','0','2','/bin/tbnet.dll\/__ExplainModule?Url=SysOrgTree&usrgid=2AB4562E76344852956A6AEDEEC4E1AE&OrgGid=40000000000000000000000000000001','MainPage','0');
+MenuTree.appendMenu('57','组织管理','41','1','1','','_Self','0');
+MenuTree.appendMenu('58','企业部门组','57','0','2','/bin/tbnet.dll\/__ExplainModule?Url=SysOrgTree&usrgid=2AB4562E76344852956A6AEDEEC4E1AE&OrgGid=40000000000000000000000000000001','MainPage','0');
+MenuTree.appendMenu('59','全体用户组','57','0','2','/bin/tbnet.dll\/__ExplainModule?Url=SysOrgTree&usrgid=2AB4562E76344852956A6AEDEEC4E1AE&OrgGid=30000000000000000000000000000001','MainPage','0');
+MenuTree.appendMenu('60','用户管理','41','1','1','','_Self','0');
+MenuTree.appendMenu('61','用户查询','60','0','2','/bin/tbnet.dll\/__ExplainModule?Url=SysUsrList&usrgid=2AB4562E76344852956A6AEDEEC4E1AE','MainPage','0');
+MenuTree.appendMenu('62','用户权限查询','60','0','2','/bin/tbnet.dll\/__ExplainModule?Url=sysusrrtusrrtlist&usrgid=2AB4562E76344852956A6AEDEEC4E1AE','MainPage','0');
+MenuTree.appendMenu('63','权限用户查询','60','0','2','/bin/tbnet.dll\/__ExplainModule?Url=sysusrrtrtusrlist&usrgid=2AB4562E76344852956A6AEDEEC4E1AE','MainPage','0');
+MenuTree.appendMenu('64','日志管理','41','1','1','','_Self','0');
+MenuTree.appendMenu('65','日志查询','64','0','2','/bin/tbnet.dll\/__ExplainModule?Url=sysloglist&usrgid=2AB4562E76344852956A6AEDEEC4E1AE','MainPage','0');
+MenuTree.appendMenu('66','日志备份','64','0','2','/bin/tbnet.dll\/syslogdel?usrgid=2AB4562E76344852956A6AEDEEC4E1AE','MainPage','0');
+
+
+  if (NAVIGATORTYPE == 'WAP'){
+    Main_Body_Menu_ShowAndHide();
+  }
+  </SCRIPT>
+</body>
+</html>

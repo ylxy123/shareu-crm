@@ -1,0 +1,3 @@
+09:47:22	StartTran: ORA-12541: TNS: 无监听程序
+09:47:24	StartTran: ORA-12541: TNS: 无监听程序
+09:47:26	WriteLogNoCommit错误：ORA-12541: TNS: 无监听程序

@@ -1,0 +1,5 @@
+<script>
+  alert('成功删除根组织[<HDPrint Value=#OrgCode# Replace=#DBField2Js#>], OrgGid: <HDPrint Value=#OrgGid# Replace=#DBField2Js#>!');
+  if(window.opener != null) opener.location.reload();
+  window.close();
+</script>

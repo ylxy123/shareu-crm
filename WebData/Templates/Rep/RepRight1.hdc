@@ -1,0 +1,67 @@
+[Permission]
+SQL1=select 1 from Rep_List where EntGid=__ENTGID__ and Gid = '^^Gid^^'
+Remind1=您指定的报表不存在。<script>alert('您指定的报表不存在。'); window.close()</script>
+
+
+[Master]
+SQL=select * from RepDemandApp_Dtl where EntGid = __ENTGID__ and RepGid = ##Gid## and RepUseStat = 20 order by FillUsrCode
+Count=select count(1) from RepDemandApp_Dtl where EntGid = __ENTGID__ and RepGid = ##Gid## and RepUseStat = 20 order by FillUsrCode
+
+[Detail]
+SQL1=select decode(a.RepFlag, 10, '普通', 20, '点菜式' || '(' || a.UnitPrice || '元/月)') RepFlagPrint, decode(a.RepFlag, 10, 'none', 20, '') Display, a.* from Rep_List a where a.EntGid = __ENTGID__ and a.Gid = ##Gid##
+
+SQL2=select count(1) AppCount from RepDemandApp_Dtl where EntGid = __ENTGID__ and RepGid = ##Gid## and RepUseStat = 20
+
+LoopSQL1=select b.gid UsrGidEx, b.Code UsrCodeEx, b.Name UsrNameEx, b.Atype, b.SortID from Rep_rt a, v_usr b where a.EntGid=__ENTGID__ and b.EntGid=__ENTGID__ and a.RepGid=##Gid## and a.UsrGidEx = b.Gid and a.sourceNum is null order by b.SortID, b.Code
+LoopHDT1=Templates\Rep\RepUserList.hdt
+LoopVAR1=RepUserList
+
+LoopSQL2=select b.gid UsrGidEx, b.Code UsrCodeEx, b.Name UsrNameEx, b.Atype, b.SortID from Rep_rt_admin a, v_usr b where a.EntGid=__ENTGID__ and b.EntGid=__ENTGID__ and a.RepGid=##Gid## and a.UsrGidEx = b.Gid and a.sourceNum is null order by b.SortID, b.Code
+LoopHDT2=Templates\Rep\RepUserList2.hdt
+LoopVAR2=RepUserList2
+
+[Where]
+1= 
+2= 
+3= 
+4= 
+5= 
+6= 
+7= 
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy= 
+[GroupBy]
+
+[AddtionalSQL]
+SQL1=
+
+
+[Title]
+Text1=报表管理——权限设置
+Text2=
+Text3=
+Text4=
+Text5=
+
+ChangePage=0
+Log=
+PageKind=1
+
+[Link]
+;URL1=BBSAdd
+URL2=
+URL3=
+URL4=
+URL5=
+URL6=
+URL7=
+URL8=
+URL9=
+URL10=

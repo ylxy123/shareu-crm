@@ -1,0 +1,34 @@
+[Permission]
+SQL1=select 1 from usr where EntGid = __ENTGID__ and Gid = '^^Gid^^' and Stat = '10'
+Remind1=您所指定的用户信息不存在！<SCRIPT LANGUAGE="JavaScript">alert('您所指定的用户信息不存在！'); window.close(); </SCRIPT>
+
+[Master]
+SQL=select a.gid orggid, a.code orgcode, a.name orgname, a.SORTID from org a, org_usr b where a.entgid = b.entgid and a.entgid = __ENTGID__ and a.gid = b.orggid and b.usrgid = ##Gid##
+Count=select 1 from dual
+
+
+[Detail]
+SQL1=select a.code Code, a.PASSWORD PASSWORD, a.ALEVEL UsrALEVEL, a.name Name, a.phone Phone, a.email EMail, a.stoped stoped, a.locked locked, a.memo memo, a.logintimes logintimes, a.lastlogindate lastlogindate, to_char(a.limitbdate, 'yyyy.mm.dd hh24:mi') limitbdate,to_char(a.limitedate, 'yyyy.mm.dd hh24:mi') limitedate, a.sessionexpire/60 sessionexpire from usr a, usr_alias b where a.entgid = b.entgid and a.gid = b.gid and a.code = b.code and a.entgid = __ENTGID__ and a.gid = ##Gid##
+
+
+[Where]
+
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=nvl(a.ATYPE, 30), a.code
+
+[GroupBy]
+
+[Title]
+Text1=系统-用户组织修改
+Text2=
+
+
+[Link]
+URL1=

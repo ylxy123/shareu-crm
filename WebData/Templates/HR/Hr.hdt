@@ -1,0 +1,51 @@
+<html>
+<head>
+  <title>海鼎网络平台</title>
+  <meta http-equiv="pragma" content="no-cache">
+  <meta http-equiv="content-type" content="text/html;charset=gb2312">
+  <link rel="stylesheet" href="##GetWebRootPath(/Css/style.css)##">
+</head>
+
+<body topmargin="0" leftmargin="0" scroll="no">
+<table width="100%" cellspacing="0" cellpadding="0" border="0" height="100%">
+  <tr height="22" style="background-color:#0C5099">
+    <td align="left" width="65%"></td>
+    <td align="right" width="30%" nowrap>
+      <a href="##HDNet_AppName##/Main?UsrGid=<HDPrint Value=#UsrGid#>" target="_top">
+      <img src="##GetWebRootPath(/Images/App/Home.gif)##" border="0" alt="首页" title="首页" align="absmiddle">
+      <font color="white">首页</font></a>&nbsp;&nbsp;
+      <a href="##HDNet_AppName##/Help?UsrGid=<HDPrint Value=#UsrGid#>" target="_blank">
+      <img src="##GetWebRootPath(/Images/App/Help.gif)##" border="0" alt="帮助" title="帮助" align="absmiddle">
+      <font color="white">帮助</font></a>&nbsp;&nbsp;
+      <a href="javascript:window.open('##HDNet_AppName##/Ver?UsrGid=<HDPrint Value=#UsrGid#>','Version','height=425,width=450,status=no,toolbar=no,menubar=no,location=no,resizable=no');void('')">
+      <img src="##GetWebRootPath(/Images/App/about.gif)##" border="0" alt="帮助" title="帮助" align="absmiddle">
+      <font color="white">关于</font></a>&nbsp;&nbsp;
+      <a href="##HDNet_AppName##/Logout?UsrGid=<HDPrint Value=#UsrGid#>" target="_top">
+      <img src="##GetWebRootPath(/Images/App/Logout.gif)##" border="0" alt="" align="absmiddle">
+      <font color="white">注销</font></a>
+    </td>
+    <td>&nbsp;</td>
+  </tr>
+  <tr>
+    <td background="##GetWebRootPath(/Images/App/Main.gif)##" height="8" colspan="3"></td>
+  </tr>
+  <tr height="100%">
+    <td colspan="3">
+      <table height="100%" border="0" width="100%" cellpadding="0" cellspacing="0">
+        <tr>
+          <td width="20%">
+           <iframe width=100%  height=100% src="##HDNet_AppName##/HRDept?Target=Emp&Fields=GID&Params=DEPTGID&UsrGid=<HDPrint Value=#UsrGid#>&URL=<HDPrint Value=#hrtarget# Replace=#DBField2Input#>" NAME=Dept scrolling="auto" noresize="noresize" frameborder="0" Target=Emp></iframe>&nbsp;
+          </td>
+          <td>
+          <iframe width=100%  height=100% SRC="##HDNet_AppName##/__hrmodule?UsrGid=<HDPrint Value=#UsrGid#>&URL=<HDPrint Value=#hrtarget# Replace=#DBField2Input#>" NAME="Emp" scrolling="auto" noresize="noresize" frameborder="0" NORESIZE=NORESIZE></iframe>&nbsp;
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>
+
+
+

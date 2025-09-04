@@ -1,0 +1,204 @@
+<SCRIPT LANGUAGE="JavaScript">
+  var Atype = '';
+  var RTName = '';
+  var iRow = 1;
+</SCRIPT>
+
+<form name="frmSysEntModRt" method="Post" action="##HDNet_AppName##/__ExplainModule?Url=SysEntRtModSave&UsrGid=<HDPrint Value=#UsrGid#>&Gid=<HDPrint Value=#Gid#>">
+  <table cellspacing="1" cellpadding="0" width="100%" height="100" >
+    <col width="18%" style="padding-left:4px">
+    <col width="32%" style="padding-left:4px">
+    <col width="18%" style="padding-left:4px">
+    <col width="32%" style="padding-left:4px">
+    <tr class="NewTr1">
+      <td colspan="4">企业权限分配</td>
+    </tr>
+    <tr>
+      <td class="NewTd2">企业代码：</td>
+      <td class="NewTd3">&nbsp;<HDPrint Value=#Code#></td>
+      <td class="NewTd2">企业名称：</td>
+      <td class="NewTd3">&nbsp;<HDPrint Value=#Name#></td>
+    </tr>
+    <tr>
+      <td class="NewTd2">海鼎编码：</td>
+      <td class="NewTd3">&nbsp;<HDPrint Value=#HDCode#>
+      <td class="NewTd2">企业状态：</td>
+      <td class="NewTd3">&nbsp;<HDIF Equal(<HDPrint Value=#Stat#>,10)>使用中</HDIF><HDIF Equal(<HDPrint Value=#Stat#>,20)>停用</HDIF><HDIF Equal(<HDPrint Value=#Stat#>,30)>已删除</HDIF></td>
+    </tr>
+    <tr class="ListTr1" >
+      <td colspan=4 align ="left">包含权限</td>
+    </tr>
+    <tr class="newtr3"> 
+      <td colspan="4" style="padding-left:0px">
+        <table cellspacing="0" cellpadding="0" width="100%" height="200" style="padding-left:0px">
+          <tr>
+            <td>
+            <div style="BORDER-BOTTOM: 1px inset; BORDER-LEFT: 2px inset; BORDER-RIGHT: 2px inset; BORDER-TOP: 1px inset; HEIGHT: 350px; OVERFLOW-Y: scroll; WIDTH: 100%" id="div_RTInfo">
+            </div>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+    <tr class="NewTr1">
+      <td colspan=4>
+      <input type="hidden" name="Gid" value="<HDPrint Value=#Gid#>">
+      <input type="hidden" name="EntGid_1" value="<HDPrint Value=#Gid#>"
+      <input type="hidden" name="AdminName" value="<HDPrint Value=#AdminName#>">
+      <input type="button" value=" 全选 " class="NormalSbt" onclick="btnSelectAll(frmSysEntModRt)">
+      <input type="button" value=" 全否 " class="NormalSbt" onclick="btnSelectNull(frmSysEntModRt)">
+      <input type="submit" name="sbtEntRt" value=" 保存 " class="NormalSbt">
+      <input type="reset"  value=" 重置 " class="NormalSbt">
+      <input type="button" name="rstEntRt" <HDIF Equal(<HDPrint value = #flag#>,0)>value=" 关闭 "</HDIF><HDIF Equal(<HDPrint value = #flag#>,1)>value=" 返回 "</HDIF> onclick="<HDIF Equal(<HDPrint value =#flag#>,0)> window .close();</HDIF><HDIF Equal(<HDPrint value =#flag#>,1)> history.back();</HDIF>" class="NormalSbt">
+      <select name="selRTInfo" style="display:none">
+      <HDPrint Value=#EntRtID# Replace=#None#>
+      </select>
+      </td>
+    </tr>
+  </table>
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+var sTB = '';
+var sRTCheck = '';
+var aSortRT = new Array();
+
+sRTSet = <HDPrint value=#EntSelectedRt# Replace=#None#>;
+
+var sSortRT = '';
+var iSortRT = 0;
+
+for (i = 0; i < document.all.selRTInfo.length; i++)
+{
+  sRTAtype = document.all.selRTInfo.options[i].RTAtype;
+  sRTName = document.all.selRTInfo.options[i].RTName;
+
+  //判断用户是否有权限
+  if (sRTSet.indexOf('"' + sRTAtype + sRTName + '"') >= 0)
+  {
+    sRTCheck = 'checked';
+  }
+  else
+  {
+    sRTCheck = '';
+    if (sSortRT != sRTAtype)
+    {
+      aSortRT[iSortRT] = 'id_' + sRTAtype;
+      sSortRT = sRTAtype;
+      iSortRT++;
+    }
+  }
+
+  //显示大类 + 第一个小类
+  if(Atype != sRTAtype)
+  {
+    sTB = sTB 
+      + '<tr>'
+      + '<td><input type="checkbox" id="id_' + sRTAtype + '" name="chkRTGroup"  value="' + sRTName + '" onclick="GetAllClass()" checked></td>'
+      +'<td colspan=3 align="left"><b>' + sRTAtype + '</b></td>'
+      +'</tr>';
+    iRow = 1;  //当类别不同时，iRow 初始化。
+    
+    //显示权限的HTML
+    if(iRow == 1)
+      sTB = sTB + '<tr>' + '<td>&nbsp;</td>';
+
+    if(iRow != 4)
+      sTB = sTB + '<td><input type="checkbox" RTSet="' + sRTAtype + sRTName + '" title="id_' + sRTAtype + '" name="chkRT_1" value="' + sRTAtype + sRTName + '" onclick="GetClass()" ' + sRTCheck + '>&nbsp;' + sRTName + ''
+      +'</td>';
+    iRow++;
+
+    RTName = sRTName;
+    Atype = sRTAtype;
+  }
+  //显示第一个以后的小类
+  else
+  {
+    if(RTName != sRTName)
+    { 
+      if(iRow == 1)
+        sTB = sTB + '<tr>' + '<td>&nbsp;</td>';
+      
+      if(iRow != 4)
+        sTB = sTB + '<td><input type="checkbox" RTSet="' + sRTAtype + sRTName + '" title="id_' + sRTAtype + '" name="chkRT_1" value="' + sRTAtype + sRTName + '" onclick="GetClass()" ' + sRTCheck + '>&nbsp;' + sRTName + ''
+        +'</td>';
+      iRow++;
+      if(iRow == 4)
+      {
+        sTB = sTB + '</tr>';
+        iRow = 1;
+      }
+      RTName = sRTName;
+    }
+  }
+}
+
+document.all.div_RTInfo.innerHTML = '<table class="NewTb" cellpadding="0" cellspacing="0" border="0" width="100%">'
+  + '<col style="padding-left:4px; width=1">'
+  + '<col style="padding-left:4px; width:30%">'
+  + '<col style="padding-left:4px; width:30%">'
+  + '<col style="padding-left:4px; width:39%">'
+  + sTB
+  + '</table>'
+
+//给没有权限的大类的钩去掉
+for (i = 0; i < iSortRT; i++){
+  document.all(aSortRT[i]).checked = false;
+}
+
+function GetAllClass()
+{
+  if (event.srcElement.checked)
+  {
+    for (i = 0;i < frmSysEntModRt.chkRT_1.length; i++)
+      if (frmSysEntModRt.chkRT_1(i).title == event.srcElement.id) 
+        frmSysEntModRt.chkRT_1(i).checked = true;
+  }
+  else
+  {
+    for (i = 0;i < frmSysEntModRt.chkRT_1.length; i++)
+      if (frmSysEntModRt.chkRT_1(i).title == event.srcElement.id) 
+        frmSysEntModRt.chkRT_1(i).checked = false;
+  }
+}
+
+function GetClass()
+{
+  if (!event.srcElement.checked)
+    for (i = 0;i < frmSysEntModRt.chkRTGroup.length; i++)
+      if (frmSysEntModRt.chkRTGroup(i).id == event.srcElement.title) 
+      {
+        frmSysEntModRt.chkRTGroup(i).checked = false;
+        break;
+      }
+  if (event.srcElement.checked) 
+  {
+    for (i = 0;i < frmSysEntModRt.chkRT_1.length; i++)
+    {
+      if (frmSysEntModRt.chkRT_1(i).title == event.srcElement.title && frmSysEntModRt.chkRT_1(i).checked== false) return false;
+    }
+    for (i = 0; i < frmSysEntModRt.chkRTGroup.length; i++)
+      if (frmSysEntModRt.chkRTGroup(i).id == event.srcElement.title) 
+      {
+        frmSysEntModRt.chkRTGroup(i).checked = true;
+        break;
+      }
+  }
+}
+
+function btnSelectAll(object)
+{
+//选中所有选择框,object=form
+for(var i=0; i<object.length; i++)
+  if((object(i).type=="checkbox")&&(object(i).name=="chkRT_1" || object(i).name=="chkRTGroup"))
+    object(i).checked=true;
+}
+
+function btnSelectNull(object)
+{
+//清除所有选择框,object=form
+  for(var i=0; i<object.length; i++)
+    if((object(i).type=="checkbox")&&(object(i).name=="chkRT_1" || object(i).name=="chkRTGroup"))
+      object(i).checked=false;
+}
+</SCRIPT>

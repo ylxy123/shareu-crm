@@ -1,0 +1,32 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+
+<form name="frmDo" method="Post" action="">
+  <table class="Newtb" cellpadding="0" cellspacing="1" align="center" >
+    <col width="15%" style="padding-left:4px">
+    <col width="35%" style="padding-left:4px">
+    <col width="15%" style="padding-left:4px">
+    <col width="35%" style="padding-left:4px">
+    <tr class="NewTr2">
+      <td colspan="6" align="center" ><B> 合同基本信息 </B></td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2"> 合同编号</td>
+      <td class="newtd3" ><HDPrint value=#ConCode#></td>
+      <td nowrap class="newtd2"> 状态</td>
+      <td class="newtd3"><HDPrint Value=#Stat#></td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2"> 领用人 </td>
+      <td class="newtd3" ><HDPrint value=#ApplyUsrName#></td>
+      <td nowrap class="newtd2"> 领用日期 </td>
+      <td class="newtd3" ><HDPrint value=#ApplyDate#></td>
+    </tr>
+    <tr class="listtr1">
+      <td align="center" colspan="6">
+        <HDIF Equal(<HDPrint Value=#chkRtID1#>, 1)></HDIF>
+        <INPUT TYPE="button" value=" 刷新 " onclick="location.reload()" class="NormalSbt">
+        <INPUT TYPE="button" value=" 关闭 " onclick="window.close();" class="NormalSbt">
+      </td>
+    </tr>
+  </table>
+</form>

@@ -1,0 +1,40 @@
+[Permission]
+
+[Master]
+SQL=select Name, Atype, Alevel, min(aorder) from rt where ID in (select RTID from Ent_Rt where EntGid = __ENTGID__) and alevel > '10' group by Name, Atype, Alevel order by min(aorder)
+Count=select 1 from dual
+
+
+[Detail]
+SQLForCondition1=select count(gid) TotalUsr from Usr where EntGid = __ENTGID__ and Stoped = 20 and Stat = 10
+
+SQL1=select (limitcount - ##TotalUsr## - 1) RemainUsrAdd from Ent where Gid = __ENTGID__ and limitcount <> '0'
+SQL2=select 99999 RemainUsrAdd from Ent where Gid = __ENTGID__ and limitcount = '0'
+SQL3=select to_char(sysdate, 'yyyy.mm.dd') LoginBDate, to_char(sysdate, 'yyyy') + 50 || '.' ||  to_char(sysdate, 'mm.dd') LoginEDate  from dual 
+
+
+[Where]
+
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+
+
+[Title]
+Text1=系统-用户信息新增
+
+ChangePage=0
+
+[Link]
+URL1=
+

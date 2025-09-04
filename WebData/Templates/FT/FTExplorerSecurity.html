@@ -1,0 +1,168 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/DataInterface.js)##"></script>
+
+<form name="frmDataInterface_1">
+	<INPUT TYPE="hidden" name="DataInterface_Title" value="用户导入列表">
+	<INPUT TYPE="hidden" name="DataInterface_Sql" Value="select gid,code,name,atype,SortID from v_usr where EntGid = '##param7##'">
+	<INPUT TYPE="hidden" name="DataInterface_CountSql" Value="select count(*) from v_usr where EntGid = '##param7##'">
+	<INPUT TYPE="hidden" name="DataInterface_OrderSql" Value="order by SortID, Atype, code,name">
+	<!--在实际应用中应该加密-->
+	<INPUT TYPE="hidden" name="DataInterface_UsrGid" value="##param8##">
+	<INPUT TYPE="hidden" name="DataInterface_AppName" value="/bin/hdnet.dll">
+
+	<INPUT TYPE="hidden" name="DataInterface_Cols" value="2^用户代码^left^100">
+	<INPUT TYPE="hidden" name="DataInterface_Cols" value="3^用户姓名^left^100">
+	<INPUT TYPE="hidden" name="DataInterface_Cols" value="4^对象类型^left^100">
+
+	<INPUT TYPE="hidden" name="DataInterface_Search" value="code^用户代码^1">
+	<INPUT TYPE="hidden" name="DataInterface_Search" value="name^用户姓名^1">
+	<INPUT TYPE="hidden" name="DataInterface_Search" value="atype^对象类型^2">
+  <input type="hidden" name="DataInterface_Search_Sql" value="select  name from  ORG_SORT where id < 3000 union select '用户' name from dual order by name ">
+  <input type="hidden" name="DataInterface_Search_Cols" value="1^1">
+
+	<INPUT TYPE="hidden" name="DataInterface_FieldTo" value="">
+  <input type="hidden" name="DataInterface_FieldBy" value="1^2^3^4^5">
+  <input type="hidden" name="DataInterface_CallBckFunc" value="CallBackFun">
+  <input type="hidden" name="DataInterface_Close" value="false">
+
+</form>
+
+<script>
+function CallBackFun(Gid, Code, Name, Atype, SortID)
+{
+
+  if (SortID == '0') Name = '[' + Name + ']';
+
+  //检查是否用户是否存在
+  for (i = 0; i < sectable.rows.length; i++)
+    if (sectable.rows(i).id == Gid)
+    {
+      alert(Name + ' 已经存在，不能重复增加。');
+      return;
+    }
+
+  //在表格上增加一行                
+  tr = sectable.insertRow();
+  tr.id = Gid;
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin', Name + '&nbsp;<font color=red>[新]</font>');
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin', '<select style="width:110" name="sec' + Gid + '">'
+    + '<option value=0 style="color:red">拒绝访问</option>'
+    + '<option value=1>只读</option>'
+    + '<option value=2>更改</option>'
+    + '<option value=3>完全控制</option>'
+    + '<option value=4>更改删除</option></select>');
+  td = tr.insertCell();
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin', '<input type="button" class="Normalsbt" name="delsec' + Gid + '" value="删除" onclick="delsecclick()">');
+
+}
+
+function addclick()
+{
+var i, usrgid, usrname, secid, secname, tr, td;
+       
+  //读取选择的用户/用户组
+  i = modsec.addusr.selectedIndex;
+  usrgid = modsec.addusr.options(i).value;
+  if (usrgid == '') 
+  {
+    alert('请选择一个用户或用户组');
+    return;
+  };
+  usrname = modsec.addusr.options(i).text;
+                      
+  //读取选择的权限                      
+  i = modsec.addsec.selectedIndex;
+  secid = modsec.addsec.options(i).value;
+  if (secid == -1) 
+  {
+    alert('请选择一个权限');
+    return;
+  };
+  secname = modsec.addsec.options(i).text;
+                
+  //检查是否用户是否存在
+  for (i = 0; i < sectable.rows.length; i++)
+    if (sectable.rows(i).id == usrgid)
+    {
+      alert(usrname + ' 已经存在，不能重复增加。');
+      return;
+    }
+  
+  //在表格上增加一行                
+  tr = sectable.insertRow();
+  tr.id = usrgid;
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin', usrname + '&nbsp;<font color=red>(新)</font>'
+    + '<input type="hidden" name="sec' + usrgid + '" value=' + secid + '>');
+  td = tr.insertCell();
+  td.insertAdjacentText('afterbegin', secname);
+  td = tr.insertCell();
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin', '<input type="button" class="Normalsbt" name="delsec' + usrgid + '" value="删除" onclick="delsecclick()">');
+}
+
+function delsecclick()
+{
+var tr, i;
+  
+  tr = event.srcElement.parentElement.parentElement;
+  tr.removeNode(true);
+}
+</script>
+
+<form name="modsec" method="post">
+<input type="hidden" name="id" value="##param1##">
+
+<table class=newtb cellspacing="1" cellpadding="0" align="center" style="width:640">
+	<col style="padding-left:4px;width:100" valign=top>
+	<col style="padding-left:4px;width:540" valign=top>
+	<tr>
+		<td class=newtd1 colspan=10><B>资源管理器——安全设置</B></td>
+	</tr>
+	<tr>
+		<td class=newtd2><B>资源对象</B></td>
+		<td class=newtd3><B>##param2##</B></td>
+	</tr>
+</TABLE>
+<BR>
+<table id="sectable" border=0 bgcolor=#b1b1b1 cellspacing=1 cellpadding=3 align="center" style="width:640">
+  <col bgcolor=white style="padding-left:4px;width:280">
+  <col bgcolor=white align=center style="padding-left:4px;width:120">
+  <col bgcolor=white align=center style="padding-left:4px;width:150">
+  <col bgcolor=white align=center style="padding-left:4px;width:50">
+  <tr>
+    <td class=newtd1><B>用户/组织信息　<A HREF="javascript:DataInterface()">【添加】</A></B></td>
+    <td class=newtd1><B>当前权限</B></td>
+    <td class=newtd1><B>修改权限</B></td>
+    <td class=newtd1><B>删除</B></td>
+  </tr>
+      ##param3##
+</TABLE>
+
+<BR>
+
+
+<table border=0  align="center" cellspacing=0 cellpadding=3 style="width:640">
+  <script>
+  if (##param6## == 0)
+    document.write('<tr><td align=center><input type="checkbox" name="setsub">重置所有子对象的权限</td></tr>');
+  </script>
+  <tr>
+    <td align=center>
+      <input type="submit" class="Normalsbt" name="save" value="保存设置">&nbsp;&nbsp;&nbsp;
+      <input type="button" class="Normalsbt" name="btnReset" value=" 还原 " onclick="location.reload()">
+    </td>
+  </tr>
+</table>
+</form>
+
+<FieldSet style="width:640;padding-left:4px" align="center">
+  <Legend><font color=red><B>注意</B></font></Legend>
+    <li><B>【添加】</B> 作用：增加一个或多个用户、组织信息，并设置安全权限。已有的用户、组织信息不能再次增加。</li>
+    <li><B>重置所有子对象的权限</B> 何时出现：当设置目录的安全性时，此选项出现。</li>
+    <li><B>重置所有子对象的权限</B> 作用：选择后，当前目录及其所有子目录、文件的权限将被重新设置为您当前设置的权限。</li>
+    <li><B>保存设置</B> 按钮：所有的【添加】【删除】【设置】等操作在按下“保存设置”按钮后才能生效。</li>
+</FieldSet>

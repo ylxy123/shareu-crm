@@ -1,0 +1,116 @@
+<script language="JavaScript" src="##GetWebRootPath(/Scripts/Ajax/json.js)##"></Script>
+<br>
+<form name="frmSysUsrInfoPsdMod" method="post" action="">
+<table class="NewTb" align="center" cellpadding="0" cellspacing="1" style="width:400">
+<tr class="NewTr1">
+  <td colspan="2">登录密码修改</td>
+</tr>
+<tr class="NewTr3">
+  <td class="NewTd2" width="100">&nbsp;原始密码</td>
+  <td class="NewTd2">&nbsp;<input type="password" name="psdOld" size="32" maxlength="32" onblur="CheckIsRight(this)"> <font color="red">*</font></td>
+</tr>
+<tr class="NewTr3">
+  <td class="NewTd2" WIDTH="100">&nbsp;新密码</td>
+  <td class="NewTd2">&nbsp;<input type="password" name="psdNew" size="32" maxlength="32"> <font color="red">*</font></td>
+</tr>
+<tr class="NewTr3">
+  <td class="NewTd2" width="100">&nbsp;确认密码</td>
+  <td class="NewTd2">&nbsp;<input type="password" name="psdConfirm" size="32" maxlength="32" onblur="CheckIsSame()"> <font color="red">*</font></td>
+</tr>
+<tr class="NewTr1">
+  <td colspan="2">
+    <input type="button" name="sbtChangePsd" value=" 保存 " onclick="return CheckSubmit(this.form)" class="NormalSbt">&nbsp;&nbsp;
+    <input type="button" name="sbtInMain" class="NormalSbt" value=" 直接进入 " onclick="window.parent.location.replace('##HDNet_AppName##/Main?UsrGid=<HDPrint Value=#UsrGid#>')" style="display:''">
+  </td>
+</tr>
+</table>
+</form>
+
+
+<script language="JavaScript">
+if ('<HDPrint value=#UrlFrom# Replace=#DBField2Js#>' != 'login')
+{
+  document.getElementById('sbtInMain').style.display = 'none';
+}
+
+  function CheckIsRight(obj)
+  {
+    var sTemp = obj.value;
+    var sResponse;
+    if (sTemp != '')
+    {
+      http.open('Get', '##HDNet_AppName##/__ExplainAjax?Url=SysUsrSelfPswMod&UsrGid=<HDPrint Value=#UsrGid#>&CurUsrAlias=<HDPrint Value=#CurUsrAliasCode#>&OpAtype=0');
+      http.onreadystatechange = function ()
+      {
+        if (http.readyState == 4)
+        {
+          if (http.status == 200)
+          {
+            sResponse = JSON.parse(http.responseText);
+            if (sResponse.PASSWORD != sTemp)
+            {
+              alert('你输入的原始密码不正确，请重新输入！');
+              document.all.psdOld.value = '';
+              document.all.psdOld.focus();
+            }
+          }
+        }
+      };
+      http.send(null);
+    }
+  }
+
+  function CheckIsSame()
+  {
+    if (document.all.psdNew.value != '')
+    {
+      if (document.all.psdNew.value != document.all.psdConfirm.value)
+      {
+        alert('新密码与确认密码不符，请重新填写！');
+        document.all.psdConfirm.value = '';
+      //  document.all.psdConfirm.focus();
+      //  return false;
+      }
+    }
+  }
+
+  function CheckSubmit(object)
+  {
+    if (document.all.psdOld.value == '') 
+    {
+      alert('请填写原始密码！');
+      document.all.psdOld.focus();
+      return false;
+    }
+    if (document.all.psdNew.value == '') 
+    {
+      alert('请填写新密码！');
+      document.all.psdNew.focus();
+      return false;
+    }
+    if (document.all.psdConfirm.value == '') 
+    {
+      alert('请填写确认密码！');
+      document.all.psdConfirm.focus();
+      return false;
+    }
+    if (document.all.psdNew.value.length < 6)
+    {
+      alert('密码必须大于6位！');
+      document.all.psdNew.select();
+      document.all.psdNew.focus();
+      return false;
+    }
+    if (document.all.psdNew.value != document.all.psdConfirm.value)
+    {
+      alert('新密码与确认密码不符，请重新填写！');
+      document.all.psdConfirm.value = '';
+      document.all.psdConfirm.focus();
+      return false;
+    }
+
+    object.action = '##HDNet_AppName##/__ExplainModule?Url=SysUsrSelfPswModSave&UsrGid=<HDPrint Value=#UsrGid#>';
+    object.target = '_self';
+    object.submit();
+  }
+</script>

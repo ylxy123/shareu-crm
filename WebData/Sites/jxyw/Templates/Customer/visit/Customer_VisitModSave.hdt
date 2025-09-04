@@ -1,0 +1,6 @@
+<script>
+  alert('客户拜访记录成功保存！');
+  if(window.opener != null) 
+    opener.location.reload();
+  window.close();
+</script>

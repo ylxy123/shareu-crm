@@ -1,0 +1,18 @@
+11:22:49	系统错误:【ORA-00942: 表或视图不存在; in ChangePage;  in ParseMaster】。对应Sql：select count(*) from YW_Wage a, YW_Wage_Dtl b Where a.EntGid = '20000000000000000000000000000001' and b.EntGid = '20000000000000000000000000000001' and a.Gid = b.WageGid and a.Stat = 20 and b.AUsrGid = '2AB4562E76344852956A6AEDEEC4E1AE'
+
+11:22:51	系统错误:【ORA-00942: 表或视图不存在; in ChangePage;  in ParseMaster】。对应Sql：select count(*) from YW_Wage a, YW_Wage_Dtl b Where a.EntGid = '20000000000000000000000000000001' and b.EntGid = '20000000000000000000000000000001' and a.Gid = b.WageGid and a.Stat = 20 and b.AUsrGid = '2AB4562E76344852956A6AEDEEC4E1AE'
+
+11:22:51	系统错误:【ORA-00942: 表或视图不存在;  in ParseDetailSQL;  in ParseDetail】。对应Sql：select * from YW_UBank where EntGid = '20000000000000000000000000000001'
+
+11:23:03	系统错误:【ORA-00942: 表或视图不存在; in ChangePage;  in ParseMaster】。对应Sql：select count(*) from YW_Wage a Where a.EntGid = '20000000000000000000000000000001'
+
+11:23:05	系统错误:【ORA-00942: 表或视图不存在; in ChangePage;  in ParseMaster】。对应Sql：select count(*) from YW_Wage a Where a.EntGid = '20000000000000000000000000000001'
+
+11:26:27	系统错误:【ORA-00942: 表或视图不存在;  in ParseDetailSQL;  in ParseDetail】。对应Sql：select * from WF_YW_ContractCheck_ATTACH where EntGid = '20000000000000000000000000000001' and FlowGid='DB4E3A0F3C5847E2B1FC788E5038C278'
+
+11:26:38	系统错误:【ORA-00942: 表或视图不存在; in ChangePage;  in ParseMaster】。对应Sql：select count(*) from YW_Wage a, YW_Wage_Dtl b Where a.EntGid = '20000000000000000000000000000001' and b.EntGid = '20000000000000000000000000000001' and a.Gid = b.WageGid and a.Stat = 20 and b.AUsrGid = '2AB4562E76344852956A6AEDEEC4E1AE'
+
+11:26:39	系统错误:【ORA-00942: 表或视图不存在; in ChangePage;  in ParseMaster】。对应Sql：select count(*) from YW_Wage a, YW_Wage_Dtl b Where a.EntGid = '20000000000000000000000000000001' and b.EntGid = '20000000000000000000000000000001' and a.Gid = b.WageGid and a.Stat = 20 and b.AUsrGid = '2AB4562E76344852956A6AEDEEC4E1AE'
+
+11:26:39	系统错误:【ORA-00942: 表或视图不存在;  in ParseDetailSQL;  in ParseDetail】。对应Sql：select * from YW_UBank where EntGid = '20000000000000000000000000000001'
+

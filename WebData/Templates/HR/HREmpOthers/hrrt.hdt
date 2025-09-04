@@ -1,0 +1,12 @@
+<HDLoop>
+<script> 
+  var obj,obj1;
+  var iColumns = tab_rt.rows.length-1; 
+  add_tr(tab_rt,'部门名称',
+   '<INPUT TYPE="text" NAME="DPNAME_'+iColumns+'" maxlength="32" size=16 value="<HDPrint Value=#name# Replace=#DBField2Input#>" readonly><INPUT TYPE="hidden" name="DEPT1_'+iColumns+'" value=<HDPrint Value=#GID# Replace=#DBField2Input#>>','权限范围','<select NAME="ATYPE_'+iColumns+'" style="width:100%"><option value="0">仅该部门</option><option value="1">仅该部门的下属部门</option><option value="2">该部门及下属部门</option></select>','权限类型','<select NAME="RTID_'+iColumns+'" style="width:100%"><option value="0">拒绝访问</option><option  value="1">只读</option><option value="2">修改</option></select>');
+  obj=eval('frmQueryEmp.ATYPE_'+iColumns);
+  obj.value ="<HDPrint Value=#ATYPE# Replace=#DBField2Js#>";
+  obj1=eval('frmQueryEmp.RTID_'+iColumns);
+  obj1.value ="<HDPrint Value=#RTID# Replace=#DBField2Js#>";
+</script>
+</HDLoop>

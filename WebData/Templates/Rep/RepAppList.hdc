@@ -1,0 +1,51 @@
+[Permission]
+SQL=
+
+[Master]
+SQL=select distinct a.Gid, a.Name, a.Classify, a.Memo from Rep_List a, Rep_Rt b, v_Org_Usr c where a.EntGid=__ENTGID__ and b.EntGid=__ENTGID__ and c.EntGid=__ENTGID__ and a.Gid = b.RepGid and b.UsrGidEx = c.OrgGid and c.UsrGid = __USRGID__ and a.ishow = 1
+Count=select count(distinct a.Gid) from Rep_List a, Rep_Rt b, v_Org_Usr c where a.EntGid=__ENTGID__ and b.EntGid=__ENTGID__ and c.EntGid=__ENTGID__ and a.Gid = b.RepGid and b.UsrGidEx = c.OrgGid and c.UsrGid = __USRGID__ and a.ishow = 1
+
+[Detail]
+SQL1=
+
+SQL2=
+
+[Where]
+100= and lower(Name) like lower('%' || ##txtName## || '%')
+110= and lower(Classify) like lower('%' || ##txtClassify## || '%')
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy= Classify, Name
+
+[GroupBy]
+
+[AddtionalSQL]
+SQL1=
+SQL2=
+SQL3=
+SQL4=
+SQL5=
+SQL6=
+SQL7=
+SQL8=
+SQL9=
+
+[Title]
+Text1=报表应用列表
+Text2=
+Text3=
+Text4=
+Text5=
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=

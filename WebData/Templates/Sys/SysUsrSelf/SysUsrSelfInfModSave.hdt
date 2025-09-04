@@ -1,0 +1,5 @@
+
+<script>
+  alert('成功修改你的个人信息！');
+  location.replace('##HDNet_AppName##/__ExplainModule?Url=SysUsrSelfInfMod&UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Js#>');
+</script>

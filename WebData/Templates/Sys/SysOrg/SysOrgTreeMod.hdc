@@ -1,0 +1,34 @@
+[Permission]
+SQL1=select 1 from Org where EntGid = __ENTGID__ and LayerCode = '^^OrgLayerCode^^' and Gid = '^^OrgGid^^'
+Remind1=您所指定的组织信息不存在！<script language="JavaScript">alert('您所指定的组织信息不存在！'); history.back();</script>
+
+[Master]
+
+
+[Detail]
+SQLForCondition1=select Gid OrgGid, LayerCode, substr(layercode, 1, 4) rootLayerCode, substr(layercode, 1, length(layercode)-4) UpperLayerCode, Code, Name, Atype, IsDel, IsUsr, Sortid, IsRoot from Org where EntGid = __ENTGID__ and Gid = ##OrgGid##
+
+SQL2=select Name SortName from ORG_SORT where ID = ##Sortid##
+SQL3=select DeptType, Address, Phone, Faxno, Contactor from ORG_DEPT where EntGid = __ENTGID__ and Gid = ##OrgGid## and SortId = ##Sortid## and ##Sortid## = '2001'
+SQL4=select Memo from ORG_COMMON where EntGid = __ENTGID__ and Gid = ##OrgGid## and SortId = ##Sortid## and ##Sortid## <> '2001'
+
+SQL5=select Gid ParentOrgGid, Code ParentOrgCode, Name ParentOrgName, LayerCode ParentOrgLayerCode from Org where EntGid = __ENTGID__ and Gid = (select PARENTGID from Org where EntGid = __ENTGID__ and Gid = ##OrgGid##)
+
+[Where]
+1=
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[Title]
+Text1=系统-组织信息修改
+
+PageKind=2

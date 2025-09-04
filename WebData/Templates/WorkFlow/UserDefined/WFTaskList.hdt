@@ -1,0 +1,3 @@
+<HDLoop>
+<a href="##HDNet_AppName##/__ExplainModule?url=WFFormSet&UsrGid=<HDPrint Value=#UsrGid#>&ModelGid=<HDPrint Value=#ModelGid#>&taskdefgid=<HDPrint Value=#TaskDefGid#>"><HDPrint value=#Code#>;</a>
+</HDLoop>

@@ -1,0 +1,139 @@
+<html>
+<head>
+  <title>##param3##</title>
+  <meta http-equiv="pragma" content="no-cache">
+  <meta http-equiv="content-type" content="text/html;charset=gb2312">
+  <link rel="stylesheet" href="##GetWebRootPath(/Css/style.css)##">
+</head>
+
+<script language="JavaScript">
+//菜单隐藏和显示
+function Main_Body_Menu_ShowAndHide() {
+  var Operate_Obj = null;
+  var Menu_Obj = null;
+  try {
+    Operate_Obj = document.all.td_Operate_Bar;
+    Menu_Obj = document.all.Menu_TD;
+
+    if (Operate_Obj == null || Menu_Obj == null) {
+      return false;
+    }
+
+    //由“显示”->“隐藏”
+    if (Operate_Obj.NoteFlag == 'show') {
+      Menu_Obj.style.width = '1px';
+
+      Operate_Obj.NoteFlag = 'hide';
+      Operate_Obj.title = '点击此栏可以显示菜单';
+      Operate_Obj.align = 'right';
+      Operate_Obj.style.borderLeft = '0px';
+      Operate_Obj.style.borderRight = 'solid 1px #0C5099';
+      Operate_Obj.style.filter='alpha(opacity=100)';
+      return true
+    }
+
+    //由“隐藏”->“显示””
+    if (Operate_Obj.NoteFlag == 'hide') {
+      Menu_Obj.style.width = '153px';
+
+      Operate_Obj.NoteFlag = 'show';
+      Operate_Obj.title = '点击此栏可以隐藏菜单';
+      Operate_Obj.align = 'left';
+      Operate_Obj.style.borderRight = '0px';
+      Operate_Obj.style.borderLeft = 'solid 1px #0C5099';
+      Operate_Obj.style.filter='alpha(opacity=100)';
+
+      return true;
+    }
+  }
+  catch (e) {
+    return false;
+  }
+}
+</script>
+
+<body topmargin="0" leftmargin="0" scroll="no">
+<table width="100%" cellspacing="0" cellpadding="0" border="0" height="100%">
+  <colgroup>
+    <col style="width:65%">
+    <col style="width:30%">
+    <col style="width:5%">
+   </colgroup>
+
+  <tr height="22" style="background-color:#0C5099">
+    <td align="left"><font color="white">&nbsp;&nbsp;##param2##：欢迎您使用##param3## </font></a></td>
+    <td align="right" nowrap>
+      <a href="##HDNet_AppName##/Main?UsrGid=##param1##" target="_top">
+        <img src="##GetWebRootPath(/Images/App/Home.gif)##" border="0" alt="首页" title="首页" align="absmiddle">
+        <font color="white">首页</font>
+      </a>
+      &nbsp;&nbsp;
+      <a href="##HDNet_AppName##/Help?UsrGid=##param1##" target="_blank">
+        <img src="##GetWebRootPath(/Images/App/Help.gif)##" border="0" alt="帮助" title="帮助" align="absmiddle">
+        <font color="white">帮助</font>
+      </a>
+      &nbsp;&nbsp;
+      <a href="javascript:window.open('##HDNet_AppName##/Ver?UsrGid=##param1##','Version','height=425,width=450,status=no,toolbar=no,menubar=no,location=no,resizable=no');void('')">
+        <img src="##GetWebRootPath(/Images/App/about.gif)##" border="0" alt="帮助" title="帮助" align="absmiddle">
+        <font color="white">关于</font>
+      </a>
+      &nbsp;&nbsp;
+      <a href="##HDNet_AppName##/Logout?UsrGid=##param1##" target="_top">
+        <img src="##GetWebRootPath(/Images/App/Logout.gif)##" border="0" alt="" align="absmiddle">
+        <font color="white">注销</font>
+      </a>
+    </td>
+    <td>&nbsp;</td>
+  </tr>
+
+  <tr>
+    <td background="##GetWebRootPath(/Images/App/Main.gif)##" height="8" colspan="3"></td>
+  </tr>
+
+  <tr height="100%">
+    <td colspan="3">
+      <table height="100%" border="0" width="100%" cellpadding="0" cellspacing="0">
+        <tr>
+          <!-- 菜单列 -->
+          <td width="150" id="Menu_TD">
+            <iframe src="##HDNet_AppName##/Menu?UsrGid=##param1##" width="100%" height="100%" name="MenuPage" scrolling="auto" noresize="noresize" frameborder="0"></iframe>&nbsp;
+          </td>
+
+          <!-- 菜单隐藏栏 -->
+          <td width="5" id="td_Operate_Bar" style="border-left:solid 1px #0C5099;cursor:hand" align="left" title="点击此栏可以隐藏菜单" NoteFlag="show" onclick="return Main_Body_Menu_ShowAndHide()" onmouseover="this.style.filter='alpha(opacity=50)'" onmouseout="this.style.filter='alpha(opacity=100)'">
+            <table cellpadding="0" cellspacing="0"><tr height="1"><td width="1" bgcolor="#8ebbeb"></td></tr></table>
+            <table cellpadding="0" cellspacing="0"><tr height="1"><td width="2" bgcolor="#73ace9"></td></tr></table>
+            <table cellpadding="0" cellspacing="0"><tr height="1"><td width="3" bgcolor="#609cdc"></td></tr></table>
+            <table cellpadding="0" cellspacing="0"><tr height="1"><td width="4" bgcolor="#4a8bd1"></td></tr></table>
+            <table cellpadding="0" cellspacing="0">
+              <tr height="3"><td width="5" bgcolor="#377dc7"></td></tr>
+              <tr height="6"><td width="5" bgcolor="#246bb8"></td></tr>
+              <tr height="10"><td width="5" bgcolor="#185eaa"></td></tr>
+              <tr height="250"><td width="5" bgcolor="#0C5099" align="center">
+                <FONT COLOR="white" style="font-size:3pt">◆<BR>◆<BR>◆<BR>◆<BR>◆<BR>◆<BR>◆<BR>◆<BR>◆<BR>◆</FONT>
+               </td></tr>
+              <tr height="10"><td width="5" bgcolor="#185eaa"></td></tr>
+              <tr height="6"><td width="5" bgcolor="#246bb8"></td></tr>
+              <tr height="3"><td width="5" bgcolor="#377dc7"></td></tr>
+            </table>
+            <table cellpadding="0" cellspacing="0"><tr height="1"><td width="4" bgcolor="#4a8bd1"></td></tr></table>
+            <table cellpadding="0" cellspacing="0"><tr height="1"><td width="3" bgcolor="#609cdc"></td></tr></table>
+            <table cellpadding="0" cellspacing="0"><tr height="1"><td width="2" bgcolor="#73ace9"></td></tr></table>
+            <table cellpadding="0" cellspacing="0"><tr height="1"><td width="1" bgcolor="#8ebbeb"></td></tr></table>
+            <BR><table cellpadding="0" cellspacing="0"><tr height="100"><td width="1"></td></tr></table>
+          </td>
+
+
+          <!-- 内容列 -->
+          <td>
+            <iframe src="##HDNet_AppName##/MainPage?UsrGid=##param1##" width="100%" height="100%"  name="MainPage" scrolling="auto" noresize="noresize" frameborder="0"></iframe>&nbsp;
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+
+
+</body>
+</html>

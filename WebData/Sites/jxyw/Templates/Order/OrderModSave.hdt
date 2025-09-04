@@ -1,0 +1,6 @@
+<script>
+  alert('成功修改订单[<HDPrint Value = #Num# >]!');
+  if(window.opener != null) 
+    opener.location.reload();
+  window.close();
+</script>

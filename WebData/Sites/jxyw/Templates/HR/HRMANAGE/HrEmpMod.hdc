@@ -1,0 +1,39 @@
+[Permission]
+SQL1=select 1 from dual where exists (select e.gid from dept e, hr_rt f, v_org_usr g where e.EntGid = __ENTGID__ and f.EntGid = __ENTGID__ and g.EntGid = __ENTGID__ and f.usrgidex = g.ORGGID and g.usrgid = ##UsrGid## and e.gid = '^^DEPTGID^^' and f.rtid = 2 and ((f.atype = 0 and f.dept = e.Gid) or (f.atype = 1 and f.dept <> e.Gid and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')) or (f.atype = 2 and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')))) and not exists (select e.gid from dept e, hr_rt f, v_org_usr g where e.EntGid = __ENTGID__ and f.EntGid = __ENTGID__ and g.EntGid = __ENTGID__ and f.usrgidex = g.ORGGID and g.usrgid = ##UsrGid## and e.gid = '^^DEPTGID^^' and f.rtid = 0 and ((f.atype = 0 and f.dept = e.Gid) or (f.atype = 1 and f.dept <> e.Gid and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')) or (f.atype = 2 and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')))) 
+Remind1=对不起，您没有修改该员工详细资料的权限!<SCRIPT LANGUAGE="JavaScript">alert('对不起，您没有修改该员工详细资料的权限!'); window.close();</SCRIPT>
+
+
+
+[Master]
+
+
+[Detail]
+SQL1=SELECT a.usrgid usrgid2, to_char(a.DOCTIME, 'yyyy.mm.dd') DOCTIME, to_char(a.MARRIEDDATE, 'yyyy.mm.dd') MARRIEDDATE,a.BIRTHDAY, to_char(a.RTDAY, 'yyyy.mm.dd') RTDAY, to_char(a.RDDAY, 'yyyy.mm.dd') RDDAY, to_char(a.HKDATE, 'yyyy.mm.dd') HKDATE, to_char(a.GRDATE, 'yyyy.mm.dd') GRDATE, to_char(a.OLDORGDATE, 'yyyy.mm.dd') OLDORGDATE, to_char(a.WORKSTARTDATE, 'yyyy.mm.dd') WORKSTARTDATE, to_char(a.JOINDATE, 'yyyy.mm.dd') JOINDATE, to_char(a.ZHUANZHENGDATE, 'yyyy.mm.dd') ZHUANZHENGDATE, to_char(a.LEAVEDATE, 'yyyy.mm.dd') LEAVEDATE, to_char(a.FULI_STARTDATE, 'yyyy.mm.dd') FULI_STARTDATE, to_char(a.FULI_ENDDATE, 'yyyy.mm.dd') FULI_ENDDATE,  decode(a.stat, 0, '未转正', 1, '已转正', 2, '已退休', 3, '已离职', 4, '已辞退', 5, '已死亡', 6, '实习', 7, '协保', 8, '下岗', 9 ,'其它') StatDisplay, a.*, B.NAME DEPTNAME, b.gid OldDeptGid FROM HR_EMP a, ORG_DEPT B WHERE B.GID=a.DEPTGID and a.ENTGID=__ENTGID__ and B.ENTGID=__ENTGID__ AND a.GID = ##GID##
+
+
+[Where]
+
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+
+
+
+[Title]
+Text1=人力资源员工信息修改
+
+ChangePage=0
+PageKind=0
+
+
+

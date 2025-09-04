@@ -1,0 +1,8 @@
+14:39:42	系统错误:【ORA-00911: 无效字符】。对应Sql：select 1 from Ent where Gid =##Gid##
+
+14:56:29	系统错误:【不能使用空的文件名！;  in GetWebDataRootPath】。对应Sql：select Gid UpperGid, LayerCode UpperLayerCode from Org where EntGid = '20000000000000000000000000000001' and length(LayerCode) < length('00000000') and '00000000' like LayerCode || '%'
+
+15:44:14	系统错误:【<script>alert('制作状态为已完成的信息，无法再一次结单！')</script><script>window.close();</script>制作状态为已完成的信息，无法再一次结单！】。对应Sql：select 1 from YW_Customer_Con where EntGid = '20000000000000000000000000000001' and ConGid = '7B504D17C3534BDAAAE411086B321088' and DeStat = '已完成'
+
+15:44:19	系统错误:【<script>alert('制作状态为已完成的信息，无法再一次结单！')</script><script>window.close();</script>制作状态为已完成的信息，无法再一次结单！】。对应Sql：select 1 from YW_Customer_Con where EntGid = '20000000000000000000000000000001' and ConGid = '7B504D17C3534BDAAAE411086B321088' and DeStat = '已完成'
+

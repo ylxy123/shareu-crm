@@ -1,0 +1,57 @@
+07:42:19	系统错误:【ORA-00947: 没有足够的值; in ParseAddtionalSQL; in ParseAddtional】。对应Sql：insert into YW_Contract(EntGid, CreateDate, LastUpdDate, Gid, Stat, ConCode, ApplyUsrGid, ApplyUsrCode, ApplyUsrName, ApplyDate) values('20000000000000000000000000000001', sysdate, sysdate, '70D83E49D71C48FF98A6761E7F3FEB75', 'WZ20191008001', '8FAA914F4E9F4C1ABB2861816E24E361', '001', '沈伟', to_date('2019.10.08', 'yyyy.mm.dd'))
+
+07:43:37	系统错误:【不能使用空的文件名！;  in GetWebDataRootPath】。对应Sql：insert into YW_Contract(EntGid, CreateDate, LastUpdDate, Gid, Stat, ConCode, ApplyUsrGid, ApplyUsrCode, ApplyUsrName, ApplyDate) values('20000000000000000000000000000001', sysdate, sysdate, '70D83E49D71C48FF98A6761E7F3FEB75', 'WZ20191008001', '8FAA914F4E9F4C1ABB2861816E24E361', '001', '沈伟', to_date('2019.10.08', 'yyyy.mm.dd'))
+
+09:07:06	系统错误:【ORA-00904: "CONGID": 标识符无效】。对应Sql：select 1 from YW_Contract where EntGid = '20000000000000000000000000000001' and ConGid = '' and Stat = '已签单'
+
+09:07:53	系统错误:【ORA-00904: "CONGID": 标识符无效】。对应Sql：select 1 from YW_Contract where EntGid = '20000000000000000000000000000001' and ConGid = '' and Stat = '已签单'
+
+09:12:07	系统错误:【ORA-00900: 无效 SQL 语句;  in ParseDetailSQL;  in ParseDetail】。对应Sql：se1lect * from YW_Contract where EntGid = '20000000000000000000000000000001' and Gid = ''
+
+09:18:52	系统错误:【不能使用空的文件名！;  in GetWebDataRootPath】。对应Sql：select * from YW_Contract where EntGid = '20000000000000000000000000000001' and Gid = 'C2CD1BE5483A4098850B5FFBDE7193FB'
+
+09:20:38	系统错误:【ORA-00911: 无效字符;  in ParseDetailSQL;  in ParseDetail】。对应Sql：select a.*, decode(a.ConStat, '进行中', 'blue', '已完成', 'red', '已作废', 'gray', 'black') StatColor from YW_Customer_Con a where a.EntGid = '20000000000000000000000000000001' and a.CustGid = ##CustGid## and ConGid = 'C2CD1BE5483A4098850B5FFBDE7193FB'
+
+10:41:22	系统错误:【不能使用空的文件名！;  in GetWebDataRootPath】。对应Sql：
+10:58:54	系统错误:【不能使用空的文件名！;  in GetWebDataRootPath】。对应Sql：select ModelGid from WF_Model where EntGid = '20000000000000000000000000000001' and ModelGid = 'A2856B9077F249D9A9B77ECAC377A014'
+
+11:25:34	系统错误:【ORA-00942: 表或视图不存在】。对应Sql：select 1 from WF_YW_Contract where EntGid = '20000000000000000000000000000001' and FlowGid = '9667C8756E0A446DB2957773E04645F5'
+
+11:47:52	系统错误:【不能使用空的文件名！;  in GetWebDataRootPath】。对应Sql：select * from WF_YW_ContractApply where EntGid='20000000000000000000000000000001' and FlowGid='9667C8756E0A446DB2957773E04645F5'
+
+11:48:24	系统错误:【ORA-00904: "APPLYUSRNAME": 标识符无效; in ParseAddtionalSQL; in ParseAddtional】。对应Sql：insert into YW_Contract(EntGid, CreateDate, LastUpdDate, Gid, Stat, ConCode, ApplyUsrGid, ApplyUsrCode, ApplyUsrName, ApplyDate) select '20000000000000000000000000000001', sysdate, sysdate, sys_guid(), '已领用', ConCode, ApplyUsrGid, ApplyUsrCode, ApplyUsrName, trunc(sysdate) from WF_YW_ContractApply where EntGid = '20000000000000000000000000000001' and FlowGid = '9667C8756E0A446DB2957773E04645F5'
+
+12:04:30	系统错误:【ORA-00942: 表或视图不存在】。对应Sql：select 1 from WF_BQ_DANGER where EntGid = '20000000000000000000000000000001' and FlowGid = '43FB9F29856648E88D9CA5BEC6F71843'
+
+12:12:19	系统错误:【ORA-00942: 表或视图不存在】。对应Sql：select 1 from WF_BQ_DANGER where EntGid = '20000000000000000000000000000001' and FlowGid = 'CB05DE0F2C4249DBAA9A248E23A3536F'
+
+12:18:47	系统错误:【不能使用空的文件名！;  in GetWebDataRootPath】。对应Sql：select * from WF_YW_ContractApply where EntGid='20000000000000000000000000000001' and FlowGid='CB05DE0F2C4249DBAA9A248E23A3536F'
+
+12:19:15	系统错误:【来源任务代码“YW_ContractApply_T4”错误，找不到该任务或该任务不是抄送类型。;  in WFMcf】。对应Sql：update WF_YW_ContractApply set LastUpdDate = sysdate where EntGid = '20000000000000000000000000000001' and FlowGid = 'CB05DE0F2C4249DBAA9A248E23A3536F'
+
+12:35:10	系统错误:【不能使用空的文件名！;  in GetWebDataRootPath】。对应Sql：update WF_YW_ContractApply set LastUpdDate = sysdate where EntGid = '20000000000000000000000000000001' and FlowGid = 'CB05DE0F2C4249DBAA9A248E23A3536F'
+
+12:57:58	系统错误:【ORA-00904: "APPLYUSRGID": 标识符无效; in ChangePage】。对应Sql：select count(1) from YW_Customer where entgid = '20000000000000000000000000000001' and ApplyUsrGid = '2AB4562E76344852956A6AEDEEC4E1AE' and Stat in(20, 30)
+
+12:58:46	系统错误:【ORA-00904: "APPLYUSRGID": 标识符无效; in ChangePage】。对应Sql：select count(1) from YW_Customer where entgid = '20000000000000000000000000000001' and ApplyUsrGid = '2AB4562E76344852956A6AEDEEC4E1AE' and Stat in(20, 30)
+
+13:04:24	系统错误:【ORA-00911: 无效字符; in ParseAddtionalSQL; in ParseAddtional】。对应Sql：insert into WF_YW_ContractApply(EntGid, FlowGid, Num, CreateDate, LastUpdDate, Stat, ConType, FillUsrGid, FillUsrCode, FillUsrName, FillUsrMemo) select '20000000000000000000000000000001', '6C46E4F4DE9D47A8A42B267CAAEB8481', '20191008130422203695', sysdate, sysdate, 2, ##ConType##, '2AB4562E76344852956A6AEDEEC4E1AE', 'admin', '管理员', '' from dual
+
+13:09:56	系统错误:【您指定的合同申领单没有找到。<script>alert('您指定的合同申领单没有找到。');window.close()</script>】。对应Sql：select 1 from WF_YW_ContractApply where EntGid = '20000000000000000000000000000001' and FlowGid = 'DB4E3A0F3C5847E2B1FC788E5038C278'
+
+13:28:06	系统错误:【ORA-00911: 无效字符; in ParseAddtionalSQL; in ParseAddtional】。对应Sql：insert into YW_Customer_Con(EntGid, CustGid, CreateDate, LastUpdDate, ConGid, ConCode, ConStat, SignUsrGid, SignUsrCode, SignUsrName) select '20000000000000000000000000000001', '', sysdate, sysdate, '07CEF197B199474F912418F2773DB4CD', ##ConCode##, '进行中', FillUsrGid, FillUsrCode, FillUsrName from WF_YW_ContractCheck where EntGid = '20000000000000000000000000000001' and FlowGid = 'DB4E3A0F3C5847E2B1FC788E5038C278' and '同意' = '同意'
+
+13:29:25	系统错误:【ORA-01400: 无法将 NULL 插入 ("YWOA"."YW_CUSTOMER_CON"."CUSTGID"); in ParseAddtionalSQL; in ParseAddtional】。对应Sql：insert into YW_Customer_Con(EntGid, CustGid, CreateDate, LastUpdDate, ConGid, ConCode, ConStat, SignUsrGid, SignUsrCode, SignUsrName) select '20000000000000000000000000000001', '', sysdate, sysdate, '07CEF197B199474F912418F2773DB4CD', 'WZ20191008001', '进行中', FillUsrGid, FillUsrCode, FillUsrName from WF_YW_ContractCheck where EntGid = '20000000000000000000000000000001' and FlowGid = 'DB4E3A0F3C5847E2B1FC788E5038C278' and '同意' = '同意'
+
+13:30:25	系统错误:【您指定的合同申领单没有找到。<script>alert('您指定的合同申领单没有找到。');window.close()</script>】。对应Sql：select 1 from WF_YW_ContractApply where EntGid = '20000000000000000000000000000001' and FlowGid = 'DB4E3A0F3C5847E2B1FC788E5038C278'
+
+14:24:30	系统错误:【您指定的合同申领单没有找到。<script>alert('您指定的合同申领单没有找到。');window.close()</script>】。对应Sql：select 1 from WF_YW_ContractApply where EntGid = '20000000000000000000000000000001' and FlowGid = 'DB4E3A0F3C5847E2B1FC788E5038C278'
+
+15:52:34	系统错误:【ORA-00900: 无效 SQL 语句;  in ParseDetailSQL;  in ParseDetail】。对应Sql：sele1ct * from WF_YW_ContractCheck_ATTACH where EntGid = '20000000000000000000000000000001' and FlowGid='5D73ECF7167949F188FC08F4514FCF9D'
+
+15:56:28	系统错误:【ORA-00913: 值过多】。对应Sql：insert into WF_YW_ContractCheck_ATTACH (EntGid, FlowGid, CustGid, AttachID, AttachTitle, AttachUrl, AttachSize) values('20000000000000000000000000000001', '69D58CA5A2054932B77256D17A289E9B', '90ABB63BFB0E4744A6F95E2AA2AB35EF', '69D58CA5A2054932B77256D17A289E9B', 'A6A3426EE6704890B8889CB8FA40E0A0', 'ad3.jpg', '/Files/jxyw/CustAttach/D/DDBC4779E6534980A8108AF035270C1C/ad3.jpg', '155672')
+
+16:13:57	系统错误:【ORA-00913: 值过多; in ParseAddtionalSQL; in ParseAddtional】。对应Sql：insert into YW_Customer_Con(EntGid, CustGid, CreateDate, LastUpdDate, ConGid, ConCode, ConName, ConStat, SignUsrGid, SignUsrCode, SignUsrName, SignDate, ConPrice, BDate, EDate) select '20000000000000000000000000000001', CustGid, sysdate, sysdate, ConGid, ConCode, ConName, ConStat, SignUsrGid, SignUsrCode, SignUsrName, SignDate, SignDate, ConPrice, BDate, EDate from WF_YW_ContractCheck where EntGid = '20000000000000000000000000000001' and FlowGid = '12405C33896145E18F2E5A5E7C38CAA6' and '同意' = '同意'
+
+16:22:48	系统错误:【您指定的合同申领单没有找到。<script>alert('您指定的合同申领单没有找到。');window.close()</script>】。对应Sql：select 1 from WF_YW_ContractApply where EntGid = '20000000000000000000000000000001' and FlowGid = '12405C33896145E18F2E5A5E7C38CAA6'
+

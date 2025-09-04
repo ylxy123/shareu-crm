@@ -1,0 +1,4 @@
+<script>
+  alert("删除报表成功！");
+  window.location.replace('##HDNet_AppName##/__ExplainModule?url=HrReportList&UsrGid=<HDPrint Value=#UsrGid#>');
+</script>

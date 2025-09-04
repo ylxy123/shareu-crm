@@ -1,0 +1,7 @@
+ent=insert into ft(entgid, gid, vpath, rpath, filename, info) select Gid , 'root', 'root', lower('##DIR_File####EntCode##\ft'), 'Intranet', 'root' from ent where gid = '##EntGid##'
+ent=insert into ft_rt(entgid, ftgid, usrgidex, sec) select entgid, 'root', gid, 3 from v_usr where entgid = '##EntGid##'
+
+ecorg=insert into org_common(entgid, gid, code, name, sortid, createdate, lastupddate) values('##EntGid##', '##Gid##', 'Sys_Hq_GRP', '系统_总部组', '1001', sysdate, sysdate)
+ecorg=insert into org_common(entgid, gid, code, name, sortid, createdate, lastupddate) values('##EntGid##', '##Gid##', 'Sys_Area_GRP', '系统_区域组', '1001', sysdate, sysdate)
+ecorg=insert into org_common(entgid, gid, code, name, sortid, createdate, lastupddate) values('##EntGid##', '##Gid##', 'Sys_Emb_GRP', '系统_门店组', '1001', sysdate, sysdate)
+ecorg=insert into org_common(entgid, gid, code, name, sortid, createdate, lastupddate) values('##EntGid##', '##Gid##', 'Sys_Vdr_GRP', '系统_供应商组', '1001', sysdate, sysdate)

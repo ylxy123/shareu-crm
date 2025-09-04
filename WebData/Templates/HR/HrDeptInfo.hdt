@@ -1,0 +1,56 @@
+<!-- JQuery函数引入 -->
+<script language="javascript" src="##GetWebRootPath(/Scripts/jquery/jquery-1.x.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/JQTree.js)##"></Script>
+<link rel="stylesheet" href="##GetWebRootPath(/css/JQTree.css)##" type="text/css"> 
+<form name="frmQuery" method="Post" action="">
+  <ul id="EmpTree" class="ztree" style="width:95%;height:95%"></ul>
+</form>
+<!-- 实现 -->
+<script language="JavaScript">
+  var $EmpIframe = $(window.parent.document.getElementsByName('Emp')[0]);
+  //设置
+  var setting = {
+    view : {
+      dblClickExpand : false,
+      showLine : true,
+      selectedMulti : false,
+      showIcon: false
+    },
+    data : {
+      simpleData : {
+        enable : true,
+        idKey : "id",
+        pIdKey : "pId",
+        rootPId : ""
+      }
+    },
+    callback : {
+      beforeClick : function(treeId, treeNode) {
+        var zTree = $.fn.zTree.getZTreeObj("EmpTree");
+        $EmpIframe.attr("src", treeNode.file);
+      }
+    }
+  };
+  //数据收集
+  var zNodes = [];
+  var IsOpen = true;
+
+  <HDLoop>
+  var JslayerCode = '<HDPrint Value=#layerCode#>';
+  var JsPraent = JslayerCode.substr(0,JslayerCode.length - 4);
+  var otps = {
+    id : '<HDPrint Value=#layerCode#>',
+    pId : JsPraent,
+    name : "<HDPrint Value=#name#>",
+    open : IsOpen,
+    file : "/bin/bqnet.dll/__ExplainModule?Url=HrInfoList&UsrGid=<HDPrint Value=#UsrGid#>&DEPTGID=<HDPrint Value=#Gid#>"
+  };
+  zNodes.push(otps);
+  IsOpen = false;
+  </HDLoop>
+
+  //加载
+  $(document).ready(function() {
+    $.fn.zTree.init($("#EmpTree"), setting, zNodes);
+  });
+</script>

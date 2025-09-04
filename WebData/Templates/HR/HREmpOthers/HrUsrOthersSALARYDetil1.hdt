@@ -1,0 +1,10 @@
+
+<HDLoop>
+  <tr>
+    <td class=newtd3>&nbsp;<HDPrint Value=#SALARY1#></td>
+    <td class=newtd3>&nbsp;<HDPrint Value=#ADJUST#></td>
+    <td class=newtd3>&nbsp;<HDPrint Value=#ADJUSTDATE#></td>
+    <td class=newtd3>&nbsp;<HDPrint Value=#SALARY2#></td>
+    <td class=newtd3>&nbsp;<HDPrint Value=#MEMO#></td>
+  </tr>
+</HDLoop>

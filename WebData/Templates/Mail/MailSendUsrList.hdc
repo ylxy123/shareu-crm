@@ -1,0 +1,51 @@
+[Permission]
+LIMIT1=MailGid
+LIMITDesc1=StringSize[,0]
+LIMITRemind1=您没有通过正常途径使用本功能，请与系统管理员联系！
+
+[Master]
+SQL=select a.gid gid, a.name name, a.code code, b.stat stat, b.createdate createdate, b.lastupddate lastupddate from (select distinct gid,code,name from usr where entgid=__ENTGID__ and gid in (select distinct usrgid from v_org_usr where entgid=__ENTGID__ and orggid in (select usrgidex from mail_receiver where entgid=__ENTGID__ and gid=##MailGid##))) a , mail_in b where a.gid=b.usrgid and b.entgid=__ENTGID__ and b.gid=##MailGid##
+Count=select count(*) from (select distinct gid,code,name from usr where entgid=__ENTGID__ and gid in (select distinct usrgid from v_org_usr where entgid=__ENTGID__ and orggid in (select usrgidex from mail_receiver where entgid=__ENTGID__ and gid=##MailGid##))) a , mail_in b where a.gid=b.usrgid and b.entgid=__ENTGID__ and b.gid=##MailGid##
+
+[Detail]
+SQL=
+Count=
+Insert=
+Update=
+Delete=
+SQLForCondition1=
+
+[Where]
+1= and (lower(a.code) like '%' || lower(##txtUser##) || '%' or lower(a.name) like '%' || lower(##txtUser##) || '%')
+2= and b.stat = ##selStat##
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1= 
+
+[DefaultOrderBy]
+DefaultOrderBy= b.stat desc, b.lastupddate, a.code
+
+[GroupBy]
+
+[LoopSQL]
+
+
+[Title]
+ChangePage=1
+Log=
+PageKind=2
+Text1=
+Text2=
+Text3=
+Text4=
+Text5=
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=

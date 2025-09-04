@@ -1,0 +1,5 @@
+<select name="SysOrgSort" style="display:None">
+  <HDLoop>
+    <option value="<HDPrint value=#ID# Replace=#DBField2Input#>"><HDPrint value=#Name# Replace=#DBField2Input#></option>
+  </HDLoop>
+</select>

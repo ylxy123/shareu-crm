@@ -1,0 +1,54 @@
+[Permission]
+SQL1=select 1 from Rep_List where EntGid=__ENTGID__ and Gid = '^^Gid^^'
+Remind1=您指定的报表不存在。<script>alert('您指定的报表不存在。'); window.close()</script>
+
+[Master]
+SQL=select * from RepDemandApp_Dtl where EntGid = __ENTGID__ and RepGid = ##Gid## and RepUseStat = 20
+Count=select count(*) from RepDemandApp_Dtl where EntGid = __ENTGID__ and RepGid = ##Gid## and RepUseStat = 20
+
+[Detail]
+SQL1=select decode(a.RepFlag, 10, 'none', 20, '') Display, a.* from Rep_List a where a.EntGid=__ENTGID__ and a.Gid = ##Gid##
+
+SQL2=
+
+[Where]
+100= 
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=FillUsrCode
+
+[GroupBy]
+
+[AddtionalSQL]
+SQL1=
+SQL2=
+SQL3=
+SQL4=
+SQL5=
+SQL6=
+SQL7=
+SQL8=
+SQL9=
+
+[Title]
+Text1=报表个人管理-修改报表
+Text2=
+Text3=
+Text4=
+Text5=
+
+ChangePage=1
+ChangePageRow=10
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=

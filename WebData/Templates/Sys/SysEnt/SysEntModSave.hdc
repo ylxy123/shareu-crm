@@ -1,0 +1,51 @@
+[Permission]
+SQL1=select 1 from Ent where Gid =##Gid## and stat <> 30
+Remind1=您所指定的企业信息 已被删除！<script language="JavaScript">alert('您所指定的企业信息已被删除！');  window.close();</script>
+
+DEFAULT1=txtUseUsrCode
+DEFAULTValue1=20
+
+DEFAULT2=txtIsUse
+DEFAULTValue2=20
+
+DEFAULT3=txtMultiAssign
+DEFAULTValue3=20
+
+DEFAULT4=stat
+DEFAULTValue4=20
+[Master]
+SQL=
+Count=
+
+[Detail]
+
+SQLForCondition1=select Code txtCode1, Name, to_char(LimitBDate,'yyyy.mm.dd hh24:mi') LimitBDate, to_char(LimitEDate,'yyyy.mm.dd hh24:mi') LimitEDate,LimitSpace/1024/1024/1024 LimitSpace, Url EntUrl, a.* from Ent a where Gid = ##Gid## 
+
+[Where]
+1=
+
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[AddtionalSQL]
+;修改的企业信息加入到ENT 表中
+SQL1=update ent set hdcode = ##txtHDCode##, name = ##txtName##, stat = ##stat## , shortname = ##txtShortName##, password = ##txtPassWord##, phone=##txtPhone##, email = ##txtEmail##, url = ##txtURL##, urllogin = ##txtURLLogIn##, urllogout = ##txtURLLogOut##, lastupddate =sysdate, limitcount = ^^txtLimitCount^^, limitbdate = to_date(##txtLimitBDate##,'yyyy.mm.dd hh24:mi'), limitedate = to_date(##txtLimitEDate##,'yyyy.mm.dd hh24:mi'), limitspace = ^^txtLimitSpace^^*1024*1024*1024, pwdchangeday = ##txtPWDChangeDay##, useusrcode = ##txtUseUsrCode## ,memo = ##txtMemo## where Gid = ##Gid##
+
+;修改ent_authmode表中
+SQL2=update ent_authmode set IsUse = ##txtIsUse##, MultiAssign = ##txtMultiAssign## where EntGid = ##Gid##
+
+SQL3=update usr set LimitBdate = to_date(##txtLimitBDate##,'yyyy.mm.dd hh24:mi'), limitedate = to_date(##txtLimitEDate##,'yyyy.mm.dd hh24:mi') where entgid = ##Gid## and alevel = 20
+
+SQL4=delete from ssn where ##stat## = 20 and UsrGid in (select gid from usr where EntGid = ##Gid##)
+
+[Title]
+Text1=系统-企业信息修改保存
+
+Log=成功修改企业[^^txtCode1^^]基本信息!

@@ -1,0 +1,53 @@
+[Permission]
+SQL1=
+Remind1=
+
+DEFAULT1=
+DEFAULTValue1=
+
+[Master]
+;全部客户订单列表
+SQL=select a.*, decode(a.stat, 10, '未开始', 20, '进行中', 30, '已结束') statname, decode(a.stat, 10, 0, 30, 0, trunc(sysdate) - trunc(a.lastdate)) as NoRecordDays from RL_Order a Where a.EntGid = __ENTGID__
+Count=select count(*) from RL_Order a Where a.EntGid = __ENTGID__
+
+[Detail]
+
+[Where]
+1= and lower(a.Num) like lower('%' || ##txtNum## || '%')
+2= and lower(a.CUsrName) like lower('%' || ##txtCUsrName## || '%')
+3= and lower(a.CUsrCode) like lower('%' || ##txtCUsrCode## || '%')
+4= and a.Stat = ##selStat##
+5= and a.CreateDate >= to_date(##txtCreateDate1##, 'yyyy.mm.dd')
+6= and a.CreateDate <= to_date(##txtCreateDate2##, 'yyyy.mm.dd')
+7= and lower(a.Memo) like lower('%' || ##txtMemo## || '%')
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=##selOrderBy##
+
+[DefaultOrderBy]
+DefaultOrderBy=a.CreateDate desc
+
+[GroupBy]
+
+[AddtionalSQL]
+
+[Title]
+Text1=订单列表
+Text2=
+Text3=
+Text4=
+Text5=
+
+PageKind=2
+ChangePage=1
+ChangePageRow=10
+
+[Link]
+URL1=orderadd
+URL2=ordermod
+URL3=orderdel
+
+[Ajax]

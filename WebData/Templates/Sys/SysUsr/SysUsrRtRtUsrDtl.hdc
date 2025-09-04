@@ -1,0 +1,36 @@
+[Permission]
+
+[Master]
+SQL=select v.UsrCode, v.UsrName, v.orgCode, v.OrgName from (select a.code UsrCode, a.name UsrName, '' orgCode, '' OrgName from v_Usr a, Usr_rt b where a.Entgid = __ENTGID__ and b.Entgid = __ENTGID__ and a.gid = b.Usrgid  and b.RTid = (select id from rt  where name = '^^RTName^^' and alevel <> 20 and rownum = 1 ) Union select a.Code UsrCode, a.name UsrName, c.Code OrgCode, c.Name OrgName from v_Usr a, org_rt_all b, org c, Org_Usr d where a.Entgid = __ENTGID__ and b.Entgid = __ENTGID__ and a.Gid = d.Usrgid and d.Orggid = c.gid and c.gid = b.OrgGid and b.rtid = (select id from rt where name = '^^RTName^^' and alevel <> 20 and rownum = 1 )) v where 1=1
+
+Count=Select Count(*) from (select a.code UsrCode, a.name UsrName, '' orgCode, '' OrgName from v_Usr a, Usr_rt b where a.Entgid = __ENTGID__ and b.Entgid = __ENTGID__ and a.gid = b.Usrgid  and b.RTid = (select id from rt  where name = '^^RTName^^' and alevel <> 20 and rownum = 1 ) Union select a.Code UsrCode, a.name UsrName, c.Code OrgCode, c.Name OrgName from v_Usr a, org_rt_all b, org c, Org_Usr d where a.Entgid = __ENTGID__ and b.Entgid = __ENTGID__ and a.Gid = d.Usrgid and d.Orggid = c.gid and c.gid = b.OrgGid and b.rtid = (select id from rt where name = '^^RTName^^' and alevel <> 20 and rownum = 1 )) v where 1=1 
+
+
+[Detail]
+
+
+[Where]
+1=and v.UsrCode like '%' || ##txtUsrCode## || '%'
+2=and v.UsrName like '%' || ##txtUsrName## || '%'
+3=and ^^selRTSort^^
+
+[DefaultWhere]
+DefaultWhere=and OrgCode is Null
+
+
+[OrderBy]
+
+[DefaultOrderBy]
+DefaultOrderBy=v.UsrCode, v.OrgCode desc
+
+[GroupBy]
+
+[Title]
+Text1=权限用户查询明细
+
+ChangePage=1
+PageKind=2
+ChangePageRow=19
+
+[Link]
+URL1=

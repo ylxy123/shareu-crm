@@ -1,0 +1,193 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<form name="frmBBS" method="Post" action="">
+<table class=newtb cellspacing="1" cellpadding="0">
+  <col style="padding-left:4px;width:100" valign=top>
+  <col style="padding-left:4px;">
+  <tr>
+    <td class=newtd1 colspan=2><B>论坛新贴</B></td>
+  </tr>
+  <tr>
+    <td class=newtd1>文章标题</td>
+    <td class=newtd3><INPUT TYPE="text" NAME="Title" maxlength=128 style="width:90%"> <FONT COLOR="red">*</FONT></td>
+  </tr>
+  <tr>
+    <td class=newtd1>论坛分类</td>
+    <td class=newtd3>
+      <select Name="SortGid" style="width:200"></select> <FONT COLOR="red">*</FONT>　
+      <A HREF="#" id="hrefChangeBBSSort" onclick="javascript: ChangeBBSSort();">寻找所有可选择论坛分类</A>
+    </td>
+  </tr>
+  <tr>
+    <td class=newtd1>添加附件<br><br><input type="button" value="删除" class="NormalSbt" onclick="DelClick(frmBBS.selFileList);"></td>
+    <td class=newtd3>
+      <SELECT NAME="selFileList" size=8 style="width:200" ondblclick="DelClick(this)" multiple>
+      </SELECT>
+      <input type="hidden" name="HDTempPath" value="<HDPrint Value=#NewGid#>">
+      <BR>
+      <iframe FRAMEBORDER=0 SCROLLING=NO src="/bin/FileUpload.dll?UploadPath=<HDPrint Value=#NewGid#>&CallBackFun=AddAttach" height=28></iframe>
+    </td>
+  </tr>
+  <tr>
+    <td class=newtd1>文章内容</td>
+    <td class=newtd3>
+      <TEXTAREA NAME="Content" ROWS="15" style="width:100%"></TEXTAREA>
+    </td>
+  </tr>
+  <tr>
+    <td class= newtd1 colspan=7>
+      <INPUT TYPE="button" name="btnAddSave" value=" 保存 " onclick="return check()" class=normalsbt>
+      <INPUT TYPE="button" value=" 关闭 " onclick="javascript:window.close();" class=normalsbt>
+      <INPUT TYPE="reset" value=" 还原 " class=normalsbt>
+    </td>
+  </tr>
+</table>
+
+
+<select id="divAllBBSSort" style="display:none">
+  <option value="">--请选择论坛分类--</option>
+  <HDLoop>
+    <option value="<HDPrint Value=#SortGid# Replace=#DBField2Input#>" 
+      alt="<HDPrint Value=#GroupGid# Replace=#DBField2Input#>" 
+      title="<HDPrint Value=#GroupName# Replace=#DBField2Input#>">
+      <HDPrint Value=#SortName#>
+    </option>
+  </HDLoop>
+</select>
+
+<SCRIPT LANGUAGE="JavaScript">
+//删除附件内容
+function DelClick(obj)
+{
+  if (obj.selectedIndex >= 0) 
+    obj.remove(obj.selectedIndex);  
+}
+
+//增加附件内容
+function AddAttach(sFileName)
+{
+  if (sFileName == '') return false;
+
+  var oOption=document.createElement("OPTION");
+  oOption.text=sFileName
+  oOption.value=sFileName
+
+  for (j=0; j < document.all.selFileList.length; j++)
+  {
+    if (document.all.selFileList.options[j].value == oOption.value)
+    {
+      alert('已经存在该附件！');
+      return false
+    }
+  }
+  document.all.selFileList.add(oOption);
+}
+
+//提交判断
+function check()
+{
+  if (event.srcElement.name == 'btnAddSave')
+  {
+    if (Trim(frmBBS.Title.value) == '')
+    {
+      alert('文章标题必须填写，并且不能为空格！');
+      frmBBS.Title.focus();
+      return false;
+    }
+    if (frmBBS.SortGid.value == '')
+    {
+      alert('论坛分类必须选择！');
+      frmBBS.SortGid.focus();
+      return false;
+    }
+    if (frmBBS.Content.value == '')
+    {
+      alert('文章内容必须填写！');
+      frmBBS.Content.focus();
+      return false;
+    }
+
+    //合并文件名称
+    for (i = 0; i < frmBBS.selFileList.length; i++) 
+      frmBBS.selFileList.options(i).selected = true;
+
+    frmBBS.action='##HDNet_AppName##/__ExplainModule?Url=BBSAddSave&UsrGid=<HDPrint Value=#UsrGid#>';
+    frmBBS.target='_self';
+    frmBBS.submit();
+    frmBBS.action='';
+    frmBBS.target='_self';
+    return true;
+  }
+}
+
+//显示所有可以使用的BBS论坛分类
+function ShowAllBBSSort()
+{
+  document.all.SortGid.innerHTML = '';
+  for (i =0; i < document.all.divAllBBSSort.length; i++)
+  {
+    var oOption = document.createElement("OPTION");
+    oOption.text = document.all.divAllBBSSort.options[i].text;
+    oOption.value = document.all.divAllBBSSort.options[i].value;
+    document.all.SortGid.add(oOption);
+  }
+}
+
+//显示当前传入参数规定的BBS论坛分类
+function ShowCurrentBBSSort()
+{
+  document.all.SortGid.innerHTML = '';
+  for (i =0; i < document.all.divAllBBSSort.length; i++)
+  {
+    if ('<HDPrint Value=#GroupGid# Replace=#DBField2Js#>' == document.all.divAllBBSSort.options[i].alt
+      ||
+      '<HDPrint Value=#SortGid# Replace=#DBField2Js#>' == document.all.divAllBBSSort.options[i].value
+      ||
+      document.all.divAllBBSSort.options[i].value == ''
+      )
+    {
+      var oOption = document.createElement("OPTION");
+      oOption.text = document.all.divAllBBSSort.options[i].text;
+      oOption.value = document.all.divAllBBSSort.options[i].value;
+      document.all.SortGid.add(oOption);
+    }
+  }
+
+  //确定论坛新增的分类
+  if ('<HDPrint Value=#SortGid# Replace=#DBField2Js#>' != '')
+    document.all.SortGid.value = '<HDPrint Value=#SortGid# Replace=#DBField2Js#>';
+
+}
+
+//切换BBS论坛分类的显示
+function ChangeBBSSort()
+{
+  if (event.srcElement.innerText == '寻找所有可选择论坛分类')
+  {
+    ShowAllBBSSort();
+    event.srcElement.innerText = '指向当前默认论坛分类';
+  }
+  else
+  {
+    ShowCurrentBBSSort();
+    event.srcElement.innerText = '寻找所有可选择论坛分类';
+  }
+}
+</SCRIPT>
+
+<SCRIPT LANGUAGE="JavaScript">
+//初始化论坛分类信息
+if ('<HDPrint Value=#GroupGid# Replace=#DBField2Js#>' != '' || '<HDPrint Value=#SortGid# Replace=#DBField2Js#>' != '')
+  ShowCurrentBBSSort();
+else
+{
+  ShowAllBBSSort();
+  document.all.hrefChangeBBSSort.style.display = 'none';
+}
+
+//如果没有有效的论坛分类，禁止发贴
+if (document.all.divAllBBSSort.length == 1)
+{
+  alert('您没有可发表主题的论坛分类！');
+  window.close();
+}
+</Script>

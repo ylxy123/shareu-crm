@@ -1,0 +1,53 @@
+[Permission]
+SQL1=
+Remind1=
+
+DEFAULT1=
+DEFAULTValue1=
+
+[Master]
+;合同管理列表
+SQL=select a.* from YW_Contract a Where a.EntGid = __ENTGID__
+Count=select count(*) from YW_Contract a Where a.EntGid = __ENTGID__
+
+[Detail]
+
+[Where]
+1= and lower(a.ConCode) like lower('%' || ##txtConCode## || '%')
+2= and lower(a.ApplyUsrName) like lower('%' || ##txtApplyUsrName## || '%')
+3= and a.ApplyDate >= to_date(##txtApplyDate1##, 'yyyy.mm.dd')
+4= and a.ApplyDate <= to_date(##txtApplyDate2##, 'yyyy.mm.dd')
+5= and a.Stat = ##selStat##
+
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=##selOrderBy##
+
+[DefaultOrderBy]
+DefaultOrderBy=a.ApplyDate desc
+
+[GroupBy]
+
+[AddtionalSQL]
+
+[Title]
+Text1=合同管理列表
+Text2=
+Text3=
+Text4=
+Text5=
+
+PageKind=2
+ChangePage=1
+ChangePageRow=10
+
+[Link]
+URL1=contractadd
+URL2=contractmod
+URL3=contractdel
+
+[Ajax]
+

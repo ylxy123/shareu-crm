@@ -1,0 +1,73 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+
+<form name="frmDo" method="Post" action="">
+  <table class="Newtb" cellpadding="0" cellspacing="1" align="center" >
+    <col width="15%" style="padding-left:4px">
+    <col width="35%" style="padding-left:4px">
+    <col width="15%" style="padding-left:4px">
+    <col width="35%" style="padding-left:4px">
+    <tr class="NewTr2">
+      <td colspan="6" align="center" ><B> 基金设置 </B></td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2"> 基金金额 <FONT color="red">*</FONT></td>
+      <td class="newtd3" colspan="3"><input type="text" name="Amount" id="Amount" value="<HDPrint value=#Amount# Replace=#DBField2Input#>" maxlength="10" onblur="CheckNumber(this)">（元）</td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2"> 创建用户</td>
+      <td class="newtd3" ><HDPrint value=#CreateUsrName#></td>
+      <td nowrap class="newtd2"> 创建时间</td>
+      <td class="newtd3" ><HDPrint value=#CreateDate#></td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2"> 最后更新用户</td>
+      <td class="newtd3" ><HDPrint value=#LastUpdUsrName#></td>
+      <td nowrap class="newtd2"> 最后更新时间</td>
+      <td class="newtd3" ><HDPrint value=#LastUpdDate#></td>
+    </tr>
+    <tr class="newtd3">
+      <td class="newtd2">备注 <FONT COLOR="gray">(500汉字以内)</FONT></td>
+      <td class="newtd3" colspan="3"><TEXTAREA NAME="Memo" id="Memo" ROWS="3" style="width:100%"><HDPrint Value=#Memo# Replace=#DBField2InputField#></TEXTAREA></td>
+    </tr>
+    <tr class="listtr1">
+      <td align="center" colspan="22">
+        <input type="hidden" name="Stat" id="Stat" value="">
+        <HDIF Equal(<HDPrint Value=#chkRtID1#>, 1)></HDIF>
+        <INPUT TYPE="button" name="btnAddSave" value=" 保存 " class="NormalSbt" onclick="return check()">
+        <INPUT TYPE="button" value=" 关闭 " onclick="window.close();" class="NormalSbt">
+      </td>
+    </tr>
+  </table>
+</FORM>
+<SCRIPT LANGUAGE="JavaScript">
+  //判断整数类型
+  function CheckNumber(obj)
+  {
+    if(obj.value != '' && !isNumber(obj.value))
+    {
+      alert('请填写数字类型！');
+      obj.value = '';
+      obj.focus();
+      return false;
+    }
+    return true;
+  }
+
+  function check()
+  {
+
+    if (document.getElementById('Amount').value == '')
+    {
+      alert("请填写基金金额！");
+      document.getElementById('Amount').focus();
+      return false;
+    }
+
+    frmDo.target='_self';
+    frmDo.action='##HDNet_AppName##/__ExplainModule?Url=UbankSetSave&UsrGid=<HDPrint Value=#UsrGid#>';
+    frmDo.submit();
+    frmDo.target='_self';
+    frmDo.action='';
+    return true;
+  }
+</script>

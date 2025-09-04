@@ -1,0 +1,197 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/DataInterface.js)##"></script>
+
+<form name="frmDataInterface_1">
+<input type="hidden" name="DataInterface_Title" value="组织导入列表">
+<!--在实际应用中sql语句应该加密-->
+<input type="hidden" name="DataInterface_Sql" value="select distinct b.gid gid, b.code code, b.name name, b.layercode layercode from org a, org b where substr(b.layercode, 1, length(a.layercode)) = a.layercode and b.entgid = '<HDPrint Value=#EntGid#>' and a.entgid = b.entgid and a.isroot = 10 and b.SortId <> '2001'">
+<input type="hidden" name="DataInterface_CountSql" value="select count(distinct b.gid) from org a, org b where substr(b.layercode, 1, length(a.layercode)) = a.layercode and b.entgid='<HDPrint Value=#EntGid#>' and a.entgid = b.entgid and a.isroot = 10 and b.SortId <> '2001'">
+<input type="hidden" name="DataInterface_OrderSql" value="order by b.layercode">
+<input type="hidden" name="DataInterface_UsrGid" value="<HDPrint Value=#UsrGid#>">
+<input type="hidden" name="DataInterface_AppName" value="##HDNet_AppName##">
+<!--在实际应用中sql语句应该加密-->
+<input type="hidden" name="DataInterface_Cols" value="2^组织代码^left^200">
+<input type="hidden" name="DataInterface_Cols" value="3^组织名称^left^200">
+<input type="hidden" name="DataInterface_FieldTo" value="">
+<input type="hidden" name="DataInterface_FieldBy" value="1^2^3">
+<input type="hidden" name="DataInterface_CallBckFunc" value="Send2OW">
+<input type="hidden" name="DataInterface_Close" value="false">
+<!--查询条件-->
+<input type="hidden" name="DataInterface_Search" value="b.code^组织代码^1">
+<input type="hidden" name="DataInterface_Search" value="b.name^组织名称^1">
+<input type="hidden" name="DataInterface_Search" value="a.gid^选择根组织^2">
+<input type="hidden" name="DataInterface_Search_Sql" value="select gid, code, name from org where isroot = 10 and entgid = '<HDPrint Value=#EntGid#>'">
+<input type="hidden" name="DataInterface_Search_Cols" value="1^2">
+</form>
+
+<form name="frmSysUsrOrgMod" method="post" action="">
+<table class="NewTb" cellpadding="0" cellspacing="1" align="center">
+  <col style="padding-left:4px; width:20%">
+  <col style="padding-left:4px; width:30%">
+  <col style="padding-left:4px; width:20%">
+  <col style="padding-left:4px; width:30%">
+  <tr class="NewTr1">
+    <td colspan=4 align="center"><B>用户组织设置</B></td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd2">用户代码：</td>
+    <td class="NewTd3"><HDPrint Value=#Code#></td>
+    <td class="NewTd2">用户姓名：</td>
+    <td class="NewTd3"><HDPrint Value=#Name#></td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd2">联系电话：</td>
+    <td class="NewTd3"><HDPrint Value=#Phone#></td>
+    <td class="NewTd2">电子邮件：</td>
+    <td class="NewTd3"><a HREF="mailto:<HDPrint Value=#EMail#>"><HDPrint Value=#EMail#></a></td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd2">用户是否停用：</td>
+    <td class="NewTd3" colspan=3><input type="checkbox" Name="IsStoped" Value="<HDPrint Value=#stoped#>" disabled> 打钩表示用户停用，用户无法登录并且在其他应用中也不能使用</td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd2">用户是否锁定：</td>
+    <td class="NewTd3" colspan=3><input type="checkbox" Name="IsLocked" Value="<HDPrint Value=#locked#>" disabled> 打钩表示用户锁定，用户在解锁前不能登录系统</td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd2">登录起始时间：</td>
+    <td class="NewTd3"><HDPrint Value=#limitbdate#></td>
+    <td class="NewTd2">登录截止时间：</td>
+    <td class="NewTd3"><HDPrint Value=#limitedate#></td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd2">会话有效期：</td>
+    <td class="NewTd3" colspan=3><HDPrint Value=#sessionexpire#>&nbsp;小时</td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd2">备注：</td>
+    <td class="NewTd3" colspan=3><HDPrint Value=#memo#></td>
+  </tr>
+  <tr class="listtr3">
+    <td colspan="4" align="center"><B>用户所属组织<B></td>
+  </TR>
+  <script language="JavaScript">
+    var aOrgCode = new Array();
+    var sOrgString = '';
+    var iRow = 0;
+  </script>
+  <tr class="listtr3">
+    <td >&nbsp;&nbsp;&nbsp;<a href="#" onclick="javascript:DataInterface()">选择组织&nbsp;&nbsp;&nbsp;[请点击]</a><br><br>&nbsp;&nbsp;&nbsp;<font color="red">双击已选择的组织即可删除<br>&nbsp;&nbsp;&nbsp;全体用户组不能删除</font></td>
+    <td colspan="3" style="padding-left:0px; background-color:#ffffff">
+      <select id="sel_Org" name="selOrgGid" size=6 style="width:100%; height:220; font-family:Courier New"  ondblclick="selApp_click()" multiple>
+      <HDLoop>
+        <option value="<HDPrint Value=#orggid#>" title="<HDPrint Value=#orgname#>" OrgSort="<HDPrint Value=#SORTID#>">
+          </option>
+        <script language="JavaScript">
+          sOrgString = '[<HDPrint Value=#OrgCode# Replace=#DBField2Js#>]' + '                                                          ';
+          sOrgString = sOrgString.substring(0, 40);
+          aOrgCode[iRow] = sOrgString + '<HDPrint Value=#OrgName# Replace=#DBField2Js#>';
+          sOrgString = '';
+          iRow++;
+          document.all.sel_Org.options[iRow-1].text = aOrgCode[iRow-1];
+        </script>
+      </HDLoop>
+      <script language="JavaScript">
+        for(i = 0; i < iRow; i++)
+        {
+          document.all.sel_Org.options[i].text = aOrgCode[i];
+        }
+      </script>
+      </select>
+      <input type="hidden" name="hdOrgGid">
+    </td>
+  </tr>
+  <tr class="NewTr1">
+    <td colspan="4">
+      <INPUT TYPE="hidden" name="Gid" Value="<HDPrint Value=#Gid# Replace=#DBField2Input#>">
+      <INPUT TYPE="hidden" name="Code" Value="<HDPrint Value=#Code# Replace=#DBField2Input#>">
+      <input type="submit" name="sbtUsrAdd" value=" 保存 " class="NormalSbt" onclick="return CheckSubmit()">
+      <input type="button" name="rstUsrAdd" value=" 重置 " class="NormalSbt" onclick="location.reload()">
+      <HDIF Equal(<HDPrint Value=#IsReturn#>, 1)><input TYPE="button" value=" 返回 " class="NormalSbt" onclick="history.back()"></HDIF>
+      <HDIF Equal(<HDPrint Value=#IsReturn#>, 0)><input TYPE="button" value=" 关闭 " class="NormalSbt" onclick="window.close()"></HDIF>
+    </td>
+  </tr>
+</table>
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+if ('<HDPrint Value=#stoped# Replace=#DBField2Js#>' == '10')
+  document.all.IsStoped.checked = true;
+if ('<HDPrint Value=#locked# Replace=#DBField2Js#>' == '10')
+  document.all.IsLocked.checked = true;
+
+function selApp_click()
+{
+  if ('<HDPrint Value=#UsrALEVEL# Replace=#DBField2Js#>' == '10' || '<HDPrint Value=#UsrALEVEL# Replace=#DBField2Js#>' == '20')
+  {
+    if (document.all.selOrgGid.options[document.all.selOrgGid.selectedIndex].title == '管理员组')
+    {
+      alert('管理员不能从管理员组中删除！');
+      return false;
+    }
+  }
+
+  if (document.all.selOrgGid.options[document.all.selOrgGid.selectedIndex].title == '全体用户组')
+  {
+    alert('全体用户组不能删除!');
+    return false;
+  }
+  else if(document.all.selOrgGid.options[document.all.selOrgGid.selectedIndex].OrgSort == '2001')
+  {
+    alert('部门组织信息不能在此处修改，若要修改，请到“人力资源管理模块”进行相应调整。');
+    return false;
+  }
+  else if (event.srcElement.selectedIndex >= 0)
+  event.srcElement.remove(event.srcElement.selectedIndex);
+}
+
+function GetSingle(aNo,obj2)
+{
+  //保证被选择对象只被选择一次
+  var i;
+
+  for (i = 0; i < obj2.length; i++ )
+  {
+    if (obj2.options(i).value == aNo)
+    {
+      alert('请勿重复选择！');
+      return false;
+    }
+  }
+  return true;
+}
+
+function Send2OW(aNo, sCode, sName) 
+{
+  var sOptionOrg = '';
+  if (GetSingle(aNo,document.all.selOrgGid))
+  {
+    var oOption = window.document.createElement("OPTION");
+    sOptionOrg = '[' + sCode + ']' + '                                                                       ';
+    sOptionOrg = sOptionOrg.substr(0, 40);
+    sOptionOrg = sOptionOrg + sName;
+    oOption.text = sOptionOrg;
+    oOption.value = aNo;
+    window.document.frmSysUsrOrgMod.selOrgGid.add(oOption);
+  }
+}
+
+function CheckSubmit()
+{
+  var sTemp = '';
+  for (i = 0; i < frmSysUsrOrgMod.selOrgGid.length; i++) 
+  {
+    sTemp = sTemp + "'" + frmSysUsrOrgMod.selOrgGid.options(i).value + "',";
+  }
+  sTemp = sTemp.substr(0, sTemp.lastIndexOf(','));
+  frmSysUsrOrgMod.hdOrgGid.value = sTemp;
+
+  if (event.srcElement.name == 'sbtUsrAdd')
+  {
+    frmSysUsrOrgMod.method='post';
+    frmSysUsrOrgMod.target='_self';
+    frmSysUsrOrgMod.action = '##HDNet_AppName##/__ExplainModule?Url=SysUsrModOrgSave&UsrGid=<HDPrint Value=#UsrGid#>';
+    frmSysUsrOrgMod.submit();
+  }
+}
+
+</SCRIPT>

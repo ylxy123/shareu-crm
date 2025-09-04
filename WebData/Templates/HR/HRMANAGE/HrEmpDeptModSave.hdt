@@ -1,0 +1,8 @@
+<script>
+  alert('成功修改员工[<HDPrint Value=#NAME# Replace=#DBField2Js#>]部门信息！');
+  if (window.opener != null)
+  {
+    window.opener.location.reload();
+  }
+  window.close();
+</script>

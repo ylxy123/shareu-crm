@@ -1,0 +1,353 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/JSCalendar.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/DataInterface.js)##"></script>
+<script language="JavaScript" src="##GetWebRootPath(/Scripts/Ajax/json.js)##"></Script>
+
+<form name="DataInterface_1" method="Post" action="">
+  <INPUT TYPE="hidden" name="DataInterface_Title" value="客户合同导入列表">
+
+  <!--在实际应用中应该加密-->
+  <INPUT TYPE="hidden" name="DataInterface_Sql" value="select a.Gid CustGid, a.CustName, a.LinkName, a.Telephone, b.ConGid, b.ConCode from YW_Customer a, YW_Customer_Con b Where a.EntGid = '<HDPrint Value=#EntGid#>' and b.EntGid = '<HDPrint Value=#EntGid#>' and a.Gid = b.CustGid and a.Stat = 40 and b.DeStat <> '已完成' and b.PStat = '未派单' and b.SignUsrGid = '<HDPrint Value=#UsrGid#>'">
+  <INPUT TYPE="hidden" name="DataInterface_CountSql" value="select count(1) from YW_Customer a, YW_Customer_Con b Where a.EntGid = '<HDPrint Value=#EntGid#>' and b.EntGid = '<HDPrint Value=#EntGid#>' and a.Gid = b.CustGid and a.Stat = 40 and b.DeStat <> '已完成' and b.PStat = '未派单' and b.SignUsrGid = '<HDPrint Value=#UsrGid#>'">
+  <INPUT TYPE="hidden" name="DataInterface_OrderSql" value="order by b.ConCode">
+
+  <INPUT TYPE="hidden" name="DataInterface_UsrGid" value="<HDPrint Value=#UsrGid#>">
+  <INPUT TYPE="hidden" name="DataInterface_AppName" value="##HDNet_AppName##">
+
+  <INPUT TYPE="hidden" name="DataInterface_Cols" value="2^客户名称^left^100">
+  <INPUT TYPE="hidden" name="DataInterface_Cols" value="6^合同编号^left^100">
+
+  <INPUT TYPE="hidden" name="DataInterface_Search" value="a.CustName^客户名称^1">
+  <INPUT TYPE="hidden" name="DataInterface_Search" value="b.ConCode^合同编号^1">
+
+  <input type="hidden" name="DataInterface_Search_Sql" value="">
+  <input type="hidden" name="DataInterface_Search_Cols" value="">
+
+  <INPUT TYPE="hidden" name="DataInterface_FieldTo" value="CustGid^CustName^LinkName^Telephone^ConGid^ConCode">
+  <INPUT TYPE="hidden" name="DataInterface_FieldBy" value="1^2^3^4^5^6">
+  <INPUT TYPE="hidden" name="DataInterface_CallBckFunc" value="">
+  <INPUT TYPE="hidden" name="DataInterface_Close" value="True">
+</form>
+
+<form name="frmDo" method="Post" action="##HDNet_AppName##/WFFlowPage?Url=YW_DispatchApply_T1Save&UsrGid=<HDPrint Value=#UsrGid#>">
+<table class="newtb" cellspacing="1" cellpadding="0">
+  <col style="padding-left:4px;width:15%" valign="top">
+  <col style="padding-left:4px;width:35%" valign="top">
+  <col style="padding-left:4px;width:15%" valign="top">
+  <col style="padding-left:4px;width:35%" valign="top">
+  <tr>
+    <td class="newtd1" colspan="4"><B>下单申请单 - 单号：<HDPrint Value=#NewNum#><INPUT TYPE="hidden" NAME="Num" value="<HDPrint Value=#NewNum# Replace=#DBField2Input#>"> [填写中]</B></td>
+  </tr>
+  <tr>
+    <td class="newtd2">申请人</td>
+    <td class="newtd3">[<HDPrint Value=#CurUsrCode#>]<HDPrint Value=#CurUsrName#></td>
+    <td class="newtd2">客户名称 <font color="red">*</font> <a href="javascript: DataInterface(DataInterface_1)">【选择】</a></td>
+    <td class="newtd3">
+      <input type="text" name="CustName" id="CustName" value="" maxlength="32" readonly><input type="hidden" name="CustGid" id="CustGid" value="" maxlength="32" readonly>
+    </td>
+  </tr>
+  <tr>
+    <td class="newtd2">客户联系人</td>
+    <td class="newtd3"><input type="text" name="LinkName" id="LinkName" value="" maxlength="32" readonly></td>
+    <td class="newtd2">联系电话</td>
+    <td class="newtd3"><input type="text" name="Telephone" id="Telephone" value="" maxlength="32" readonly></td>
+  </tr>
+  <tr>
+    <td class="newtd2">合同编号</td>
+    <td class="newtd3"><input type="text" name="ConCode" id="ConCode" value="" maxlength="32" readonly><input type="hidden" name="ConGid" id="ConGid" value="" maxlength="32" readonly></td>
+    <td class="newtd2">QQ</td>
+    <td class="newtd3"><input type="text" name="QQ" id="QQ" value="" maxlength="32"></td>
+  </tr>
+  <tr>
+    <td class="newtd2">下单类型</td>
+    <td class="newtd3" colspan="3">
+      <select style="width:140px" name="Atype" id="Atype" onchange="SetAtype(this)">
+        <option value="网站" selected>网站</option>
+        <option value="微信">微信</option>
+        <option value="小程序">小程序</option>
+        <option value="红包墙">红包墙</option>
+        <option value="央视广告">央视广告</option>
+      </select>
+    </td>
+  </tr>
+  <tr id="id_web1" style="display:'';">
+    <td class="newtd2">是否优化 <font color="red">*</font></td>
+    <td class="newtd3">
+      <select style="width:140px" name="IsSeo" id="IsSeo">
+        <option value="">请选择</option>
+        <option value="是">是</option>
+        <option value="否">否</option>
+      </select>
+    </td>
+    <td class="newtd2">网站域名 <font color="red">*</font></td>
+    <td class="newtd3"><input type="text" name="Domain" id="Domain" value="" maxlength="32"></td>
+  </tr>
+  <tr id="id_web2" style="display:'';">
+    <td class="newtd2">网站模板 <font color="red">*</font></td>
+    <td class="newtd3"><input type="text" name="Template" id="Template" value="" maxlength="32"></td>
+    <td class="newtd2">参考网站 <font color="red">*</font></td>
+    <td class="newtd3"><input type="text" name="ReWeb" id="ReWeb" value="" maxlength="32"></td>
+  </tr>
+  <tr id="id_web3" style="display:'';">
+    <td class="newtd2">主关键词</td>
+    <td class="newtd3" colspan="3"><input type="text" name="KeyWords" id="KeyWords" value="" maxlength="32" style="width:100%;"></td>
+  </tr>
+  <tr id="id_weixin1" style="display:none;">
+    <td class="newtd2">公众号类型 <font color="red">*</font></td>
+    <td class="newtd3" colspan="3">
+      <select style="width:140px" name="Wtype1" id="Wtype1">
+        <option value="">请选择</option>
+        <option value="订阅号">订阅号</option>
+        <option value="服务号">服务号</option>
+      </select>
+    </td>
+  </tr>
+  <tr id="id_weixin2" style="display:none;">
+    <td class="newtd2">微信功能</td>
+    <td class="newtd3" colspan="3">
+      <input type="checkbox" name="chkWX1" id="chkWX1">&nbsp;账号注册
+      <input type="checkbox" name="chkWX2" id="chkWX2">&nbsp;微信认证
+      <input type="checkbox" name="chkWX3" id="chkWX3">&nbsp;基本展示
+      <input type="checkbox" name="chkWX4" id="chkWX4">&nbsp;微预约
+      <input type="checkbox" name="chkWX5" id="chkWX5">&nbsp;后期图文
+      <input type="checkbox" name="chkWX6" id="chkWX6">&nbsp;微游戏
+      <input type="checkbox" name="chkWX7" id="chkWX7">&nbsp;微商城
+      <input type="checkbox" name="chkWX8" id="chkWX8">&nbsp;微信支付
+    </td>
+  </tr>
+  <tr id="id_xiaochengxu1" style="display:none;">
+    <td class="newtd2">公众号类型 <font color="red">*</font></td>
+    <td class="newtd3" colspan="3">
+      <select style="width:140px" name="Wtype2" id="Wtype2">
+        <option value="">请选择</option>
+        <option value="订阅号">订阅号</option>
+        <option value="服务号">服务号</option>
+      </select>
+    </td>
+  </tr>
+  <tr id="id_xiaochengxu2" style="display:none;">
+    <td class="newtd2">小程序功能</td>
+    <td class="newtd3" colspan="3">
+      <input type="checkbox" name="chkXCX1" id="chkXCX1">&nbsp;账号注册
+      <input type="checkbox" name="chkXCX2" id="chkXCX2">&nbsp;微信认证
+      <input type="checkbox" name="chkXCX3" id="chkXCX3">&nbsp;基本展示
+      <input type="checkbox" name="chkXCX4" id="chkXCX4">&nbsp;微信支付
+      <input type="checkbox" name="chkXCX5" id="chkXCX5">&nbsp;小程序商城
+    </td>
+  </tr>
+  <tr id="id_hongbaoqiang" style="display:none;">
+    <td class="newtd2">红包墙个数 <font color="red">*</font></td>
+    <td class="newtd3" colspan="3"><input type="text" name="HNum" id="HNum" value="" maxlength="10" onblur="CheckInt(this)"></td>
+  </tr>
+  <tr>
+    <td class="newtd2">备注 <BR><FONT COLOR="gray">(500汉字以内)</FONT></td>
+    <td class="newtd3" colspan="3"><TEXTAREA NAME="FillUsrMemo" id="FillUsrMemo" ROWS="5" style="width:100%"></TEXTAREA></td>
+  </tr>
+  <tr>
+    <td class= "newtd1" colspan="4">
+      <INPUT TYPE="hidden" name="ModelGid" value="<HDPrint Value=#ModelGid#>">
+      <INPUT TYPE="hidden" name="FlowGid" value="<HDPrint Value=#FlowGid#>">
+      <INPUT TYPE="hidden" name="Num" value="<HDPrint Value=#NewNum#>">
+      <input type="hidden" name="chkWXID" id="chkWXID">
+      <input type="hidden" name="chkXCXID" id="chkXCXID">
+      <INPUT TYPE="button" name="btnAddSave" id="btnAddSave" value=" 提交 " class="normalsbt" onclick="return check()">
+    </td>
+  </tr>
+</table>
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+  //判断整数类型
+  function CheckInt(obj)
+  {
+    if(obj.value != '' && !isInteger(obj.value))
+    {
+      alert('请填写整数类型！');
+      obj.value = '';
+      obj.focus();
+      return false;
+    }
+    return true;
+  }
+
+  //初始化
+  var arrWX = new Array; 
+  for(i = 1; i <= 8; i++)
+  {
+    arrWX[i] = 0;
+  }
+
+  var arrXCX = new Array; 
+  for(i = 1; i <= 5; i++)
+  {
+    arrXCX[i] = 0;
+  }
+
+  function SetAtype(obj)
+  {
+    if (document.all.Atype.value == '网站')
+    {
+      document.getElementById('id_web1').style.display = '';
+      document.getElementById('id_web2').style.display = '';
+      document.getElementById('id_web3').style.display = '';
+      document.getElementById('id_weixin1').style.display = 'none';
+      document.getElementById('id_weixin2').style.display = 'none';
+      document.getElementById('id_xiaochengxu1').style.display = 'none';
+      document.getElementById('id_xiaochengxu2').style.display = 'none';
+      document.getElementById('id_hongbaoqiang').style.display = 'none';
+    }
+    else if (document.all.Atype.value == '微信')
+    {
+      document.getElementById('id_web1').style.display = 'none';
+      document.getElementById('id_web2').style.display = 'none';
+      document.getElementById('id_web3').style.display = 'none';
+      document.getElementById('id_weixin1').style.display = '';
+      document.getElementById('id_weixin2').style.display = '';
+      document.getElementById('id_xiaochengxu1').style.display = 'none';
+      document.getElementById('id_xiaochengxu2').style.display = 'none';
+      document.getElementById('id_hongbaoqiang').style.display = 'none';
+    }
+    else if (document.all.Atype.value == '小程序')
+    {
+      document.getElementById('id_web1').style.display = 'none';
+      document.getElementById('id_web2').style.display = 'none';
+      document.getElementById('id_web3').style.display = 'none';
+      document.getElementById('id_weixin1').style.display = 'none';
+      document.getElementById('id_weixin2').style.display = 'none';
+      document.getElementById('id_xiaochengxu1').style.display = '';
+      document.getElementById('id_xiaochengxu2').style.display = '';
+      document.getElementById('id_hongbaoqiang').style.display = 'none';
+    }
+    else if (document.all.Atype.value == '红包墙'){
+      document.getElementById('id_web1').style.display = 'none';
+      document.getElementById('id_web2').style.display = 'none';
+      document.getElementById('id_web3').style.display = 'none';
+      document.getElementById('id_weixin1').style.display = 'none';
+      document.getElementById('id_weixin2').style.display = 'none';
+      document.getElementById('id_xiaochengxu1').style.display = 'none';
+      document.getElementById('id_xiaochengxu2').style.display = 'none';
+      document.getElementById('id_hongbaoqiang').style.display = '';
+    }
+    else if (document.all.Atype.value == '央视广告'){
+      document.getElementById('id_web1').style.display = 'none';
+      document.getElementById('id_web2').style.display = 'none';
+      document.getElementById('id_web3').style.display = 'none';
+      document.getElementById('id_weixin1').style.display = 'none';
+      document.getElementById('id_weixin2').style.display = 'none';
+      document.getElementById('id_xiaochengxu1').style.display = 'none';
+      document.getElementById('id_xiaochengxu2').style.display = 'none';
+      document.getElementById('id_hongbaoqiang').style.display = 'none';
+    }
+  }
+
+function check()
+{
+  if (document.getElementById('CustName').value == '')
+  {
+    alert('请选择是对应客户合同！');
+    return false;
+  }
+
+  if (document.getElementById('Atype').value == '网站')
+  {
+    if (document.getElementById('IsSeo').value == '')
+    {
+      alert('请选择是否优化！');
+      return false;
+    }
+
+    if (document.getElementById('Domain').value == '')
+    {
+      alert('请填写网站域名！');
+      document.getElementById('Domain').focus();
+      return false;
+    }
+
+    if (document.getElementById('Template').value == '')
+    {
+      alert('请填写网站模板！');
+      document.getElementById('Template').focus();
+      return false;
+    }
+
+    if (document.getElementById('ReWeb').value == '')
+    {
+      alert('请填写参考网站！');
+      document.getElementById('ReWeb').focus();
+      return false;
+    }
+  }
+  else if (document.getElementById('Atype').value == '微信')
+  {
+    if (document.getElementById('Wtype1').value == '')
+    {
+      alert('请选择公众号类型！');
+      return false;
+    }
+  }
+  else if (document.getElementById('Atype').value == '小程序')
+  {
+    if (document.getElementById('Wtype2').value == '')
+    {
+      alert('请选择公众号类型！');
+      return false;
+    }
+  }
+  else if (document.getElementById('Atype').value == '红包墙')
+  {
+    if (document.getElementById('HNum').value == '')
+    {
+      alert('请填写红包墙个数！');
+      document.getElementById('HNum').focus();
+      return false;
+    }
+  }
+
+  if (document.getElementById('FillUsrMemo').value.length > 500)
+  {
+    alert('备注的内容不能超过500汉字，请检查！');
+    document.getElementById('FillUsrMemo').focus();
+    return false;
+  }
+
+  for (i = 1; i <= 8; i++)
+  {
+    if(document.getElementById('chkWX'+i).checked == true)
+    {
+      arrWX[i] = 1;
+    }
+    else
+    {
+      continue;
+    }
+    document.getElementById('chkWX'+i).checked = true;
+  }
+  document.getElementById('chkWXID').value = arrWX.join('');
+
+  for (i = 1; i <= 5; i++)
+  {
+    if(document.getElementById('chkXCX'+i).checked == true)
+    {
+      arrXCX[i] = 1;
+    }
+    else
+    {
+      continue;
+    }
+    document.getElementById('ckhXCX'+i).checked = true;
+  }
+  document.getElementById('chkXCXID').value = arrXCX.join('');
+
+
+  if (!(confirm('你确定要提交下单申请单吗？')))
+  {
+    return false;
+  }
+  else
+  {
+    frmDo.submit();
+    document.getElementById('btnAddSave').disabled = true;
+    return true;
+  }
+}
+</SCRIPT>

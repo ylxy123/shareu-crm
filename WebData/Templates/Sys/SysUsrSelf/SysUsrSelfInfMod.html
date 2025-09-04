@@ -1,0 +1,68 @@
+<script language="JavaScript" src="##GetWebRootPath(Scripts/Common.js)##"></Script>
+<script src="##GetWebRootPath(Scripts/CheckEmail.js)##"></script>
+<script>
+function CheckSubmit()
+{
+	if (!CheckEMail(frmSysUsrInfMod.txtEmail)) 
+	{
+		alert('电子邮件填写错误！');
+		frmSysUsrInfMod.txtEmail.focus();
+		return false;
+	}
+	if (frmSysUsrInfMod.txtName.value == "") 
+	{
+		alert('请填写您的用户名称！');
+		frmSysUsrInfMod.txtName.focus();
+		return false;
+	}
+}
+</script>
+<form name="frmSysUsrInfMod" method="post" action="##HDNet_AppName##/SYSUsrSelfInfModSave?UsrGid=##param1##">
+<table class="NewTb1" cellpadding="0" cellspacing="1" align="center">
+	<col width="20%" style="padding-left:4px">
+	<col width="30%" style="padding-left:4px">
+	<col width="20%" style="padding-left:4px">
+	<col width="30%" style="padding-left:4px">
+	<tr class="NewTr1">
+		<td colspan=4 align="center"><B>个人信息修改</B></td>
+	</tr>
+	<tr class="NewTr3">
+		<td class="NewTd2">用户代码：</td>
+		<td class="NewTd3">##param2##<input type="hidden" name="Gid" value="##param1##"></td>
+		<td class="NewTd2">用户姓名：</td>
+		<td class="NewTd3"><input type="text" name="txtName" maxlength="16" value="##param3##"></td>
+	</tr>
+	<tr class="NewTr3">
+		<td class="NewTd2">联系电话：</td>
+		<td class="NewTd3"><input type="text" name="txtPhone" maxlength="16" value="##param4##"></td>
+		<td class="NewTd2">电子邮件：</td>
+		<td class="NewTd3"><input type="text" name="txtEmail" maxlength="64" value="##param5##"></td>
+	</tr>
+	<tr class="NewTr3">
+		<td class="NewTd2">会话有效期：</td>
+		<td class="NewTd3" colspan=3>
+			<select name="txtSessionExpire" style="width:120">
+			<option value="0.5">0.5小时</option>
+			<option value="1">1小时</option>
+			<option value="2">2小时</option>
+			<option value="4">4小时</option>
+			<option value="8">8小时</option>
+			<option value="12">12小时</option>
+			<option value="24">24小时</option>
+			</select>
+		</td>
+	</tr>
+	<tr class="NewTr3">
+		<td class="NewTd2">备注：</td>
+		<td class="NewTd3" colspan=3><input type="text" name="txtMemo" value="##param6##" maxlength="64" size="64"></td>
+	</tr>
+	<tr class="NewTr1">
+		<td colspan="4">
+			<input type="submit" name="sbtUsrAdd" value="&nbsp;保存&nbsp;" class="NormalSbt" onclick="return CheckSubmit()">&nbsp;&nbsp;
+			<input type="Button" name="rstUsrAdd" value="&nbsp;重置&nbsp;" class="NormalSbt" onclick="window.location.reload();"></td>
+	</tr>
+</table>
+</form>
+<script language="JavaScript">
+frmSysUsrInfMod.txtSessionExpire.value ='##param7##';
+</script>

@@ -1,0 +1,43 @@
+[Permission]
+SQL1=select 1 from usr where EntGid = __ENTGID__ and Gid = '^^Gid^^' and Stat = '10'
+Remind1=您所指定的用户信息不存在！<SCRIPT LANGUAGE="JavaScript">alert('您所指定的用户信息不存在！'); window.close(); </SCRIPT>
+
+[Master]
+SQL=select atype, name,  min(aorder) from rt where ID in (select rtid from ent_rt where EntGid = __ENTGID__) and alevel > '10' group by name, atype order by min(aorder)
+Count=select 1 from dual
+
+
+[Detail]
+SQL1=select a.gid Gid , a.name Name, a.code Code, a.phone phone, a.alevel alevel, a.email email, a.stoped stoped, a.locked locked, a.sessionexpire/60 sessionexpire, a.stat stat,to_char(a.limitbdate,'yyyy.mm.dd hh24:mi') limitbdate, to_char(a.limitedate,'yyyy.mm.dd hh24:mi') limitedate,a.memo memo from usr a, usr_alias b where a.entgid = b.entgid and a.gid = b.gid and a.code = b.code and a.entgid = __ENTGID__ and a.gid = ##Gid##
+
+SQLForCondition1=select count(gid) TotalUsr from Usr where EntGid = __ENTGID__ and Stoped = 20 and Stat = 10
+SQL2=select (limitcount - ##TotalUsr## ) RemainUsrAdd from Ent where Gid = __ENTGID__ and limitcount <> '0'
+SQL3=select 99999 RemainUsrAdd from Ent where Gid = __ENTGID__ and limitcount = '0'
+
+LoopSQL1=select distinct atype RTAtype, Name RTName from rt where id in (select RTID from Usr_Rt where EntGid = __ENTGID__ and UsrGid = ##Gid## and Atype = '10')
+LoopHDT1=Templates\Sys\SysUsr\SysUsrRtSet\UsrSelectedRt.hdt
+LoopVAR1=UsrSelectedRt
+
+[Where]
+
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[Title]
+Text1=系统-用户权限修改
+Text2=
+
+ChangePage=0
+
+[Link]
+URL1=
+URL2=

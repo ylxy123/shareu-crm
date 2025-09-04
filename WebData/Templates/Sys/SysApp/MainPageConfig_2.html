@@ -1,0 +1,82 @@
+<table class="NewTb" cellpadding="0" cellspacing="1" id="tb_##param1##" name="##param1##">
+  <col width="30%" style="padding-left:4px">
+  <col width="20%" style="padding-left:4px">
+  <col width="30%" style="padding-left:4px">
+  <col width="20%" style="padding-left:4px">
+  <tr>
+    <td class="newtd2" colspan="3" id="td_##param1##">##param9##</td>
+    <td class="newtd2" nowrap align="right">
+      <input style="width:15px;height:15px" type="image" src="##GetWebRootPath(/Images/Sys/Up.gif)##" onclick="return Move('up', document.all.tb_##param1##, document.all.td_##param1##, '##param1##', test_##param1##)" title="上移">
+      <input style="width:15px;height:15px" type="image" src="##GetWebRootPath(/Images/Sys/Down.gif)##" onclick="return Move('down', document.all.tb_##param1##, document.all.td_##param1##, '##param1##', test_##param1##)" title="下移">
+      <input style="width:15px;height:15px" type="image" src="##GetWebRootPath(/Images/Sys/Left.gif)##" onclick="return Move('left', document.all.tb_##param1##, document.all.td_##param1##, '##param1##', test_##param1##)" title="左移" id="left_##param1##">
+      <input style="width:15px;height:15px" type="image" src="##GetWebRootPath(/Images/Sys/Right.gif)##" onclick="return Move('right', document.all.tb_##param1##, document.all.td_##param1##, '##param1##', test_##param1##)" title="右移" id="right_##param1##">
+      <INPUT TYPE="hidden" name="MainPageTitle_##param10##" value="##param1##">
+      <INPUT TYPE="hidden" name="Position_##param1##" value="##param7##">
+    </td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd2" nowrap>是否使用：</td>
+    <td class="NewTd3" nowrap>
+      <input type="radio" name="Active_##param1##" value="true" onclick="ActiveChange('true', test_##param1##)">是
+      <input type="radio" name="Active_##param1##" value="false" onclick="ActiveChange('false', test_##param1##)">否
+    </td>
+    <td class="NewTd2" nowrap>显示记录数：</td>
+    <td class="NewTd3">
+      <select name="Row_##param1##" style="width:100%">
+        <option value="##param6##">##param6##</option>
+        <option value="5">5</option>
+        <option value="10">10</option>
+        <option value="20">20</option>
+        <option value="50">50</option>
+        <option value="100">100</option>
+        <option value="150">150</option>
+        <option value="200">200</option>
+      </select>
+    </td>
+  </tr>
+  <tr>
+    <td class="NewTd2" nowrap>是否自动展开：</td>
+    <td class="NewTd3" nowrap>
+      <input type="radio" name="AutoExpand_##param1##" value="true" onclick="AutoExpandChange('true', test_##param1##)">是
+      <input type="radio" name="AutoExpand_##param1##" value="false" onclick="AutoExpandChange('false', test_##param1##)">否
+    </td>
+    <td class="NewTd2" nowrap>提醒模块高度：</td>
+    <td class="NewTd3">
+      <select name="Height_##param1##" style="width:100%">
+        <option value="##param5##">##param5##</option>
+        <option value="0">0</option>
+        <option value="5">5</option>
+        <option value="10">10</option>
+        <option value="20">20</option>
+        <option value="50">50</option>
+        <option value="100">100</option>
+        <option value="150">150</option>
+        <option value="200">200</option>
+      </select>
+    </td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd2">是否自动隐藏：</td>
+    <td class="NewTd3" nowrap>
+      <input type="radio" name="AutoHide_##param1##" value="true" onclick="AutoHideChange('true', test_##param1##)">是
+      <input type="radio" name="AutoHide_##param1##" value="false" onclick="AutoHideChange('false', test_##param1##)">否
+    </td>
+    <td class="NewTd2" nowrap>刷新率：<font color="gray">(分钟)</font></td>
+    <td class="NewTd3">
+      <select name="Refresh_##param1##" style="width:100%">
+        <option value="200">不刷新</option>
+        <option value="10">10</option>
+        <option value="20">20</option>
+        <option value="30">30</option>
+        <option value="60">60</option>
+      </select>
+    </td>
+  </tr>
+</table>
+<br>
+<script language="JavaScript">
+  var test_##param1## = new Obj_Remind();
+  test_##param1##.Init(document.all.td_##param1##, '##param1##', '##param2##', '##param3##', '##param4##', '##param5##', '##param6##', '##param7##', '##param8##');
+  arrArray[iNum] = 'td_##param1##';
+  iNum++;
+</script>

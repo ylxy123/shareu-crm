@@ -1,0 +1,16 @@
+<script>
+  alert('成功修改客户[<HDPrint Value = #CustName# >]基本信息!');
+  /*
+  if ('<HDPrint value=#mflag# Replace=#DBField2Js#>' == '1')
+  {
+    location.replace('##HDNet_AppName##/__ExplainModule?Url=CustomerMList&UsrGid=<HDPrint Value=#UsrGid#>');
+  }
+  else
+  {
+    location.replace('##HDNet_AppName##/__ExplainModule?Url=CustomerList&UsrGid=<HDPrint Value=#UsrGid#>');
+  }
+  */
+  if(window.opener != null) 
+    opener.location.reload();
+  window.close();
+</script>

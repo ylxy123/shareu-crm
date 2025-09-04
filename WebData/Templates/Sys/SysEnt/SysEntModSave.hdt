@@ -1,0 +1,18 @@
+<script>
+  if ((<HDPrint Value=#stat# Replace=#DBField2Js#>) == 30)
+  {
+  slert('你要修改的企业已被删除，不能修改！')
+   window.top.opener.location.reload();
+   window.close();
+  }
+  else
+  {
+
+    alert('成功修改企业组织[<HDPrint Value=#txtCode1# Replace=#DBField2Js#>]!');
+    if (window.top.opener != null)
+    {
+    window.top.opener.location.reload();
+    }
+    location.replace('##HDNet_AppName##/__ExplainModule?Url=SysEntDtl&UsrGid=<HDPrint Value=#UsrGid#>&Gid=<HDPrint Value=#Gid#>');
+  }
+</script>

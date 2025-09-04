@@ -1,0 +1,6 @@
+<HDLoop>
+  datatemp = datatemp + '<tr class="listtr3">'
+                      + '<td><HDPrint value=#name#></td>'
+                      + '<td><HDPrint value=#RTID#></td>'
+                      + '</tr>';
+</HDLoop>

@@ -1,0 +1,106 @@
+<script language="JavaScript">
+var sT = '';
+</script>
+
+<form name="frmSysOrgRtMod" method="post" action="">
+<table cellpadding="0" cellspacing="1" style="width:100%" align="center">
+  <col style="padding-left:4px" width="100">
+  <col style="padding-left:4px">
+  <col style="padding-left:4px" width="100">
+  <col style="padding-left:4px">
+  <tr class="Newtr1">
+    <td colspan="4">组织用户设置</td>
+  </tr>
+  <tr class="Newtr3">
+    <td class="Newtd2">组织信息：</td>
+    <td class="Newtd3">&nbsp;<HDPrint Value=#OrgName#> [<HDPrint Value=#OrgCode#>] （用户数：<HDPrint Value=#UsrCount#>）</td>
+    <td class="Newtd2">组织类型：</td>
+    <td class="Newtd3">&nbsp;<HDPrint Value=#Atype#></td>
+  </tr>
+</table>
+
+<table class="SearchTb" cellpadding="0" cellspacing="1" style="width:100%" align="center">
+  <tr class="Searchtr1">
+    <td width="30%">包含用户</td>
+    <td width="70%" align="right">
+      <input type="checkbox" name="btnAddAll" onclick="return btnAddAllUsr()" value="1">添加所有用户&nbsp;
+      <input type="checkbox" name="btnDelAll" onclick="return btnDelAllUsr()" value="1">删除所有用户&nbsp;
+    </td>
+  </tr>
+</table>
+
+<iframe src="##HDNet_AppName##/__ExplainModule?Url=SysOrgUsrIframe&UsrGid=<HDPrint Value=#UsrGid#>&OrgGid=<HDPrint Value=#OrgGid#>" height="370" name="OrgUsr" style="width:100%" scrolling="no" noresize="noresize" frameborder="0"></iframe>
+
+ <table class="ListTb" cellpadding="0" cellspacing="1">
+    <tr class="Newtr1">
+      <td colspan="5">
+        <input type="hidden" name="IsEx" value="<HDPrint Value=#IsEx# Replace=#DBField2Input#>">
+        <input type="hidden" name="OrgGid" value="<HDPrint Value=#OrgGid#>">
+        <input type="hidden" name="OrgLayerCode" value="<HDPrint Value=#OrgLayerCode#>">
+        <input type="hidden" name="sAdd"> <!-- 存放原组织中没有的，现在增加的用户 -->
+        <input type="hidden" name="sDel"> <!-- 存放原组织中有的现在被删除的用户 -->
+        <input type="hidden" name="isHaveUsr">
+        <HDIF EqualNot(<HDPrint Value=#SORTID#>, 2001)>
+        <HDIF EqualNot(<HDPrint Value=#IsEx#>, 1)>
+          <input type="button" name="btnSaveUsr" value=" 保存 " class="NormalSbt" onclick="return btnSave()">
+          <input type="button" value=" 重置 " class="NormalSbt" onclick="location.reload()">
+        </HDIF>
+        <HDIF Equal(<HDPrint Value=#IsEx#>, 1)>
+          <HDIF Equal(<HDPrint Value=#UsrSetRT#>, 1)>
+            <input type="button" name="btnSaveUsr" value=" 保存 " class="NormalSbt" onclick="return btnSave()">
+            <input type="button" value=" 重置 " class="NormalSbt" onclick="location.reload()">
+         </HDIF>
+        </HDIF></HDIF>
+        <input type="button" value=" 返回 " class="NormalSbt" onclick="return btnReturnBack()">
+      </td>
+    </tr>
+  </table>
+</form>
+
+<script language="javascript">
+
+<HDLoop>
+  sT += ',\'<HDPrint Value=#OrgUsrGid#>\''
+</HDLoop>
+
+function btnReturnBack()
+{
+  if ('<HDPrint Value=#IsEx# Replace=#DBField2Js#>' == '1')
+  location.replace('##HDNet_AppName##/__ExplainModule?Url=SysOrgTreeExDtl&UsrGid=<HDPrint Value=#UsrGid#>&OrgGid=<HDPrint Value=#OrgGid#>');
+  else
+  location.replace('##HDNet_AppName##/__ExplainModule?Url=SysOrgTreeDtl&UsrGid=<HDPrint Value=#UsrGid#>&OrgGid=<HDPrint Value=#OrgGid#>');
+}
+
+
+function btnAddAllUsr()
+{
+  if(document.all.btnAddAll.checked == true)
+  {
+    document.all.btnDelAll.checked = false;
+  }
+}
+
+function btnDelAllUsr()
+{
+  if(document.all.btnDelAll.checked == true)
+  {
+    document.all.btnAddAll.checked = false;
+  }
+}
+
+function btnSave()
+{
+  if (event.srcElement.name == 'btnSaveUsr')
+  {
+    if(sT != '' || document.all.sAdd.value != '')
+      document.all.isHaveUsr.value = 1;
+    else
+      document.all.isHaveUsr.value = 0;
+    frmSysOrgRtMod.action = '##HDNet_AppName##/__ExplainModule?Url=SysOrgUsrModSave&UsrGid=<HDPrint Value=#UsrGid#>';
+    frmSysOrgRtMod.target = '_self';
+    frmSysOrgRtMod.submit();
+    frmSysOrgRtMod.action = '';
+  }
+}
+
+</script>

@@ -1,0 +1,142 @@
+[Permission]
+
+[Master]
+SQL=select ##ListSql## from HR_EMP emp, DEPT where emp.EntGid = __ENTGID__ and DEPT.entgid=__ENTGID__ and emp.deptgid = DEPT.gid and ##DefineFilter## and ##RightCheck##
+Count=select count(1) from HR_EMP emp, DEPT where emp.EntGid = __ENTGID__ and DEPT.entgid=__ENTGID__ and emp.deptgid = DEPT.gid and ##DefineFilter## and ##RightCheck##
+
+
+[Detail]
+SQLForCondition1=select * from HR_EMPREPORTDEFINE where EntGid = __ENTGID__ and REPORTID = ##REPORTID##
+
+
+
+[Where]
+1= and lower(EMP.GID) like '%' || lower(##GID##) || '%'
+2= and lower(EMP.CODE) like '%' || lower(##CODE##) || '%'
+3= and lower(EMP.NAME) like '%' || lower(##NAME##) || '%'
+4= and lower(EMP.SEX) like '%' || lower(##SEX##) || '%'
+5= and lower(EMP.POSITIONLEVEL) like '%' || lower(##POSITIONLEVEL##) || '%'
+6= and lower(EMP.POSITION) like '%' || lower(##POSITION##) || '%'
+7= and lower(EMP.STATURE) like '%' || lower(##STATURE##) || '%'
+8= and lower(EMP.WORKADDRESS) like '%' || lower(##WORKADDRESS##) || '%'
+9= and lower(EMP.SHIFT) like '%' || lower(##SHIFT##) || '%'
+10= and lower(EMP.PHONE) like '%' || lower(##PHONE##) || '%'
+11= and lower(EMP.BP) like '%' || lower(##BP##) || '%'
+12= and lower(EMP.MOBILEPHONE) like '%' || lower(##MOBILEPHONE##) || '%'
+13= and lower(EMP.EMAIL) like '%' || lower(##EMAIL##) || '%'
+14= and lower(EMP.PHOTO) like '%' || lower(##PHOTO##) || '%'
+15= and EMP.STAT in (^^selStat^^)
+16= and lower(EMP.ENAME) like '%' || lower(##ENAME##) || '%'
+17= and lower(EMP.IDCARD) like '%' || lower(##IDCARD##) || '%'
+18= and lower(EMP.DRIVECARD) like '%' || lower(##DRIVECARD##) || '%'
+19= and lower(EMP.PASSPORT) like '%' || lower(##PASSPORT##) || '%'
+20= and lower(EMP.OLDNAME) like '%' || lower(##OLDNAME##) || '%'
+21= and lower(EMP.HOMETOWN) like '%' || lower(##HOMETOWN##) || '%'
+22= and lower(EMP.HOMEPLACE) like '%' || lower(##HOMEPLACE##) || '%'
+23= and trunc(EMP.BIRTHDAY) >= to_date(##BBIRTHDAY##,'yyyy.mm.dd')
+24= and trunc(EMP.BIRTHDAY) <= to_date(##EBIRTHDAY##,'yyyy.mm.dd')
+25= and lower(EMP.HEALTH) like '%' || lower(##HEALTH##) || '%'
+26= and lower(EMP.POLITICAL) like '%' || lower(##POLITICAL##) || '%'
+27= and trunc(EMP.RTDAY) >= to_date(##BRTDAY##,'yyyy.mm.dd')
+28= and trunc(EMP.RTDAY) <= to_date(##ERTDAY##,'yyyy.mm.dd')
+29= and lower(EMP.RDDAY) >= to_date(##BRDDAY##,'yyyy.mm.dd')
+30= and lower(EMP.RDDAY) <= to_date(##ERDDAY##,'yyyy.mm.dd')
+31= and lower(EMP.NATION) like '%' || lower(##NATION##) || '%'
+32= and lower(EMP.LIVEADDRESS) like '%' || lower(##LIVEADDRESS##) || '%'
+33= and lower(EMP.SHLIVEADDRESS) like '%' || lower(##SHLIVEADDRESS##) || '%'
+34= and lower(EMP.ZIPCODE) like '%' || lower(##ZIPCODE##) || '%'
+35= and lower(EMP.PERSONALTEL) like '%' || lower(##PERSONALTEL##) || '%'
+36= and lower(EMP.STREET) like '%' || lower(##STREET##) || '%'
+37= and lower(EMP.DOMICILE) like '%' || lower(##DOMICILE##) || '%'
+38= and lower(EMP.CURHK) like '%' || lower(##CURHK##) || '%'
+39= and lower(EMP.CURHKZIPCODE) like '%' || lower(##CURHKZIPCODE##) || '%'
+40= and lower(EMP.OLDHK) like '%' || lower(##OLDHK##) || '%'
+41= and lower(EMP.HKDATE) = to_date(##HKDATE##,'yyyy.mm.dd')
+43= and lower(EMP.HOBBY) like '%' || lower(##HOBBY##) || '%'
+44= and lower(EMP.ISMARRIED) like '%' || lower(##ISMARRIED##) || '%'
+45= and lower(EMP.FAMILY) like '%' || lower(##FAMILY##) || '%'
+46= and lower(EMP.PARTNERNAME) like '%' || lower(##PARTNERNAME##) || '%'
+47= and lower(EMP.PARTNERIDCARD) like '%' || lower(##PARTNERIDCARD##) || '%'
+48= and lower(EMP.WORKSPACE) like '%' || lower(##WORKSPACE##) || '%'
+49= and lower(EMP.CHILDREN_NUM) like '%' || lower(##CHILDREN_NUM##) || '%'
+50= and lower(EMP.EDUCATION) like '%' || lower(##EDUCATION##) || '%'
+51= and lower(EMP.SCHOOL) like '%' || lower(##SCHOOL##) || '%'
+52= and lower(EMP.MAJOR) like '%' || lower(##MAJOR##) || '%'
+53= and lower(EMP.GRDATE) >= to_date(##BGRDATE##,'yyyy.mm.dd')
+54= and lower(EMP.GRDATE) <= to_date(##EGRDATE##,'yyyy.mm.dd')
+55= and lower(EMP.LANGUAGE) like '%' || lower(##LANGUAGE##) || '%'
+56= and lower(EMP.HOWINLANGUAGE) like '%' || lower(##HOWINLANGUAGE##) || '%'
+57= and lower(EMP.COMPUTER) like '%' || lower(##COMPUTER##) || '%'
+58= and lower(EMP.ZHICHENG) like '%' || lower(##ZHICHENG##) || '%'
+59= and lower(EMP.EVALUATE) like '%' || lower(##EVALUATE##) || '%'
+60= and lower(EMP.EXPECT) like '%' || lower(##EXPECT##) || '%'
+61= and lower(EMP.OLDORG) like '%' || lower(##OLDORG##) || '%'
+62= and lower(EMP.OLDORGADDRESS) like '%' || lower(##OLDORGADDRESS##) || '%'
+63= and lower(EMP.OLDORGTEL) like '%' || lower(##OLDORGTEL##) || '%'
+64= and trunc(EMP.OLDORGDATE) = to_date(##OLDORGDATE##, 'yyyy.mm.dd')
+66= and lower(EMP.FILECODE) like '%' || lower(##FILECODE##) || '%'
+67= and lower(EMP.DOCADDRESS) like '%' || lower(##DOCADDRESS##) || '%'
+68= and lower(EMP.DOCTIME) = to_date(##DOCTIME##, 'yyyy.mm.dd')
+69= and lower(EMP.WORKRELATION) like '%' || lower(##WORKRELATION##) || '%'
+70= and lower(EMP.WORKSTARTDATE) >= to_date(##BWORKSTARTDATE##, 'yyyy.mm.dd')
+71= and lower(EMP.WORKSTARTDATE) <= to_date(##EWORKSTARTDATE##, 'yyyy.mm.dd')
+72= and trunc(EMP.JOINDATE) >= to_date(##BJOINDATE##, 'yyyy.mm.dd')
+73= and trunc(EMP.JOINDATE) <= to_date(##EJOINDATE##, 'yyyy.mm.dd')
+74= and trunc(EMP.LEAVEDATE) >= to_date(##BLEAVEDATE##, 'yyyy.mm.dd')
+75= and trunc(EMP.LEAVEDATE) <= to_date(##ELEAVEDATE##, 'yyyy.mm.dd')
+76= and lower(EMP.LEAVEREASON) like '%' || lower(##LEAVEREASON##) || '%'
+77= and lower(EMP.PROBATION) like '%' || lower(##PROBATION##) || '%'
+78= and lower(EMP.SALARYCARD) like '%' || lower(##SALARYCARD##) || '%'
+79= and lower(EMP.HEALTHCARD) like '%' || lower(##HEALTHCARD##) || '%'
+80= and lower(EMP.OLDAGECARD) like '%' || lower(##OLDAGECARD##) || '%'
+81= and lower(EMP.PUBLICCARD) like '%' || lower(##PUBLICCARD##) || '%'
+82= and lower(EMP.ACCOUNTCARD) like '%' || lower(##ACCOUNTCARD##) || '%'
+83= and lower(EMP.SALARY) like '%' || lower(##SALARY##) || '%'
+84= and lower(EMP.CURRENCY) like '%' || lower(##CURRENCY##) || '%'
+85= and lower(EMP.PAYTYPE) like '%' || lower(##PAYTYPE##) || '%'
+86= and lower(EMP.TAX) like '%' || lower(##TAX##) || '%'
+87= and lower(EMP.VACATION) like '%' || lower(##VACATION##) || '%'
+88= and lower(EMP.FULI) like '%' || lower(##FULI##) || '%'
+89= and lower(EMP.FULI_STARTDATE) >= to_date(##BFULI_STARTDATE##, 'yyyy.mm.dd')
+90= and lower(EMP.FULI_STARTDATE) <= to_date(##EFULI_STARTDATE##, 'yyyy.mm.dd')
+91= and lower(EMP.COMPANY_NAME) like '%' || lower(##COMPANY_NAME##) || '%'
+92= and lower(EMP.COMPANY_NONGBAO) like '%' || lower(##COMPANY_NONGBAO##) || '%'
+93= and lower(EMP.COMPANY_SHEBAO) like '%' || lower(##COMPANY_SHEBAO##) || '%'
+94= and lower(EMP.COMPANY_XUHAO) like '%' || lower(##COMPANY_XUHAO##) || '%'
+95= and lower(EMP.FULI_ENDDATE) >= to_date(##BFULI_ENDDATE##, 'yyyy.mm.dd')
+96= and lower(EMP.FULI_ENDDATE) <= to_date(##EFULI_ENDDATE##, 'yyyy.mm.dd')
+97= and lower(EMP.ZHUANZHENGDATE) >= to_date(##BZHUANZHENGDATE##, 'yyyy.mm.dd')
+98= and lower(EMP.ZHUANZHENGDATE) <= to_date(##EZHUANZHENGDATE##, 'yyyy.mm.dd')
+99= and lower(EMP.JOINMETHOD) like '%' || lower(##JOINMETHOD##) || '%'
+100= and lower(EMP.RCMNAME) like '%' || lower(##RCMNAME##) || '%'
+101= and lower(EMP.RCMTEL) like '%' || lower(##RCMTEL##) || '%'
+102= and lower(EMP.RCMRLT) like '%' || lower(##RCMRLT##) || '%'
+103= and lower(EMP.URGENCY) like '%' || lower(##URGENCY##) || '%'
+104= and lower(EMP.MEMO) like '%' || lower(##MEMO##) || '%'
+105= and lower(DEPT.CODE2) like '%' || lower(##sDeptCode##) || '%'
+106= and lower(DEPT.NAME) like '%' || lower(##sDeptName##) || '%'
+
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+
+
+[DefaultOrderBy]
+DefaultOrderBy=##OrderSql##
+
+[GroupBy]
+
+[AddtionalSQL]
+SQL1=
+
+[AddInAhead]
+Report=HrReportDisplay
+
+[Title]
+Text1=人力资源-员工列表
+
+PageKind=2
+
+

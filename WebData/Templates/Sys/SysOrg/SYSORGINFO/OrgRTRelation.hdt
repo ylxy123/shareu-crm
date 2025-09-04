@@ -1,0 +1,4 @@
+<HDLoop>
+  <input type="hidden" name="UpperOrgGid_1" value="<HDPrint Value=#UpperOrgGid# Replace=#DBField2Input#>">
+  <input type="hidden" name="UpperLayerCode_1" value="<HDPrint Value=#UpperLayerCode# Replace=#DBField2Input#>">
+</HDLoop>

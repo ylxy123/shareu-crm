@@ -1,0 +1,57 @@
+[Permission]
+SQL=
+
+[Master]
+SQL=select code, Name, RTID, ReadTime from (select distinct c.Code Code, C.Name Name, max(substr(a.RTID, 3, 1)) RTID, nvl(to_char(d.ReadTime,'yyyy.mm.dd hh24:mi:ss'), 'Î´ÔÄ¶Á') ReadTime  from Doc_RT a, v_Org_Usr b, Usr c, Doc_Read d where a.EntGid=__ENTGID__ and b.EntGid=__ENTGID__ AND c.EntGid=__ENTGID__ AND d.EntGid(+)=__ENTGID__ and a.SortGid = ##SortGid## and (substr(a.RTID, 2, 1) = '1' or substr(a.RTID, 3, 1) = '1') and a.UsrGidEx = b.OrgGid and b.UsrGid = c.Gid and d.Gid(+) = ##Gid## and c.Gid = d.UsrGid(+) group by c.code, c.name,readtime) where 1=1
+
+Count=select Count(Code) from (select distinct c.Code Code, C.Name Name, max(substr(a.RTID, 3, 1)) RTID, nvl(to_char(d.ReadTime,'yyyy.mm.dd hh24:mi:ss'), 'Î´ÔÄ¶Á') ReadTime  from Doc_RT a, v_Org_Usr b, Usr c, Doc_Read d where a.EntGid=__ENTGID__ and b.EntGid=__ENTGID__ AND c.EntGid=__ENTGID__ AND d.EntGid(+)=__ENTGID__ and a.SortGid = ##SortGid## and (substr(a.RTID, 2, 1) = '1' or substr(a.RTID, 3, 1) = '1') and a.UsrGidEx = b.OrgGid and b.UsrGid = c.Gid and d.Gid(+) = ##Gid## and c.Gid = d.UsrGid(+) group by c.code, c.name,readtime) where 1=1
+
+[Detail]
+SQL=
+Count=
+Insert=
+Update=
+Delete=
+
+
+[Where]
+1= and Code like '%' || lower(##txtCode##) || '%'
+2= and Name like '%' || lower(##txtName##) || '%'
+3= and nvl(RTID, '0') = ##selRTID##
+4= and decode(ReadTime, 'Î´ÔÄ¶Á', '0', '1') = ##selRead##
+5= 
+6= 
+7= 
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy= ReadTime, code, Name
+
+[GroupBy]
+GroupBy= 
+
+[LoopSQL]
+
+
+[Title]
+ChangePage=1
+;ChangePageRow=10
+Log=
+PageKind=2
+Text1=¹«¸æÔÄ¶ÁÇé¿ö
+Text2=
+Text3=
+Text4=
+Text5=
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=

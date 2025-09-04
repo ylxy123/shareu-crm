@@ -1,0 +1,4 @@
+<script>
+  alert("修改员工<HDPrint Value=#NAME#>信息成功！");
+  location.replace("##HDNet_AppName##/__hrmodule?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Input#>&GID=<HDPrint Value=#GID# Replace=#DBField2Input#>&url=HrEmpOthersMod");
+</script>

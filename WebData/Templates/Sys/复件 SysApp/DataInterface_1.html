@@ -1,0 +1,112 @@
+<form name="frmDataInterface_Post" method="POST" action="">
+<table id="tbDataInterface" class="ListTb" cellspacing="1" cellpadding="0" style="width:100%; border: 1px solid black;background:white;filter:progid:DXImageTransform.microsoft.shadow(color=#666666,direction=125,strength=5) ">
+  <tr class="ListTr1">
+    <td align="right">
+    <TABLE id="tb_DataInterface_Title" style="width:100%">
+    <TR>
+    	<TD width="99%" id="tdOwn_DataInterface_Title" onmousedown=" window.parent.dragObj=window.parent.DivDataInterface2;window.parent.drag=1" onmouseover="this.style.cursor='move'">&nbsp;</TD>
+    	<TD width="1%"><input type="button" name="btndisplaynone" value="X" class="NormalSbt" style="padding-top:0px;padding-left:0px;height:18;width:18" onclick="return ShutDownDataInterface()"></TD>
+    </TR>
+    </TABLE>
+    
+    </td>
+  </tr>
+  <tr>
+    <td valign=top>
+    <!--查询条件-->
+    ##param8##
+
+    <!--翻页函数-->
+    ##param1##
+
+    <!--数据内容-->
+  <table class="ListTb" cellspacing="1" cellpadding="0">
+  </form>
+    ##param2##
+    <tr class="ListTr1">
+      ##param3##
+    </tr>
+    ##param4##
+  </table>
+
+  </td>
+  </tr>
+  <tr class="ListTr1">
+    <TD align=right onmousedown=" window.parent.dragObj=window.parent.DivDataInterface2;window.parent.drag=1" onmouseover="this.style.cursor='move'">&nbsp;</TD>
+  </TR>
+</table>
+
+<script language="JavaScript">
+if (document.all.tbDataInterface.clientHeight < 400)
+  document.all.tbDataInterface.style.height = 400;
+window.parent.document.all.DivDataInterface.style.height = document.all.tbDataInterface.clientHeight + 6;
+window.parent.document.all.DivDataInterface2.style.height = document.all.tbDataInterface.clientHeight + 6;
+
+window.document.onmousemove = mouseMove;
+window.document.onmousedown = mouseDown;
+window.document.onmouseup = window.parent.mouseUp;
+window.document.ondragstart = mouseStop;
+//window.document.onselectstart = mouseStop;
+document.all.tb_DataInterface_Title.onselectstart = mouseStop;
+
+document.all.tdOwn_DataInterface_Title.innerHTML = '<b><font color="black">' + document.all.Own_DataInterface_Title.value + '</font></b>';
+
+function ShutDownDataInterface()
+{
+	if (event.srcElement.name=='btndisplaynone')
+	{
+		window.parent.DivDataInterface.style.display='none';
+		window.parent.DivDataInterface2.style.display='none';
+		return false;
+	}
+}
+
+function mouseDown() 
+{
+	if (window.parent.drag) 
+	{
+		window.parent.clickleft = window.event.clientX - parseInt(window.parent.dragObj.style.left)
+		window.parent.clicktop = window.event.clientY - parseInt(window.parent.dragObj.style.top)
+		window.parent.subWindowClickLeft = window.event.screenX - parseInt(window.parent.dragObj.style.left)
+		window.parent.subWindowClickTop = window.event.screenY - parseInt(window.parent.dragObj.style.top)
+		window.parent.move = 1
+	}
+}
+
+
+function mouseMove() 
+{
+	if (window.parent.move) 
+	{
+    window.parent.dragObj.style.display = '';
+		window.parent.dragObj.style.left = window.event.clientX - window.parent.clickleft
+		window.parent.dragObj.style.top = window.event.clientY - window.parent.clicktop
+	}
+}
+
+function mouseStop() 
+{
+	window.event.returnValue = false
+}
+
+
+
+function returnvalue()
+{
+	WinObj = window.parent;
+	if (WinObj == null) WinObj = window.opener;
+	if (WinObj == null) {
+		alert('父窗口不存在，无法继续操作！');
+		return false;
+	}
+
+	if (returnvalue.arguments.length > 0)
+	{
+		if (!WinObj.closed){
+			##param5##
+			##param6##
+		}
+		##param7##WinObj.document.all.DivDataInterface.style.display='none';
+	}
+}
+</script>

@@ -1,0 +1,315 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/DataInterface.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/fckeditor/fckeditor.js)##"></script>
+
+<script language="javascript">
+function GetSingle(aNo,obj2)
+{
+  //return true;
+  //保证被选择对象只被选择一次
+  //OBJ1,OBJ2的内容同上
+  var i;
+  for (i=0;i<obj2.length ;i++ )
+  {
+    if (obj2.options[i].value == aNo)
+    {
+      alert('请勿重复选择');
+      return false;
+    }
+  }
+  return true;
+}
+
+function CallBackFun(aNo,aText, aText1)
+{
+  if (GetSingle(aNo,frmDocAdd.selRelease))
+  {
+    var oOption = document.createElement("OPTION");
+    oOption.text=aText1 + '[' + aText + ']';
+    oOption.value=aNo;
+    frmDocAdd.selRelease.add(oOption);
+  }
+}
+
+function DelClick(obj)
+{
+  if (obj.selectedIndex >= 0) 
+    obj.remove(obj.selectedIndex);
+}
+
+function AddAttach(sFileName)
+{
+  if (sFileName == '') return false;
+
+  var oOption=document.createElement("OPTION");
+  oOption.text=sFileName
+  oOption.value=sFileName
+
+  for (j=0; j < document.all.selFileList.length; j++)
+  {
+    if (document.all.selFileList.options[j].value == oOption.value)
+    {
+      alert('已经存在该附件！');
+      return false
+    }
+  }
+  document.all.selFileList.add(oOption);
+}
+
+function Check(obj, sUrl)
+{
+  var i;
+  var iCount;
+
+  //判断标题
+  if (obj.txtTitle.value.length < 1)
+  {
+    alert('请填写公告标题！');
+    obj.txtTitle.focus();
+    return false;
+  }
+  //判断公告分类
+  if (obj.selSortGid.value=='')
+  {
+    alert('请选择公告分类！');
+    obj.selSortGid.focus();
+    return false;
+  }
+  //有效日期
+  if (!isValidDate(obj.txtExpire.value))
+  {
+    alert('有效日期填写错误！');
+    obj.txtExpire.focus();
+    return false;
+  }
+  if (obj.txtExpire.value == '')
+  {
+    alert('请填写有效日期！');
+    obj.txtExpire.focus();
+    return false;
+  }
+  if (obj.txtExpire.value == obj.txtHidenExpire.value)
+  {
+    if (!confirm("公告有效期为系统默认30天，是否确认发布公告？")) 
+    {
+      obj.txtExpire.focus();
+      return false;
+    }
+  }
+  if (DatesCompare( obj.txtExpire.value, 'now') < 0)
+  {
+    alert('有效期必须大于或者等于填写日期！');
+    obj.txtExpire.focus();
+    return false;
+  }
+
+  //判断工号内容是否为空
+  var oEditor = FCKeditorAPI.GetInstance('txtrContent');
+  if (oEditor.GetXHTML(true) == '')
+  {
+    alert('请填写公告内容！');
+    oEditor.SetHTML("",true);
+    oEditor.Focus();
+    return false;
+  }
+
+  for (i=0 ;i<obj.length;i++ )
+  { 
+    s=obj[i].name;
+    if (s=='') continue;
+    if (s.substr(0, 7) == 'txtLink')
+    {
+      if (obj[i].value=='') 
+      {  
+        alert('请填写链接, 如果没有链接请删除！');
+        obj[i].focus();
+        return false;
+      }
+    }
+  }
+  //合并文件名称
+  for (i = 0; i < obj.selFileList.length; i++)
+    obj.selFileList.options[i].selected = true;
+
+  obj.action = '##HDNet_AppName##/__ExplainModule?url=' + sUrl + '&UsrGid=<HDPrint Value=#UsrGid#>'
+  obj.submit();
+  return true;
+}
+</script>
+<form name="frmDataInterface_1" >
+  <input type="hidden" name="DataInterface_Title" value="对象导入列表">
+  <!--在实际应用中sql语句应该加密-->
+  <input type="hidden" name="DataInterface_Sql" value="select gid, code, name , type from (select distinct b.gid gid, b.code code, b.name name, '组织' type  from org a, org b where substr(b.layercode, 1, length(a.layercode)) = a.layercode and b.entgid = '<HDPrint Value=#EntGid#>' and a.entgid = b.entgid and a.isroot = 10 union select gid ,code, name, '用户' type from usr where entgid='<HDPrint Value=#EntGid#>' and stat=10)">
+  <input type="hidden" name="DataInterface_CountSql" value="select count(*) from (select distinct b.gid gid, b.code code, b.name name from org a, org b where substr(b.layercode, 1, length(a.layercode)) = a.layercode and b.entgid = '<HDPrint Value=#EntGid#>' and a.entgid = b.entgid and a.isroot = 10 union select gid ,code, name from usr where entgid='<HDPrint Value=#EntGid#>' and stat=10)">
+  <input type="hidden" name="DataInterface_OrderSql" value="order by code">
+  <input type="hidden" name="DataInterface_UsrGid" value="<HDPrint Value=#UsrGid#>">
+  <input type="hidden" name="DataInterface_AppName" value="##HDNet_AppName##">
+  <!--在实际应用中sql语句应该加密-->
+  <input type="hidden" name="DataInterface_Cols" value="2^对象代码^left^300">
+  <input type="hidden" name="DataInterface_Cols" value="3^对象名称^left^150">
+  <input type="hidden" name="DataInterface_Cols" value="4^对象类型^left^150">
+  <input type="hidden" name="DataInterface_FieldTo" value="">
+  <input type="hidden" name="DataInterface_FieldBy" value="1^2^3">
+  <input type="hidden" name="DataInterface_CallBckFunc" value="CallBackFun">
+  <input type="hidden" name="DataInterface_Close" value="false">
+  
+  <input type="hidden" name="DataInterface_Search" value="code^代码^1">
+  <input type="hidden" name="DataInterface_Search" value="name^名称^1">
+  <input type="hidden" name="DataInterface_Search" value="">
+  <input type="hidden" name="DataInterface_Search_Sql" value="">
+  <input type="hidden" name="DataInterface_Search_Cols" value="">
+</form>
+<form name="frmDocAdd" method="post" action="">
+<table class="NewTb" cellpadding="0" cellspacing="1"  >
+  <tr class="NewTr1" >
+    <td colspan="4">新公告</td>
+  </tr>
+  <tr > 
+    <td nowrap class="newtd1" width="15%">标题</td>
+    <td colspan=3 width="85%" class=newtd3> 
+      <input type="text" name="txtTitle" size=100 maxlength="120" value="<HDPrint Value=#title# Replace=#DBField2Input#>" >
+      <FONT COLOR="red">*</FONT>
+      <input type="hidden" name="DocSortGid" value="<HDPrint Value=#DocSortGid#>">
+      <input type="hidden" name="hdDocID" value="<HDPrint Value=#gid#>">
+    </td>
+  </tr>
+  <tr > 
+    <td class=newtd1 valign="top" width="15%">公告分类</td>
+    <td width="35%" class=newtd3 colspan="3"><select name="selSortGid" style="width:200">
+      <HDPrint Value=#SortInf# Replace=#None#>
+      </select></td>
+  </tr><tr >
+    <td nowrap class=newtd1 width="15%">有效日期</td>
+    <td width="35%" class=newtd3> 
+      <input type="text" name="txtExpire" size=20 maxlength="10" value="<HDPrint Value=#expiredate#>" >
+      <input type="hidden" size=20 maxlength="10" name="txtHidenExpire" value="<HDPrint Value=#expiredate#>">
+      &nbsp;<FONT COLOR="red">[YYYY.MM.DD]</FONT>
+    </td>
+    <td nowrap class=newtd1 width="15%" >级别</td>
+    <td width="35%" class=newtd3>
+      <select name="selAlevel" style="width:132" >
+        <option value="5">普通</option>
+        <option value="10">重要</option>
+      </select>
+    </td>
+  </tr>
+  <tr height=100 >
+    <td class=newtd1>添加附件<br><br><input type="button" value="删除" class="NormalSbt" onclick="DelClick(frmDocAdd.selFileList);"></td>
+    <td class=newtd3 colspan="3">
+      <SELECT NAME="selFileList" size=8 style="width:200"  multiple>
+      <HDPrint Value=#DocAttachList# Replace=#None#>
+      </SELECT>
+      <input type="hidden" name="HDTempPath" value="<HDPrint Value=#NewGid#>">
+      <BR>
+      <iframe FRAMEBORDER=0 SCROLLING=NO src="/bin/FileUpload.dll?UploadPath=<HDPrint Value=#NewGid#>&CallBackFun=AddAttach" height=28></iframe>
+    </td>
+  </tr>
+  <tr>
+    <td class=newtd1 width="15%">公<br>告<br>内<br>容</td>
+    <td colspan=3  width="85%" valign=top class=newtd3>
+      <textarea rows=10 name="txtrContent" style="width:100%;"></textarea>
+    </td>
+  </tr>
+  <tr >
+    <td class=newtd1 width="15%" valign=top>
+      相关链接<Br>
+      <A HREF="javascript:onclick=insTR()">增加链接</A>
+    </td>
+    <td colspan=3 width="85%" class=newtd3 >
+      <Table id="tabLink" cellpadding=0 cellspacing=0 width=100%>
+      <Tr ID="tr0" HEIGHT=1>
+        <Td width="15%"></td>
+        <Td width="30%"></Td>
+        <Td width="10%"></td>
+        <Td width="30%"></Td>
+        <Td WIDTH="10%"></Td>
+      </Tr>
+      <script>
+        var i = 1;
+      </script>
+      <HDLoop>
+        <script>
+          document.write('<Tr ID="tr1">');
+          document.write('<Td width="15%">&nbsp;链接地址：</td>');
+          document.write('<Td><INPUT Maxlength="512" NAME="txtLink_' + i + '" Style="width:200" value="<HDPrint Value=#url#>"></Td>');
+          document.write('<Td width="10%">&nbsp;说明：</td>');
+          document.write('<Td><INPUT Maxlength="128" NAME="txtTitleLink_' + i + '" Style="width:200" value="<HDPrint Value=#title#>"></Td>');
+          document.write('<Td WIDTH="10%">&nbsp;<INPUT NAME="btnDelTR_' + i + '" TYPE="BUTTON" onclick="delTR()" VALUE="删除链接" CLASS="NormalSbt"></Td>');
+          document.write('</Tr>');
+          i = i + 1;
+        </script>
+      </HDLoop>
+      </Table>
+    </td>
+  </tr>
+  <tr class="NewTr1">
+    <td colspan="4" >
+    <input type="button" value="&nbsp;发布&nbsp;" onclick="return Check(frmDocAdd, 'DocAddSave')" class="NormalSbt">
+    <input type="button" value="&nbsp;返回&nbsp;" onclick="history.back()" class="NormalSbt">
+    </td>
+  </tr>
+</table>
+<INPUT TYPE="hidden" NAME="hdTempFilePath" value="">
+</form>
+<SCRIPT LANGUAGE="JavaScript">
+var salevel = '<HDPrint Value=#alevel# Replace=#DBFiled2Input#>';
+if (salevel == '') 
+{
+  frmDocAdd.selAlevel.value = '5';
+}
+else
+{
+  frmDocAdd.selAlevel.value = salevel;
+}
+if ('<HDPrint Value=#sortgid#>' != '')
+{
+  frmDocAdd.selSortGid.value='<HDPrint Value=#sortgid#>';
+}
+
+window.onload = function()
+{
+  var oFCKeditor = new FCKeditor('txtrContent');
+  var s = '';
+  s = '##GetWebRootPath(/Scripts/fckeditor/fckeditor.js)##';
+  s = s.substr(0, s.indexOf('fckeditor.js'));
+  oFCKeditor.BasePath = s;
+  oFCKeditor.ReplaceTextarea();
+}
+
+function insTR()
+{
+  var tr,td
+  var regvar = /\"/g;
+
+  if (insTR.arguments[0]==null) insTR.arguments[0]='';
+  else insTR.arguments[0]=insTR.arguments[0].replace(regvar,'&quot;');
+  if (insTR.arguments[1]==null) insTR.arguments[1]='';
+  else insTR.arguments[1]=insTR.arguments[1].replace(regvar,'&quot;');
+
+  tr = tabLink.insertRow();
+  tr.id = "tr" + (tabLink.rows.length + 1);
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin','&nbsp;链接地址：');
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin','<INPUT Maxlength="512" NAME="txtLink_'+ tabLink.rows.length + 1 +'" Style="width:200" value="' + insTR.arguments[0] + '">');
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin','&nbsp;说明：');
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin','<INPUT Maxlength="128" NAME="txtTitleLink_'+ tabLink.rows.length + 1 +'" Style="width:200" value="' + insTR.arguments[1] + '">');
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin','&nbsp;<INPUT TYPE="BUTTON" onclick="delTR()" VALUE="删除链接" CLASS="NormalSbt">');
+}
+function delTR()
+{
+  tr = event.srcElement.parentElement.parentElement;
+  tr.removeNode(true);
+}
+if (frmDocAdd.txtExpire.value=="")
+{
+  frmDocAdd.txtExpire.value='<HDPrint Value=#txtExpire#>';
+}
+if (frmDocAdd.txtHidenExpire.value=="")
+{
+  frmDocAdd.txtHidenExpire.value='<HDPrint Value=#txtExpire#>';
+}
+</SCRIPT>

@@ -1,0 +1,45 @@
+[Permission]
+
+[Master]
+SQL=select distinct a.gid, a.code code, a.name name, a.position position, a.mobilephone MOBILEPHONE, a.Phone Phone, a.email EMAIL, a.PERSONALTEL, a.stat, a.deptgid Dept, b.name deptname, b.code1 layercode, b.code2 code from hr_emp a, dept b where a.EntGid = __ENTGID__ and b.EntGid = __ENTGID__ and a.deptgid = b.gid and a.stat not in (2, 3, 4, 5) and b.code1 like '^^DEPTLAYERCODE^^' || '%'
+
+Count=select Count(distinct a.gid) from hr_emp a, dept b where a.EntGid = __ENTGID__ and b.EntGid = __ENTGID__ and a.deptgid = b.gid and a.stat not in (2, 3, 4, 5) and b.code1 like '^^DEPTLAYERCODE^^' || '%'
+ 
+
+
+
+[Detail]
+SQLForCondition1=select nvl((select code1 from dept a where EntGid = __ENTGID__ and Gid = '^^DEPTGID^^'), '%') DEPTLAYERCODE from dual
+
+SQL1=select name from dept where EntGid = __ENTGID__ and gid = '^^DEPTGID^^'
+
+
+[Where]
+1= and a.name like '%' || ##txtNAME## || '%'
+2= and a.code like '%' || ##txtCODE## || '%'
+3= and b.name like '%' || ##txtDEPT## || '%'
+4= and a.position like '%' || ##txtPOSITION## || '%'
+5= and a.stat in (^^selStat^^)
+6= and (a.PHONE like '%'||##txtPHONE##||'%' or a.mobilephone like '%'||##txtPHONE##||'%' or a.Email like  '%'||##txtPHONE##||'%')
+
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=##txtORDERBY##
+
+
+[DefaultOrderBy]
+DefaultOrderBy=a.code, b.code1 ,b.code2
+
+[GroupBy]
+
+[AddtionalSQL]
+
+
+[Title]
+Text1=人力资源信息列表
+
+ChangePage=1
+PageKind=2

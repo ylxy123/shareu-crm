@@ -1,0 +1,42 @@
+<HDLoop>
+  if ('<HDPrint value=#AppSort#>' == 'require')
+  {
+    datatemp1 = datatemp1 + '<tr class="listtr3" valign="top">'
+                          + '<td>[<HDPrint value=#CCode#>]<HDPrint value=#CName#></td>'
+                          + '<td>[<HDPrint value=#PCode#>]<HDPrint value=#PName#></td>'
+                          + '<td><HDPrint value=#RTSort1#></td>'
+                          + '<td><HDPrint value=#RTSort2#></td>'
+                          + '<td><HDPrint value=#RTSort3#></td>'
+                          + '<td><HDPrint value=#RTSort4#></td>'
+                          + '<td><HDPrint value=#RTSort5#></td>'
+                          + '<td><HDPrint value=#RTSort10#></td>'
+                          + '<td><HDPrint value=#Atype1#></td>'
+                          + '</tr>';
+  }
+  else if ('<HDPrint value=#AppSort#>' == 'demand')
+  {
+    datatemp2 = datatemp2 + '<tr class="listtr3" valign="top">'
+                          + '<td>[<HDPrint value=#CCode#>]<HDPrint value=#CName#></td>'
+                          + '<td>[<HDPrint value=#PCode#>]<HDPrint value=#PName#></td>'
+                          + '<td><HDPrint value=#RTSort1#></td>'
+                          + '<td><HDPrint value=#RTSort2#></td>'
+                          + '<td><HDPrint value=#Atype1#></td>'
+                          + '</tr>';
+  }
+  else if ('<HDPrint value=#AppSort#>' == 'project')
+  {
+    datatemp3 = datatemp3 + '<tr class="listtr3" valign="top">'
+                          + '<td>[<HDPrint value=#CCode#>]<HDPrint value=#CName#></td>'
+                          + '<td>[<HDPrint value=#PCode#>]<HDPrint value=#PName#></td>'
+                          + '<td><HDPrint value=#RTSort1#></td>'
+                          + '<td><HDPrint value=#RTSort2#></td>'
+                          + '<td><HDPrint value=#RTSort3#></td>'
+                          + '<td><HDPrint value=#RTSort4#></td>'
+                          + '<td><HDPrint value=#RTSort5#></td>'
+                          + '<td><HDPrint value=#RTSort6#></td>'
+                          + '<td><HDPrint value=#RTSort7#></td>'
+                          + '<td><HDPrint value=#RTSort10#></td>'
+                          + '<td><HDPrint value=#Atype2#></td>'
+                          + '</tr>';
+  }
+</HDLoop>

@@ -1,0 +1,35 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<form name="frmBBS" method="Post" action="##HDNet_AppName##/__ExplainModule?Url=BBSAdminGroupModSave&UsrGid=<HDPrint Value=#UsrGid#>">
+<table class=newtb1 cellspacing="1" cellpadding="0" align="center">
+	<col style="padding-left:4px;width:100" valign=top>
+	<col style="padding-left:4px;">
+	<tr>
+		<td class=newtd1>论坛组名称<input type="hidden" name="GroupGid" value="<HDPrint Value=#GroupGid# Replace=#DBField2Input#>"></td>
+		<td class=newtd3><INPUT TYPE="text" NAME="GroupName" maxlength=32 style="width:100%" value="<HDPrint Value=#GroupName# Replace=#DBField2Input#>"></td>
+	</tr>
+	<tr>
+		<td class= newtd1 colspan=7>
+			<INPUT TYPE="button" name="btnAddSave" value=" 保存 " onclick="return check()" class=normalsbt>
+			<INPUT TYPE="button" value=" 关闭 " onclick="javascript:window.close();" class=normalsbt>
+		</td>
+	</tr>
+</table>
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+function check()
+{
+	if (event.srcElement.name == 'btnAddSave')
+	{
+		if (Trim(frmBBS.GroupName.value) == '')
+		{
+			alert('论坛组名称必须填写！');
+			frmBBS.GroupName.focus();
+			return false;
+		}
+		frmBBS.submit();
+		return true;
+	}
+}
+
+</SCRIPT>

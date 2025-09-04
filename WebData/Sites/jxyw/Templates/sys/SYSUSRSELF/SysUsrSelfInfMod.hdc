@@ -1,0 +1,40 @@
+[Permission]
+
+[Master]
+
+
+
+[Detail]
+SQL1=select a.gid gid, a.name txtUsrName, a.code txtUsrCode, a.phone txtPhone, a.email txtEmail, a.memo txtMemo, a.sessionexpire/60 sessionexpire, a.SignPicture SignPicture from usr a, usr_alias b where a.EntGid = __ENTGID__ and a.entgid = b.entgid and a.gid = b.gid and a.code = b.code and a.gid = ##UsrGid##
+
+SQL2=select nvl(Fate1,0) Fate1,nvl(Fate2,0) + nvl(Fate8,0) Fate2,nvl(Fate3,0) + nvl(Fate9,0) Fate3,nvl(Fate4,0) Fate4,nvl(Fate6,0) Fate6,nvl(Fate7,0) Fate7 from HD_HrHoliday where ENTGID = __ENTGID__ and Ayear = ##CurYear## and HoEmpGid = (select distinct gid from hr_emp where ENTGID = __ENTGID__ and UsrGid = ##UsrGid##)
+
+
+SQL3=select sex from hr_emp where ENTGID = __ENTGID__ and UsrGid = ##UsrGid##
+
+[Where]
+1=
+
+[DefaultWhere]
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+SQL1=
+
+[Title]
+Text1=个人信息修改
+
+ChangePage=0
+PageKind=2
+
+
+[Ajax]
+Detail1=
+

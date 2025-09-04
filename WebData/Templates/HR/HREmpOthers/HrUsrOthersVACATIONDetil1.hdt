@@ -1,0 +1,11 @@
+
+<HDLoop>
+  <tr>
+    <td class=newtd3>&nbsp;<HDPrint Value=#TYPE#></td>
+    <td class=newtd3>&nbsp;<HDPrint Value=#STARTDATE#></td>
+    <td class=newtd3>&nbsp;<HDPrint Value=#ENDDATE#></td>
+    <td class=newtd3>&nbsp;<HDPrint Value=#TOTALDATE#></td>
+    <td class=newtd3>&nbsp;<HDPrint Value=#WORKTRAN#></td>
+    <td class=newtd3>&nbsp;<HDPrint Value=#MEMO#></td>
+  </tr>
+</HDLoop>

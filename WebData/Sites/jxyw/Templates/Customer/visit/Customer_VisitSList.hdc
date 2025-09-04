@@ -1,0 +1,53 @@
+[Permission]
+SQL1=
+Remind1=
+
+DEFAULT1=
+DEFAULTValue1=
+
+[Master]
+;我的客户拜访记录
+SQL=select a.* from YW_Customer_Visit a Where a.EntGid = __ENTGID__ and a.VisitUsrGid = __USRGID__
+Count=select count(*) from YW_Customer_Visit a Where a.EntGid = __ENTGID__ and a.VisitUsrGid = __USRGID__
+
+[Detail]
+
+[Where]
+1= and lower(a.CustName) like lower('%' || ##txtCustName## || '%')
+2= and lower(a.LinkName) like lower('%' || ##txtLinkName## || '%')
+3= and lower(a.Telephone) like lower('%' || ##txtTelephone## || '%')
+4= and a.Stat = ##selStat##
+5= and a.VisitDate >= to_date(##txtLastDate1##, 'yyyy.mm.dd')
+6= and a.VisitDate <= to_date(##txtLastDate2##, 'yyyy.mm.dd')
+7= and lower(a.VisitUsrName) like lower('%' || ##txtVisitUsrName## || '%')
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=##selOrderBy##
+
+[DefaultOrderBy]
+DefaultOrderBy=a.VisitDate desc
+
+[GroupBy]
+
+[AddtionalSQL]
+
+[Title]
+Text1=我的拜访列表
+Text2=
+Text3=
+Text4=
+Text5=
+
+PageKind=2
+ChangePage=1
+ChangePageRow=10
+
+[Link]
+URL1=customer_visitadd
+URL2=customer_visitmod
+URL3=customer_visitdel
+
+[Ajax]

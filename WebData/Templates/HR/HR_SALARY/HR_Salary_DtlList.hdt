@@ -1,0 +1,94 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<form name="frmDo" method="post" action="">
+<table class=searchtb  cellpadding="0" cellspacing="0">
+  <col style="padding-left:4px;width:10%">
+  <col style="padding-left:4px;width:15%">
+  <col style="padding-left:4px;width:10%">
+  <col style="padding-left:4px;width:15%">
+  <col style="padding-left:4px;width:10%">
+  <col style="padding-left:4px;width:15%">
+  <col style="padding-left:4px;width:10%">
+  <col style="padding-left:4px;width:15%">
+  <tr class=searchtr2> 
+    <td colspan=8 >员工薪资发放列表</td>
+  </tr>
+  <tr>
+    <td nowrap>员工信息</td>
+    <td><input type="text" name="txtnamecode" style="width:100%" maxlength="10"></td>
+    <td>状态</td>
+    <td>
+      <select name="selStat" style="width:100%">
+          <option value="">--请选择--</option>
+          <option value="0">未转正</option>
+          <option value="1">已转正</option>
+      </select>
+<script>
+	if ('<HDPrint Value=#selStat# Replace=#DBField2Input#>' != '')
+	document.all.selStat.value = "<HDPrint Value=#selStat# Replace=#DBField2Js#>";
+</script>
+    </td>
+    <td>部门信息</td>
+    <td>
+      <input type="text" name="txtDept" style="width:100%" maxlength="32">
+    </td>
+    <td>工种信息</td>
+    <td> 
+      <select name="selWorktype" style="width:100%">
+        <option value="">--请选择--</option>
+        <HDPrint Value=#WorkTy# Replace=#None#>
+      </select>
+<script>
+	if ('<HDPrint Value=#selWorktype# Replace=#DBField2Input#>' != '')
+	document.all.selWorktype.value = "<HDPrint Value=#selWorktype# Replace=#DBField2Js#>";
+</script>
+    </td>
+  </tr>
+  <tr class=searchtr2> 
+    <td colspan=8 align= right>
+      <INPUT TYPE="submit" name="btnSearch" value=" 查询 " class=NormalSbt>
+      <INPUT TYPE="reset" value=" 默认 " class=NormalSbt>
+    </td>
+  </tr>
+</table>
+<script>
+  frmDo.txtnamecode.value = '<HDPrint Value=#txtnamecode# Replace=#DBField2Js#>';
+  frmDo.txtDept.value = '<HDPrint Value=#txtDept# Replace=#DBField2Js#>';
+  frmDo.selStat.value = '<HDPrint Value=#selStat# Replace=#DBField2Js#>';
+  frmDo.selWorktype.value = '<HDPrint Value=#selWorktype# Replace=#DBField2Js#>';
+</script>
+<BR>
+<HDPageBar>
+<table class=listtb cellpadding="0" cellspacing="1">
+  <col style="padding-left:4px;width:14%" align=center valign="top">
+  <col style="padding-left:4px;width:13%" align=center valign=top>
+  <col style="padding-left:4px;width:12%" align=center valign="top">
+  <col style="padding-left:4px;width:13%" align=center valign="top">
+  <col style="padding-left:4px;width:12%" align=center valign="top">
+  <col style="padding-left:4px;width:12%" align=center valign="top">
+  <col style="padding-left:4px;width:12%" align=center valign="top">
+  <tr class=listtr1>
+    <td>工号</td>
+    <td>姓名</td>
+    <td>状态</td>
+    <td>所属部门</td>
+    <td>工种</td>
+    <td>应发工资</td>
+    <td>实发工资</td>
+  </tr>
+<HDLoop>
+  <tr class="listtr3"> 
+    <td>
+    <A href="##HDNet_AppName##/__HrModule?url=HR_Salary_DtlMod&EmpGid=<HDPrint Value=#EmpGid#>&UsrGid=<HDPrint Value=#UsrGid#>" target="_blank"><HDPrint Value=#EmpCode#></a>
+    </td>
+    <td><HDPrint Value=#Empname# Replace=#DBField2Text#></td>
+    <td>
+      <HDIF Equal(<HDPrint Value=#EmpStat#>, 0)>未转正</HDIF>
+      <HDIF Equal(<HDPrint Value=#EmpStat#>, 1)>已转正</HDIF></td>
+    <td><HDPrint Value=#deptname# Replace=#DBField2Text#></td>
+    <td><HDPrint Value=#WorkTypeName# Replace=#DBField2Text#></td>
+    <td><HDPrint Value=#Salary_Should# Replace=#DBField2Text#></td>
+    <td><HDPrint Value=#Salary_Infact# Replace=#DBField2Text#></td>
+  </tr>
+</HDLoop>
+</table>
+</form>

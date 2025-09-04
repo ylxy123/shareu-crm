@@ -1,0 +1,6 @@
+<SCRIPT LANGUAGE="JavaScript">
+  alert('成功修改用户(组)[<HDPrint Value=#UsrName# Replace=#DBField2Js#>]人力资源权限！');
+  if(window.opener != null)
+  opener.location.reload();
+  window.close();
+</script>

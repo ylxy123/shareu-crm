@@ -1,0 +1,3 @@
+<script>alert("取消<HDPrint Value=#YEAR# Replace=#DBField2Js#>年<HDPrint Value=#MONTH# Replace=#DBField2Js#>月薪资发放信息成功！");</script>
+<script>location.replace("##HDNet_AppName##/__ExplainModule?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Js#>&url=HR_Salary_List");</script>
+

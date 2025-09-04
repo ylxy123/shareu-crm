@@ -1,0 +1,15 @@
+<HDLoop>
+<script>
+	var iColumns = tab_educationxp.rows.length;
+	add_tr(tab_educationxp,
+		'<INPUT TYPE="text" NAME="EDUCATIONXPSCHOOL_'+(iColumns-1)+'" maxlength="32" size=16 value="<HDPrint Value=#SCHOOL# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="EDUCATIONXPTYPE_'+(iColumns-1)+'" maxlength="16" size=10 value="<HDPrint Value=#TYPE# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="EDUCATIONXPSTARTDATE_'+(iColumns-1)+'" maxlength="10" size=10 value="<HDPrint Value=#STARTDATE# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="EDUCATIONXPENDDATE_'+(iColumns-1)+'" maxlength="10" size=10 value="<HDPrint Value=#ENDDATE# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="EDUCATIONXPMAJOR_'+(iColumns-1)+'" maxlength="32" size=10 value="<HDPrint Value=#MAJOR# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="EDUCATIONXPCERTIFICATION_'+(iColumns-1)+'" maxlength="64" size=10 value="<HDPrint Value=#CERTIFICATION# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="EDUCATIONXPPROVEPERSON_'+(iColumns-1)+'" maxlength="32" size=10 value="<HDPrint Value=#PROVE_PERSON# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="EDUCATIONXPPHONE_'+(iColumns-1)+'" maxlength="32" size=10 value="<HDPrint Value=#PHONE# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="EDUCATIONXPDURATION_'+(iColumns-1)+'" maxlength="32" size=10 value="<HDPrint Value=#MEMO# Replace=#DBField2Input#>">');
+</script>
+</HDLoop>

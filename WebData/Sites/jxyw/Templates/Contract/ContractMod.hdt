@@ -1,0 +1,125 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/DataInterface.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/DateControl.js)##"></script>
+
+<form name="DataInterface_1" method="Post" action="">
+  <INPUT TYPE="hidden" name="DataInterface_Title" value="用户导入">
+
+  <!--在实际应用中应该加密-->
+  <INPUT TYPE="hidden" name="DataInterface_Sql" value="select Gid, Code, Name from usr where EntGid='<HDPrint Value=#EntGid#>'">
+  <INPUT TYPE="hidden" name="DataInterface_CountSql" value="select count(*) from usr where EntGid='<HDPrint Value=#EntGid#>'">
+  <INPUT TYPE="hidden" name="DataInterface_OrderSql" value="order by Code">
+  <!--在实际应用中应该加密-->
+  <INPUT TYPE="hidden" name="DataInterface_UsrGid" value="<HDPrint Value=#UsrGid#>">
+  <INPUT TYPE="hidden" name="DataInterface_AppName" value="##HDNet_AppName##">
+
+  <INPUT TYPE="hidden" name="DataInterface_Cols" value="2^代码^left^100">
+  <INPUT TYPE="hidden" name="DataInterface_Cols" value="3^姓名^left^150">
+
+  <INPUT TYPE="hidden" name="DataInterface_Search" value="Code^代码^1">
+  <INPUT TYPE="hidden" name="DataInterface_Search" value="Name^姓名^1">
+  <input type="hidden" name="DataInterface_Search_Sql" value="">
+  <input type="hidden" name="DataInterface_Search_Cols" value="">
+
+  <INPUT TYPE="hidden" name="DataInterface_FieldTo" value="">
+  <INPUT TYPE="hidden" name="DataInterface_FieldBy" value="1^2^3">
+  <INPUT TYPE="hidden" name="DataInterface_CallBckFunc" value="CallBackFun1">
+  <INPUT TYPE="hidden" name="DataInterface_Close" value="true">
+</form>
+
+
+<form name="frmDo" method="Post" action="">
+  <table class="Newtb" cellpadding="0" cellspacing="1" align="center" >
+    <col width="15%" style="padding-left:4px">
+    <col width="35%" style="padding-left:4px">
+    <col width="15%" style="padding-left:4px">
+    <col width="35%" style="padding-left:4px">
+    <tr class="NewTr2">
+      <td colspan="6" align="center" ><B> 修改合同信息 </B></td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2"> 合同编号 <FONT color="red">*</FONT></td>
+      <td class="newtd3" ><input type="text" name="ConCode" value="<HDPrint value=#ConCode# Replace=#DBField2Input#>" maxlength="32" readonly></td>
+      <td nowrap class="newtd2"> 状态 <FONT color="red">*</FONT></td>
+      <td class="newtd3">
+        <select style="width:140px" name="selStat">
+          <option value="未领用">未领用</option>
+          <option value="已领用">已领用</option>
+          <option value="已签单">已签单</option>
+        </select>
+        <SCRIPT LANGUAGE="JavaScript">
+          document.all.selStat.value = '<HDPrint Value=#Stat# Replace=#DBField2Js#>';
+        </SCRIPT>
+      </td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2"> 领用人 <FONT color="red">*</FONT><a href="javascript: DataInterface(DataInterface_1)">【选择】</a> </td>
+      <td class="newtd3" ><input type="text" name="ApplyUsrName" value="<HDPrint value=#ApplyUsrName# Replace=#DBField2Input#>" Readonly><input type="hidden" name="ApplyUsrGid" value="<HDPrint value=#ApplyUsrGid# Replace=#DBField2Input#>"><input type="hidden" name="ApplyUsrCode" value="<HDPrint value=#ApplyUsrCode# Replace=#DBField2Input#>"></td>
+      <td nowrap class="newtd2"> 领用日期 <FONT color="red">*</FONT></td>
+      <td class="newtd3" ><input type="text" name="ApplyDate" value="<HDPrint value=#ApplyDate# Replace=#DBField2Input#>" onclick="showCalender(this, this, 0)" maxlength="10" onblur="checkDate(this);"></td>
+    </tr>
+    <tr class="listtr1">
+      <td align="center" colspan="6">
+        <HDIF Equal(<HDPrint Value=#chkRtID1#>, 1)></HDIF>
+        <input type="hidden" name="ConGid" value="<HDPrint value=#Gid# Replace=#DBField2Input#>">
+        <INPUT TYPE="button" name="btnModSave" value=" 保存 " class="NormalSbt" onclick="return check()">
+        <INPUT TYPE="button" value=" 关闭 " onclick="window.close();" class="NormalSbt">
+      </td>
+    </tr>
+  </table>
+</FORM>
+<SCRIPT LANGUAGE="JavaScript">
+  //选择项目人员
+  function CallBackFun1(sGid, sCode, sName)
+  {
+    document.all.ApplyUsrGid.value = sGid;
+    document.all.ApplyUsrCode.value = sCode;
+    document.all.ApplyUsrName.value = sName;
+  }
+
+  //判断协议时间格式
+  function checkDate(obj)
+  {
+    if (!isValidDate(obj.value))
+    {
+      alert('请输入正确的日期格式：YYYY.MM.DD');
+      obj.focus();
+      obj.value = '';
+      return false;
+    }
+  }
+
+  function check()
+  {
+    if (event.srcElement.name == 'btnModSave')
+    {
+      /*
+      if (document.all.ConCode.value == '')
+      {
+        alert("请填写合同编号！");
+        document.all.ConCode.focus();
+        return false;
+      }*/
+
+      if (document.all.ApplyUsrName.value == '')
+      {
+        alert("请选择领用人！");
+        return false;
+      }
+
+      if (document.all.ApplyDate.value == '')
+      {
+        alert("请填写领用日期！");
+        document.all.ApplyDate.focus();
+        return false;
+      }
+
+      frmDo.target='_self';
+      frmDo.action='##HDNet_AppName##/__ExplainModule?Url=ContractModSave&UsrGid=<HDPrint Value=#UsrGid#>';
+      frmDo.submit();
+      frmDo.target='_self';
+      frmDo.action='';
+      return true;
+    }
+  }
+</script>

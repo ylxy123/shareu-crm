@@ -1,0 +1,5 @@
+<SCRIPT LANGUAGE="JavaScript">
+  alert('³­ËÍÈËÔ±ÒÑÔÄ¶Á£¡');
+  if (window.opener != null) window.opener.location.reload();
+  window.close();
+</SCRIPT>

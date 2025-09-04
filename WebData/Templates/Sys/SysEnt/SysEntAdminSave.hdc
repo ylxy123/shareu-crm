@@ -1,0 +1,59 @@
+[Permission]
+SQL1=select 1 from ent where Gid = '^^Gid^^'
+Remind1=您所指定的企业信息不存在！<script language="JavaScript">alert('您所指定的企业信息不存在！'); window.close();</script>
+SQL2=select 1 from usr where entgid = '^^Gid^^' and ALEVEL = 20 and gid = '^^AdminGid^^'
+Remind2=您要修改的企业管理员不存在！<script language="JavaScript">alert('您要修改的企业管理员不存在！');window.close();</script>
+
+SQL6=select 1 from ent where stat = 30 and gid = '^^Gid^^'
+Remind6=您要修改的企业已被删除，不能修改管理员信息！<script language="JavaScript">alert('您要修改的企业已被删除，不能修改管理员信息！');window.close();</script>
+
+LIMIT1=txtTokenSn
+LIMITDesc1=not HDTKExists
+LIMITRemind1=您填写的令牌不属于您所选的企业，请重新填写！<script language="JavaScript">alert('您填写的令牌不属于您所选的企业，请重新填写！');history.back();</script>
+
+DEFAULT1=chkIsUse
+DEFAULTValue1=20
+
+DEFAULT2=chkStoped
+DEFAULTValue2=20
+
+DEFAULT3=chkLocked
+DEFAULTValue3=20
+
+[Master]
+SQL=
+Count=
+
+[Detail]
+
+[Where]
+1=
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+;更新usr_authmode表
+SQL1=update usr_authmode set isuse = ##chkIsUse##  where entGid = ##Gid## and usrgid = ##AdminGid##
+SQL2=update usr_authmode set SN = ##txtTokenSn## ,pin = nvl(##txtTokenPin##,'123456') where entGid = ##Gid## and usrgid = ##AdminGid## and ##chkIsUse## = '10' 
+
+;更新usr表中相应的内容
+SQL3=update usr set password = nvl(##psdPassword##,'123456'), stoped = ##chkStoped## , locked = ##chkLocked##, psdmoddate = sysdate, lastupddate=sysdate where entgid = ##Gid## and alevel = 20 and gid =##AdminGid##
+SQL4=delete from ssn where  usrgid = ##AdminGid## 
+
+;更新usr_alias表中相应的内容
+SQL5=update usr_alias set password = nvl(##psdPassword##,'123456'), psdmoddate = sysdate, lastupddate =sysdate where entgid = ##Gid## and gid = ##AdminGid##
+
+[Title]
+Text1=系统-企业信息修改成功
+Log=成功修改企业[^^ENTCODE^^]管理员用户[admin]的信息！
+PageKind=2
+ChangePage=1

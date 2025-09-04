@@ -1,0 +1,41 @@
+[Permission]
+SQL1=select 1 from Org where EntGid = __ENTGID__ and LayerCode = '^^OrgLayerCode^^' and Gid = '^^OrgGid^^'
+Remind1=您所指定的组织信息不存在！<script language="JavaScript">alert('您所指定的组织信息不存在！'); history.back();</script>
+
+
+[Master]
+SQL=select UsrGid OrgUsrGid from Org_Usr where EntGid = __ENTGID__ and OrgGid = ##OrgGid##
+Count=select 1 from dual
+
+[Detail]
+
+SQL1=select Gid OrgGid, Code OrgCode, Name OrgName, nvl(decode(Atype, 10, '全体用户组', 20, '管理员组'), '用户组') Atype, SORTID from Org where EntGid = __ENTGID__ and Gid = ##OrgGid##
+
+SQL2=select Count(UsrGid) UsrCount from Org_Usr where EntGid = __ENTGID__ and OrgGid = ##OrgGid## and UsrGid in (select Gid from Usr where EntGid = __ENTGID__ and Stat <> '20')
+
+SQL3=Select  SubStr(a.RTID, 2,1) UsrSetRT from Org_EX a, V_Org_Usr b where a.EntGid = __ENTGID__ and b.EntGid = __ENTGID__ and a.OrgGid = ##OrgGid## and a.UsrGidEx = b.OrgGid and b.UsrGid = __USRGID__
+
+
+[Where]
+
+
+
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+1=
+
+
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[Title]
+Text1=系统-组织用户设置
+
+ChangePage=0
+PageKind=2

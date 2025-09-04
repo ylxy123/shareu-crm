@@ -1,0 +1,206 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+
+<form name="frmDo" method="Post" action="##HDNet_AppName##/WFFlowPage?Url=YW_DispatchApply_T4Save&UsrGid=<HDPrint Value=#UsrGid#>">
+<table class="newtb" cellspacing="1" cellpadding="0">
+  <col style="padding-left:4px;width:15%" valign="top">
+  <col style="padding-left:4px;width:35%" valign="top">
+  <col style="padding-left:4px;width:15%" valign="top">
+  <col style="padding-left:4px;width:35%" valign="top">
+  <tr>
+    <td class="newtd1" colspan="4"><B>发起人下单申请单 - 单号：<HDPrint Value=#Num#> [确认中]</B></td>
+  </tr>
+  <tr>
+    <td class="newtd2">填写人</td>
+    <td class="newtd3">[<HDPrint Value=#FillUsrCode#>]<HDPrint Value=#FillUsrName#></td>
+    <td class="newtd2">客户名称</td>
+    <td class="newtd3"><HDPrint Value=#CustName#>&nbsp;</td>
+  </tr>
+  <tr>
+    <td class="newtd2">客户联系人</td>
+    <td class="newtd3"><HDPrint Value=#LinkName#>&nbsp;</td>
+    <td class="newtd2">联系电话</td>
+    <td class="newtd3"><HDPrint Value=#Telephone#>&nbsp;</td>
+  </tr>
+  <tr>
+    <td class="newtd2">合同编号</td>
+    <td class="newtd3"><HDPrint Value=#ConCode#>&nbsp;</td>
+    <td class="newtd2">QQ</td>
+    <td class="newtd3"><HDPrint Value=#QQ#>&nbsp;</td>
+  </tr>
+  <tr>
+    <td class="newtd2">下单类型</td>
+    <td class="newtd3" colspan="3"><HDPrint Value=#Atype#>&nbsp;</td>
+  </tr>
+  <HDIF Equal(<HDPrint Value=#Atype#>,网站)>
+  <tr>
+    <td class="newtd2">是否优化</td>
+    <td class="newtd3"><HDPrint Value=#IsSeo#>&nbsp;</td>
+    <td class="newtd2">网站域名</td>
+    <td class="newtd3"><HDPrint Value=#Domain#>&nbsp;</td>
+  </tr>
+  <tr>
+    <td class="newtd2">网站模板</td>
+    <td class="newtd3"><HDPrint Value=#Template#>&nbsp;</td>
+    <td class="newtd2">参考网站</td>
+    <td class="newtd3"><HDPrint Value=#ReWeb#>&nbsp;</td>
+  </tr>
+  <tr>
+    <td class="newtd2">主关键词</td>
+    <td class="newtd3" colspan="3"><HDPrint Value=#KeyWords#>&nbsp;</td>
+  </tr>
+  </HDIF>
+  <HDIF Equal(<HDPrint Value=#Atype#>,微信)>
+  <tr>
+    <td class="newtd2">公众号类型</td>
+    <td class="newtd3" colspan="3"><HDPrint Value=#Wtype#>&nbsp;</td>
+  </tr>
+  <tr>
+    <td class="newtd2">微信功能</td>
+    <td class="newtd3" colspan="3">
+      <font color="red" id="chkWX1"><b>&nbsp;&nbsp;√</b></font>&nbsp;<font color="black" id="chkWXFont1">账号注册</font>
+      <font color="red" id="chkWX2"><b>&nbsp;&nbsp;√</b></font>&nbsp;<font color="black" id="chkWXFont2">微信认证</font>
+      <font color="red" id="chkWX3"><b>&nbsp;&nbsp;√</b></font>&nbsp;<font color="black" id="chkWXFont3">基本展示</font>
+      <font color="red" id="chkWX4"><b>&nbsp;&nbsp;√</b></font>&nbsp;<font color="black" id="chkWXFont4">微预约</font>
+      <font color="red" id="chkWX5"><b>&nbsp;&nbsp;√</b></font>&nbsp;<font color="black" id="chkWXFont5">后期图文</font>
+      <font color="red" id="chkWX6"><b>&nbsp;&nbsp;√</b></font>&nbsp;<font color="black" id="chkWXFont6">微游戏</font>
+      <font color="red" id="chkWX7"><b>&nbsp;&nbsp;√</b></font>&nbsp;<font color="black" id="chkWXFont7">微商城</font>
+      <font color="red" id="chkWX8"><b>&nbsp;&nbsp;√</b></font>&nbsp;<font color="black" id="chkWXFont8">微信支付</font>
+    </td>
+  </tr>
+  </HDIF>
+  <HDIF Equal(<HDPrint Value=#Atype#>,小程序)>
+  <tr>
+    <td class="newtd2">公众号类型</td>
+    <td class="newtd3" colspan="3"><HDPrint Value=#Wtype#>&nbsp;</td>
+  </tr>
+  <tr>
+    <td class="newtd2">小程序功能</td>
+    <td class="newtd3" colspan="3">
+      <font color="red" id="chkXCX1"><b>&nbsp;&nbsp;√</b></font>&nbsp;<font color="black" id="chkXCXFont1">账号注册</font>
+      <font color="red" id="chkXCX2"><b>&nbsp;&nbsp;√</b></font>&nbsp;<font color="black" id="chkXCXFont2">微信认证</font>
+      <font color="red" id="chkXCX3"><b>&nbsp;&nbsp;√</b></font>&nbsp;<font color="black" id="chkXCXFont3">基本展示</font>
+      <font color="red" id="chkXCX4"><b>&nbsp;&nbsp;√</b></font>&nbsp;<font color="black" id="chkXCXFont4">微信支付</font>
+      <font color="red" id="chkXCX5"><b>&nbsp;&nbsp;√</b></font>&nbsp;<font color="black" id="chkXCXFont5">小程序商城</font>
+    </td>
+  </tr>
+  </HDIF>
+  <HDIF Equal(<HDPrint Value=#Atype#>,红包墙)>
+  <tr>
+    <td class="newtd2">红包墙个数</td>
+    <td class="newtd3" colspan="3"><HDPrint Value=#HNum#>&nbsp;</td>
+  </tr>
+  </HDIF>
+  <tr>
+    <td class="newtd2">备注</td>
+    <td class="newtd3" colspan="3"><HDPrint Value=#FillUsrMemo#>&nbsp;</td>
+  </tr>
+  <tr>
+    <td class="newtd2">技术总监审批信息</td>
+    <td class="newtd3" colspan="3">
+      <table class="newtb" cellspacing="1" cellpadding="0">
+        <col style="padding-left:4px;width:13%" valign="top">
+        <col style="padding-left:4px;width:37%" valign="top">
+        <col style="padding-left:4px;width:13%" valign="top">
+        <col style="padding-left:4px;width:37%" valign="top">
+        <tr>
+          <td class="newtd2">审批人信息</td>
+          <td class="newtd3"><HDPrint Value=#DeAdminName#>&nbsp;</td>
+          <td class="newtd2">审批时间</td>
+          <td class="newtd3"><HDPrint Value=#DeAdminDate#>&nbsp;</td>
+        </tr>
+        <tr>
+          <td class="newtd2">指派技术人员</td>
+          <td class="newtd3"><HDPrint Value=#DeUsrName#>&nbsp;</td>
+          <td class="newtd2">要求完成时间</td>
+          <td class="newtd3"><HDPrint Value=#NeedFinishDate#>&nbsp;</td>
+        </tr>
+        <tr>
+          <td class="newtd2">审批结果</td>
+          <td class="newtd3" colspan="3">已<HDPrint Value=#DeAdminOption#>&nbsp;</td>
+        </tr>
+        <tr>
+          <td class="newtd2">备注</td>
+          <td class="newtd3" colspan="3"><HDPrint Value=#DeAdminMemo#>&nbsp;</td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <HDIF EqualMore(<HDPrint Value=#Stat#>, 20)>
+  <tr>
+    <td class="newtd2">技术人员确认信息</td>
+    <td class="newtd3" colspan="3">
+      <table class="newtb" cellspacing="1" cellpadding="0">
+        <col style="padding-left:4px;width:13%" valign="top">
+        <col style="padding-left:4px;width:37%" valign="top">
+        <col style="padding-left:4px;width:13%" valign="top">
+        <col style="padding-left:4px;width:37%" valign="top">
+        <tr>
+          <td class="newtd2">确认人信息</td>
+          <td class="newtd3"><HDPrint Value=#DeUsrName#>&nbsp;</td>
+          <td class="newtd2">确认时间</td>
+          <td class="newtd3"><HDPrint Value=#DeUsrDate#>&nbsp;</td>
+        </tr>
+        <tr>
+          <td class="newtd2">确认结果</td>
+          <td class="newtd3" colspan="3">已<HDPrint Value=#DeUSrOption#>&nbsp;</td>
+        </tr>
+        <tr>
+          <td class="newtd2">备注</td>
+          <td class="newtd3" colspan="3"><HDPrint Value=#DeUsrMemo#>&nbsp;</td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  </HDIF>
+  <tr>
+    <td class= "newtd1" colspan="4">
+      <INPUT TYPE="hidden" name="ModelGid" value="<HDPrint Value=#ModelGid#>">
+      <INPUT TYPE="hidden" name="FlowGid" value="<HDPrint Value=#FlowGid#>">
+      <INPUT TYPE="button" name="btnAddSave" id="btnAddSave" value=" 确认 " class="normalsbt" onclick="return check()">
+    </td>
+  </tr>
+</table>
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+  var sWXID = '<HDPrint Value=#WRequire# Replace=#DBField2Js#>';
+  var aWXID = new Array;
+  for (i = 1; i <= 8; i++)
+  {
+    aWXID[i] = sWXID.substr(i-1, 1);
+    if(aWXID[i] == 1)
+    {
+      document.getElementById('chkWX'+i).style.color = 'red';
+      document.getElementById('chkWXFont'+i).style.color = 'black';
+    }
+    else
+    {
+      document.getElementById('chkWX'+i).style.color = 'white';
+      document.getElementById('chkWXFont'+i).style.color = '999999';
+    }
+  }
+
+  var sXCXID = '<HDPrint Value=#XRequire# Replace=#DBField2Js#>';
+  var aXCXID = new Array;
+  for (i = 1; i <= 8; i++)
+  {
+    aXCXID[i] = sXCXID.substr(i-1, 1);
+    if(aXCXID[i] == 1)
+    {
+      document.getElementById('chkXCX'+i).style.color = 'red';
+      document.getElementById('chkXCXFont'+i).style.color = 'black';
+    }
+    else
+    {
+      document.getElementById('chkXCX'+i).style.color = 'white';
+      document.getElementById('chkXCXFont'+i).style.color = '999999';
+    }
+  }
+
+  function check()
+  {
+    frmDo.submit();
+    document.getElementById('btnAddSave').disabled = true;
+    return true;
+  }
+</SCRIPT>

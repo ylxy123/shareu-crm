@@ -1,0 +1,43 @@
+[Permission]
+SQL6=select 1 from Org where EntGid = __ENTGID__ and lower(Code) = lower('^^txtCode^^')
+Remind6=您填写的根组织代码在本组织中已存在，请重新填写！<script language="JavaScript"> alert('您填写的根组织代码在本组织中已存在，请重新填写！'); history.back();</script>
+
+DEFAULT1=chkIsDel
+DEFAULTValue1=20
+
+DEFAULT2=chkIsUsr
+DEFAULTValue2=20
+
+[Master]
+SQL=
+Count=
+
+[Detail]
+SQLForCondition1=select trim(to_char(to_Number(Max(layercode)) + 1, '0000')) LayerCode, ##NewGid## OrgGid from org where EntGid = __ENTGID__ and isroot = 10
+
+[Where]
+1=
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[AddtionalSQL]
+
+SQL1=insert into org(EntGid, Gid, layercode, code, name, isdel, isusr, isroot, rootsortid, sortid, parentgid, childcount, createdate) values(__ENTGID__, ##NewGid##, ##LayerCode##, ##txtCode##, ##txtName##, ##chkIsDel##, ##chkIsUsr##, '10', ##selOrgRootSort##, ##selOrgSort##, '', '0', sysdate)
+
+SQL2=insert into org_rt_relation(EntGid, OrgGid, Atype) values(__ENTGID__, ##NewGid##, ##selOrgRtRelation##)
+
+SQL3=insert into org_dept(EntGid, Gid, Code, Name, SortID, DeptType, Address, Phone, Faxno, Contactor) select __ENTGID__, ##NewGid##, ##txtCode##, ##txtName##, '2001', ##selDeptType##, ##txtAddress##, ##txtPhone##, ##txtFaxNo##, ##txtContactor## from dual where ##selOrgRootSort## = '2000'
+
+SQL4=insert into org_common(EntGid, Gid, Code, Name, SortID, Memo) select __ENTGID__, ##NewGid##, ##txtCode##, ##txtName##, ##selOrgSort##, ##txtMemo## from dual where ##selOrgRootSort## <> '2000'
+
+
+[Title]
+Text1=系统-根组织信息新增保存
+Log=成功新增根组织[^^txtCode^^]^^txtName^^

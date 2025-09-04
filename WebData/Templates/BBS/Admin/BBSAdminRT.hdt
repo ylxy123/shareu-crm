@@ -1,0 +1,144 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/DataInterface.js)##"></script>
+
+
+	<INPUT TYPE="hidden" name="DataInterface_Title" value="用户导入列表">
+
+	<!--在实际应用中应该加密-->
+	<INPUT TYPE="hidden" name="DataInterface_Sql" value="select gid,code,name,atype from v_usr where EntGid = '<HDPrint Value=#EntGid#>'">
+	<INPUT TYPE="hidden" name="DataInterface_CountSql" value="select count(*) from v_usr where EntGid = '<HDPrint Value=#EntGid#>'">
+	<INPUT TYPE="hidden" name="DataInterface_OrderSql" value="order by SortID,code,name">
+	<!--在实际应用中应该加密-->
+	<INPUT TYPE="hidden" name="DataInterface_UsrGid" value="<HDPrint Value=#UsrGid#>">
+	<INPUT TYPE="hidden" name="DataInterface_AppName" value="##HDNet_AppName##">
+
+	<INPUT TYPE="hidden" name="DataInterface_Cols" value="2^用户代码^left^100">
+	<INPUT TYPE="hidden" name="DataInterface_Cols" value="3^用户姓名^left^100">
+
+	<INPUT TYPE="hidden" name="DataInterface_Search" value="code^用户代码^1">
+	<INPUT TYPE="hidden" name="DataInterface_Search" value="name^用户姓名^1">
+	<input type="hidden" name="DataInterface_Search_Sql" value="">
+	<input type="hidden" name="DataInterface_Search_Cols" value="">
+
+	<INPUT TYPE="hidden" name="DataInterface_FieldTo" value="UsrGidEx^UsrNameEx">
+	<INPUT TYPE="hidden" name="DataInterface_FieldBy" value="1^3">
+	<INPUT TYPE="hidden" name="DataInterface_CallBckFunc" value="CallBckFunc">
+	<INPUT TYPE="hidden" name="DataInterface_Close" value="true">
+
+<form name="frmBBS" method="Post" action="">
+<table class=newtb cellspacing="1" cellpadding="0" align="center">
+	<col style="padding:4px;width:20%" valign=top>
+	<col style="padding:4px;width:80%" valign=top>
+	<tr>
+		<td class=newtd1 colspan=10><B>论坛管理——分类权限设置</B></td>
+	</tr>
+
+	<tr>
+		<td class=newtd2>设置用户(组织)对象</td>
+		<td class=newtd3>
+			<input type="hidden" name="UsrGidEx" value="<HDPrint Value=#UsrGidEx# Replace=#None#>">
+			<INPUT TYPE="text" NAME="UsrNameEx" readonly value="<HDPrint Value=#UsrNameEx# Replace=#DBField2Input#>">
+			<a href="javascript:DataInterface()">选择对象</A>
+		</td>
+	</tr>
+	<tr>
+		<td class=newtd2>设置说明</td>
+		<td class=newtd3>
+			本页论坛分类权限的设置功能是以某个用户(组织)为主体，设置这个用户(组织)对哪些可设置论坛分类有操作的权限。<BR>
+			用户(组织)：网站上有效的用户，以及用户组、部门等组织。<BR>
+			可设置论坛分类：网站上需要权限保护的论坛分类。
+			
+		</td>
+	</tr>
+	<tr>
+		<td class=newtd3 colspan=2>&nbsp;</td>
+	</tr>
+
+	<tr>
+		<td class=newtd2>论坛分类</td>
+		<td class=newtd2>权限设置</td>
+	</tr>
+	<HDLoop>
+		<tr id="tr_<HDPrint Value=#SortGid#>">
+			<td class=newtd2>
+				<input type="hidden" name="SortGid_<HDPrint Value=#RowNum#>" value="<HDPrint Value=#SortGid#>">
+				<HDPrint Value=#SortName#><BR>
+				<INPUT TYPE="button" value=" 全选 " onclick="return SelectAll(tr_<HDPrint Value=#SortGid#>)" class=normalsbt>
+				<INPUT TYPE="button" value=" 全否 " onclick="return SelectNone(tr_<HDPrint Value=#SortGid#>)" class=normalsbt>
+			</td>
+			<td class=newtd3>
+				查看—>&nbsp;&nbsp;
+        <INPUT TYPE="checkbox" NAME="RT1_<HDPrint Value=#RowNum#>" value=1 <HDIF Equal(<HDPrint Value=#RT1#>,1)>checked</HDIF>>论坛列表　　
+				<INPUT TYPE="checkbox" NAME="RT2_<HDPrint Value=#RowNum#>" value=1 <HDIF Equal(<HDPrint Value=#RT2#>,1)>checked</HDIF>>发表文章　　
+				<INPUT TYPE="checkbox" NAME="RT3_<HDPrint Value=#RowNum#>" value=1 <HDIF Equal(<HDPrint Value=#RT3#>,1)>checked</HDIF>>回复文章<BR>
+				设置—>&nbsp;&nbsp;
+        <INPUT TYPE="checkbox" NAME="RT4_<HDPrint Value=#RowNum#>" value=1 <HDIF Equal(<HDPrint Value=#RT4#>,1)>checked</HDIF>>精华文章　　
+				<INPUT TYPE="checkbox" NAME="RT5_<HDPrint Value=#RowNum#>" value=1 <HDIF Equal(<HDPrint Value=#RT5#>,1)>checked</HDIF>>作废文章　　
+				<INPUT TYPE="checkbox" NAME="RT6_<HDPrint Value=#RowNum#>" value=1 <HDIF Equal(<HDPrint Value=#RT6#>,1)>checked</HDIF>>置顶文章　　
+				<INPUT TYPE="checkbox" NAME="RT7_<HDPrint Value=#RowNum#>" value=1 <HDIF Equal(<HDPrint Value=#RT7#>,1)>checked</HDIF>>禁止回复　　
+				<INPUT TYPE="checkbox" NAME="RT8_<HDPrint Value=#RowNum#>" value=1 <HDIF Equal(<HDPrint Value=#RT8#>,1)>checked</HDIF>>转移分类　　
+			</td>
+		</tr>
+	</HDLoop>
+</table>
+<BR>
+<table class=newtb cellspacing="1" cellpadding="0">
+	<tr>
+		<td class= newtd1>
+			<INPUT TYPE="button" name="btnRTSave" value=" 保存 " onclick="return check()" class=normalsbt>
+			<INPUT TYPE="button" value=" 关闭 " class=normalsbt onclick="window.close()">
+			<INPUT TYPE="reset" value=" 还原 " class=normalsbt>
+		</td>
+	</tr>
+</table>
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+function CallBckFunc()
+{
+	frmBBS.submit();
+}
+
+function SelectAll(Obj)
+{
+	for (i = 0; i < Obj.all.length; i++)
+		if (Obj.all[i].type == 'checkbox') Obj.all[i].checked = true;
+}
+
+function SelectNone(Obj)
+{
+	for (i = 0; i < Obj.all.length; i++)
+		if (Obj.all[i].type == 'checkbox') Obj.all[i].checked = false;
+}
+
+
+function check()
+{
+	if (event.srcElement.name == 'btnRTSave')
+	{
+		if (document.all.UsrGidEx.value == '')
+		{
+			alert('您还没有选择需要设置的用户（组织）对象');
+			return false;
+		}
+
+		for (i = 0; i < document.all.length; i++)
+			if (document.all[i].type == 'checkbox') 
+			{
+				if (!document.all[i].checked)
+				{
+					document.all[i].value = '0';
+					document.all[i].checked = true;
+				}
+			}
+
+		frmBBS.action='##HDNet_AppName##/__ExplainModule?Url=BBSAdminRTSave&UsrGid=<HDPrint Value=#UsrGid#>';
+		frmBBS.target='_self';
+		frmBBS.submit();
+		frmBBS.action='';
+		frmBBS.target='_self';
+		return true;
+	}
+}
+
+</SCRIPT>

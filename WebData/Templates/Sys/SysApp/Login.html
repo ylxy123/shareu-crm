@@ -1,0 +1,102 @@
+<html>
+<head>
+	<title>##param2##</title>
+	<meta http-equiv="pragma" content="no-cache">
+	<meta http-equiv="content-type" content="text/html;charset=gb2312">
+	<link rel="stylesheet" href="##GetWebRootPath(/Css/style.css)##">
+</head>
+<script language="JavaScript">
+var MyCount = 0;
+//如果有框架
+if (document.parentWindow != window.parent)
+{
+  document.write('<a name="linktop" href="##GetWebRootPath(/login.htm)##" target="_top">&nbsp;</a>');
+  linktop.click();
+}
+
+function CheckLogin()
+{
+  if (frmLogin.txtUsrCode.value=="") 
+  {
+    alert("请输入登录名，谢谢！");
+    frmLogin.txtUsrCode.focus();
+    return false;
+  }
+  if (frmLogin.psdUsrPassword.value=="") 
+  {
+    alert("请输入您的密码，谢谢！");
+    frmLogin.psdUsrPassword.focus();
+    return false;
+  }
+  MyCount = MyCount + 1;
+  if (MyCount == 1)
+  {
+    return true;
+  }
+  else
+  {
+    frmLogin.Submit.disabled = true;
+    return false;
+  }
+}
+
+function Init()
+{
+  document.frmLogin.txtUsrCode.focus();
+}
+
+function chgbox(obj)
+{
+  if (event.keyCode == 13)
+  {
+    obj.focus();
+    return false;
+  }
+}
+</script>
+<body topmargin="0" leftmargin="0" onload="Init()">
+<br><br><br><br><br>
+
+<table align="center" class="NewTb1" style="width:400">
+<form name="frmLogin" method="POST" target="_top" action="##HDNet_AppName##/LoginCheck">
+  <tr class="NewTr1"> 
+    <td align="center" colspan="2">##param2##用户登录<input type="hidden" name=txtEntCode value="##param1##"></td>
+  </tr>
+  <tr> 
+    <td align="right" width="180">
+      登&nbsp;&nbsp;录&nbsp;&nbsp;名：&nbsp;&nbsp;&nbsp;&nbsp;
+	</td>
+	<td>
+      <input type="text" name="txtUsrCode" maxlength=32 size="12" value="" onkeypress="return chgbox(frmLogin.psdUsrPassword)">
+	</td>
+  </tr>
+  <tr>
+    <td align="right">
+      密&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;码：&nbsp;&nbsp;&nbsp;&nbsp;
+	</td>
+	<td>
+      <input type="password" name="psdUsrPassword" maxlength=64 size="12" value=""onkeypress="return chgbox(frmLogin.txtToken)">
+	</td>
+  </tr>
+  <tr style="display:none;">
+    <td align="right">
+      电子令牌：&nbsp;&nbsp;&nbsp;&nbsp;
+	</td>
+	<td>
+      <input type="text" name="txtToken" size="12">
+	</td>
+  </tr>
+  <tr class="NewTr1">
+	<td align="center" colspan="2">
+      <input type="submit" name="Submit" value="&nbsp;登录&nbsp;" onClick="return CheckLogin()" class="NormalSbt">
+    </td>
+  </tr>
+</form>
+</table>
+<br><br><br><br><br>
+<hr color="blue" size="1">
+<center>
+  <font style="color:#0C5099">版权所有：优王网络</font>
+</center>
+</body>
+</html>

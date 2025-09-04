@@ -1,0 +1,96 @@
+<script src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<SCRIPT LANGUAGE="JavaScript">
+function CheckSubmit()
+{
+	if (frmSysEntAdmin.chkIsUse.checked == true)
+	{
+		if (frmSysEntAdmin.txtTokenSn.value=='')
+		{
+			alert('请填写用户使用的令牌序列号！');
+			frmSysEntAdmin.txtTokenSn.focus();
+			return false;
+		}
+	}
+	if (frmSysEntAdmin.psdPassword.value != '')
+	{
+		if (frmSysEntAdmin.psdPassword.value.length < 6)
+		{
+			alert('密码长度不能小于6位！');
+			frmSysEntAdmin.psdPassword.focus();
+			return false;
+		}
+	}
+	return true;
+}
+
+function UseToken()
+{
+	if (frmSysEntAdmin.chkIsUse.checked == true)
+	{
+		token.style.display = '';
+	}
+	else
+	{
+		token.style.display = 'none';
+	}
+}
+</SCRIPT>
+
+<form name="frmSysEntAdmin" method="post" action="##HDNet_AppName##/SYSEntAdminSave?UsrGid=##param14##">
+<table class="NewTb" cellpadding="0" cellspacing="1">
+	<col width="100" style="padding-left:4px">
+	<col style="padding-left:4px">
+	<col width="100" style="padding-left:4px">
+	<col style="padding-left:4px">
+	<tr class="NewTr1">
+		<td colspan=4><B>企业管理员</B></td>
+	</tr>
+	<tr class="NewTr3">
+		<td class="NewTd2">企业代码：</td>
+		<td class="NewTd3">##param2## <input type="hidden" name="EntGid" value="##param1##"></td>
+		<td class="NewTd2">企业名称：</td>
+		<td class="NewTd3">##param3##</td>
+	</tr>
+	<tr class="NewTr3">
+		<td class="NewTd2">管理员代码：</td>
+		<td class="NewTd3">##param5##<input type="hidden" name="hdAdminGid" value="##param4##"></td>
+		<td class="NewTd2">登录密码：</td>
+		<td class="NewTd3"><input type="password" name="psdPassword" maxlength="16"></td>
+	</tr>
+	<tr class="NewTr3" style="display:'##param15##'">
+		<td class="NewTd2">使用令牌：</td>
+		<td class="NewTd3" colspan="3"><input type="checkbox" name="chkIsUse" value="10" ##param7## onclick="UseToken()"></td>
+	</tr>
+	<tr class="NewTr3" id="token" style="display:'none'">
+		<td class="NewTd2">令牌序列号：</td>
+		<td class="NewTd3"><input type="text" name="txtTokenSn" value="##param8##" size="12" maxlength="8" ></td>
+		<td class="NewTd2">令牌Pin码：</td>
+		<td class="NewTd3"><input type="text" name="txtTokenPin" size="12" maxlength="6">*默认为‘123456’或者不修改</td>
+	</tr>
+	<tr class="NewTr3">
+		<td class="NewTd2">是否停用：</td>
+		<td class="NewTd3"><input type="checkbox" name="chkStoped" value="10" ##param10##></td>
+		<td class="NewTd2">是否锁定：</td>
+		<td class="NewTd3"><input type="checkbox" name="chkLocked" value="10" ##param11##></td>
+	</tr>
+	<tr class="NewTr3">
+		<td class="NewTd2">开始日期：</td>
+		<td class="NewTd3">##param12##</td>
+		<td class="NewTd2">截止日期：</td>
+		<td class="NewTd3">##param13##</td>
+	</tr>
+	<tr class="NewTr1">
+		<td colspan=4>
+			<input type="hidden" name="UsrGid" value="##param14##">
+			<input type="submit" name="sbtEntAdd" value="&nbsp;保存&nbsp;" class="NormalSbt" onclick="return CheckSubmit()">&nbsp;&nbsp;
+			<input type="reset" name="rstEntAdd" value="&nbsp;重置&nbsp;" class="NormalSbt">&nbsp;&nbsp;
+			<input TYPE="button" value="&nbsp;返回&nbsp;" class="NormalSbt" onclick="history.back()"></td>
+	</tr>
+</table>
+</form>
+<script>
+	if (frmSysEntAdmin.chkIsUse.checked==true)
+	{
+		token.style.display = '';
+	}
+</script>

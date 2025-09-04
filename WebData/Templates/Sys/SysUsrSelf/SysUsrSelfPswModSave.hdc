@@ -1,0 +1,43 @@
+[Permission]
+SQL1=select 1 from  Usr_Alias where EntGid = __ENTGID__ and Gid = ##UsrGid## and Code = __USRALIASCODE__ and PassWord = '^^psdOld^^'
+Remind1=你输入的原始密码不正确，请重新输入！<script language="JavaScript">alert('你输入的原始密码不正确，请重新输入！'); history.back();</script>
+
+
+[Master]
+
+
+
+[Detail]
+
+SQL1=
+
+[Where]
+1=
+
+[DefaultWhere]
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+
+SQL1=Update Usr set password = ##psdNew##, LASTUPDDATE = sysdate where EntGid = __ENTGID__ and gid = ##UsrGid## and Code = __USRALIASCODE__
+SQL2=Update usr_alias set password = ##psdNew##, PSDMODDATE = sysdate, LASTUPDDATE = sysdate where EntGid = __ENTGID__ and gid = ##UsrGid## and Code = __USRALIASCODE__
+
+
+
+
+[Title]
+Text1=个人登录密码修改保存
+
+ChangePage=0
+PageKind=2
+
+
+Log=成功修改个人登录密码！
+

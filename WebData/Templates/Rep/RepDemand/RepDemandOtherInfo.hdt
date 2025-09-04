@@ -1,0 +1,3 @@
+<HDLoop>
+  <option RepGid="<HDPrint Value=#RepGid# Replace=#DBField2Input#>" LimitMonths="<HDPrint Value=#LimitMonths# Replace=#DBField2Input#>" BDate="<HDPrint Value=#BDate# Replace=#DBField2Input#>" EDate="<HDPrint Value=#EDate# Replace=#DBField2Input#>" ></option>
+</HDLoop>

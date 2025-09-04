@@ -1,0 +1,32 @@
+<form name="frmSysOrgList" method="POST" action="">
+<HDPageBar>
+<table width=100% cellpadding="0" cellspacing="1">
+<col width="40%" style="padding-left:4px">
+<col width="60%" style="padding-left:4px">
+  <tr>
+    <td class="newtd1">组织代码</td>
+    <td class="newtd1">组织名称</td>
+  </tr>
+  <HDLoop>
+  <tr>
+    <td class="newtd3"><a href="javascript:GetOrg('<HDPrint Value=#Gid#>','<HDPrint Value=#LayerCode#>')"><HDPrint Value=#Code#></a></td>
+    <td class="newtd3"><a href="javascript:GetOrg('<HDPrint Value=#Gid#>','<HDPrint Value=#LayerCode#>')"><HDPrint Value=#Name#></a></td>
+  </tr>
+  </HDLoop>
+  <!--保留查询条件  -->
+  <input type="hidden" name="txtCode" value="<HDPrint Value=#txtCode#>">
+  <input type="hidden" name="txtName" value="<HDPrint Value=#txtName#>">
+</table>
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+//在Frame的OrgTreeList中，得到指定的组织
+function GetOrg(sOrgGid, sOrgLayerCode)
+{
+  //在树型列表Iframe中搜索
+  window.parent.OrgTreeList.OrgTree.Search(sOrgGid, sOrgLayerCode);
+
+  //关闭搜索对话框
+  window.parent.CloseSearch();
+}
+</SCRIPT>

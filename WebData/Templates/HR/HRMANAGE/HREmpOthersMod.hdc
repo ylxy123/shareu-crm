@@ -1,0 +1,81 @@
+[Permission]
+SQL1=select 1 from dual where exists (select e.gid from dept e, hr_rt f, v_org_usr g where e.EntGid = __ENTGID__ and f.EntGid = __ENTGID__ and g.EntGid = __ENTGID__ and f.usrgidex = g.ORGGID and g.usrgid = ##UsrGid## and e.gid = '^^DEPTGID^^' and f.rtid = 2 and ((f.atype = 0 and f.dept = e.Gid) or (f.atype = 1 and f.dept <> e.Gid and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')) or (f.atype = 2 and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')))) and not exists (select e.gid from dept e, hr_rt f, v_org_usr g where e.EntGid = __ENTGID__ and f.EntGid = __ENTGID__ and g.EntGid = __ENTGID__ and f.usrgidex = g.ORGGID and g.usrgid = ##UsrGid## and e.gid = '^^DEPTGID^^' and f.rtid = 0 and ((f.atype = 0 and f.dept = e.Gid) or (f.atype = 1 and f.dept <> e.Gid and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')) or (f.atype = 2 and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%'))))
+
+Remind1=对不起，您没有修改该员工扩展资料的权限！<SCRIPT LANGUAGE="JavaScript">alert('对不起，您没有修改该员工扩展资料的权限！'); window.close();</SCRIPT>
+ 
+[Master]
+SQL=
+Count=
+
+
+[Detail]
+LoopSQL1=select * from hr_workxp where entgid=__ENTGID__ and gid=##GID##
+LoopHDT1=Templates\Hr\HrEmpOthers\HrUsrOthersWorkxpDetil.hdt
+LoopVAR1=WORKXPDETAIL
+
+LoopSQL2=select * from  HR_EDUCATIONXP where entgid=__ENTGID__ and gid=##GID##
+LoopHDT2=Templates\Hr\HrEmpOthers\HrUsrOthersEDUCATIONXPDetil.hdt
+LoopVAR2=EDUCATIONXPDETAIL
+
+LoopSQL3=select * from HR_FAMILY where entgid=__ENTGID__ and gid=##GID##
+LoopHDT3=Templates\Hr\HrEmpOthers\HrUsrOthersFAMILYDetil.hdt
+LoopVAR3=FAMILYDETAIL
+
+LoopSQL4=select * from HR_TRAIN where entgid=__ENTGID__ and gid=##GID##
+LoopHDT4=Templates\Hr\HrEmpOthers\HrUsrOthersTRAINDetil.hdt
+LoopVAR4=TRAINDETAIL
+
+LoopSQL5=select * from HR_VACATION where entgid=__ENTGID__ and gid=##GID##
+LoopHDT5=Templates\Hr\HrEmpOthers\HrUsrOthersVACATIONDetil.hdt
+LoopVAR5=VACATIONDETAIL
+
+LoopSQL6=select * from  HR_REWARD where entgid=__ENTGID__ and gid=##GID##
+LoopHDT6=Templates\Hr\HrEmpOthers\HrUsrOthersREWARDDetil.hdt
+LoopVAR6=REWARDDETAIL
+
+LoopSQL7=select * from HR_CONTRACT where entgid=__ENTGID__ and gid=##GID##
+LoopHDT7=Templates\Hr\HrEmpOthers\HrUsrOthersCONTRACTDetil.hdt
+LoopVAR7=CONTRACTDETAIL
+
+LoopSQL8=select * from HR_SIJIN where entgid=__ENTGID__ and gid=##GID##
+LoopHDT8=Templates\Hr\HrEmpOthers\HrUsrOthersSIJINDetil.hdt
+LoopVAR8=SIJINDETAIL
+
+LoopSQL9=select * from HR_SALARY where entgid=__ENTGID__ and gid=##GID##
+LoopHDT9=Templates\Hr\HrEmpOthers\HrUsrOthersSALARYDetil.hdt
+LoopVAR9=SALARYDETAIL
+
+LoopSQL10=select * from HR_PROBATION where entgid=__ENTGID__ and gid=##GID##
+LoopHDT10=Templates\Hr\HrEmpOthers\HrUsrOthersPROBATIONDetil.hdt
+LoopVAR10=PROBATIONDETAIL
+
+LoopSQL11=select * from HR_TRANSFER where entgid=__ENTGID__ and gid=##GID##
+LoopHDT11=Templates\Hr\HrEmpOthers\HrUsrOthersTRANSFERDetil.hdt
+LoopVAR11=TRANSFERDETAIL
+
+[Where]
+
+
+
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+
+
+
+[DefaultOrderBy]
+DefaultOrderBy=  
+
+[GroupBy]
+
+[AddtionalSQL]
+
+
+[Title]
+Text1=人力资源扩展资料修改
+
+ChangePage=1
+PageKind=0
+

@@ -1,0 +1,75 @@
+[Permission]
+SQL=
+Remind=ÏµÍ³³ö´í
+
+
+
+[Master]
+SQL=
+Count=
+Insert=
+Update=
+
+[Detail]
+SQL1=
+Count=
+Insert=
+Update=
+Delete=
+
+[Where]
+
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+SQl1=delete from hr_workxp where entgid=__ENTGID__and gid= ##GID##
+SQl2=delete from hr_educationxp where entgid=__ENTGID__and gid= ##GID##
+SQl3=delete from HR_FAMILY where entgid=__ENTGID__and gid= ##GID##
+SQl4=delete from HR_train where entgid=__ENTGID__and gid= ##GID##
+SQl5=delete from HR_vacation where entgid=__ENTGID__and gid= ##GID##
+SQl6=delete from hr_reward where entgid=__ENTGID__and gid= ##GID##
+SQl7=delete from hr_contract where entgid=__ENTGID__and gid= ##GID##
+SQl8=delete from hr_sijin where entgid=__ENTGID__and gid= ##GID##
+SQl9=delete from hr_salary where entgid=__ENTGID__and gid= ##GID##
+SQl10=delete from hr_probation where entgid=__ENTGID__and gid= ##GID##
+SQl11=delete from hr_transfer where entgid=__ENTGID__and gid= ##GID##
+LoopSQL1=insert into hr_workxp values(__ENTGID__,##GID##,(select count(*) from hr_workxp)+1,##%WORKXPCOMPANY%##,to_date(##%WORKXPSTARTDATE%##,'yyyy.mm.dd'),to_date(##%WORKXPENDDATE%##,'yyyy.mm.dd'),##%WORKXPPOSITION%##,##%WORKXPPROVEPERSON%##,##%WORKXPPHONE%##,##%WORKXPMEMO%##)
+LoopSQL2=insert into hr_educationxp values(__ENTGID__,##GID##,(select count(*) from hr_educationxp)+1,Sysdate,Sysdate,##%EDUCATIONXPSCHOOL%##,##%EDUCATIONXPTYPE%##,to_date(##%EDUCATIONXPSTARTDATE%##,'yyyy.mm.dd'),to_date(##%EDUCATIONXPENDDATE%##,'yyyy.mm.dd'),##%EDUCATIONXPMAJOR%##,##%EDUCATIONXPCERTIFICATION%##,##%EDUCATIONXPPROVEPERSON%##,##%EDUCATIONXPPHONE%##,##%EDUCATIONXPDURATION%##)
+LoopSQL3=insert into HR_FAMILY values(__ENTGID__,##GID##,(select count(*) from HR_FAMILY)+1,Sysdate,Sysdate,##%NAME%##, ##%EDUCATION%##,##%BIRTHYEAR%##,to_date(##%BIRTHDAY%##,'yyyy.mm.dd'),##%RELATION%##,##%UNIT%##,##%POSITION%##,##%PHONE%##,##%IDCARD%##,to_date(##%MARRIEDDATE%##,'yyyy.mm.dd'))
+LoopSQL4=insert into HR_train values(__ENTGID__,##GID##,(select count(*) from HR_train)+1,Sysdate,Sysdate,##%TRAINCOURSE%##,##%TRAINORGAN%##,to_date(##%TRAINTRAINBTIME%##,'yyyy.mm.dd'),to_date(##%TRAINTRAINETIME%##,'yyyy.mm.dd'),##%TRAINTEACHERNAME%##,##%TRAINRESULT%##,##%TRAINCOST1%##,##%TRAINCOSTSOURCE%##,##%TRAINMEMO%##)
+LoopSQL5=insert into HR_vacation values(__ENTGID__,##GID##,(select count(*) from HR_vacation)+1,Sysdate,Sysdate,##%VACATIONTYPE%##,to_date(##%VACATIONSTARTTIME%##,'yyyy.mm.dd'),to_date(##%VACATIONENDTIME%##,'yyyy.mm.dd'),##%VACATIONTOTALTIME%##,##%VACATIONWORKTRAN%##,##%VACATIONMEMO%##)
+LoopSQL6=insert into HR_reward values(__ENTGID__,##GID##,(select count(*) from HR_reward)+1,Sysdate,Sysdate,to_date(##%REWARDATIME%##,'yyyy.mm.dd'),##%REWARDTYPE%##,##%REWARDCOST%##,##%REWARDMEMO%##)
+LoopSQL7=insert into HR_contract values(__ENTGID__,##GID##,(select count(*) from HR_contract)+1,Sysdate,Sysdate,##%CONTRACTTYPE%##,##%CONTRACTCOMPANY%##,to_date(##%CONTRACTSTARTDATE%##,'yyyy.mm.dd'),to_date(##%CONTRACTENDDATE1%##,'yyyy.mm.dd'),##%CONTRACTPROBATION%##,to_date(##%CONTRACTENDDATE2%##,'yyyy.mm.dd'),##%CONTRACTDOCADDRESS%##,##%CONTRACTMEMO%##)
+LoopSQL8=insert into HR_sijin values(__ENTGID__,##GID##,(select count(*) from HR_sijin)+1,Sysdate,Sysdate,##%SIJINBASEMONEY%##,##%SIJINPERSON%##,##%SIJINCOMPANY%##,##%SIJINSTARTDATE%##,##%SIJINENDDATE%##,##%SIJINMEMO%##)
+LoopSQL9=insert into HR_salary values(__ENTGID__,##GID##,(select count(*) from HR_salary)+1,Sysdate,Sysdate,##%SALARYSALARY1%##,##%SALARYADJUST1%##,to_date(##%SALARYADJUSTDATE%##,'yyyy.mm.dd'),##%SALARYSALARY2%##,##%SALARYMEMO%##)
+LoopSQL10=insert into HR_probation values(__ENTGID__,##GID##,(select count(*) from HR_probation)+1,Sysdate,Sysdate,##%PROBATIONATYPE%##,##%PROBATIONLENGTH%##,to_date(##%PROBATIONSTARTDATE%##,'yyyy.mm.dd'),to_date(##%PROBATIONENDDATE%##,'yyyy.mm.dd'),##%PROBATIONRESULT%##)
+LoopSQL11=insert into hr_transfer values(__ENTGID__,##GID##,(select count(*) from hr_transfer)+1,Sysdate,Sysdate,##%TRANSFERTYPE%##,##%TRANSFERSTATE%##,##%TRANSFERSTAT1%##,##%TRANSFERSTAT2%##,##%TRANSFERDEPTGID1%##,##%TRANSFERDEPTGID2%##,##%TRANSFERPOSITIONLEVEL1%##,##%TRANSFERPOSITIONLEVEL2%##,##%TRANSFERPOSITION1%##,##%TRANSFERPOSITION2%##,##%TRANSFERLEAVEREASON%##,##%TRANSFERWORKTRAN%##,##%TRANSFERREASON%##,##%TRANSFERMEMO%##)
+
+[Title]
+Text1=
+Text2=
+Text3=
+Text4=
+Text5=
+log=
+ChangePage=0
+PageKind=0
+
+
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=

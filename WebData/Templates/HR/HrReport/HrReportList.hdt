@@ -1,0 +1,84 @@
+
+<form METHOD=POST ACTION="" name="frmREPORT" target=_blank>
+<br>
+>>&nbsp;<A HREF="##HDNet_AppName##/__ExplainModule?url=HrReportList&UsrGid=<HDPrint Value=#UsrGid#>">已有员工报表</A>
+<HDPageBar>
+  <table class=newtb cellpadding="0" cellspacing="1">
+    <col width="2%">
+    <col width="20%">
+    <col width="15%">
+    <col width="40%">
+    <col>
+  <tr class=listtr2>
+    <td></td>
+    <td>&nbsp;名称</td>
+    <td>&nbsp;创建人</td>
+    <td>&nbsp;描述</td>
+    <td>&nbsp;创建日期</td>
+  </tr>
+
+  <HDLoop>
+  <tr class="listtr3"> 
+    <td>
+      <input type="radio" name="REPORTID" value="<HDPrint Value=#REPORTID# Replace=#DBField2Input#>" style="display:;background-color:transparent"></td>  
+    <td>
+      <a href="##HDNet_AppName##/__HrModule?url=HrReportDisplay&UsrGid=<HDPrint Value=#UsrGid#>&REPORTID=<HDPrint Value=#REPORTID#>" target="_blank">&nbsp;<HDPrint Value=#REPORTNAME#>
+      </a></td>
+    <td>&nbsp;<HDPrint Value=#creater#></td>
+    <td>&nbsp;<HDPrint Value=#DESCRIPTION#></td>
+    <td>&nbsp;<HDPrint Value=#CREATEDATE#></td>
+  </tr> 
+  </HDLoop>
+
+  <tr class=listtr1>
+    <td colspan=10 align=center>
+    <input type="button" name="btnDel" value=" 删除 " class="NormalSbt" onclick="btnSubmit(this.form)">
+    <input type="button" value=" 刷新 " class="NormalSbt" onclick="javascript:location.reload();">
+    </td>
+  </tr>
+  </table>
+<BR>
+>>&nbsp;<A HREF="##HDNet_AppName##/__ExplainModule?url=HrReportDefine&UsrGid=<HDPrint Value=#UsrGid#>" target=_blank>员工报表定义或查询</A>
+<BR>
+
+</form>
+
+<script>
+function ChkChecked(){
+  if (frmREPORT.REPORTID == null)
+    return false;
+  if (frmREPORT.REPORTID.length > 1)
+  {
+    for(var i=0; i < frmREPORT.REPORTID.length; i++){
+      if(frmREPORT.REPORTID[i].checked){
+        return true;
+      }
+    }
+  }
+  else	if (frmREPORT.REPORTID.checked){
+    return true;
+  }
+  return false;
+}
+
+function btnSubmit(object)
+{
+  //提交的不同页面
+  if (event.srcElement.name=='btnDel')
+  {
+    if (! ChkChecked())
+    {
+      alert('至少选择一条要删除的报表。');
+      return false;
+    }
+    else
+    {
+      if (!confirm('注意：本项操作不能还原。您确定要删除吗？')) return false;
+      object.method = 'post';
+      object.target = '_self';
+      object.action = '##HDNet_AppName##/__ExplainModule?url=HrReportDefineDelete&UsrGid=<HDPrint Value=#UsrGid#>';
+      object.submit();
+    }
+  }
+}
+</script>

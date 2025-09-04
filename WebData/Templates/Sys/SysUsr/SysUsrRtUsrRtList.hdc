@@ -1,0 +1,31 @@
+[Permission]
+
+[Master]
+SQL=Select gid UserGid, code, Name  from V_Usr where EntGid = __ENTGID__ and SortId = 1
+Count=Select Count(*) from V_Usr where EntGid = __ENTGID__ and SortId = 1
+
+[Detail]
+
+
+[Where]
+1=and lower(Code) like '%' || lower(##txtCode##) || '%'
+2=and lower(Name) like '%' || lower(##txtName##) || '%'
+
+[DefaultWhere]
+
+[OrderBy]
+1=##selOrder##
+
+[DefaultOrderBy]
+DefaultOrderBy=Code
+
+[GroupBy]
+
+[Title]
+Text1=用户权限查询列表
+
+ChangePage=1
+PageKind=0
+
+[Link]
+URL1=

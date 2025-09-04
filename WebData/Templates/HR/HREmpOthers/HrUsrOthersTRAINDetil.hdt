@@ -1,0 +1,16 @@
+<HDLoop>
+<script>
+	var iColumns = tab_train.rows.length;	
+	add_tr(tab_train,
+		'<INPUT TYPE="text" NAME="TRAINCOURSE_'+(iColumns-1)+'" size=10 maxlength="32" value="<HDPrint Value=#COURSE# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="TRAINORGAN_'+(iColumns-1)+'" maxlength="32" size=10 value="<HDPrint Value=#TRAINORGAN# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="TRAINTRAINBTIME_'+(iColumns-1)+'" maxlength="10" size=10 value="<HDPrint Value=#TRAINBTIME# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="TRAINTRAINETIME_'+(iColumns-1)+'" maxlength="10" size=10 value="<HDPrint Value=#TRAINETIME# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="TRAINTEACHERNAME_'+(iColumns-1)+'" maxlength="10" size=12 value="<HDPrint Value=#TEACHERNAME# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="TRAINRESULT_'+(iColumns-1)+'" maxlength="32" size=10 value="<HDPrint Value=#RESULT# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="TRAINCOST1_'+(iColumns-1)+'" maxlength="32" size=10 value="<HDPrint Value=#COST# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="TRAINCOSTSOURCE_'+(iColumns-1)+'" maxlength="32" size=10 value="<HDPrint Value=#COSTSOURCE# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="TRAINMEMO_'+(iColumns-1)+'" maxlength="30" size=10 value="<HDPrint Value=#MEMO# Replace=#DBField2Input#>">');
+
+</script>
+</HDLoop>

@@ -1,0 +1,33 @@
+[Permission]
+SQL=
+
+[Master]
+SQL=select gid, Name, Code2 code, code1 LayerCode from dept where EntGid = __ENTGID__ and code1 like ##OrgLayerCode## || '%'
+
+Count=select count(1) from dept where EntGid = __ENTGID__ and code1 like ##OrgLayerCode## || '%'
+
+[Detail]
+SQL=
+
+
+[Where]
+1=and (lower(code2) like '%' || lower(##txtCode##) || '%' or lower(name) like '%' || lower(##txtCode##) || '%')
+
+
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy= Code2, Name
+
+[GroupBy]
+
+[Title]
+Text1=人力资源-部门信息搜索
+ChangePage=1
+ChangePageRow=10
+PageKind=2

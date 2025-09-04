@@ -1,0 +1,58 @@
+<SCRIPT LANGUAGE="JavaScript">
+function ReValue()
+{
+	frmOrgRtMod.hdAdd.value="";
+	frmOrgRtMod.hdDel.value="";
+	frmOrgRtMod.hdRefAdd.value="";
+	frmOrgRtMod.hdRefDel.value="";
+}
+</SCRIPT>
+
+<form name="frmOrgRtMod" method="post" action="##HDNet_AppName##/OrgRtModSave" >
+<table class="DetailTb" width=100% cellpadding="0" cellspacing="1" >
+	<TR class="DetailTr1">
+		<TD colspan="4" class=newtd1 align="center">组织权限分配</TD>
+	</TR>
+	<tr class="DetailTr2">
+		<TD class="DetailTd1">&nbsp;组织代码：</td>
+		<TD class="DetailTd2">&nbsp;##param2##<input type="hidden" name="hdGid" value="##param1##"></TD>
+		<TD class="DetailTd1">&nbsp;组织名称：</TD>
+		<TD class="DetailTd2">&nbsp;##param3##&nbsp;</TD>
+	</tr>
+	<tr class="DetailTr2">
+		<TD class="DetailTd1">&nbsp;对象类型</td>
+		<TD class="DetailTd2" colspan="3">&nbsp;##param4##</TD>
+	</tr>
+</table>
+<table width="100%" cellpadding="0" cellspacing="0" class="DetailTb">
+	<tr class="DetailTr1" style="padding-left:4px;padding-right:4px">
+		<td width="30%">包含权限</td>
+		<td width="70%" align="right">
+			<input type="checkbox" name="Add" style="background-color:transparent" onclick="frmOrgRtMod.hdDel.checked=false">
+			添加所有权限&nbsp;
+			<input type="checkbox" name="Del" style=" background-color:transparent" onclick="frmOrgRtMod.hdAdd.checked=false">删除所有权限&nbsp;
+		</td>
+	</tr>
+	<tr height=301>
+		<td colspan="5">
+			<iframe id="Rights" width="100%" height="100%" src="##HDNet_AppName##/OrgRtGetRight?UsrGid=##param5##&OrgGid=##param1##" frameborder=0 scrolling="NO"></iframe>
+		</td>
+	</tr>
+</table>	
+<table width="100%" cellpadding="0" cellspacing="0" class="DetailTb">
+	<tr class="DetailTr1">
+		<td align=center colspan=2>
+			<input type="hidden" name="UsrGid" value="##param5##">
+			<input type="submit" value="&nbsp;保存&nbsp;" class="NormalSbt" onclick="frmOrgRtMod.hdSql.value=Rights.Sql.value">
+			<input type="reset" value="&nbsp;还原&nbsp;" class="NormalSbt" onclick="ReValue();">
+			<input type="reset" value="&nbsp;取消&nbsp;" class="NormalSbt" onclick="window.parent.Cancel()">
+			<input type="hidden" name="hdAdd" value="">
+			<input type="hidden" name="hdDel" value="">
+			<input type="hidden" name="hdRefAdd" value="">
+			<input type="hidden" name="hdRefDel" value="">
+			<input type="hidden" name="hdSql" value="">
+		</td>
+	</tr>
+</table>
+</form>
+</html>

@@ -1,0 +1,5 @@
+
+<script>
+  alert('成功修改员工[<HDPrint Value=#NAME# Replace=#DBField2Js#>]扩展资料！');
+  location.replace('##HDNet_AppName##/__ExplainModule?Url=HrEmpDetail&UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Js#>&DEPTGID=<HDPrint Value=#DEPTGID# Replace=#DBField2Js#>&GID=<HDPrint Value=#GID# Replace=#DBField2Js#>');
+</script>

@@ -1,0 +1,11 @@
+<script>
+alert('您新增保存信件成功！');
+if (window.opener == null){ 
+    window.location.replace('##HDNet_AppName##/__ExplainModule?url=MailDraftList&usrgid=<HDPrint Value=#UsrGid#>');
+   }
+   else
+   {
+    window.opener.location.reload();
+    window.close();
+   }
+</script>

@@ -1,0 +1,171 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/DataInterface.js)##"></script>
+
+<form name="frmDataInterface_1">
+  <input type="hidden" name="DataInterface_Title" value="组织查询">
+  <!--在实际应用中sql语句应该加密-->
+  <input type="hidden" name="DataInterface_Sql" value="select gid, code, name, layercode from org where EntGid = '<HDPrint value=#EntGid#>' and layercode like '<HDPrint Value=#rootLayerCode#>%' and layercode not like '<HDPrint value=#LayerCode#>%'">
+  <input type="hidden" name="DataInterface_CountSql" value="select count(*) from org where EntGid = '<HDPrint value=#EntGid#>' and layercode like '<HDPrint Value=#rootLayerCode#>%' and layercode not like '<HDPrint value=#LayerCode#>%'">
+  <input type="hidden" name="DataInterface_OrderSql" value="order by layercode">
+  <input type="hidden" name="DataInterface_UsrGid" value="<HDPrint Value=#UsrGid#>">
+  <input type="hidden" name="DataInterface_AppName" value="##HDNet_AppName##">
+  <!--在实际应用中sql语句应该加密-->
+  <input type="hidden" name="DataInterface_Cols" value="2^组织代码^left^200">
+  <input type="hidden" name="DataInterface_Cols" value="3^组织名称^left^200">
+  <input type="hidden" name="DataInterface_FieldTo" value="">
+  <input type="hidden" name="DataInterface_FieldBy" value="1^2^3^4">
+  <input type="hidden" name="DataInterface_CallBckFunc" value="Send2OW">
+  <input type="hidden" name="DataInterface_Close" value="true">
+  <!--查询条件-->
+  <input type="hidden" name="DataInterface_Search" value="code^组织代码^1">
+  <input type="hidden" name="DataInterface_Search" value="name^组织名称^1">
+  <input type="hidden" name="DataInterface_Search_Sql" value="">
+  <input type="hidden" name="DataInterface_Search_Cols" value="1^2">
+</form>
+
+<form name="frmSysOrgTreeMod" method="Post" action="">
+  <table cellspacing="1" cellpadding="0" valign="top" style="width:100%" align="center">
+    <col width="30%" style="padding-left:4px">
+    <col width="70%" style="padding-left:4px">
+    <tr class="NewTr1">
+      <td colspan="2">
+        <B>组织信息修改</B>
+      </td>
+    </tr>
+    <HDIF EqualNot(<HDPrint value=#IsRoot#>, 10)>
+      <tr class="NewTr3">
+        <td class="NewTd2">上级组织信息</td>
+        <td class="NewTd3">
+          <input type="text" name="txtParentOrg" style="width:180" maxlength="32" value="[<HDPrint Value=#ParentOrgCode# Replace=#DBField2Input#>]<HDPrint Value=#ParentOrgName# Replace=#DBField2Input#>" readonly>&nbsp;
+          <a href="#" onclick="javascript:return ChkChgParent();">【选择上级组织】</a>&nbsp;&nbsp;
+          <a href="javascript:ResetParentGid()">【还原】</a>
+        </td>
+      </tr>
+    </HDIF>
+    <tr class="NewTr3">
+      <td class="NewTd2">组织代码</td>
+      <td class="NewTd3"><HDPrint Value=#Code#><input type="hidden" name="txtCode" Value="<HDPrint Value=#Code#>"></td>
+    </tr>
+    <tr class="NewTr3">
+      <td class="NewTd2">组织名称</td>
+      <td class="NewTd3"><input type="text" name="txtName" style="width:180" maxlength="32" value="<HDPrint Value=#Name# Replace=#DBField2Input#>">&nbsp;<font color="red">*</font></td>
+    </tr>
+    <tr class="NewTr3">
+      <td class="NewTd2">是否允许删除</td>
+      <td class="NewTd3"><input type="checkbox" name="chkIsDel" value="10" <HDIF Equal(<HDPrint Value=#IsDel#>, 10)>checked</HDIF>></td>
+    </tr>
+    <tr class="NewTr3">
+      <td class="NewTd2">是否包含有效用户</td>
+      <td class="NewTd3"><input type="checkbox" name="chkIsUsr" value="10" <HDIF Equal(<HDPrint Value=#IsUsr#>, 10)>checked</HDIF>></td>
+    </tr>
+    <tr class="NewTr3">
+      <td class="NewTd2">组织类别</td>
+      <td class="NewTd3">
+        <select name="selOrgSort" style="width:180">
+          <option value="<HDPrint Value=#Sortid#>"><HDPrint Value=#SortName#></option>
+        </select>
+      </td>
+    </tr>
+    <tr id="dept" style="display:none">
+      <td class="NewTd2">部门性质</td>
+      <td class="NewTd3">
+        <select id="dept" name="selDeptType" style="width:180;">
+          <option value="10" <HDIF Equal(<HDPrint Value=#DeptType#>, 10)>selected</HDIF>>总部</option>
+          <option value="20" <HDIF Equal(<HDPrint Value=#DeptType#>, 20)>selected</HDIF>>门店</option>
+          <option value="30" <HDIF Equal(<HDPrint Value=#DeptType#>, 30)>selected</HDIF>>供应商</option>
+          <option value="40" <HDIF Equal(<HDPrint Value=#DeptType#>, 40)>selected</HDIF>>区域</option>
+          <option value="50" <HDIF Equal(<HDPrint Value=#DeptType#>, 50)>selected</HDIF>>公司</option>
+        </select>&nbsp;<font color="red">*</font>
+      </td>
+    </tr>
+    <tr id="dept" style="display:none">
+      <td class="NewTd2">地址</td>
+      <td class="NewTd3"><input type="text" name="txtAddress" style="width:180" maxlength="128" value="<HDPrint Value=#Address# Replace=#DBField2Input#>">&nbsp;</td>
+    </tr>
+    <tr id="dept" style="display:none">
+      <td class="NewTd2">电话</td>
+      <td class="NewTd3"><input type="text" name="txtPhone" style="width:180" maxlength="128" value="<HDPrint Value=#Phone# Replace=#DBField2Input#>">&nbsp;</td>
+    </tr>
+    <tr id="dept" style="display:none">
+      <td class="NewTd2">传真</td>
+      <td class="NewTd3"><input type="text" name="txtFaxNo" style="width:180" maxlength="128" value="<HDPrint Value=#Faxno# Replace=#DBField2Input#>">&nbsp;</td>
+    </tr>
+    <tr id="dept" style="display:none">
+      <td class="NewTd2">联系人</td>
+      <td class="NewTd3"><input type="text" name="txtContactor" style="width:180" maxlength="128" value="<HDPrint Value=#Contactor# Replace=#DBField2Input#>">&nbsp;</td>
+    </tr>
+    <tr id="common" class="NewTr3" style="display:none">
+      <td class="NewTd2">说明</td>
+      <td class="NewTd3"><input type="text" name="txtMemo" style="width:180" maxlength="256" value="<HDPrint Value=#Memo# Replace=#DBField2Input#>">&nbsp;</td>
+    </tr>
+    <tr class="NewTr1">
+      <td align="center" colspan="2">
+        <input type="hidden" name="ChgParentOrgGid" value="<HDPrint value=#IsRoot#>">
+        <input type="hidden" name="OrgGid" value="<HDPrint value=#OrgGid#>">
+        <input type="hidden" name="OrgLayerCode" value="<HDPrint value=#OrgLayerCode#>">
+        <input type="hidden" name="ParentOrgGid" value="<HDPrint value=#ParentOrgGid#>">
+        <input type="hidden" name="NewParentOrgGid" value="<HDPrint value=#ParentOrgGid#>">
+        <input type="hidden" name="NewParentOrgLayerCode" value="<HDPrint Value=#UpperLayerCode#>">
+        <input type="button" class="NormalSbt" name="btnSaveModOrg"  value=" 保存 " onclick="return CheckSubmit()">&nbsp;&nbsp;
+        <input class="NormalSbt" type="button" value=" 返回 " onclick="history.back()">
+      </td>
+    </tr>
+  </table>
+</form>
+
+<script language="javascript">
+
+function Send2OW(sGid, sCode, sName, sLayerCode) 
+{
+  document.all.txtParentOrg.value = '[' + sCode + ']' + sName;
+  document.all.NewParentOrgGid.value = sGid;
+  document.all.NewParentOrgLayerCode.value = sLayerCode;
+}
+
+function ResetParentGid() 
+{
+  frmSysOrgTreeMod.reset();
+  document.all.NewParentOrgGid.value = '<HDPrint value=#ParentOrgGid# Replace=#DBField2Js#>';
+  document.all.NewParentOrgLayerCode.value = '<HDPrint Value=#UpperLayerCode# Replace=#DBField2Js#>';
+}
+
+function ChkChgParent()
+{
+  DataInterface();
+  return true;
+}
+
+function CheckSubmit()
+{
+  if (frmSysOrgTreeMod.txtName.value == '')
+  {
+    alert('组织名称不能为空！');
+    frmSysOrgTreeMod.txtName.focus();
+    return false;
+  }
+
+  if (frmSysOrgTreeMod.selOrgSort.value == '')
+  {
+    alert('请选择组织对象类别！');
+    frmSysOrgTreeMod.selOrgSort.focus();
+    return false;
+  }
+
+  if (event.srcElement.name == 'btnSaveModOrg')
+  {
+    if (document.all.ChgParentOrgGid.value == '10' || document.all.NewParentOrgGid.value == '<HDPrint value=#ParentOrgGid# Replace=#DBField2Js#>')
+    { //当修改的组织是根组织时以及未修改的组织转向
+      frmSysOrgTreeMod.action = "##HDNet_AppName##/__ExplainModule?Url=SysOrgTreeModRootSave&UsrGid=<HDPrint Value=#UsrGid#>";
+      frmSysOrgTreeMod.target = "_self";
+      frmSysOrgTreeMod.submit();
+      frmSysOrgTreeMod.action = "";
+    }
+    else
+    { //修改的组织的转向
+      frmSysOrgTreeMod.action = "##HDNet_AppName##/__ExplainModule?Url=SysOrgTreeModSave&UsrGid=<HDPrint Value=#UsrGid#>";
+      frmSysOrgTreeMod.target = "_self";
+      frmSysOrgTreeMod.submit();
+      frmSysOrgTreeMod.action = "";
+    }
+  }
+}
+</script>

@@ -1,0 +1,6 @@
+<script>
+  alert('成功新增员工<HDPrint Value=#NAME# Replace=#DBField2Js#>[<HDPrint Value=#Code# Replace=#DBField2Js#>]信息！');
+  location.replace('##HDNet_AppName##/__ExplainModule?Url=HrEmpDetail&UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Js#>&GID=<HDPrint Value=#GID# Replace=#DBField2Js#>&DeptGid=<HDPrint Value=#DeptGid# Replace=#DBField2Js#>');
+  if(window.opener != null) 
+    opener.location.reload();
+</script>

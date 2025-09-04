@@ -1,0 +1,177 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+
+<form name="frmDo" method="Post" action="">
+  <table class="Newtb" cellpadding="0" cellspacing="1" align="center" >
+    <col width="13%" style="padding-left:4px">
+    <col width="20%" style="padding-left:4px">
+    <col width="13%" style="padding-left:4px">
+    <col width="20%" style="padding-left:4px">
+    <col width="14%" style="padding-left:4px">
+    <col width="20%" style="padding-left:4px">
+    <tr class="NewTr2">
+      <td colspan="6" align="center" ><B> 客户信息明细 </B></td>
+    </tr>
+    <tr><td class="newtd2" colspan="6"><B>基本信息</B></td></tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2"> 客户名称 </td>
+      <td class="newtd3" ><HDPrint value=#CustName#></td>
+      <td nowrap class="newtd2"> 客户联系人 </td>
+      <td class="newtd3" ><HDPrint value=#LinkName#></td>
+      <td nowrap class="newtd2"> 联系电话 </td>
+      <td class="newtd3"><HDPrint value=#Telephone#></td>
+      </td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2">地址 </td>
+      <td class="newtd3"><HDPrint value=#Address#></td>
+      <td nowrap class="newtd2">所属行业 </td>
+      <td class="newtd3"><HDPrint value=#Industry#></td>
+      <td nowrap class="newtd2">E-mail </td>
+      <td class="newtd3"><HDPrint value=#Email#></td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2">客户来源</td>
+      <td class="newtd3"><HDPrint value=#Source#></td>
+      <td nowrap class="newtd2"> 状态 </td>
+      <td class="newtd3"><HDPrint value=#StatName#></td>
+      <td nowrap class="newtd2">客户经理 </td>
+      <td class="newtd3"><HDPrint value=#AMUsrName#></td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2">备注</td>
+      <td class="newtd3" colspan="5"><HDPrint Value=#Memo# Replace=#DBField2Text#></td>
+    </tr>
+    <tr class="listtr1">
+      <td colspan="6" align="center">
+        <INPUT TYPE="button" value=" 返回列表 " onclick="goback('<HDPrint value=#mflag#>')" class="NormalSbt" style="display:none">
+        <HDIF Equal(<HDPrint Value=#chkRtID4#>, 1)>
+          <HDIF Equal(<HDPrint Value=#Stat#>, 10)>
+            <INPUT TYPE="button" name="btnLock" value=" 锁定 " class="NormalSbt" onclick="return check()">
+          </HDIF>
+          <HDIF Equal(<HDPrint Value=#Stat#>, 10,20)>
+            <INPUT TYPE="button" name="btnProtect" value=" 保护 " class="NormalSbt" onclick="return check()">
+          </HDIF>
+        </HDIF>
+        <HDIF Equal(<HDPrint Value=#chkRtID5#>, 1)>
+          <HDIF EqualMore(<HDPrint Value=#Stat#>, 10)>
+            <INPUT TYPE="button" name="btnUnLock" value=" 释放 " class="NormalSbt" onclick="return check()">
+          </HDIF>
+        </HDIF>
+        <HDIF Equal(<HDPrint Value=#chkRtID1#>, 1)>
+        <INPUT TYPE="button" name="btnMod" value=" 修改 " class="NormalSbt" onclick="return check()">
+        </HDIF>
+        <INPUT TYPE="button" name="btnClose" value=" 关闭 " class="NormalSbt" onclick="window.close();">
+        <INPUT TYPE="button" value=" 刷新 " onclick="location.reload()" class="NormalSbt">
+      </td>
+    </tr>
+  </table>
+  <br>
+  <style>
+  .btn1 {font-size:12px;height:25;width:130;background-color:#e2e2ce;color:gray;border-width:1px;cursor:hand;}
+  .btn2 {font-size:12px;height:25;width:130;background-color:#ffffff;font:bold;border:1px solid #76A7DF;cursor:hand;}
+  </style>
+
+  <!--其他信息表-->
+  <table cellpadding="0" cellspacing="1" width='100%' id="SetStyle" border=0 valign=center align="center">
+    <tr style="background-color:#EEEEEE;"> 
+      <td colspan="8" id="td_Button" >
+        <input type="button" id="btnProcess1" style="display:''" name="btnProcess1" value="跟单记录" class=btn2 onclick="CheckSRC(document.all.btnProcess1,'Customer_Process','&atype=10')">
+        <input type="button" id="btnProcess2" style="display:''" name="btnProcess2" value="制作记录" class=btn1 onclick="CheckSRC(document.all.btnProcess2,'Customer_Process','&atype=20')">
+        <input type="button" id="btnProcess3" style="display:''" name="btnProcess3" value="回访记录" class=btn1 onclick="CheckSRC(document.all.btnProcess3,'Customer_Process','&atype=30')">
+        <input type="button" id="btnContract" style="display:''" name="btnContract" value="合同记录" class=btn1 onclick="CheckSRC(document.all.btnContract,'Customer_ContractList','')">
+      </td>
+    </tr>
+    <tr id="IframeReSize1">
+      <td colspan="4" style="padding-left:0px;">
+        <iframe src="##HDNet_AppName##/__ExplainModule?URL=Customer_Process&UsrGid=<HDPrint Value=#UsrGid#>&CustGid=<HDPrint Value=#CustGid#>&atype=10" width="100%" style="aho:expression(autoResize())" height="2000" name="MainPage1" id="iframe_resume" frameborder="0" scrolling="no"></iframe>
+      </td>
+    </tr>
+  </table>
+  <SCRIPT LANGUAGE="JavaScript">
+
+    //自适应高度
+    function autoResize()
+    {
+      try
+      {
+        document.all["content"].style.height=content.document.body.scrollHeight;
+        document.all["content"].style.width=content.document.body.scrollWidth;
+      }
+      catch(e){}
+    }
+
+  //选择相应的页面
+  function CheckSRC(obj,str,str2)
+  {
+    var url = str;
+
+    for (i=0;i < 4 ; i++)
+    {
+      document.all.SetStyle.rows[0].cells[0].children[i].className = 'btn1';
+    }
+
+    obj.className = 'btn2';
+
+    if (str2)
+    {
+      document.all.MainPage1.src = '##HDNet_AppName##/__ExplainModule?URL='+ url + '&UsrGid=<HDPrint Value=#UsrGid#>&CustGid=<HDPrint Value=#CustGid#>' + str2;
+    }
+    else 
+      document.all.MainPage1.src = '##HDNet_AppName##/__ExplainModule?URL='+ url + '&UsrGid=<HDPrint Value=#UsrGid#>&CustGid=<HDPrint Value=#CustGid#>';
+  }
+
+  function check()
+  {
+    if(event.srcElement.name == 'btnLock')
+    {
+      frmDo.target='_self';
+      frmDo.action='##HDNet_AppName##/__ExplainModule?Url=CustomerLock&UsrGid=<HDPrint Value=#UsrGid#>&CustGid=<HDPrint Value=#CustGid#>';
+      frmDo.submit();
+      frmDo.target='_self';
+      frmDo.action='';
+      return true;
+    }
+
+    if(event.srcElement.name == 'btnProtect')
+    {
+      frmDo.target='_self';
+      frmDo.action='##HDNet_AppName##/__ExplainModule?Url=CustomerProtect&UsrGid=<HDPrint Value=#UsrGid#>&CustGid=<HDPrint Value=#CustGid#>';
+      frmDo.submit();
+      frmDo.target='_self';
+      frmDo.action='';
+      return true;
+    }
+
+    if(event.srcElement.name == 'btnUnLock')
+    {
+      frmDo.target='_self';
+      frmDo.action='##HDNet_AppName##/__ExplainModule?Url=CustomerUnLock&UsrGid=<HDPrint Value=#UsrGid#>&CustGid=<HDPrint Value=#CustGid#>';
+      frmDo.submit();
+      frmDo.target='_self';
+      frmDo.action='';
+      return true;
+    }
+
+    if(event.srcElement.name == 'btnMod')
+    {
+      frmDo.target='_self';
+      frmDo.action='##HDNet_AppName##/__ExplainModule?Url=CustomerMod&UsrGid=<HDPrint Value=#UsrGid#>&CustGid=<HDPrint Value=#CustGid#>';
+      frmDo.submit();
+      frmDo.target='_self';
+      frmDo.action='';
+      return true;
+    }
+  }
+
+  function goback(str)
+  {
+    if (str == '1')
+    {
+      location.replace('##HDNet_AppName##/__ExplainModule?Url=CustomerMList&UsrGid=<HDPrint Value=#UsrGid#>');
+    }
+    else
+    {
+      location.replace('##HDNet_AppName##/__ExplainModule?Url=CustomerList&UsrGid=<HDPrint Value=#UsrGid#>');
+    }
+  }
+  </SCRIPT>

@@ -1,0 +1,2 @@
+<script>alert("修改任务<HDPrint Value=#name#>成功！");</script>;
+<script>location.replace("##HDNet_AppName##/__ExplainModule?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Input#>&modelgid=<HDPrint Value=#modelgid# Replace=#DBField2Input#>&url=WFTaskList");</script>;

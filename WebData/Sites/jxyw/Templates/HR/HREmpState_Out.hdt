@@ -1,0 +1,13 @@
+<HDLoop>
+Out[i] = new Array(
+  '<HDPrint Value=#OutUsrGid# Replace=#None#>',
+  '<HDPrint Value=#OutUsrName# Replace=#None#>',
+  '<HDPrint Value=#OutFlowGid# Replace=#None#>',
+  '<HDPrint Value=#OutSTime# Replace=#None#>',
+  '<HDPrint Value=#OutETime# Replace=#None#>',
+  '<HDPrint Value=#OutPlace# Replace=#None#>',
+  '<HDPrint Value=#OutDay# Replace=#None#>',
+  '<HDPrint Value=#OutApproverSign# Replace=#None#>'
+);
+i++;
+</HDLoop>

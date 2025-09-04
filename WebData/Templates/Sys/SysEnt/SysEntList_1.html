@@ -1,0 +1,182 @@
+<!--  脚本加载  -->
+<script language="javascript" src="##GetWebRootPath(/Scripts/common.js)##"></script>
+<!-- 页面函数定义 -->
+<script language="javascript">
+//页面初始化
+function CheckSubmit(s)
+{
+	if(s == 'add')
+	{
+		frmSYSEntList.action = '##HDNet_AppName##/SYSEntAdd?UsrGid=##param9##';
+		frmSYSEntList.target = '_self';
+		frmSYSEntList.submit();
+		frmSYSEntList.action = '';
+		frmSYSEntList.target = '';
+		return true;
+	}
+	if(s == 'mod')
+	{
+		frmSYSEntList.action = '##HDNet_AppName##/SYSEntMod?UsrGid=##param9##';
+		frmSYSEntList.target = '_self';
+	}
+	if(s == 'del')
+	{
+		for (i=0;i<frmSYSEntList.EntGid.length;i++)
+		if (frmSYSEntList.EntGid[i].checked)
+		{
+			frmSYSEntList.action = '##HDNet_AppName##/SYSEntDel?UsrGid=##param9##';
+			frmSYSEntList.target = '_self';
+			if (!confirm('你确定要删除选中的企业？')) {
+				frmSYSEntList.action = '';
+				return false;
+			}
+			frmSYSEntList.submit();
+			return true;
+		}
+		if (frmSYSEntList.EntGid.checked)
+		{
+			frmSYSEntList.action = '##HDNet_AppName##/SYSEntDel?UsrGid=##param9##';
+			frmSYSEntList.target = '_self';
+			if (!confirm('你确定要删除选中的企业？')) {
+				frmSYSEntList.action = '';
+				return false;
+			}
+			frmSYSEntList.submit();
+			return true;
+		}
+		alert('请选择一个企业再进行操作。');
+		return false;
+	}
+	if (s == 'usr')
+	{
+		frmSYSEntList.action = '##HDNet_AppName##/SYSEntAdmin?UsrGid=##param9##';
+		frmSYSEntList.target = '_self';
+	}
+	if (s == 'rt')
+	{
+		frmSYSEntList.action = '##HDNet_AppName##/SYSEntRtMod?UsrGid=##param9##';
+		frmSYSEntList.target = '_self';
+	}
+	if (frmSYSEntList.EntGid.checked) 
+	{
+		frmSYSEntList.submit();
+		frmSYSEntList.action = '';
+		frmSYSEntList.target = '';
+		return true;
+	}
+	for (i=0;i<frmSYSEntList.EntGid.length;i++)
+		if (frmSYSEntList.EntGid[i].checked)
+		{
+			frmSYSEntList.submit();
+			frmSYSEntList.action = '';
+			frmSYSEntList.target = '';
+			return true;
+		}
+		alert('请选择一个企业再进行操作。');
+		frmSYSEntList.action = '';
+		frmSYSEntList.target = '';
+	return false;
+}
+
+</script>
+
+<form name="frmSYSEntList" method="POST" action="">
+<table class="SearchTb" cellpadding="0" cellspacing="0">
+	<col style="padding-left:4px" width="9%">
+	<col style="padding-left:4px" width="16%">
+	<col style="padding-left:4px" width="9%">
+	<col style="padding-left:4px" width="16%">
+	<col style="padding-left:4px" width="9%">
+	<col style="padding-left:4px" width="16%">
+	<col style="padding-left:4px" width="9%">
+	<col style="padding-left:4px" width="16%">
+	<tr class="SearchTr2">
+		<td colspan="8">企业信息查询</td>
+	</tr>
+	<tr>
+		<td>代码</td>
+		<td><input name="txtCode" maxlength="16" size="14"></td>
+		<td>名称</td>
+		<td><input name="txtName" maxlength="16" size="14"></td>
+		<td>海鼎编码</td>
+		<td><input name="txtHDCode" maxlength="16" size="14"></td>
+		
+	</tr>
+	<tr>
+		<td>状态</td>
+		<td>
+			<select name="selStat" style="width:100">
+				<option value="">全部</option>
+				<option value="10">使用</option>
+				<option value="20">停用</option>
+				<option value="30">删除</option>
+			</select>
+		</td>
+		<td>排序方式</td>
+		<td>
+			<SELECT NAME="selOrderBy" style="width:100">
+				<option value="createdate desc">创建时间(逆序)</option>
+				<option value="createdate">创建时间(顺序)</option>
+				<option value="code desc">代码(逆序)</option>
+				<option value="code">代码(顺序)</option>
+				<option value="name desc">名称(逆序)</option>
+				<option value="name">名称(顺序)</option>
+			</SELECT>
+		</td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr class="SearchTr2">
+		<td colspan="7"></td>
+		<td class="SearchTd">
+			<input type="submit" value="查询" class="NormalSbt">
+			<input type="reset" value="默认" class="NormalSbt">
+		</td>
+	</tr>
+</table>
+<br>
+##param1##
+<table class="ListTb" cellpadding="0" cellspacing="1">
+	<col width="8">
+	<col width="60" style="padding-left:4px">
+	<col style="padding-left:4px">
+	<col width="160" style="padding-left:4px">
+	<col width="40" align="center" style="padding-left:4px">
+	<col width="60" align="center" style="padding-left:4px">
+	<col width="110" align="center" style="padding-left:4px">
+	<col width="110" align="center" style="padding-left:4px">
+	<tr class="ListTr1">
+		<td></td>
+		<td nowrap>企业代码</td>
+		<td nowrap>企业名称</td>
+		<td nowrap>URL</td>
+		<td nowrap>状态</td>
+		<td nowrap>用户限制</td>
+		<td nowrap>到期时间</td>
+		<td nowrap>创建时间</td>
+	</tr>
+	##param2##
+	<tr class="ListTr1">
+		<td colspan="9">
+			<input type="button" class="NormalSbt" value="&nbsp;新增&nbsp;" onclick="return CheckSubmit('add')" style="display:'##param10##'">
+			<input type="button" class="NormalSbt" value="&nbsp;修改&nbsp;" onclick="return CheckSubmit('mod')" style="display:'##param11##'">
+			<input type="button" class="NormalSbt" value="&nbsp;删除&nbsp;" onclick="return CheckSubmit('del')" style="display:'##param12##'">
+			<input type="button" class="NormalSbt" value="&nbsp;权限&nbsp;" onclick="return CheckSubmit('rt')" style="display:'##param13##'">
+			<input type="button" class="NormalSbt" value="&nbsp;用户&nbsp;" onclick="return CheckSubmit('usr')" style="display:'##param14##'">
+			<input type="button" class="NormalSbt" value="&nbsp;刷新&nbsp;" onclick="location.reload();">
+		</td>
+	</tr>
+</table>
+</form>
+<script language="JavaScript">
+frmSYSEntList.txtCode.value = "##param3##";
+frmSYSEntList.txtName.value = "##param4##";
+frmSYSEntList.txtHDCode.value = "##param5##";
+
+for (i = 0;i<frmSYSEntList.selStat.length;i++)
+	if (frmSYSEntList.selStat(i).value == "##param6##") 
+		frmSYSEntList.selStat(i).selected = true;
+
+for (i = 0;i<frmSYSEntList.selOrderBy.length;i++)
+	if (frmSYSEntList.selOrderBy(i).value == "##param8##") frmSYSEntList.selOrderBy(i).selected = true;
+</script>

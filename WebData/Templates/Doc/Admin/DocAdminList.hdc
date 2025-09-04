@@ -1,0 +1,60 @@
+[Permission]
+SQL=
+
+[Master]
+SQL=select a.gid gid, to_char(a.createdate,'yyyy.mm.dd') createdate, to_char(a.expiredate,'yyyy.mm.dd') expiredate, (trunc(a.expiredate) - trunc(sysdate)) timeout ,a.sendername sendername, a.attachcount attachcount, a.stat stat, a.title title, a.object object, a.read read, a.alevel alevel, a.sortgid sortgid, b.sortname sortname, b.display display from doc a, doc_sort b where a.entgid = __ENTGID__ and b.entgid(+) = __ENTGID__ and a.sortgid = b.gid(+)
+Count=select count(*) from doc a, doc_sort b where a.entgid = __ENTGID__ and b.entgid(+) = __ENTGID__ and a.sortgid = b.gid(+)
+
+[Detail]
+SQL=
+Count=
+Insert=
+Update=
+Delete=
+
+;显示公告分类
+LoopSQL1=select gid sort_gid, sortname, display from doc_sort where entgid=__ENTGID__ order by gid 
+LoopHDT1=Templates\Doc\Admin\Option.hdt
+LoopVAR1=SortOptions
+
+[Where]
+1= and lower(a.title) like '%' || lower(##txtTitle##) || '%'
+2= ^^selStat^^
+3= and lower(a.sendername) like lower(##txtSenderName##) || '%'
+4= and a.expiredate >= to_date(##txtBCreateDate##, 'yyyy.mm.dd')
+5= and a.expiredate <= to_date(##txtECreateDate##, 'yyyy.mm.dd')
+6= and a.sortgid=##selSortGid##
+7= and a.alevel=##selAlevel##
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1= ##selOrderBy##
+
+[DefaultOrderBy]
+DefaultOrderBy= a.createdate desc
+
+[GroupBy]
+
+[AddtionalSQL]
+
+[LoopSQL]
+
+
+[Title]
+ChangePage=1
+Log=
+PageKind=0
+Text1=公告管理：公告列表
+Text2=
+Text3=
+Text4=
+Text5=
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=

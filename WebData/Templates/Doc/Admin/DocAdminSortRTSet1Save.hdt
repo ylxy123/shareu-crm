@@ -1,0 +1,4 @@
+<script>
+  alert('您已经成功设置公告分类【<HDPrint Value=#sortname# Replace=#DBField2Text#>】的权限。');
+  window.location.replace('##HDNet_AppName##/__ExplainModule?url=DocAdminSortRtSet1&UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Js#>&gid=<HDPrint Value=#sortgid# Replace=#DBField2Js#>')
+</script>

@@ -1,0 +1,154 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<script language="javascript" >
+var i = 0;
+function CheckSubmit()
+{
+	var sBackup = "";
+	var iChk = 0;
+	if (!frmLogDel.chkBackup.checked)
+		sBackup = "\n删除的日志记录将不做备份！";
+	if (!isValidDateTime(frmLogDel.txtEDate.value))
+	{
+		alert('您填写的日志截至日期格式不正确！');
+		frmLogDel.txtEDate.focus();
+		return false;
+	}
+	if (frmLogDel.chkAllAtype.checked == true)
+	{
+		if (DatesCompare(frmLogDel.txtEDate.value, frmLogDel.hdDate.value) > 0)
+		{
+			alert("您不能删除一个月以内的日志！");
+			frmLogDel.txtEDate.focus();
+			return false;
+		}
+
+		if (DatesCompare(frmLogDel.txtEDate.value, frmLogDel.hdDate1.value) > 0)
+		{
+			alert("您不能删除三个月以内的安全日志！");
+			frmLogDel.txtEDate.focus();
+			return false;
+		}
+	}
+
+	for(i=0; i<frmLogDel.length; i++)
+	{
+		if(frmLogDel(i).type=="checkbox" &&  frmLogDel(i).name=="chkAtype" && frmLogDel(i).checked == true)
+		{
+			if ((frmLogDel(i).value == '20') && (DatesCompare(frmLogDel.txtEDate.value, frmLogDel.hdDate1.value) > 0))
+			{
+				alert("您不能删除三个月以内的安全日志！");
+				frmLogDel.txtEDate.focus();
+				return false;
+			}
+			else if (DatesCompare(frmLogDel.txtEDate.value, frmLogDel.hdDate.value) > 0)
+			{
+				alert("您不能删除一个月以内的日志！");
+				frmLogDel.txtEDate.focus();
+				return false;
+			}
+		}
+	}
+
+	frmLogDel.hdAtype.value = '';
+	for(i=0; i<frmLogDel.length; i++)
+		if(frmLogDel(i).type=="checkbox" && (frmLogDel(i).name=="chkAllAtype" || frmLogDel(i).name=="chkAtype") && frmLogDel(i).checked)
+		{
+			frmLogDel.hdAtype.value = frmLogDel.hdAtype.value + frmLogDel(i).value + ",";
+			iChk++;
+		}
+	if (iChk == 0)
+	{
+		alert("请选择日志的类型！")
+		return false
+	}
+	if (!confirm("您确定要删除这些日志记录吗？" + sBackup))
+		return false;
+}
+function chk1()
+{
+	if (event.srcElement.checked) 
+		for(i=0; i<frmLogDel.chkAtype.length; i++)
+			frmLogDel.chkAtype(i).checked = false;
+}
+function chk2()
+{
+	if (event.srcElement.checked) 
+		frmLogDel.chkAllAtype.checked = false;
+}
+function delLog(sFileName)
+{
+	frmLogFile.hdFileName.value = sFileName;
+	if (!confirm("您确定要删除日志备份文件" + sFileName + " 吗？"))
+	return false;
+}
+</script>
+
+<form name="frmLogDel" method="post" action="##HDNet_AppName##/syslogdelsave?UsrGid=##param4##">
+<table class="NewTb"  cellpadding="0" cellspacing="1" >
+	<col width="100" style="padding-left:4px">
+	<col>
+	<tr class="NewTr2"> 
+		<td colspan="2">删除日志</td>
+	</tr>
+	<tr height="25" class="NewTr3">
+		<td class="NewTd2">日志截至日期：</td>
+		<td class="NewTd3">
+			<input name="txtEDate" maxlength="10" size="16" value="##param1##">
+			系统将删除该日期前的日志，时间格式：YYYY.MM.DD
+			<input type="hidden" name="hdDate" value="##param2##">
+			<input type="hidden" name="hdDate1" value="##param1##">
+		</td>
+	</tr>
+	<tr height="25" class="NewTr3">
+		<td class="NewTd2">日志是否备份：</td>
+		<td class="NewTd3">
+			<input type="checkbox" name="chkBackup" value="1" checked style="background-color:transparent">
+			<FONT COLOR="red">系统推荐</FONT>
+		</td>
+	</tr>
+	<tr height="25" class="NewTr3">
+		<td class="NewTd2">日志类型：</td>
+		<td class="NewTd3">
+			<input type="checkbox" name="chkAllAtype" checked value="all" style="background-color:transparent;" onclick="chk1()">
+			全部日志
+			<input type="checkbox" name="chkAtype" value="10" style="background-color:transparent;" onclick="chk2()">
+			应用日志
+			<input type="checkbox" name="chkAtype" value="20" style="background-color:transparent;" onclick="chk2()">
+			安全日志
+			<input type="checkbox" name="chkAtype" value="30" style="background-color:transparent;" onclick="chk2()">
+			系统日志
+			<input type="hidden" name="hdAtype">
+		</td>
+	</tr>
+	<tr height="25" class="NewTr3">
+		<td class="NewTd3" colspan=2><font color="red">安全日志只能删除三个月以前的，其他日志可以删除一个月以前的.</font></td>
+	</tr>
+	<tr class="NewTr1"> 
+		<td colspan="2">
+			<input type="hidden" name="UsrGid" value="##param4##">
+			<input type="submit" name="sbtRunQuery" value="&nbsp;删除&nbsp;" onclick="return CheckSubmit()" class="NormalSbt">
+			<input type="reset" value="&nbsp;还原&nbsp;" class="NormalSbt">
+		</td>
+	</tr>
+</table>
+</form>
+<form name="frmLogFile" method="post" action="##HDNet_AppName##/syslogdel?UsrGid=##param4##">
+<input TYPE="hidden" name="hdFileName" value="">
+<table class="ListTb" cellpadding="0" cellspacing="1" >
+	<col width="200" style="padding-left:4px">
+	<col width="120" style="padding-left:4px">
+	<col width="80" style="padding-left:4px">
+	<col align="center">
+	<tr class="ListTr2"> 
+		<td>日志备份文件名称</td>
+		<td>创建日期</td>
+		<td>文件大小</td>
+		<td>操作</td>
+	</tr>
+	##param3##
+	<tr class="ListTr1"> 
+		<td colspan=4>
+		<input TYPE="button" value="&nbsp;刷新&nbsp;" class="NormalSbt" onclick="location.reload()"></td>
+	</tr>
+</table>
+</form>

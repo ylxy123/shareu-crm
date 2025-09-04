@@ -1,0 +1,384 @@
+<style>
+.hrObjSize
+{
+  width:100%;
+}
+</style>
+<script language="JavaScript" src="##GetWebRootPath(/Scripts/Common.js)##"></Script>
+<script>
+function Edit(object)
+{
+  frmEmp.action='##HDNet_AppName##/__hrmodule?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Input#>&GID=<HDPrint Value=#GID# Replace=#DBField2Js#>&url=HrEmpMod';
+  frmEmp.submit();
+  frmEmp.action = '';
+}
+function Input_(object)
+{
+ frmEmp.action='##HDNet_AppName##/HRToUsr?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Js#>&GID=<HDPrint Value=#GID# Replace=#DBField2Js#>&url=HrEmpMod';
+ frmEmp.submit();
+ frmEmp.target = '';
+ frmEmp.action = '';
+ }
+function Del(object)
+{
+ frmEmp.action='##HDNet_AppName##/__hrmodule?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Input#>&GID=<HDPrint Value=#GID# Replace=#DBField2Js#>&url=HrEmpDel';
+ frmEmp.target ="";
+ frmEmp.submit();
+ frmEmp.action = '';
+}
+</script>
+
+<form method="post" name="frmEmp" action="##HDNet_AppName##/HrUsrAddSave">
+<table width="100%" cellpadding="0" cellspacing="0" border="0">
+  <col width="50%">
+  <col width="50%">
+  <tr align="center">
+    <td id="Menu1" style="background:#D8E4F2"><a href="##HDNet_AppName##/__hrmodule?UsrGid=<HDPrint Value=#UsrGid# >&GID=<HDPrint Value=#GID# >&url=HrEmpDetail"><B>基本资料查询</B></A></td>
+    <td id="Menu2" style="background:#76A7DF"><a href="##HDNet_AppName##/__hrmodule?UsrGid=<HDPrint Value=#UsrGid# >&GID=<HDPrint Value=#GID# >&url=HrEmpOthersDetail"><B>扩展资料查询</B></a></td>    
+  </tr>
+</table>
+<table class=newtb cellpadding="0" cellspacing="1" id="part1">
+  <col width="20%">
+  <col width="30%">
+  <col width="20%">
+  <col width="30%">
+  <tr>
+    <td class="newtd2">工号<font color=red>*</font></td>
+    <td class="newtd3"><HDPrint Value=#code#></td>
+    <INPUT TYPE="hidden" name="GID"value="<HDPrint Value=#GID# Replace=#DBField2Input#>">
+    <td class="newtd2" rowspan="8">照片</td>
+    <td class="newtd3" rowspan="8">
+      <img src="" id="empimg" width="90" height="120">
+      <script>
+          if ('<HDPrint Value=#Photo# Replace=#DBField2Js#>' == '')
+            document.all.empimg.src = "##GetWebRootPath(/images/default.gif)##?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Js#>"; 
+          else 
+            document.all.empimg.src = "<HDPrint Value=#Photo# Replace=#DBField2Js#>?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Js#>";
+      </script>
+    <br>
+    </td>
+    
+  </tr>
+  <tr>
+    <td class="newtd2">姓名<font color="red">*</font></td>
+    <td class="newtd3"><HDPrint Value=#NAME# ></td>
+  </tr>
+  <tr>
+    <td class="newtd2"><a href="javascript:DataInterface(frmDataInterface_1)">所属部门</a><font color=red>*</font></td>
+    <td class="newtd3"><HDPrint Value=#DEPTNAME#>
+    <input type="hidden" name="DEPTGID" value="<HDPrint Value=#DEPTGID#>">
+    </td>
+  </tr>
+  <tr>
+    <td class="newtd2">性别</td>
+    <td class="newtd3"><HDIF Equal(<HDPrint Value=#SEX#>,男)>男</HDIF>
+    <HDIF Equal(<HDPrint Value=#SEX#>, 女)>女</HDIF></td>
+  </tr>
+  <tr>
+    <td class="newtd2">职级</td>
+    <td class="newtd3"><HDPrint Value=#POSITIONLEVEL#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">职务</td>
+    <td class="newtd3"><HDPrint Value=#POSITION#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">工作地点</td>
+    <td class="newtd3"><HDPrint Value=#WORKADDRESS#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">状态<font color=red>*</font></td>
+    <td class="newtd3">
+    <HDIF Equal(<HDPrint Value=#STAT#>, 0)>未转正</HDIF>
+    <HDIF Equal(<HDPrint Value=#STAT#>, 1)>已转正</HDIF>
+    <HDIF Equal(<HDPrint Value=#STAT#>, 2)>已退休</HDIF>
+    <HDIF Equal(<HDPrint Value=#STAT#>, 3)>已离职</HDIF>
+    <HDIF Equal(<HDPrint Value=#STAT#>, 4)>已辞退</HDIF>
+    <HDIF Equal(<HDPrint Value=#STAT#>, 5)>已死亡</HDIF>
+    <HDIF Equal(<HDPrint Value=#STAT#>, 6)>学生</HDIF>
+    <HDIF Equal(<HDPrint Value=#STAT#>, 7)>协保</HDIF>
+    <HDIF Equal(<HDPrint Value=#STAT#>, 8)>下岗</HDIF>
+    <HDIF Equal(<HDPrint Value=#STAT#>, 9)>其它</HDIF>
+    </td>
+  </tr>
+  <tr>
+    <td class="newtd2">公司电话</td>
+    <td class="newtd3"><HDPrint Value=#PHONE#></td>
+    <td class="newtd2">传呼机号码</td>
+    <td class="newtd3"><HDPrint Value=#BP#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">手机号码</td>
+    <td class="newtd3"><HDPrint Value=#MOBILEPHONE#></td>
+    <td class="newtd2">电子邮件</td>
+    <td class="newtd3"><HDPrint Value=#EMAIL#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">用工性质</td>
+    <td class="newtd3">合同制</td>
+    <td class="newtd2">原合同主体名称</td>
+    <td class="newtd3"><HDPrint Value=#OLDORG#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">原合同主体地址</td>
+    <td class="newtd3"><HDPrint Value=#OLDORGADDRESS#></td>
+    <td class="newtd2">原合同主体联系电话</td>
+    <td class="newtd3"><HDPrint Value=#OLDORGTEL#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">何时同原单位脱离人事关系</td>
+    <td class="newtd3"><HDPrint Value=#OLDORGDATE#></td>
+    <td class="newtd2">档案号</td>
+    <td class="newtd3"><HDPrint Value=#FILECODE#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">档案所在地</td>
+    <td class="newtd3"><HDPrint Value=#DOCADDRESS#></td>
+    <td class="newtd2">挂靠时间</td>
+    <td class="newtd3"><HDPrint Value=#DOCTIME#></td>
+  </tr>  
+  <tr>
+    <td class="newtd2">最早工作日期</td>
+    <td class="newtd3"><HDPrint Value=#WORKSTARTDATE#></td>
+    <td class="newtd2">进入本公司时间</td>
+    <td class="newtd3"><HDPrint Value=#JOINDATE#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">离职日期</td>
+    <td class="newtd3"><HDPrint Value=#LEAVEDATE#></td>
+    <td class="newtd2">离职原因</td>
+    <td class="newtd3"><HDPrint Value=#LEAVEREASON#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">试用期限</td>
+    <td class="newtd3"><HDIF Equal(<HDPrint Value=#PROBATION#>, 0)>3个月</HDIF>
+    <HDIF Equal(<HDPrint Value=#PROBATION#>, 1)>6个月</HDIF>
+    <HDIF Equal(<HDPrint Value=#PROBATION#>, 2)>无</HDIF>
+</td>
+    <td class="newtd2">工资帐号</td>
+    <td class="newtd3"><HDPrint Value=#SALARYCARD#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">社会保障卡卡号</td>
+    <td class="newtd3"><HDPrint Value=#HEALTHCARD#></td>
+    <td class="newtd2">养老金帐号</td>
+    <td class="newtd3"><HDPrint Value=#OLDAGECARD#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">公积金帐号</td>
+    <td class="newtd3"><HDPrint Value=#PUBLICCARD#></td>
+    <td class="newtd2">会计帐号</td>
+    <td class="newtd3"><HDPrint Value=#ACCOUNTCARD#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">当前工资</td>
+    <td class="newtd3"><HDPrint Value=#SALARY#></td>
+    <td class="newtd2">币种</td>
+    <td class="newtd3"><HDPrint Value=#CURRENCY#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">支薪类别</td>
+    <td class="newtd3"><HDIF Equal(<HDPrint Value=#PAYTYPE#>,0)>年薪</HDIF>
+    <HDIF Equal(<HDPrint Value=#PAYTYPE#>, 1)>月薪</HDIF>
+    <HDIF Equal(<HDPrint Value=#PAYTYPE#>, 2)>周薪</HDIF>
+    <HDIF Equal(<HDPrint Value=#PAYTYPE#>, 3)>小时薪</HDIF>
+  </td>
+    <td class="newtd2">完税证字号</td>
+    <td class="newtd3"><HDPrint Value=#TAX#></td>
+  </tr>  
+  <tr>
+    <td class="newtd2">班值</td>
+    <td class="newtd3">
+    <HDIF Equal(<HDPrint Value=#SHIFT#>,0)>早班</HDIF>
+    <HDIF Equal(<HDPrint Value=#SHIFT#>,1)>中班  </HDIF>
+    <HDIF Equal(<HDPrint Value=#SHIFT#>,2)>晚班</HDIF>
+    </td>
+    <td class="newtd2">休假政策</td>
+    <td class="newtd3"><HDPrint Value=#VACATION#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">转正时间</td>
+    <td class="newtd3"><HDPrint Value=#ZHUANZHENGDATE#></td>
+    <td class="newtd2">进公司方式</td>
+    <td class="newtd3"><HDPrint Value=#JOINMETHOD#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">推荐人姓名</td>
+    <td class="newtd3"><HDPrint Value=#RCMNAME#></td>
+    <td class="newtd2">推荐人联系方式</td>
+    <td class="newtd3"><HDPrint Value=#RCMTEL#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">与推荐人关系</td>
+    <td class="newtd3"><HDPrint Value=#RCMRLT#></td>
+    <td class="newtd2">紧急联系人及其电话/手机</td>
+    <td class="newtd3"><HDPrint Value=#URGENCY#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">福利类型</td>
+    <td class="newtd3"><HDPrint Value=#FULI#></td>
+    <td class="newtd2">参保日期</td>
+    <td class="newtd3"><HDPrint Value=#FULI_STARTDATE#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">所属单位</td>
+    <td class="newtd3"><HDPrint Value=#COMPANY_NAME#></td>
+    <td class="newtd2">单位社保编码</td>
+    <td class="newtd3"><HDPrint Value=#COMPANY_SHEBAO#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">单位农保编码</td>
+    <td class="newtd3"><HDPrint Value=#COMPANY_NONGBAO#></td>
+    <td class="newtd2">单位序号</td>
+    <td class="newtd3"><HDPrint Value=#COMPANY_XUHAO#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">退保日期</td>
+    <td class="newtd3"><HDPrint Value=#FULI_ENDDATE#></td>
+    <td class="newtd2">备注</td>
+    <td class="newtd3"><HDPrint Value=#MEMO#></td>
+  </tr>  
+  <col width="20%">
+  <col width="30%">
+  <col width="20%">
+  <col width="30%">
+  <tr>
+    <td class="newtd2">英文名字</td>
+    <td class="newtd3"><HDPrint Value=#ENAME#></td>
+    <td class="newtd2">&nbsp;</td>
+    <td class="newtd3">&nbsp;</td>
+  </tr>
+  <tr>
+    <td class="newtd2">身高（厘米）</td>
+    <td class="newtd3"><HDPrint Value=#STATURE#></td>
+    <td class="newtd2">结婚纪念日</td>
+    <td class="newtd3"><HDPrint Value=#MARRIEDDATE#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">身份证号</td>
+    <td class="newtd3"><HDPrint Value=#IDCARD#></td>
+    <td class="newtd2">驾驶证号</td>
+    <td class="newtd3"><HDPrint Value=#DRIVECARD#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">护照号码</td>
+    <td class="newtd3"><HDPrint Value=#PASSPORT#></td>
+    <td class="newtd2">曾用名</td>
+    <td class="newtd3"><HDPrint Value=#OLDNAME#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">籍贯</td>
+    <td class="newtd3"><HDPrint Value=#HOMETOWN#></td>
+    <td class="newtd2">出生地</td>
+    <td class="newtd3"><HDPrint Value=#HOMEPLACE#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">出生年月日</td>
+    <td class="newtd3"><HDPrint Value=#BIRTHDAY#></td>
+    <td class="newtd2">健康状况</td>
+    <td class="newtd3"><HDPrint Value=#HEALTH#>
+    </td>
+  </tr>
+  <tr>
+    <td class="newtd2">政治面貌</td>
+    <td class="newtd3"><HDPrint Value=#POLITICAL#></td>
+    <td class="newtd2">入团时间</td>
+    <td class="newtd3"><HDPrint Value=#RTDAY#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">入党时间</td>
+    <td class="newtd3"><HDPrint Value=#RDDAY#></td>
+    <td class="newtd2">民族</td>
+    <td class="newtd3"><HDPrint Value=#NATION#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">居住地址</td>
+    <td class="newtd3"><HDPrint Value=#LIVEADDRESS#></td>
+    <td class="newtd2">户籍地址</td>
+    <td class="newtd3"><HDPrint Value=#DOMICILE#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">邮编</td>
+    <td class="newtd3"><HDPrint Value=#ZIPCODE#></td>
+    <td class="newtd2">居住地联系电话/个人手机</td>
+    <td class="newtd3"><HDPrint Value=#PERSONALTEL#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">现户口所在地及电话</td>
+    <td class="newtd3"><HDPrint Value=#CURHK#></td>
+    <td class="newtd2">现户口所在地邮编</td>
+    <td class="newtd3"><HDPrint Value=#CURHKZIPCODE#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">个人爱好、技能、特长</td>
+    <td class="newtd3"><HDPrint Value=#HOBBY#></td>
+    <td class="newtd2">婚姻状况</td>
+    <td class="newtd3">
+      <HDIF Equal(<HDPrint Value=#ISMARRIED#>, 0)>未婚</HDIF>
+      <HDIF Equal(<HDPrint Value=#ISMARRIED#>, 1)>已婚</HDIF>
+      <HDIF Equal(<HDPrint Value=#ISMARRIED#>, 2)>离异</HDIF>
+      <HDIF Equal(<HDPrint Value=#ISMARRIED#>, 3)>丧偶</HDIF>
+    </td>
+  </tr>
+  <tr>
+    <td class="newtd2">最高学历</td>
+    <td class="newtd3">
+      <HDIF Equal(<HDPrint Value=#EDUCATION#>, 5)>博士</HDIF>
+      <HDIF Equal(<HDPrint Value=#EDUCATION#>, 4)>硕士</HDIF>
+      <HDIF Equal(<HDPrint Value=#EDUCATION#>, 3)>本科</HDIF>
+      <HDIF Equal(<HDPrint Value=#EDUCATION#>, 2)>大专  </HDIF>
+      <HDIF Equal(<HDPrint Value=#EDUCATION#>, 1)>高中/中专  </HDIF>
+      <HDIF Equal(<HDPrint Value=#EDUCATION#>, 0)>初中及初中以下</HDIF>
+    </td>
+    <td class="newtd2">毕业院校</td>
+    <td class="newtd3"><HDPrint Value=#SCHOOL# ></td>
+  </tr>
+  <tr>
+    <td class="newtd2">毕业专业</td>
+    <td class="newtd3"><HDPrint Value=#MAJOR#></td>
+    <td class="newtd2">毕业时间</td>
+    <td class="newtd3"><HDPrint Value=#GRDATE#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">外语</td>
+    <td class="newtd3"><HDPrint Value=#LANGUAGE#></td>
+    <td class="newtd2">熟练程度</td>
+    <td class="newtd3">
+    <HDIF Equal(<HDPrint Value=#HOWINLANGUAGE#>,0)>一般</HDIF>
+    <HDIF Equal(<HDPrint Value=#HOWINLANGUAGE#>,1)>熟练</HDIF>
+    <HDIF Equal(<HDPrint Value=#HOWINLANGUAGE#>,2)>精通</HDIF>
+  </td>
+  </tr>
+  <tr>
+    <td class="newtd2">计算机熟练程度</td>
+    <td class="newtd3"><HDPrint Value=#COMPUTER#></td>
+    <td class="newtd2">技术职称</td>
+    <td class="newtd3"><HDPrint Value=#ZHICHENG#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">职业生涯自我评估</td>
+    <td class="newtd3"><textarea name="EVALUATE" rows=8 class="hrObjSize" READONLY><HDPrint Value=#EVALUATE# Replace=#DBField2InputField#></textarea></td>
+    <td class="newtd2">个人职业期望</td>
+    <td class="newtd3"><textarea name="EXPECT" rows=8 class="hrObjSize" READONLY><HDPrint Value=#EXPECT# Replace=#DBField2InputField#></textarea></td>
+  </tr>
+  <tr>
+    <td colspan=4 border="0">
+
+    </td>
+  </tr>
+  <tr class="listtr1">
+    
+    <td colspan="4">
+    <HDIF Equal(<HDPrint Value=#chkRtID4#>, 1)>
+    <input type="button" class="NormalSbt" value="&nbsp;导出&nbsp;"    onclick="Input_(frmEmp)">    
+    </HDIF>
+    <HDIF Equal(<HDPrint Value=#chkRtID2#>, 1)>
+    <input type="button" class="NormalSbt" value="&nbsp;修改&nbsp;" onclick="return Edit(frmEmp)" >
+    </HDIF>
+    <HDIF Equal(<HDPrint Value=#chkRtID3#>, 1)>
+    <input type="button" class="NormalSbt" value="&nbsp;删除&nbsp;" onclick="Del(frmEmp)"><!--location.reload()  -->
+    </HDIF>
+    <input type="button" value=" 返回 "class="NormalSbt" onClick="javaScript:location.replace('##HDNet_AppName##/__hrmodule?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Js#>&url=HrEmpList')"></td>
+  </tr>
+</table>
+</form>

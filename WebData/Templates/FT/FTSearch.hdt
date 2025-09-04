@@ -1,0 +1,35 @@
+<FORM METHOD=POST NAME="frmFT">
+<table border=0 cellspacing=1 cellpadding=0 class=newtb>
+	<col style="padding-left:4px;width:200">
+	<col style="padding-left:4px;width:150">
+	<tr>
+		<td class="newtd2"><B>Ãû³Æ</B></td>
+		<td class="newtd2"><B>Â·¾¶</B></td>
+	</tr>
+	<HDLoop>
+			
+	<tr>
+		<td class="newtd3">
+			<HDIF Equal(<HDPrint Value=#atype#>, 0)>
+				<a href="##HDNet_AppName##/ftexplorerfilelist?UsrGid=<HDPrint Value=#UsrGid#>&rnode=root&cnode=<HDPrint Value=#id#>&caller=filelist" target="filelist" onclick="window.parent.document.all.SearchClose.click()"><img src="##GetWebRootPath(/images/FT/icon_folder.gif)##">
+			</HDIF>
+			<HDIF Equal(<HDPrint Value=#atype#>, 1)>
+				<a href="/Files/<HDPrint Value=#down# Replace=#None#><HDPrint Value=#filename# Replace=#None#>?UsrGid=<HDPrint Value=#UsrGid#>" target="_blank"><img src="##GetWebRootPath(/images/FT/icon_<HDPrint Value=#ext#>.gif)##" width=16 height=16>
+			</HDIF>
+			<HDPrint Value=#filename#>
+			</a>
+		</td>
+		<td class="newtd3"><a href="##HDNet_AppName##/ftexplorerfilelist?UsrGid=<HDPrint Value=#UsrGid#>&rnode=root&cnode=<HDPrint Value=#parent#>&caller=filelist" target="filelist" onclick="window.parent.document.all.SearchClose.click()"><HDPrint Value=#vpath#></a></td>
+	</tr>
+	</HDLoop>
+	<INPUT TYPE="hidden" NAME="Filename" VALUE="<HDPrint Value=#Filename# Replace=#DBField2Input#>">
+	<input type="hidden" NAME="Dirname" VALUE="<HDPrint Value=#Dirname# Replace=#DBField2Input#>">
+	<INPUT TYPE="hidden" name="Dirid" value="<HDPrint Value=#Dirid# Replace=#DBField2Input#>">
+	<INPUT TYPE="hidden" NAME="Date1" VALUE="<HDPrint Value=#Date1# Replace=#DBField2Input#>">
+	<INPUT TYPE="hidden" NAME="Date2" VALUE="<HDPrint Value=#Date2# Replace=#DBField2Input#>">
+</table>
+<HDPageBar>
+</FORM>
+<SCRIPT LANGUAGE="JavaScript">
+window.parent.document.all.btnSearch.disabled=false;
+</SCRIPT>

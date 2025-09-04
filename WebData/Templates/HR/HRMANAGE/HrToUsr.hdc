@@ -1,0 +1,48 @@
+[Permission]
+SQL1=select 1 from hr_emp where EntGid = __ENTGID__ and Gid = '^^Gid^^'
+Remind1=您所指定的员工信息不存在！<SCRIPT LANGUAGE="JavaScript">alert('您所指定的员工信息不存在！'); window.close();</SCRIPT>
+
+SQL2=select 1 from dual where exists (select e.gid from dept e, hr_rt f, v_org_usr g where e.EntGid = __ENTGID__ and f.EntGid = __ENTGID__ and g.EntGid = __ENTGID__ and f.usrgidex = g.ORGGID and g.usrgid = ##UsrGid## and e.gid = '^^DEPTGID^^' and f.rtid = 2 and ((f.atype = 0 and f.dept = e.Gid) or (f.atype = 1 and f.dept <> e.Gid and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')) or (f.atype = 2 and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')))) and not exists (select e.gid from dept e, hr_rt f, v_org_usr g where e.EntGid = __ENTGID__ and f.EntGid = __ENTGID__ and g.EntGid = __ENTGID__ and f.usrgidex = g.ORGGID and g.usrgid = ##UsrGid## and e.gid = '^^DEPTGID^^' and f.rtid = 0 and ((f.atype = 0 and f.dept = e.Gid) or (f.atype = 1 and f.dept <> e.Gid and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')) or (f.atype = 2 and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')))) 
+
+Remind2=对不起，你没有导出该员工的权限！<SCRIPT LANGUAGE="JavaScript">alert('对不起，你没有导出该员工的权限！'); window.close();</SCRIPT>
+
+
+[Master]
+
+
+[Detail]
+SQLForCondition1=select Code UsrCode, name UsrName, MOBILEPHONE Phone, Email from Hr_Emp where EntGid = __ENTGID__ and Gid = '^^Gid^^'
+
+
+[Where]
+
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+
+
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+
+
+
+[Title]
+Text1=人力资源员工导出
+
+Log=^^WriteLog^^
+
+ChangePage=0
+PageKind=1
+
+[Interface]
+;AddUsr( 员工GID |用户代码 | 用户名称 | 用户联系电话 | 用户Email | 用户是否锁定 )，对于“用户是否锁定”项目，10:锁定，20:不锁定。
+
+Name1=AddUsr(^^Gid^^|^^UsrCode^^| ^^UsrName^^| ^^Phone^^| ^^Email^^| 20)
+

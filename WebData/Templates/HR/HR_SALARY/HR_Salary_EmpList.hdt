@@ -1,0 +1,129 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<form name="frmDoc" method="post" action="">
+<table class=searchtb  cellpadding="0" cellspacing="0">
+  <col style="padding-left:4px;width:10%">
+  <col style="padding-left:4px;width:15%">
+  <col style="padding-left:4px;width:10%">
+  <col style="padding-left:4px;width:15%">
+  <col style="padding-left:4px;width:10%">
+  <col style="padding-left:4px;width:15%">
+  <col style="padding-left:4px;width:10%">
+  <col style="padding-left:4px;width:15%">
+  <tr class=searchtr2> 
+    <td colspan="8">员工薪资配置查询</td>
+  </tr>
+  <tr>
+    <td nowrap>员工信息</td>
+    <td><input type="text" name="txtCodeName" style="width:100" maxlength="10" Replace=#DBField2Input#></td>
+    <td>状态</td>
+    <td>
+      <select name="txtStat" style="width:100">
+        <option value="">--请选择--</option>
+        <option value="0">未转正</option>
+        <option value="1">已转正</option>
+      </select></td>
+    <td>所属部门</td>
+    <td>
+      <input type="text" name="txtDept" style="width:100" maxlength="10" Replace=#DBField2Input#></td>
+    <td>是否薪资计算</td>
+    <td> 
+      <select name="txtSalaryAtype" style="width:100">
+        <option value="0,1">--全部--</option>
+        <option value="0" style="color:red">不计算</option>
+        <option value="1" selected>计算</option>
+      </select></td>
+  </tr>
+  <tr class=searchtr2> 
+      <td colspan=7></td>
+      <td>
+        <input type="submit" name="sbtSearch" value=" 查询 " class="NormalSbt">
+        <INPUT TYPE="reset" value=" 默认 " class=NormalSbt></td>
+  </tr>
+</table>
+<script>
+  frmDoc.txtCodeName.value = '<HDPrint Value=#txtCodeName# Replace=#DBField2Js#>';
+  frmDoc.txtStat.value = '<HDPrint Value=#txtStat# Replace=#DBField2Js#>';
+  frmDoc.txtDept.value = '<HDPrint Value=#txtDept# Replace=#DBField2Js#>';
+  if ('<HDPrint Value=#txtSalaryAtype# Replace=#DBField2Js#>' != '')
+    document.all.txtSalaryAtype.value = "<HDPrint Value=#txtSalaryAtype# Replace=#DBField2Js#>";
+</script>
+
+<BR>
+<HDPageBar>
+<table class=listtb cellpadding="0" cellspacing="1">
+  <col style="width:30" valign="top">
+  <col style="padding-left:4px;width:80" valign=top>
+  <col style="padding-left:4px;width:120" align=center valign="top">
+  <col style="padding-left:4px;width:120" align=center valign="top">
+  <col style="padding-left:4px;width:120" align=center valign="top">
+  <col style="padding-left:4px;width:120" align=center valign="top">
+  <col style="padding-left:4px;width:120" align=center valign="top">
+  <tr class=listtr1>
+    <td colspan=2>工号</td>
+    <td>姓名</td>
+    <td>状态</td>
+    <td>所属部门</td>
+    <td>工种</td>
+    <td>是否计算薪资</td>
+  </tr>
+
+  <HDLoop>
+  <tr class="listtr3"> 
+    <td>
+      <INPUT style="background-color:transparent" TYPE="radio" NAME="hdGid" value="<HDPrint Value=#gid# Replace=#DBField2Input#>"> 
+    </td>
+    <td align="left"><a href="##HDNet_AppName##/__ExplainModule?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Text#>&url=HrEmpDetail&GID=<HDPrint Value=#GID#>>" target ="_blank"><HDPrint Value=#CODE# Replace=#DBField2Text#></a></td>
+    <td align="left"><HDPrint Value=#name#></td>
+    <td>
+      <HDIF Equal(<HDPrint Value=#STAT#>, 0)>未转正</HDIF>
+      <HDIF Equal(<HDPrint Value=#STAT#>, 1)>已转正</HDIF></td>
+    <td align="left"><HDPrint Value=#deptname#></td>
+    <td align="left"><HDPrint Value=#WorkType#></td>
+    <td>
+      <HDIF Equal(<HDPrint Value=#SalaryAtype#>, 0)><font color="red">不计算</font></HDIF>
+      <HDIF Equal(<HDPrint Value=#SalaryAtype#>, 1)>计算</HDIF>
+    </td>
+  </tr>
+  </HDLoop>
+
+  <tr class=listtr1>
+    <td colspan=8>
+      <INPUT TYPE="button" NAME="btnRight" value="薪资设置" class="NormalSbt" onclick="btnSubmit(this.form)">
+      <INPUT TYPE="button" NAME="btnAttend" value="考勤记录" class="NormalSbt" onclick="btnSubmit(this.form)">
+    </td>
+  </tr>
+</table>
+</form>
+
+<script language="javascript">
+function btnSubmit(object)
+{ 
+  var pvalue=''
+  for(i = 0; i < object.length; i++)
+  {
+  if (object(i).name == 'hdGid' && object(i).checked == true)
+      pvalue = object(i).value;
+  }
+  if (pvalue == '')
+  {
+    alert('请选择一个用户！');
+    return false;
+  }
+  if (event.srcElement.name=="btnAttend")
+  {
+    object.method="post";
+    object.target="_self";
+    object.action="##HDNet_AppName##/__ExplainModule?url=HR_Salary_EmpAttend&UsrGid=<HDPrint Value=#UsrGid#>";
+    object.submit();
+    object.action="";
+  }
+  if (event.srcElement.name=="btnRight")
+  {
+    object.method="post";
+    object.target="_self";
+    object.action="##HDNet_AppName##/__ExplainModule?url=HR_Salary_EmpMod&UsrGid=<HDPrint Value=#UsrGid#>";
+    object.submit();
+    object.action="";
+  }
+}
+</script>

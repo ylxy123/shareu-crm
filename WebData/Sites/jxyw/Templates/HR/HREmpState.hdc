@@ -1,0 +1,77 @@
+[Permission]
+Limit1=StartDate
+LimitDesc1=not isvaliddate
+LimitRemind1=开始日期格式不正确，正确的日期格式为：YYYY.MM.DD
+
+Limit2=EndDate
+LimitDesc2=not isvaliddate
+LimitRemind2=结束日期格式不正确，正确的日期格式为：YYYY.MM.DD
+
+Default1=StartDate
+DefaultValue1=[date],-4
+
+Default2=EndDate
+DefaultValue2=[date],+4
+
+Default3=Dept
+DefaultValue3=0001
+
+[Master]
+SQL=select a.usrgid EmpUsrGid, a.name EmpName, b.name EmpDeptName, a.gid EmpGid, to_char(a.JOINDATE, 'YYYY.MM.DD') EmpJoinDate, a.Phone Phone from hr_emp a, org b where a.EntGid = __ENTGID__ and b.EntGid = __ENTGID__ and a.deptgid = b.gid and a.stat in (0, 1, 6, 7, 9) and b.sortid = '2001' and a.code <> 'Heading'
+Count=select count(*) from hr_emp a, org b where a.EntGid = __ENTGID__ and b.EntGid = __ENTGID__ and a.deptgid = b.gid and a.stat in (0, 1, 6, 7, 9) and b.sortid = '2001' and a.code <> 'Heading'
+
+[Detail]
+;查询部门列表
+LoopSQL1=select name DeptName, LayerCode from org where EntGid = __ENTGID__ and sortid = '2001' order by layercode
+LoopHDT1=Templates\HR\HREmpState_DeptList.hdt
+LoopVAR1=DeptList
+
+;请假情况
+;LoopSQL2=select a.QingjiaUsrGid, a.QingjiaUsrName, a.FlowGid QingjiaFlowGid, a.QingjiaSort, to_char(nvl(a.FactSTime, a.PlanSTime), 'YYYY.MM.DD HH24:MI') QingjiaSTime, to_char(nvl(a.FactETime, a.PlanETime), 'YYYY.MM.DD HH24:MI') QingjiaETime, nvl(FactDay, PlanDay) QingjiaDay, KaoPingUsrAssign QingjiaKaoPingUsrAssign from wf_hd_qingjiaV2 a, wf_flow b, hr_emp c, org d where a.entgid = __ENTGID__ and b.entgid = __ENTGID__ and c.entgid = __ENTGID__ and d.entgid = __ENTGID__  and a.flowgid = b.flowgid and a.qingjiausrgid = c.usrgid and c.deptgid = d.gid and (a.KaoPingUsrAssign like '%同意%' or a.KaoPingUsrAssign is null) and (a.ManagerUsrAssign like '%同意%' or a.ManagerUsrAssign is null) and (a.HrUsrAssign like '%同意%' or a.HrUsrAssign is null) and ((nvl(a.FactSTime, a.PlanSTime) <= to_date(##StartDate##, 'YYYY.MM.DD') and nvl(a.FactETime, a.PlanETime) >= to_date(##StartDate##, 'YYYY.MM.DD')) or (nvl(a.FactSTime, a.PlanSTime) <= to_date(##EndDate##, 'YYYY.MM.DD') + 1 and nvl(a.FactETime, a.PlanETime) >= to_date(##EndDate##, 'YYYY.MM.DD') + 1) or (nvl(a.FactSTime, a.PlanSTime) >= to_date(##StartDate##, 'YYYY.MM.DD') and nvl(a.FactETime, a.PlanETime) <= to_date(##EndDate##, 'YYYY.MM.DD') + 1)) and b.stat not in (5, 6) and d.sortid = '2001' and d.layercode like ##Dept## || '%' order by QingjiaUsrName, QingjiaSTime
+;LoopHDT2=Templates\HR\HREmpState_Qingjia.hdt
+;LoopVAR2=Qingjia
+
+;出差情况
+;LoopSQL3=select a.ChuChaiUsrGid ChuchaiUsrGid, a.ChuChaiUsrName ChuchaiUsrName, a.FlowGid ChuchaiFlowGid, a.Place ChuchaiPlace, a.Customer ChuchaiCustomer, to_char(nvl(a.FactSTime, a.PlanSTime), 'YYYY.MM.DD HH24:MI') ChuchaiSTime, to_char(nvl(a.FactETime, a.PlanETime), 'YYYY.MM.DD HH24:MI') ChuchaiETime, nvl(FactDay, PlanDay) ChuchaiDay, ApproverSign ChuchaiApproverSign, decode(a.Customer, '其他客户', '1', '0') CustomerSign from wf_hd_Chuchai a, wf_flow b, hr_emp c, org d where a.entgid = __ENTGID__ and b.entgid = __ENTGID__ and c.entgid = __ENTGID__ and d.entgid = __ENTGID__  and a.flowgid = b.flowgid and a.ChuChaiUsrgid = c.usrgid and c.deptgid = d.gid and (a.ApproverSign = 1 or a.ApproverSign is null) and (a.ChuChaiCancel = 0 or a.ChuChaiCancel is null) and ((nvl(a.FactSTime, a.PlanSTime) <= to_date(##StartDate##, 'YYYY.MM.DD') and nvl(a.FactETime, a.PlanETime) >= to_date(##StartDate##, 'YYYY.MM.DD')) or (nvl(a.FactSTime, a.PlanSTime) <= to_date(##EndDate##, 'YYYY.MM.DD') + 1 and nvl(a.FactETime, a.PlanETime) >= to_date(##EndDate##, 'YYYY.MM.DD') + 1) or (nvl(a.FactSTime, a.PlanSTime) >= to_date(##StartDate##, 'YYYY.MM.DD') and nvl(a.FactETime, a.PlanETime) <= to_date(##EndDate##, 'YYYY.MM.DD') + 1)) and b.stat not in (5, 6) and d.sortid = '2001' and d.layercode like ##Dept## || '%' order by ChuchaiUsrName, ChuchaiSTime
+;LoopHDT3=Templates\HR\HREmpState_Chuchai.hdt
+;LoopVAR3=Chuchai
+
+;外出登记情况
+;LoopSQL4=select a.OutUsrGid OutUsrGid, a.OutUsrName OutUsrName, a.FlowGid OutFlowGid, a.Place OutPlace, to_char(nvl(a.FactSTime, a.PlanSTime), 'YYYY.MM.DD HH24:MI') OutSTime, to_char(nvl(a.FactETime, a.PlanETime), 'YYYY.MM.DD HH24:MI') OutETime, nvl(FactDay, PlanDay) OutDay, ApproverSign OutApproverSign from Wf_Hd_OutRegister a, wf_flow b, hr_emp c, org d where a.EntGid = __ENTGID__ and b.EntGid = __ENTGID__ and c.EntGid = __ENTGID__ and d.EntGid = __ENTGID__ and a.flowgid = b.flowgid and a.OutUsrGid = c.Usrgid and c.DeptGid = d.Gid and (a.ApproverSign = 1 or a.ApproverSign is null) and (a.OutCancel = 0 or a.OutCancel is null) and ((nvl(a.FactSTime, a.PlanSTime) <= to_date(##StartDate##, 'YYYY.MM.DD') and nvl(a.FactETime, a.PlanETime) >= to_date(##StartDate##, 'YYYY.MM.DD')) or (nvl(a.FactSTime, a.PlanSTime) <= to_date(##EndDate##, 'YYYY.MM.DD') + 1 and nvl(a.FactETime, a.PlanETime) >= to_date(##EndDate##, 'YYYY.MM.DD') + 1) or (nvl(a.FactSTime, a.PlanSTime) >= to_date(##StartDate##, 'YYYY.MM.DD') and nvl(a.FactETime, a.PlanETime) <= to_date(##EndDate##, 'YYYY.MM.DD') + 1)) and b.stat not in (5, 6) and d.sortid = '2001' and d.layercode like ##Dept## || '%' order by OutUsrName, OutSTime
+;LoopHDT4=Templates\HR\HREmpState_Out.hdt
+;LoopVAR4=OutRegister
+
+;假日信息
+LoopSQL5=select to_char(adate, 'YYYY.MM.DD') HolidayDate, prop HolidayProp from holiday where entgid = __ENTGID__ and adate >= to_date(##StartDate##, 'YYYY.MM.DD') and adate <= to_date(##EndDate##, 'YYYY.MM.DD')
+LoopHDT5=Templates\HR\HREmpState_Holiday.hdt
+LoopVAR5=Holiday
+
+[Where]
+10=and instrb(b.layercode, ##Dept##) = 1
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+
+[DefaultOrderBy]
+DefaultOrderBy=b.layercode, a.name
+
+[GroupBy]
+
+[Title]
+Text1=员工状态看板
+Text2=
+Text3=
+Text4=
+Text5=
+log=
+ChangePage=0
+PageKind=0
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=

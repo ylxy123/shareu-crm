@@ -1,0 +1,57 @@
+[Permission]
+SQL=
+ 
+[Master]
+SQL=select distinct c.name deptname,b.name,b.code,a.dept,decode(a.atype,'0','仅该部门','1','仅该部门的下属部门','2','该部门及下属部门') atype,decode(a.rtid,'0','拒绝访问','1','只读','2','修改') rtid, a.usrgidex from HR_RT a , V_USR b ,org_dept c  where b.ENTGID=__ENTGID__ and a.usrgidex=b.GID and a.entgid=__ENTGID__ and c.entgid=__ENTGID__ and c.gid=a.dept
+Count=select count (*) from HR_RT a , V_USR b ,org_dept c  where b.ENTGID=__ENTGID__ and a.usrgidex=b.GID and a.entgid=__ENTGID__ and c.entgid=__ENTGID__ and c.gid=a.dept
+
+Insert=
+Update=
+
+[Detail]
+SQL=
+Count=
+Insert=
+Update=
+Delete=
+
+[Where]
+1= and b.name like ##txtNAME##
+2= and b.code like ##txtCODE##
+3= and b.atype in (##USRATYPE##)
+
+
+
+[DefaultWhere]
+DefaultWhere= and b.atype in('用户','用户组')
+
+[OrderBy]
+;1=##txtORDERBY##
+
+
+[DefaultOrderBy]
+DefaultOrderBy=  
+
+[GroupBy]
+
+[AddtionalSQL]
+
+
+[Title]
+Text1=
+Text2=
+Text3=
+Text4=
+Text5=
+log=
+ChangePage=1
+PageKind=0
+showsql=
+
+[Link]
+;URL1=HrUsrAdd
+;URL2=HrUsrMod
+;URL3=HrUsrDelete
+
+URL4=
+URL5=

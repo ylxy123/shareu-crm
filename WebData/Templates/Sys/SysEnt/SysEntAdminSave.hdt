@@ -1,0 +1,6 @@
+<script>
+alert('成功修改企业[<HDPrint Value=#ENTCODE# Replace=#DBField2Js#>]管理员用户[admin]的信息!');
+location.replace('##HDNet_AppName##/__ExplainModule?Url=SysEntDtl&UsrGid=<HDPrint Value=#UsrGid#>&Gid=<HDPrint Value=#Gid#>');
+if(window.opener != null) opener.location.reload();
+window.close();
+</script>

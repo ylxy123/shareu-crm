@@ -1,0 +1,53 @@
+[Permission]
+SQL1=
+Remind1=
+
+LIMIT1=
+LIMITDesc1=
+LIMITRemind1=
+
+[Master]
+SQL=select a.gid gid, a.code code, a.name name, round(to_number(nvl(b.cfg_size,0))/(1024*1024),1) cfg_size, round(to_number(nvl(b.cur_size,0))/(1024*1024),1) cur_size, round(to_number(nvl(b.cur_size,0))/(1024),2) cur_size1 from v_usr a, mail_config b where a.entgid=b.entgid(+) and a.gid=b.usrgid(+) and a.entgid=__ENTGID__ and a.atype like '用户'
+Count=select count(*) from v_usr a, mail_config b where a.entgid=b.entgid(+) and a.gid=b.usrgid(+) and a.entgid=__ENTGID__ and a.atype like '用户'
+
+[Detail]
+SQL=
+Count=
+Insert=
+Update=
+Delete=
+
+[Where]
+1= and (lower(a.code) like '%' || lower(##txtName##) || '%' or lower(a.name) like '%' || lower(##txtName##) || '%' )
+2= and a.gid in (select distinct usrgid from V_org_usr where entgid=__ENTGID__ and orggid=##hdOrg##)
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1= ##selOrderBy##
+
+[DefaultOrderBy]
+DefaultOrderBy= b.cur_size desc
+
+[GroupBy]
+
+[LoopSQL]
+
+
+[Title]
+ChangePage=1
+Log=
+PageKind=2
+Text1=
+Text2=
+Text3=
+Text4=
+Text5=
+
+[Link]
+URL1=mailusrspaceset
+URL2=
+URL3=
+URL4=
+URL5=

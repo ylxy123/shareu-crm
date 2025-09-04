@@ -1,0 +1,34 @@
+[Permission]
+SQL=
+
+[Master]
+SQL=select a.* from Org a, Org_Ex b, v_Org_Usr c where a.EntGid = __ENTGID__ and b.EntGid = __ENTGID__ and c.EntGid = __ENTGID__ and a.gid = b.OrgGid and b.UsrGidEx = c.orgGid and c.UsrGid = __USRGID__ and a.RootSortID = ##OrgRootSortID## and a.LayerCode like ##OrgLayerCode## || '%'
+
+Count=select count(*) from Org a, Org_Ex b, v_Org_Usr c where a.EntGid = __ENTGID__ and b.EntGid = __ENTGID__ and c.EntGid = __ENTGID__ and a.gid = b.OrgGid and b.UsrGidEx = c.orgGid and c.UsrGid = __USRGID__ and a.RootSortID = ##OrgRootSortID## and a.LayerCode like ##OrgLayerCode## || '%'
+
+[Detail]
+SQL=
+
+
+[Where]
+1=and lower(a.code) like '%' || lower(##txtCode##) || '%' 
+2=and lower(a.name) like '%' || lower(##txtName##) || '%'
+
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy= a.Code, a.Name
+
+[GroupBy]
+
+[Title]
+Text1=系统-组织信息搜索
+
+ChangePage=1
+ChangePageRow=10
+PageKind=2

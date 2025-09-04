@@ -1,0 +1,6 @@
+<SCRIPT LANGUAGE="JavaScript">
+  alert('成功作废工资信息！');
+  location.replace('##HDNet_AppName##/__ExplainModule?Url=WageList&UsrGid=<HDPrint Value=#UsrGid#>');
+  if(window.opener != null) 
+    opener.location.reload();
+</SCRIPT>

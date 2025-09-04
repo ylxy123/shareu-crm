@@ -1,0 +1,85 @@
+[Permission]
+LIMIT1=txtTitle
+LIMITDesc1=StringSize[,0]
+LIMITRemind1=请填写信件标题！
+
+LIMIT2=txtTitle
+LIMITDesc2=StringSize[120,]
+LIMITRemind2=您填写的信件标题过长，请重新填写！
+
+LIMIT3=hdReceiveUsr
+LIMITDesc3=StringSize[,0]
+LIMITRemind3=请选择需要发送对象！
+
+LIMIT4=Content
+LIMITDesc4=StringSize[,0]
+LIMITRemind4=请填写信件内容！
+[Master]
+SQL=
+Count=
+
+[Detail]
+SQL=
+SQLForCondition1=select count(*) countusr from (select distinct gid,code,name from usr where entgid=__ENTGID__ and gid in (select distinct usrgid from v_org_usr where entgid=__ENTGID__ and orggid in (^^hdReceiveUsr^^)))
+
+[Where]
+1=
+2=
+3=
+4=
+5=
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1= 
+
+[DefaultOrderBy]
+DefaultOrderBy= 
+
+[GroupBy]
+
+[AddtionalSQL]
+SQL1=insert into mail (entgid, gid, createdate, lastupddate, sendergid, sendercode, sendername, sendertime, title, Content, object, read, alevel, attachcount) values(__ENTGID__, ##NewGid##, sysdate, sysdate, __USRGID__, __USRCODE__, __USRNAME__, sysdate, ##txtTitle##, ##Content##, ##COUNTUSR##, 0, ##selAlevel##, 0)
+
+SQL2=insert into mail_out(entgid, gid, stat, abolished) values(__ENTGID__, ##NewGid##, 2, 0)
+
+SQL3=insert into mail_receiver(entgid, gid, createdate, lastupddate, usrgidex, usrcodeex, usrnameex) select __ENTGID__, ##NewGid##, sysdate, sysdate, gid, code, name from v_usr where gid in (^^hdReceiveUsr^^)
+
+;发送的信件不计算空间
+;SQL4=update mail_config set cur_size=cur_size + ##CurAttachSizeCount## where entgid=__ENTGID__ and usrgid=__USRGID__
+
+SQL21=insert into mail_in (entgid, gid, createdate, lastupddate, usrgid, usrcode, usrname, stat, abolished) select __ENTGID__, ##NewGid##, sysdate, sysdate, gid, code, name, 2, 0 from (select gid,code,name from usr  where entgid=__ENTGID__ and gid in (select distinct usrgid from v_org_usr where entgid=__ENTGID__ and orggid in (^^hdReceiveUsr^^)))
+
+SQL22=insert into mail_in(entgid, gid, createdate, lastupddate, usrgid, usrcode, usrname, stat, abolished) select __ENTGID__, ##NewGid##, sysdate, sysdate, gid, code, name, 2, 0 from (select gid,code,name from usr a, mail_config b where a.entgid=b.entgid and a.gid=b.usrgid and a.entgid=__ENTGID__ and a.gid in (select distinct usrgid from v_org_usr where entgid=__ENTGID__ and orggid in (^^hdReceiveUsr^^)) and b.cfg_size >= b.cur_size + ^^CurAttachSizeCount^^)
+
+SQL23=insert into mail_in(entgid, gid, createdate, lastupddate, usrgid, usrcode, usrname, stat, abolished) select __ENTGID__, ##NewGid##, sysdate, sysdate, gid, code, name, 6, 0 from (select gid,code,name from usr a, mail_config b where a.entgid=b.entgid and a.gid=b.usrgid and a.entgid=__ENTGID__ and a.gid in (select distinct usrgid from v_org_usr where entgid=__ENTGID__ and orggid in (^^hdReceiveUsr^^)) and b.cfg_size < b.cur_size + ^^CurAttachSizeCount^^)
+
+SQL24=update mail_config set cur_size=cur_size + ^^CurAttachSizeCount^^ where entgid=__ENTGID__ and  usrgid in (select distinct a.gid from usr a, mail_config b where a.entgid=b.entgid and a.entgid=__ENTGID__ and a.gid in (select distinct usrgid from v_org_usr where entgid=__ENTGID__ and orggid in (^^hdReceiveUsr^^)) and a.gid=b.usrgid and b.cfg_size > b.cur_size + ^^CurAttachSizeCount^^)
+
+AttachSqlDel=delete mail_attach where entgid=__ENTGID__ and gid=##NewGid##
+AttachSqlAdd1=insert into mail_attach (entGid, gid, attachid, title, Url, AttachSize) values(__ENTGID__, ##NewGid##, @@AttachID@@, @@FileName@@, @@FilePath@@, @@FileSize@@)
+AttachSqlAdd2=update mail set AttachCount = AttachCount + 1 where EntGid=__ENTGID__ and Gid=##NewGid##
+
+[Title]
+ChangePage=0
+Log=成功回复发送信件[##NewGid##]！
+PageKind=0
+Text1=
+Text2=
+Text3=
+Text4=
+Text5=
+
+FieldToFile1=Content
+FieldToFilePath1=Mail
+FieldToFileName1=^^NewGid^^.dic
+AttachCtrl=selFileList
+AttachPath=MailAttach
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=

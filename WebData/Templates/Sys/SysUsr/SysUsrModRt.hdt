@@ -1,0 +1,297 @@
+<script src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<SCRIPT LANGUAGE="JavaScript">
+  var Atype = '';
+  var RTName = '';
+  var iRow = 1;
+</SCRIPT>
+
+<form name="frmSysUsrMod" method="post" action="##HDNet_AppName##/__ExplainModule?Url=SysUsrModRTSave&UsrGid=<HDPrint Value=#UsrGid#>">
+<table class="NewTb" cellpadding="0" cellspacing="1" align="center">
+<col style="padding-left:4px; width:15%">
+<col style="padding-left:4px; width:35%">
+<col style="padding-left:4px; width:15%">
+<col style="padding-left:4px; width:35%">
+  <tr class="NewTr1">
+    <td colspan=4 align="center"><B>用户权限设置</B></td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd2">用户代码：</td>
+    <td class="NewTd3"><HDPrint Value=#Code#></td>
+    <td class="NewTd2">用户姓名：</td>
+    <td class="NewTd3"><HDPrint Value=#Name#></td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd2">联系电话：</td>
+    <td class="NewTd3">&nbsp;<HDPrint Value=#Phone#></td>
+    <td class="NewTd2">电子邮件：</td>
+    <td class="NewTd3">&nbsp;<a HREF="mailto:<HDPrint Value=#EMail#>"><HDPrint Value=#Email#></a></td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd2">用户是否停用：</td>
+    <td class="NewTd3" colspan=3><input type="checkbox" name="chkStoped" maxlength="32" value="<HDPrint Value=#Stoped#>" <HDIF Equal(<HDPrint Value=#stoped#>, 10)>checked</HDIF>> 打钩表示用户停用，用户无法登录并且在其他应用中也不能使用</td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd2">用户是否锁定：</td>
+    <td class="NewTd3" colspan=3><input type="checkbox" name="chkLocked" maxlength="32" value="<HDPrint Value=#Locked#>" <HDIF Equal(<HDPrint Value=#locked#>, 10)>checked</HDIF>> 打钩表示用户锁定，用户在解锁前不能登录系统</td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd2">登录起始时间：</td>
+    <td class="NewTd3"><input type="text" name="txtLimitBDate" value="<HDPrint Value=#limitbdate# Replace=#DBField2Input#>" style="width:100" maxlength="16">&nbsp;<font color="red">* 时间格式：YYYY.MM.DD/ YYYY.MM.DD HH24:MI</font></td>
+    <td class="NewTd2">登录截止时间：</td>
+    <td class="NewTd3"><input type="text" name="txtLimitEDate" value="<HDPrint Value=#limitedate# Replace=#DBField2Input#>" style="width:100" maxlength="16">&nbsp;<font color="red">* 时间格式：YYYY.MM.DD/ YYYY.MM.DD HH24:MI</font></td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd2">会话有效期：</td>
+    <td class="NewTd3" colspan=3><HDPrint Value=#sessionexpire#>&nbsp;小时</td>
+  </tr>
+  <tr class="NewTr3">
+    <td class="NewTd2">备注：</td>
+    <td class="NewTd3" colspan=3><HDPrint Value=#Memo#></td>
+  </tr>
+  <tr class="NewTr1">
+    <td colspan="4"  align="center">用户所具有的操作权限</td>
+  </TR>
+  <tr>
+    <td align="center" colspan="4" class=NewTd3 style="padding:0;background-color:#ffffff">
+      <div style="BORDER-BOTTOM: 2px inset; BORDER-LEFT: 2px inset; BORDER-RIGHT: 2px inset; BORDER-TOP: 2px inset; HEIGHT: 270px; OVERFLOW-Y: scroll; WIDTH: 100%" id="div_RTInfo">
+      </div>
+    </td>
+  </tr>
+  <tr class="NewTr1">
+    <td colspan="4">
+      <input type="hidden" name="Gid" value="<HDPrint Value=#Gid#>">
+      <input type="hidden" name="Code" value="<HDPrint Value=#Code#>">
+      <input TYPE="hidden" name="RemainUsrAdd" Value="<HDPrint Value=#RemainUsrAdd# Replace=#DBField2Input#>">
+      <input type="hidden" name="IsUsrStoped" value="0">
+      <input TYPE="hidden" name="WriteLog">
+      <input type="button" value=" 全选 " class="NormalSbt" onclick="btnSelectAll(frmSysUsrMod)">
+      <input type="button" value=" 全否 " class="NormalSbt" onclick="btnSelectNull(frmSysUsrMod)">
+      <input type="submit" name="sbtUsrAdd" value=" 保存 " class="NormalSbt" onclick="return CheckSubmit()">
+      <input type="button" name="rstUsrAdd" value=" 重置 " class="NormalSbt" onclick="location.reload()">
+      <HDIF Equal(<HDPrint Value=#IsReturn#>, 1)><input TYPE="button" value=" 返回 " class="NormalSbt" onclick="history.back()"></HDIF>
+      <HDIF Equal(<HDPrint Value=#IsReturn#>, 0)><input TYPE="button" value=" 关闭 " class="NormalSbt" onclick="window.close()"></HDIF>
+    </td>
+  </tr>
+</table>
+</form>
+
+<select name="selRTInfo" style="display:none"> 
+  <HDLoop>
+    <option RTAtype="<HDPrint Value=#atype# Replace=#DBField2Input#>" RTName="<HDPrint Value=#Name# Replace=#DBField2Input#>"></option>
+  </HDLoop>
+</select>
+
+<SCRIPT LANGUAGE="JavaScript">
+var sTB = '';
+var sRTCheck = '';
+var aSortRT = new Array();
+
+sRTSet = <HDPrint value=#UsrSelectedRt# Replace=#None#>;
+
+var sSortRT = '';
+var iSortRT = 0;
+
+for (i = 0; i < document.all.selRTInfo.length; i++)
+{
+  sRTAtype = document.all.selRTInfo.options[i].getAttribute("RTAtype");
+  sRTName = document.all.selRTInfo.options[i].getAttribute("RTName");
+
+  //判断用户是否有权限
+  if (sRTSet.indexOf('"' + sRTAtype + sRTName + '"') >= 0)
+  {
+    sRTCheck = 'checked';
+  }
+  else
+  {
+    sRTCheck = '';
+    if (sSortRT != sRTAtype)
+    {
+      aSortRT[iSortRT] = 'id_' + sRTAtype;
+      sSortRT = sRTAtype;
+      iSortRT++;
+    }
+  }
+
+  //显示大类 + 第一个小类
+  if(Atype != sRTAtype)
+  {
+   sTB = sTB 
+     + '<tr>'
+     + '<td><input type="checkbox" id="id_' + sRTAtype + '" name="chkRTGroup"  value="' + sRTName + '" onclick="GetAllClass()" checked></td>'
+     +'<td colspan=3 align="left"><b>' + sRTAtype + '</b></td>'
+     +'</tr>';
+    iRow = 1;  //当类别不同时，iRow 初始化。
+
+    //显示权限的HTML
+    if(iRow == 1)
+      sTB = sTB + '<tr>' + '<td>&nbsp;</td>';
+    
+    if(iRow != 4)
+      sTB = sTB + '<td><input type="checkbox" RTSet="' + sRTAtype + sRTName + '" title="id_' + sRTAtype + '" name="chkRT_1" value="' + sRTAtype + sRTName + '" onclick="GetClass()" ' + sRTCheck + '>&nbsp;' + sRTName + ''
+      +'</td>';
+    iRow++;
+
+    RTName = sRTName;
+    Atype = sRTAtype;
+  }
+  //显示第一个以后的小类
+  else
+  {
+    if(RTName != sRTName)
+    { 
+      if(iRow == 1)
+        sTB = sTB + '<tr>' + '<td>&nbsp;</td>';
+      
+      if(iRow != 4)
+        sTB = sTB + '<td><input type="checkbox" RTSet="' + sRTAtype + sRTName + '" title="id_' + sRTAtype + '" name="chkRT_1" value="' + sRTAtype + sRTName + '" onclick="GetClass()" ' + sRTCheck + '>&nbsp;' + sRTName + ''
+        +'</td>';
+      iRow++;
+      if(iRow == 4)
+      {
+        sTB = sTB + '</tr>';
+        iRow = 1;
+      }
+      RTName = sRTName;
+    }
+  }
+}
+
+document.all.div_RTInfo.innerHTML = '<table class="NewTb" cellpadding="0" cellspacing="0" border="0" width="100%">'
+  + '<col style="padding-left:4px; width=1">'
+  + '<col style="padding-left:4px; width:30%">'
+  + '<col style="padding-left:4px; width:30%">'
+  + '<col style="padding-left:4px; width:39%">'
+  + sTB
+  + '</table>'
+
+//给没有权限的大类的钩去掉
+for (i = 0; i < iSortRT; i++){
+  document.all(aSortRT[i]).checked = false;
+}
+
+function btnSelectAll(object)
+{
+//选中所有选择框,object=form
+for(var i=0; i<object.length; i++)
+  if((object(i).type=="checkbox")&&(object(i).name=="chkRT_1" || object(i).name=="chkRTGroup"))
+    object(i).checked=true;
+}
+
+function btnSelectNull(object)
+{
+//清除所有选择框,object=form
+  for(var i=0; i<object.length; i++)
+    if((object(i).type=="checkbox")&&(object(i).name=="chkRT_1" || object(i).name=="chkRTGroup"))
+      object(i).checked=false;
+}
+
+function GetAllClass()
+{
+  if (event.srcElement.checked)
+  {
+    for (i = 0;i < frmSysUsrMod.chkRT_1.length; i++)
+      if (frmSysUsrMod.chkRT_1(i).title == event.srcElement.id) 
+        frmSysUsrMod.chkRT_1(i).checked = true;
+  }
+  else
+  {
+    for (i = 0;i < frmSysUsrMod.chkRT_1.length; i++)
+      if (frmSysUsrMod.chkRT_1(i).title == event.srcElement.id) 
+        frmSysUsrMod.chkRT_1(i).checked = false;
+  }
+}
+
+function GetClass()
+{
+  if (!event.srcElement.checked)
+    for (i = 0;i < frmSysUsrMod.chkRTGroup.length; i++)
+      if (frmSysUsrMod.chkRTGroup(i).id == event.srcElement.title) 
+      {
+        frmSysUsrMod.chkRTGroup(i).checked = false;
+        break;
+      }
+  if (event.srcElement.checked) 
+  {
+    for (i = 0;i < frmSysUsrMod.chkRT_1.length; i++)
+    {
+      if (frmSysUsrMod.chkRT_1(i).title == event.srcElement.title && frmSysUsrMod.chkRT_1(i).checked== false) return false;
+    }
+    for (i = 0; i < frmSysUsrMod.chkRTGroup.length; i++)
+      if (frmSysUsrMod.chkRTGroup(i).id == event.srcElement.title) 
+      {
+        frmSysUsrMod.chkRTGroup(i).checked = true;
+        break;
+      }
+  }
+}
+
+function CheckSubmit()
+{
+  if(document.all.chkStoped.checked == true)
+    document.all.chkStoped.value = '10';
+
+  if(document.all.chkLocked.checked == true)
+    document.all.chkLocked.value = '10';
+
+//判断当一个用户从停用变成正常时，是否超过该企业的最大授权用户数。
+  if('<HDPrint value=#Stoped# Replace=#DBField2Js#>' == '20')
+  {
+    if(Number(document.all.RemainUsrAdd.value) < 0 && document.all.chkStoped.checked == false)
+    {
+      document.all.WriteLog.value = '由于可登陆的用户数已经超过了您的企业被授权的范围，因此该用户不能正常登录系统。';
+      document.all.IsUsrStoped.value = '1';
+    }
+    else
+    {
+      document.all.WriteLog.value = '成功修改用户[' + document.all.Code.value + ']权限';
+    }
+  }
+  if('<HDPrint value=#Stoped# Replace=#DBField2Js#>' == '10')
+  {
+    if(Number(document.all.RemainUsrAdd.value) <= 0 && document.all.chkStoped.checked == false)
+    {
+      document.all.WriteLog.value = '由于可登陆的用户数已经超过了您的企业被授权的范围，因此该用户不能正常登录系统。';
+      document.all.IsUsrStoped.value = '1';
+    }
+    else
+    {
+      document.all.WriteLog.value = '成功修改用户[' + document.all.Code.value + ']权限';
+    }
+  }
+
+  if(frmSysUsrMod.txtLimitBDate.value == '')
+  {
+    alert('登录起始时间不能为空!');
+    frmSysUsrMod.txtLimitBDate.focus();
+    return false;
+  }
+
+  if (!isValidDateTime(frmSysUsrMod.txtLimitBDate.value))
+  {
+    alert('登录起始时间格式不正确，时间格式：YYYY.MM.DD/ YYYY.MM.DD HH24:MI！');
+    frmSysUsrMod.txtLimitBDate.focus();
+    return false;
+  }
+ 
+  if(frmSysUsrMod.txtLimitEDate.value == '')
+  {
+    alert('登录截止时间不能为空!');
+    frmSysUsrMod.txtLimitEDate.focus();
+    return false;
+  }
+
+  if (!isValidDateTime(frmSysUsrMod.txtLimitEDate.value))
+  {
+    alert('登录截止时间格式不正确，时间格式：YYYY.MM.DD/ YYYY.MM.DD HH24:MI！');
+    frmSysUsrMod.txtLimitEDate.focus();
+    return false;
+  }
+
+  if (DatesCompare(frmSysUsrMod.txtLimitEDate.value, frmSysUsrMod.txtLimitBDate.value) <= 0)
+  {
+    alert('您填写的登录起始时间大于登录截止时间！请重新新填写！');
+    frmSysUsrMod.txtLimitBDate.focus();
+    return false;
+  }
+}
+</SCRIPT>

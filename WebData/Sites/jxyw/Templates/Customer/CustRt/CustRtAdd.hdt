@@ -1,0 +1,181 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/DataInterface.js)##"></script>
+<SCRIPT LANGUAGE="JavaScript">
+  var iRow = 1;
+</SCRIPT>
+<form name="frmDataInterface_1">
+  <input type="hidden" name="DataInterface_Title" value="部门导入列表">
+  <!--在实际应用中sql语句应该加密-->
+  <input type="hidden" id="sql" name="DataInterface_Sql" value="select a.gid, a.code2, a.name from dept a where a.entgid='<HDPrint Value=#EntGid#>'">
+  <input type="hidden" id="sqlc" name="DataInterface_CountSql" value="select count(*) from dept a where a.entgid='<HDPrint Value=#EntGid#>'">
+  <input type="hidden" name="DataInterface_OrderSql" value="order by code1 ,code2 ">
+  <input type="hidden" name="DataInterface_UsrGid" value="<HDPrint Value=#UsrGid#>">
+  <input type="hidden" name="DataInterface_AppName" value="##HDNet_AppName##">
+  <!--在实际应用中sql语句应该加密-->
+  <input type="hidden" name="DataInterface_Cols" value="2^组织代码^left^200">
+  <input type="hidden" name="DataInterface_Cols" value="3^组织名称^left^200">
+  <input type="hidden" name="DataInterface_FieldTo" value="">
+  <input type="hidden" name="DataInterface_FieldBy" value="1^3">
+  <input type="hidden" name="DataInterface_CallBckFunc" value="CallBack_AddRT">
+  <input type="hidden" name="DataInterface_Close" value="false">
+  <!--查询条件-->
+  <input type="hidden" name="DataInterface_Search" value="a.code2^组织代码^1">
+  <INPUT TYPE="hidden" name="DataInterface_Search" value="a.name^组织名称^1">
+  <input type="hidden" name="DataInterface_Search_Sql" value="">
+  <input type="hidden" name="DataInterface_Search_Cols" value="">
+</form>
+
+<form name="frmDataInterface_2">
+  <INPUT TYPE="hidden" name="DataInterface_Title" value="用户导入列表">
+
+  <!--在实际应用中应该加密-->
+  <INPUT TYPE="hidden" name="DataInterface_Sql" value="select gid, code, name from v_usr where EntGid = '<HDPrint Value=#EntGid#>' and atype in ('用户') and Gid not in (select UsrGidEx from YW_CustRt where EntGid = '<HDPrint value=#EntGid#>')">
+  <INPUT TYPE="hidden" name="DataInterface_CountSql" value="select count(*) from v_usr where EntGid = '<HDPrint Value=#EntGid#>' and atype in ('用户') and Gid not in (select UsrGidEx from YW_CustRt where EntGid = '<HDPrint value=#EntGid#>')">
+  <INPUT TYPE="hidden" name="DataInterface_OrderSql" value="order by code">
+  <!--在实际应用中应该加密-->
+  <INPUT TYPE="hidden" name="DataInterface_UsrGid" value="<HDPrint Value=#UsrGid#>">
+  <INPUT TYPE="hidden" name="DataInterface_AppName" value="##HDNet_AppName##">
+
+
+  <INPUT TYPE="hidden" name="DataInterface_Cols" value="2^用户代码^left^100">
+  <INPUT TYPE="hidden" name="DataInterface_Cols" value="3^用户姓名^left^100">
+
+  <INPUT TYPE="hidden" name="DataInterface_Search" value="code^用户代码^1">
+  <INPUT TYPE="hidden" name="DataInterface_Search" value="name^用户姓名^1">
+  <input type="hidden" name="DataInterface_Search_Sql" value="">
+  <input type="hidden" name="DataInterface_Search_Cols" value="">
+
+  <INPUT TYPE="hidden" name="DataInterface_FieldTo" value="">
+  <INPUT TYPE="hidden" name="DataInterface_FieldBy" value="1^3">
+  <INPUT TYPE="hidden" name="DataInterface_CallBckFunc" value="CallBack_CC">
+  <INPUT TYPE="hidden" name="DataInterface_Close" value="true">
+</form>
+
+<form name="frmHrRTAdd" method="POST" action="">
+<table class="listtb" cellpadding="1" cellspacing="1">
+  <col width="150" align="center" style="padding-left:6px;padding-right:4px">
+  <col align="center" style="padding-left:6px;padding-right:4px">
+
+  <tr class="ListTr1">
+    <td align="center" colspan="4">客户权限管理新增</td>
+  </tr>
+  <tr class=listtr3>
+    <td align="center">
+     <a href="javascript:DataInterface(frmDataInterface_2)">选择用户:</a>
+    </td>
+    <td class=newtd3 align=left>
+      <INPUT TYPE="text" NAME="UsrNameEx" value="" style="width:180" readonly>
+      <input type="hidden" name="USRGIDEX">
+    </td>
+  </tr>
+</table>
+<br>
+
+&nbsp;&nbsp;<B>可查看部门&nbsp;<a href="javascript: DataInterface(frmDataInterface_1)">[新增]</a></B>
+<table id="tb_Task1" class="listtb" cellpadding="0" cellspacing="1" >
+  <col width="15%" align="center" style="padding-left:6px;padding-right:4px">
+  <col width="65%" align="center" style="padding-left:6px;padding-right:4px">
+  <col width="20%" align="center" style="padding-left:6px;padding-right:4px">
+
+  <tr class=listtr3>
+    <td align="center">行号</td>
+    <td align="center">部门名称</td>
+    <td align="center">操作</td>
+  </tr>
+</table>
+
+<table class="listtb" cellpadding="0" cellspacing="1">
+  <tr class="ListTr1">
+  <td align="center" colspan="9">
+      <input type="button" class="NormalSbt" value=" 保存 " onclick="btnCheck(this.form)">
+      <input type="button" class="NormalSbt" value=" 关闭 " onclick="window.close()">
+     </td>
+  </tr>
+</table>
+</form>
+
+<script language="JavaScript">
+
+function delTR(obj)
+{
+  iRow--;
+  try{obj.parentElement.parentElement.removeNode(true)}catch(err){obj.parentElement.parentElement.remove()}
+  for(i = 1; i < document.all.tb_Task1.rows.length; i++)
+  {
+    document.all.tb_Task1.rows[i].cells[0].innerHTML = i;
+  }
+}
+
+
+function CallBack_AddRT(sDeptGid, sDeptName)
+{
+  var tr,td;
+
+  tr = tb_Task1.insertRow();
+
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin',''+ iRow++ +'');
+  td.className="newtd3";
+
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin','<INPUT TYPE="text" style="width:95%" NAME="DeptName_1" maxlength="32" value="'+ sDeptName +'" readonly><INPUT TYPE="hidden"  NAME="DeptGid_1" value="'+ sDeptGid +'">');
+  td.className="newtd3";
+
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin', '<input type="button" value="删除" onclick="delTR(this)" class="NormalSbt">');
+  td.className="newtd3";
+  td.align="center";
+
+  tr.vAlign="top";
+}
+
+function CallBack_CC(sDeptGid, sDeptName)
+{
+  document.all.USRGIDEX.value = ''+ sDeptGid +'';
+  document.all.UsrNameEx.value = ''+ sDeptName +'';
+}
+
+function btnCheck(obj)
+{ 
+  var arrDeptAtype = new Array(); //用于存储部门GID与权限范围相拼的值。
+  var iNo = 0;
+
+  if(document.all.UsrNameEx.value == '')
+  {
+    alert('请选择用户信息！');
+    document.all.UsrNameEx.focus();
+    return false;
+  }
+
+  if(obj.length <= 4)
+  {
+    alert('请选择该用户可查看部门的信息！');
+    return false;
+  }
+
+  for (i = 0; i < obj.length; i++)
+  {
+    if (obj[i].name == 'DeptGid_1')
+    {
+      arrDeptAtype[iNo++] = String(obj[i].value) + String(obj[i+1].value);
+    }
+  }
+
+  for(i = 0; i < iNo; i++)
+  {
+    for (j = i+1; j < iNo; j++)
+    {
+      if(arrDeptAtype[i] == arrDeptAtype[j])
+      {
+        alert('可查看部门不能完全相同，请检查!');
+        return false;
+      }
+    }
+  }
+
+  frmHrRTAdd.target = '_self';
+  frmHrRTAdd.action = '##HDNet_AppName##/__ExplainModule?url=CustRtAddSave&UsrGid=<HDPrint Value=#UsrGid#>';
+  frmHrRTAdd.submit();
+
+}
+
+</script>

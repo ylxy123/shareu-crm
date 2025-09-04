@@ -1,0 +1,42 @@
+[Permission]
+SQL=
+
+[Master]
+SQL=select a.gid gid, a.code code, a.name name, a.stat stat, a.alevel alevel, a.stoped stoped, a.locked locked, a.logintimes logintimes, to_char(a.limitedate, 'yyyy.mm.dd hh24:mi') limitedate, b.sn sn, b.isUse isUse from usr a, usr_authmode b where a.entgid = __ENTGID__ and b.entgid(+) = __ENTGID__ and a.gid = b.UsrGid(+) and a.Code = b.UsrCode(+) 
+
+Count=select count(1) from usr a, usr_authmode b where a.entgid = __ENTGID__ and b.entgid(+) = __ENTGID__ and a.gid = b.UsrGid(+) and a.Code = b.UsrCode(+)
+
+[Detail]
+SQL=
+
+
+[Where]
+1=and lower(a.code) like '%' || lower(##txtCode##) || '%'
+2=and lower(a.name) like '%' || lower(##txtName##) || '%'
+3=^^selStat^^
+4=and nvl(b.isUse, 20) = ##IsUseToken##
+
+[DefaultWhere]
+DefaultWhere= and a.stat = 10 and a.stoped = 20 and a.locked = 20
+
+[OrderBy]
+1=##selOrderBy##
+
+[DefaultOrderBy]
+DefaultOrderBy=a.code
+
+[GroupBy]
+
+[Title]
+Text1=系统-用户管理列表
+
+[Link]
+URL1=sysusradd
+URL2=SysUsrModPsd
+URL3=SysUsrModInf
+URL4=SysUsrModRT
+URL5=SysUsrModOrg
+URL6=SysUsrModToken
+URL7=SysAliasList
+URL8=SysUsrDel
+URL9=SysUsrLoginLimit

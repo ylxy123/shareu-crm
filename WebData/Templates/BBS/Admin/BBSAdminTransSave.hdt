@@ -1,0 +1,5 @@
+<SCRIPT LANGUAGE="JavaScript">
+alert('成功转移论坛分类！');
+if (window.opener!=null) window.opener.location.reload();
+window.close();
+</SCRIPT>

@@ -1,0 +1,5 @@
+<SCRIPT LANGUAGE="JavaScript">
+if (window.opener != null)
+	window.opener.location.reload();
+window.close();
+</SCRIPT>

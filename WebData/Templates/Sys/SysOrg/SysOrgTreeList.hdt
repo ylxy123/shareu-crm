@@ -1,0 +1,55 @@
+<!-- JQuery函数引入 -->
+<script language="javascript" src="##GetWebRootPath(/Scripts/jquery/jquery-1.x.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/JQTree.js)##"></Script>
+<link rel="stylesheet" href="##GetWebRootPath(/css/JQTree.css)##" type="text/css"> 
+
+<form name="frmQuery" method="Post" action="">
+  <ul id="OrgTree" class="ztree" style="width:95%;height:95%"></ul>
+</form>
+<!-- 实现 -->
+<script language="JavaScript">
+  var $DtlIframe = $(window.parent.document.getElementsByName('OrgTreeDtl')[0]);
+  //设置
+  var setting = {
+    view : {
+      dblClickExpand : false,
+      showLine : true,
+      selectedMulti : false,
+      showIcon: false
+    },
+    data : {
+      simpleData : {
+        enable : true,
+        idKey : "id",
+        pIdKey : "pId",
+        rootPId : ""
+      }
+    },
+    callback : {
+      beforeClick : function(treeId, treeNode) {
+        var zTree = $.fn.zTree.getZTreeObj("OrgTree");
+        $DtlIframe.attr("src", treeNode.file);
+      }
+    }
+  };
+  //数据收集
+  var zNodes = [];
+  var IsOpen = true;
+
+  <HDLoop>
+  var otps = {
+    id : '<HDPrint Value=#Gid# Replace=#None#>',
+    pId : '<HDPrint Value=#ParentGid# Replace=#None#>',
+    name : "<HDPrint Value=#Name# Replace=#None#>",
+    open : IsOpen,
+    file : "/bin/tbnet.dll/__ExplainModule?Url=SysOrgTreeDtl&UsrGid=<HDPrint Value=#UsrGid#>&OrgGid=<HDPrint Value=#Gid#>&OrgLayerCode=<HDPrint Value=#LayerCode#>"
+  };
+  zNodes.push(otps);
+  IsOpen = false;
+  </HDLoop>
+
+  //加载
+  $(document).ready(function() {
+    $.fn.zTree.init($("#OrgTree"), setting, zNodes);
+  });
+</script>

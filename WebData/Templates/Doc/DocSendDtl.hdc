@@ -1,0 +1,53 @@
+[Permission]
+SQL1=select 1 from doc_sort where entgid=__ENTGID__ and ((gid in (select sortgid from doc_rt where entgid=__ENTGID__ and substr(nvl(rtid,'000'),1,1) = '1' and usrgidex in (select orggid from v_org_usr where usrgid=__USRGID__)) and stat = 1)) and display=1 and gid=(select sortgid from doc where entgid=__ENTGID__ and gid=##hdDocID## and sendergid =__USRGID__)
+Remind1=您没有权限访问此功能，请与系统管理员联系。
+
+LIMIT1=hdDocID
+LIMITDesc1=StringSize[,0]
+LIMITRemind1=您没有选择要编辑的公告！
+
+[Master]
+SQL=select replace(replace(url,' ','%20'), '&nbsp;', '%20') url, title from doc_attach where entgid=__ENTGID__ and gid=##hdDocID## and atype=1
+Count=select count(*) from doc_attach where entgid=__ENTGID__ and gid=##hdDocID## and atype=1
+
+[Detail]
+SQL=select a.gid gid, to_char(a.createdate,'yyyy.mm.dd') createdate, to_char(a.expiredate, 'yyyy.mm.dd') expiredate , (to_date(to_char(a.expiredate,'yyyy.mm.dd'),'yyyy.mm.dd') - to_date(to_char(sysdate,'yyyy.mm.dd'),'yyyy.mm.dd')) timeout, a.stat stat, a.attachcount attachcount, a.title title, a.read read, a.object object, a.alevel alevel, a.content content, b.sortname sortname,b.gid sortgid from doc a, doc_sort b where a.entgid=b.entgid and a.entgid=__ENTGID__ and a.sendergid = __USRGID__ and a.sortgid=b.gid and ((b.gid in (select sortgid from doc_rt where entgid=__ENTGID__ and substr(nvl(rtid,'000'),1,1) = '1' and usrgidex in (select orggid from v_org_usr where usrgid=__USRGID__)) and b.stat=1)) and b.display=1 and a.gid =##hdDocID##
+
+LoopSQL1=select title, replace(replace(url,' ','%20'), '&nbsp;', '%20') url from doc_attach where entgid=__ENTGID__ and gid=##hdDocID## and atype=0
+LoopHDT1=Templates\Doc\Option_Attach_1.hdt
+LoopVAR1=DocAttachList
+
+[Where]
+
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+
+
+[DefaultOrderBy]
+
+
+[GroupBy]
+
+[LoopSQL]
+
+
+[Title]
+ChangePage=1
+Log=
+PageKind=0
+Text1=公告信息
+Text2=
+Text3=
+Text4=
+Text5=
+FileToField1=Content
+
+[Link]
+URL1=DocAdd
+URL2=DocMod
+URL3=DocAbolish
+URL4=
+URL5=

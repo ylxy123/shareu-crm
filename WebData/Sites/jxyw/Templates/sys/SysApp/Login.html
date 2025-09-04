@@ -1,0 +1,68 @@
+<html>
+  <head>
+    <title>优王工作管理平台 - 登录</title>
+    <META HTTP-EQUIV="Pragma" CONTENT="no-cache">
+    <meta http-equiv="Content-Type" content="text/html; charset=gb2312">
+    <link rel="stylesheet" href="##GetWebRootPath(/css/login.css)##" type="text/css">
+  </head>
+
+  <script language="JavaScript">
+    function checkLogin()
+    {
+      if (frmLogin.txtUsrCode.value=="") 
+      {
+        alert("请输入登录名，谢谢！");
+        frmLogin.txtUsrCode.focus();
+        return false;
+      }
+      if (frmLogin.psdUsrPassword.value=="") 
+      {
+        alert("请输入您的密码，谢谢！");
+        frmLogin.psdUsrPassword.focus();
+        return false;
+      }
+
+      frmLogin.submit();
+      frmLogin.action = '';
+    }
+
+    //回车到下个控件
+    function chgbox(str)
+    {
+      if (event.keyCode == 13)
+      {
+        if (str == 1)
+        {
+          frmLogin.psdUsrPassword.focus();
+          return false;
+        }
+        else
+        {
+          checkLogin();
+        }
+      }
+    }
+  </script>
+
+<body style="overflow:hidden ">
+  <img height="100%" width="100%" src="##GetWebRootPath(/images/login/login_bg.jpg)##" />
+  <div id="head"></div>
+  <div id="login"></div>
+  <div id="login2">
+    <div id="login2_1">
+    <form name="frmLogin" method="POST" target="_top" action="##HDNet_AppName##/LoginCheck">
+      <div id="loginn">用户名：</div>
+        <input id="loginname" name="txtUsrCode" maxlength="32" onKeyPress="return chgbox(1)" >
+        <input type="hidden" name="txtEntCode" value="##param1##">
+        <div id="loginw">
+          密<span style="display:inline-block;width:1em;"></span>码：
+        </div>
+        <input id="loginword" name="psdUsrPassword" type="password" maxlength="16" onkeypress="return chgbox(2)">
+        <div id="loginc"  onclick="checkLogin()">登录</div>
+      </div>
+    <script>frmLogin.txtUsrCode.focus();</script>
+    </form>
+    <div id="foot">版权所有：优王网络</div>
+  </div>
+</body>
+</html>

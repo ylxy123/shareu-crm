@@ -1,0 +1,41 @@
+[Permission]
+SQL1=select 1 from usr where EntGid = __ENTGID__ and Gid = '^^Gid^^' and Stat = '10'
+Remind1=您所指定的用户信息不存在！<SCRIPT LANGUAGE="JavaScript">alert('您所指定的用户信息不存在！'); window.close(); </SCRIPT>
+
+LIMIT1=
+LIMITDesc1=
+LIMITRemind1=
+
+
+
+
+[Master]
+SQL=select * from USR_LoginLimit where EntGid = __ENTGID__ and UsrGid = ##Gid##
+Count=select count(*) from USR_LoginLimit where EntGid = __ENTGID__ and UsrGid = ##Gid##
+
+[Detail]
+SQL=select a.gid Gid , a.name Name, a.code Code, b.ISUSE ISUSE, b.SN SN, b.PIN PIN from usr a, USR_AUTHMODE b where a.entgid = __ENTGID__ and b.entgid(+) = __ENTGID__ and b.UsrGid(+) = a.gid and a.gid = ##Gid##
+
+[Where]
+
+
+[AddtionalSQL]
+SQL1=
+SQL2=
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[Title]
+Text1=系统-用户登录网段限制
+
+
+

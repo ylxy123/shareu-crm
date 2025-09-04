@@ -1,0 +1,231 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+
+<form name="frmRep" method="Post" action="##HDNet_AppName##/__ExplainModule?Url=RepAddSave&UsrGid=<HDPrint Value=#UsrGid#>">
+<table class="newtb" cellspacing="1" cellpadding="0">
+  <col style="padding-left:4px;width:20%" valign="top">
+  <col style="padding-left:4px;width:30%">
+  <col style="padding-left:4px;width:20%">
+  <col style="padding-left:4px;width:30%">
+  <tr class="listtr1">
+    <td colspan="4">
+      报表管理-新增报表
+      <input type="hidden" name="HDTempPath" value="<HDPrint Value=#NewGid#>">
+    </td>
+  </tr>
+  <tr>
+    <td class="newtd1" style="width:20%">报表名称 <FONT COLOR="red">*</FONT></td>
+    <td class="newtd3" style="width:80%" colspan="3"><INPUT TYPE="text" NAME="Name" maxlength="32" style="width:100%"></td>
+  </tr>
+  <tr>
+    <td class="newtd1">报表分类 <FONT COLOR="red">*</FONT></td>
+    <td class="newtd3" colspan="3"><INPUT TYPE="text" NAME="Classify" maxlength=32 style="width:100%"></td>
+  </tr>
+  <tr>
+    <td class="newtd1">控制文件 <FONT COLOR="red">*</FONT></td>
+    <td class="newtd3" colspan="3">
+      <TABLE border="0" cellspacing="0" cellpadding="0">
+      <col style="padding-left:0px;width:200">
+      <col style="padding-left:0px;width:100">
+      <col style="padding-left:0px">
+      <TR>
+        <TD><input type="txt" name="HDCFileName" value="" Readonly style="width:200"></TD>
+        <TD><iframe id="ifrmHDC" FRAMEBORDER="0" SCROLLING="NO" src="" height="28"></iframe></TD>
+        <TD><input type="button" value=" 还原" onclick="document.all.HDCFileName.value = ''"></TD>
+      </TR>
+      </TABLE>
+    </td>
+  </tr>
+  <tr>
+    <td class="newtd1">显示文件 <FONT COLOR="red">*</FONT></td>
+    <td class="newtd3" colspan="3">
+      <TABLE border="0"  cellspacing="0" cellpadding="0">
+      <col style="padding-left:0px;width:200">
+      <col style="padding-left:0px;width:100">
+      <col style="padding-left:0px">
+      <TR>
+        <TD><input type="txt" name="HDTFileName" value="" Readonly style="width:200"></TD>
+        <TD><iframe id="ifrmHDT" FRAMEBORDER="0" SCROLLING="NO" src="" height="28"></iframe></TD>
+        <TD><input type="button" value=" 还原" onclick="document.all.HDTFileName.value = ''"></TD>
+      </TR>
+      </TABLE>
+    </td>
+  </tr>
+  <tr>
+    <td class="newtd1">下载格式&nbsp;&nbsp;</td>
+    <td class="newtd3" colspan="3">
+      <TABLE border="0" cellspacing="0" cellpadding="0">
+      <col style="padding-left:0px;width:200">
+      <col style="padding-left:0px;width:100">
+      <col style="padding-left:0px">
+      <TR>
+        <TD><input type="txt" name="HDTDownFileName" value="" Readonly style="width:200"></TD>
+        <TD><iframe id="ifrmHDTDown" FRAMEBORDER="0" SCROLLING="NO" src="" height="28"></iframe></TD>
+        <TD><input type="button" value=" 还原" onclick="document.all.HDTDownFileName.value = ''"></TD>
+      </TR>
+      </TABLE>
+    </td>
+  </tr>
+  <tr>
+    <td class="newtd1">属性 <FONT COLOR="red">*</FONT></td>
+    <td class="newtd3">
+      <INPUT TYPE="radio" NAME="RepFlag" value="10" onclick="ChangeValue(10)" checked>普通
+      <INPUT TYPE="radio" NAME="RepFlag" value="20" onclick="ChangeValue(20)">点菜式
+    </td>
+    <td class="NewTd1" id="id1" style="display:none">报表单价 <font color="red">*</font></td>
+    <td class="NewTd3" id="id2" style="display:none"><input style="WIDTH: 100" maxLength="20" name="UnitPrice" onblur="CheckInt(this.value)"> 元 / 月</td>
+  </tr>
+  <tr>
+    <td class="newtd1">备注信息&nbsp;&nbsp;<BR><BR>500字以内&nbsp;</td>
+    <td class="newtd3" colspan="3">
+      <TEXTAREA NAME="Memo" ROWS="5" style="width:100%"></TEXTAREA>
+    </td>
+  </tr>
+  <tr class="listtr1">
+    <td colspan="4">
+      <select name="selFileList" style="display:none" multiple></select>
+      <INPUT TYPE="submit" value=" 保存 " class="NormalSbt" onclick="return check()">
+      <INPUT TYPE="button" value=" 关闭 " onclick="window.close()" class="NormalSbt">
+    </td>
+  </tr>
+</table>
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+document.all.ifrmHDC.src = '/bin/FileUpload.dll?UploadPath=<HDPrint Value=#NewGid#>&CallBackFun=AddHDCAttach';
+document.all.ifrmHDT.src = '/bin/FileUpload.dll?UploadPath=<HDPrint Value=#NewGid#>&CallBackFun=AddHDTAttach';
+document.all.ifrmHDTDown.src = '/bin/FileUpload.dll?UploadPath=<HDPrint Value=#NewGid#>&CallBackFun=AddHDTDownAttach';
+
+function AddHDCAttach(sFileName)
+{
+  if (sFileName == '') return false;
+  document.all.HDCFileName.value = sFileName;
+}
+
+function AddHDTAttach(sFileName)
+{
+  if (sFileName == '') return false;
+  document.all.HDTFileName.value = sFileName;
+}
+
+function AddHDTDownAttach(sFileName)
+{
+  if (sFileName == '') return false;
+  document.all.HDTDownFileName.value = sFileName;
+}
+
+function ChangeValue(str)
+{
+  if (str == '10')
+  {
+    document.all.id1.style.display = 'none';
+    document.all.id2.style.display = 'none';
+    document.all.UnitPrice.value = '';
+  }
+  else
+  {
+    document.all.id1.style.display = '';
+    document.all.id2.style.display = '';
+  }
+}
+
+function CheckInt(str)
+{
+  if (!isInteger(str))
+  {
+    alert('报表单价必须为正整数！');
+    document.all.UnitPrice.focus();
+    return false;
+  }
+
+  if (parseInt(str) <= 0)
+  {
+    alert('报表单价必须为正整数！');
+    document.all.UnitPrice.focus();
+    return false;
+  }
+}
+
+function check()
+{
+  var sExacName;
+
+  if (document.all.Name.value == '')
+  {
+    alert('请填写报表名称！');
+    document.all.Name.focus();
+    return false;
+  }
+  if (document.all.Classify.value == '')
+  {
+    alert('请填写报表分类！');
+    document.all.Classify.focus();
+    return false;
+  }
+  if (document.all.HDCFileName.value == '')
+  {
+    alert('请上传报表的控制文件！');
+    document.all.HDCFileName.focus();
+    return false;
+  }
+  sExacName = document.all.HDCFileName.value.substr(document.all.HDCFileName.value.lastIndexOf('.'), 10);
+  if (sExacName.toUpperCase() != '.HDC')
+  {
+    alert('报表的控制文件名称不合法！');
+    return false;
+  }
+
+  if (document.all.HDTFileName.value == '')
+  {
+    alert('请上传报表的显示文件！');
+    document.all.HDTFileName.focus();
+    return false;
+  }
+  sExacName = document.all.HDTFileName.value.substr(document.all.HDTFileName.value.lastIndexOf('.'), 10);
+  if (sExacName.toUpperCase() != '.HDT')
+  {
+    alert('报表的显示文件名称不合法！');
+    return false;
+  }
+
+  if (document.all.id2.style.display == '')
+  {
+    if (document.all.UnitPrice.value == '')
+    {
+      alert('请填写报表单价！');
+      document.all.UnitPrice.focus();
+      return false;
+    }
+  }
+
+  if (document.all.Memo.value.length > 500)
+  {
+    alert('报表的备注过长，请控制在500字以内！');
+    document.all.Memo.focus();
+    return false;
+  }
+
+  //增加控制文件信息
+  var oOption = document.createElement("OPTION");
+  oOption.text = document.all.HDCFileName.value;
+  oOption.value = document.all.HDCFileName.value;
+  document.all.selFileList.add(oOption);
+
+  //增加显示文件信息
+  var oOption = document.createElement("OPTION");
+  oOption.text = document.all.HDTFileName.value;
+  oOption.value = document.all.HDTFileName.value;
+  document.all.selFileList.add(oOption);
+
+  //增加显示下载文件信息
+  var oOption = document.createElement("OPTION");
+  oOption.text = document.all.HDTDownFileName.value;
+  oOption.value = document.all.HDTDownFileName.value;
+  document.all.selFileList.add(oOption);
+
+  //合并附件文件名称
+  for (i = 0; i < document.all.selFileList.length; i++) {
+    document.all.selFileList.options(i).selected = true;
+  }
+}
+
+</SCRIPT>

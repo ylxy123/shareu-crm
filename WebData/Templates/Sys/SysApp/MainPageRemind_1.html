@@ -1,0 +1,46 @@
+<table id="tb_Content" width="100%" border="0" cellpadding="0" cellspacing="1">
+  <col style="width:2px">
+  <col style="width:100%; padding-left:3px">
+  ##param2##
+</table>
+
+<script language="JavaScript">
+if (window.parent.document.getElementById('trRemind_##param1##') != null)
+{
+  var w1 = document.getElementById('tb_Content').clientHeight;
+  var w2 = window.parent.document.getElementById('trRemind_##param1##').style.height;
+  var obj2 = window.parent.document.getElementById('trRemind_##param1##');
+  var obj3 = window.parent.document.getElementById('frameRemind_##param1##');
+
+  /*提示高度自动适应*/
+  /*
+  if (parseInt(w2) == 2){
+    obj2.style.height = parseInt(w1) + 2;
+    obj3.height = parseInt(w1) + 2;
+  }
+  else if (parseInt(w1) + 2 - parseInt(w2) <= 0){
+    obj2.style.height = parseInt(w1) + 2;
+    obj3.height = parseInt(w1) + 2;
+  }
+  else{
+    obj2.style.height = parseInt(w2) + 2;
+    obj3.height = parseInt(w2) + 2;
+  }
+  */
+
+  //判断是否自动展开
+  if (window.parent.iExpand == 0)
+  {
+    if (window.parent.document.getElementById('Expand_##param1##').value == 'none')
+    {
+      obj2.style.display = 'none';
+      obj3.style.display = 'none';
+      window.parent.document.getElementById('btnRefresh_##param1##').style.display = 'none';
+      window.parent.document.getElementById('btnRemind_##param1##').src = '##GetWebRootPath(/Images/Sys/down.png)##';
+    }
+  }
+}
+
+//调用父页面的激活函数
+window.parent.Activation();
+</SCRIPT>

@@ -1,0 +1,2 @@
+<script>alert("删除用户权限<HDPrint Value=#CODE#>信息成功！");</script>
+<script>location.replace("##HDNet_AppName##/__hrmodule?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Input#>&url=HrRtList");</script>

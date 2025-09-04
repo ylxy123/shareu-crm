@@ -1,0 +1,97 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<SCRIPT LANGUAGE="JavaScript">
+var sGroupGid;
+</SCRIPT>
+
+<form name="frmBBS" method="Post" action="">
+<table class=listtb cellspacing="1" cellpadding="1">
+	<col style="padding-left:4px;padding-right:4px;width:1" valign="top">
+	<col style="padding-left:4px;width:200" valign="top">
+	<col style="padding-left:4px;width:" valign="top">
+
+	<tr class=listtr1>
+		<td colspan=2>论坛组</td>
+		<td>论坛分类</td>
+	</tr>
+	<tr>
+		<td colspan=5 class="newtd3">论坛分类区</td>
+	</tr>
+	<HDLoop>
+	<SCRIPT LANGUAGE="JavaScript">
+		if (sGroupGid != '<HDPrint Value=#GroupGid#>')
+		{
+			document.write(''
+				+ '<tr>\n'
+				+ '	<td class="newtd2"><img src="##GetWebRootPath(/images/App/about.gif)##"></td>\n'
+				+ '	<td class="newtd2" colspan=4><A HREF="##HDNet_AppName##/__ExplainModule?Url=BBSList&UsrGid=<HDPrint Value=#UsrGid#>&GroupGid=<HDPrint Value=#GroupGid#>&BBSSearchType=1" target="_blank"><HDPrint Value=#GroupName#></A></td>\n'
+				+ '</tr>\n');
+
+			document.write(''
+				+ '<tr>\n'
+				+ '	<td class="newtd3"></td>\n'
+				+ '	<td class="newtd3"></td>\n'
+				+ '	<td class="newtd3"><A HREF="##HDNet_AppName##/__ExplainModule?Url=BBSList&UsrGid=<HDPrint Value=#UsrGid#>&SortGid=<HDPrint Value=#SortGid#>&BBSSearchType=1" target="_blank"><HDPrint Value=#SortName#></a></td>\n'
+				+ '</tr>\n');
+			sGroupGid = '<HDPrint Value=#GroupGid#>';
+		}
+		else
+		{
+			document.write(''
+				+ '<tr>\n'
+				+ '	<td class="newtd3"></td>\n'
+				+ '	<td class="newtd3"></td>\n'
+				+ '	<td class="newtd3"><A HREF="##HDNet_AppName##/__ExplainModule?Url=BBSList&UsrGid=<HDPrint Value=#UsrGid#>&SortGid=<HDPrint Value=#SortGid#>&BBSSearchType=1" target="_blank"><HDPrint Value=#SortName#></a></td>\n'
+				+ '</tr>\n');
+		}
+
+	</SCRIPT>
+	</HDLoop>
+	<tr class="listtr1">
+		<td colspan=10>
+			<INPUT TYPE="button" name="btnBBSList" value=" 全部论坛 " onclick="return check()" class=normalsbt>
+			<HDIF Equal(<HDPrint Value=#chkRtID1#>, 1)>
+			<INPUT TYPE="button" name="btnBBSAdminList" value=" 文章管理 " onclick="return check()" class=normalsbt>
+			</HDIF>
+			<HDIF Equal(<HDPrint Value=#chkRtID2#>, 1)>
+			<INPUT TYPE="button" name="btnBBSAdminGroup" value=" 分类管理 " onclick="return check()" class=normalsbt>
+			</HDIF>
+			<INPUT TYPE="button" value=" 刷新 " class=normalsbt onclick="location.reload()">
+		</td>
+	</tr>
+</table>
+
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+function check()
+{
+	if (event.srcElement.name == 'btnBBSList')
+	{
+		frmBBS.action='##HDNet_AppName##/__ExplainModule?Url=BBSList&UsrGid=<HDPrint Value=#UsrGid#>';
+		frmBBS.target='_blank';
+		frmBBS.submit();
+		frmBBS.action='';
+		frmBBS.target='_self';
+		return true;
+	}
+	if (event.srcElement.name == 'btnBBSAdminList')
+	{
+		frmBBS.action='##HDNet_AppName##/__ExplainModule?Url=BBSAdminList&UsrGid=<HDPrint Value=#UsrGid#>';
+		frmBBS.target='_blank';
+		frmBBS.submit();
+		frmBBS.action='';
+		frmBBS.target='_self';
+		return true;
+	}
+	if (event.srcElement.name == 'btnBBSAdminGroup')
+	{
+		frmBBS.action='##HDNet_AppName##/__ExplainModule?Url=BBSAdminGroup&UsrGid=<HDPrint Value=#UsrGid#>';
+		frmBBS.target='_self';
+		frmBBS.submit();
+		frmBBS.action='';
+		frmBBS.target='_self';
+		return true;
+	}
+}
+
+</SCRIPT>

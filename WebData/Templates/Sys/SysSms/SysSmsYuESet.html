@@ -1,0 +1,35 @@
+<BR><BR>
+<form name="frmSmsYuESet" method="post" action="##HDNet_AppName##/SysSmsYuESetSave?UsrGid=##param1##">
+<table class="listtb" align=center cellpadding=0 cellspacing=1 style="width:200">
+	<tr class="listtr1" height="30">
+		<td colspan="2">设定短信提醒额度</td>
+	</tr>
+	<tr>
+		<TD CLASS=newtd2 nowrap>&nbsp;企业目前余额：</td>
+		<TD class=newtd3>&nbsp;<INPUT TYPE="text" NAME="txtEntMoney"  value="##param7##" readonly>&nbsp;元</TD>
+	</tr>
+	<tr>
+		<TD CLASS=newtd2 nowrap>&nbsp;报警状态：</td>
+		<TD class=newtd3>&nbsp;<INPUT TYPE="radio" NAME="rdClewStat" value="1" ##param2##> 使用&nbsp;<INPUT TYPE="radio" NAME="rdClewStat" value="0" ##param3##>不使用&nbsp;<FONT COLOR="red">*</FONT></TD>
+		<input type="hidden" name="hdClewStat" value="##param2##">
+	</tr>
+	<tr>
+		<TD CLASS=newtd2 nowrap>&nbsp;报警额度：</td>
+		<TD class=newtd3>&nbsp;<INPUT TYPE="text" NAME="txtLeastMoney"  value="##param4##">&nbsp;<FONT COLOR="red">*</FONT></TD>
+		<input type="hidden" name="hdLeastMoney" value="##param4##">
+	</tr>
+	<tr>
+		<TD CLASS=newtd2 nowrap>&nbsp;报警电话：</td>
+		<TD class=newtd3>&nbsp;<INPUT TYPE="text" NAME="txtClewTel" value="##param5##" size=40 maxlength=512>&nbsp;</TD>
+	</tr>
+	<tr>
+		<TD CLASS=newtd2 nowrap colspan=2><FONT COLOR="red">请在“报警电话”一栏中输入需要发送到的手机号码，如果有多个号码，请用逗号隔开！</FONT></td>
+	</tr>
+	<tr class="listtr1" height=30>
+		<TD Colspan=2>
+  		<input type="hidden" name="hdIsClew" value="##param6##">
+			<INPUT TYPE="submit" Name="sbtSysSmsYuESet" Value="&nbsp;提交&nbsp;" class=submit>
+		</TD>
+	</TR>
+</TABLE>
+</form>

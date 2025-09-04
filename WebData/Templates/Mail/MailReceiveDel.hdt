@@ -1,0 +1,16 @@
+<script>
+  alert('永久删除来信成功！');
+  if ('<HDPrint Value=#SendUrl#>' == 'MailReceiveList')
+  {
+      window.location.replace('##HDNet_AppName##/__ExplainModule?url=MailReceiveList&usrgid=<HDPrint Value=#UsrGid#>');
+  }
+  else if('<HDPrint Value=#SendUrl#>' == 'MailReceiveDelList')
+  {
+      window.location.replace('##HDNet_AppName##/__ExplainModule?url=MailReceiveDelList&usrgid=<HDPrint Value=#UsrGid#>');
+  }else
+  {
+    window.opener.location.reload();
+	  window.close();
+  }
+
+</script>

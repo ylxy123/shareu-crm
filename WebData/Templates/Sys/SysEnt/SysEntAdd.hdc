@@ -1,0 +1,25 @@
+[Permission]
+
+[Master]
+
+
+[Detail]
+SQL1=select to_char(sysdate, 'yyyy.mm.dd hh24:mi') CurDate1, to_char(sysdate+365, 'yyyy.mm.dd hh24:mi') CurDate2 from dual
+
+[Where]
+1=
+
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[Title]
+Text1=系统-企业信息新增

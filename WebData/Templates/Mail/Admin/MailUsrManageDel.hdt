@@ -1,0 +1,11 @@
+<script>
+  alert('永久删除信件成功！');
+  if (window.opener == null){ 
+    window.location.replace('##HDNet_AppName##/__ExplainModule?url=MailUsrManageList&usrgid=<HDPrint Value=#UsrGid#>');
+  }
+  else
+  {
+    window.opener.location.replace('##HDNet_AppName##/__ExplainModule?url=MailUsrManageList&usrgid=<HDPrint Value=#UsrGid#>');
+    window.close();
+  }
+</script>

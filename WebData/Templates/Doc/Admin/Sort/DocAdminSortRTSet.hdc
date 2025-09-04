@@ -1,0 +1,49 @@
+[Permission]
+
+[Master]
+SQL=select a.gid gid, a.sortname sortname, nvl(b.rtid,'000') rtid, substr(nvl(b.rtid,'000'), 1, 1) rtid1, substr(nvl(b.rtid,'000'), 2, 1) rtid2,substr(nvl(b.rtid,'000'), 3, 1) rtid3, nvl(b.usrgidex,'0') usrgidex from doc_sort a ,doc_rt b where a.entgid =__ENTGID__ and a.display=1 and a.entgid=b.entgid(+) and a.gid=b.sortgid(+) and b.usrgidex(+)=##hdUsrGid## and a.stat = 1
+Count=select count(*) from doc_sort a , doc_rt b where a.entgid =__ENTGID__ and a.display=1 and a.entgid=b.entgid(+) and a.gid=b.sortgid(+) and b.usrgidex(+)=##hdUsrGid## and a.stat = 1
+
+[Detail]
+SQL1=select code, name from v_usr where entgid=__ENTGID__ and gid=##hdUsrGid##
+
+[Where]
+1= 
+2= 
+3= 
+4= 
+5=
+6= 
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+SQL1=delete doc_rt where EntGid = ##EntGid## and RTID = '000'
+SQL1=
+SQL2=
+
+[Title]
+ChangePage=0
+Log=
+PageKind=1
+Text1=公告分类管理：公告分类权限设置
+Text2=
+Text3=
+Text4=
+Text5=
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=

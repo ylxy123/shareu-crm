@@ -1,0 +1,51 @@
+[Permission]
+SQL1=select 1 from usr where EntGid = __ENTGID__ and Gid = '^^Gid^^' and Stat = '10'
+Remind1=您所指定的用户信息不存在！<SCRIPT LANGUAGE="JavaScript">alert('您所指定的用户信息不存在！'); window.close(); </SCRIPT>
+
+DEFAULT1=chkStoped
+DEFAULTValue1=20
+
+DEFAULT2=chkLocked
+DEFAULTValue2=20
+
+[Master]
+SQL=
+Count=
+
+
+[Detail]
+
+
+[Where]
+
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[AddtionalSQL]
+SQL1=Update Usr set lastupddate = sysdate, limitbdate = to_date(##txtLimitBDate##, 'yyyy.mm.dd hh24:mi'), stoped = ##chkStoped##, locked = ##chkLocked##, limitedate = to_date(##txtLimitEDate##, 'yyyy.mm.dd hh24:mi') where EntGid = __ENTGID__ and Gid = ##Gid##
+
+SQL2=update usr set stoped = '10' where EntGid = __ENTGID__ and Gid = ##Gid## and ##IsUsrStoped## = '1'
+
+SQL3=delete from Usr_Rt where EntGid = __ENTGID__ and UsrGid = ##Gid##
+
+LoopSQL3=insert into Usr_Rt(EntGid, UsrGid, RTID, Atype) select __ENTGID__, ##Gid##, id, 10 from rt a where Atype || name = ##%chkRT%## and not exists (select 1 from Usr_Rt where EntGid = __ENTGID__ and UsrGid = ##Gid## and RTID = a.ID and Atype = 10)
+
+[Title]
+Text1=系统-用户权限修改保存
+
+Log=^^WriteLog^^
+
+[Link]
+URL1=
+
+[Interface]
+;用户权限修改时，删除当前企业UsrMenu下该用户的INF文件。
+Name1=DeleteFile(^^WebDataRoot^^Files\^^EntCode^^\UsrMenu\^^Gid^^.inf)
+

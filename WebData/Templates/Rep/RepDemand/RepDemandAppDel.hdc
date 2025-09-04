@@ -1,0 +1,40 @@
+[Permission]
+SQL1=select 1 from RepDemandApp where EntGid = __ENTGID__ and Num = '^^Num^^'
+Remind1=您指定的申请单不存在，不能操作！<script>alert('您指定的申请单不存在，不能操作！');window.close();</script>
+
+SQL2=select 1 from RepDemandApp where EntGid = __ENTGID__ and Num = '^^Num^^' and stat = 10
+Remind2=当前申请单的状态不是未提交，不能删除！<script>alert('当前申请单的状态不是未提交，不能删除！');window.close();</script>
+
+
+[Master]
+SQL=
+Count=
+
+[Detail]
+
+
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+SQL1=Delete from RepDemandApp where EntGid = __ENTGID__ and Num = ##Num## 
+
+SQL2=Delete from RepDemandApp_Dtl where EntGid = __ENTGID__ and Num = ##Num##
+
+
+
+[Title]
+Text1=点菜式报表申请单删除
+
+
+Log=成功删除点菜式报表申请单, 单号：##Num## 
+

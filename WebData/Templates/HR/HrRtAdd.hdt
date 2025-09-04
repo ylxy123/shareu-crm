@@ -1,0 +1,107 @@
+<!--  脚本加载  -->
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/DataInterface.js)##"></script>
+<SCRIPT LANGUAGE="JavaScript" src="##GetWebRootPath(/Scripts/HR/HRFunctions.js)##"></script>
+<script>
+function test()
+{ 
+  alert(frmQueryEmp.DEPTNAME.value);
+}
+
+function add_rt()
+{
+  var iColumns = tab_rt.rows.length-1;
+   add_tr(tab_rt,'部门名称',
+   '<INPUT TYPE="text" NAME="DPNAME_'+iColumns+'" maxlength="32" size=16 value="'+frmQueryEmp.DEPTNAME.value+'" readonly><INPUT TYPE="hidden" name="DEPT1_'+iColumns+'" value="'+frmQueryEmp.DEPTGID.value+'">','权限范围','<select NAME="ATYPE_'+iColumns+'" style="width:100%"><option value="0">仅该部门</option><option value="1">仅该部门的下属部门</option><option value="2">该部门及下属部门</option></select>','权限类型','<select NAME="RTID_'+iColumns+'" style="width:100%"><option value="0">拒绝访问</option><option  value="1">只读</option><option value="2">修改</option></select>');
+   return true;
+}
+</script>
+<form name="frmDataInterface_1">
+  <input type="hidden" name="DataInterface_Title" value="部门导入列表">
+  <!--在实际应用中sql语句应该加密-->
+  <input type="hidden" name="DataInterface_Sql" value="select a.gid, a.entgid,a.code,a.name ,b.layercode from org_dept a, org b where a.entgid='<HDPrint Value=#EntGid# Replace=#DBField2Input#>' and b.entgid='<HDPrint Value=#EntGid# Replace=#DBField2Input#>' and b.gid=a.gid ">
+  <input type="hidden" name="DataInterface_CountSql" value="select count(*) from org_dept a where entgid='<HDPrint Value=#EntGid# Replace=#DBField2Input#>'">
+  <input type="hidden" name="DataInterface_OrderSql" value="order by layercode ,code ">
+  <input type="hidden" name="DataInterface_UsrGid" value="<HDPrint Value=#UsrGid# Replace=#DBField2Input#>">
+  <input type="hidden" name="DataInterface_AppName" value="##HDNet_AppName##">
+  <!--在实际应用中sql语句应该加密-->
+  <input type="hidden" name="DataInterface_Cols" value="3^组织代码^left^300">
+  <input type="hidden" name="DataInterface_Cols" value="4^组织名称^left^150">
+  <input type="hidden" name="DataInterface_FieldTo" value="DEPTGID^DEPTNAME">
+  <input type="hidden" name="DataInterface_FieldBy" value="1^4">
+  <input type="hidden" name="DataInterface_CallBckFunc" value="add_rt">
+  <input type="hidden" name="DataInterface_Close" value="true">
+  <!-查询条件-->
+  <input type="hidden" name="DataInterface_Search" value="a.code^组织代码^1">
+  <INPUT TYPE="hidden" name="DataInterface_Search" value="a.name^组织名称^1">
+  <input type="hidden" name="DataInterface_Search_Sql" value="">
+  <input type="hidden" name="DataInterface_Search_Cols" value="">
+</form>
+
+<form name="frmDataInterface_2">
+<INPUT TYPE="hidden" name="DataInterface_Title" value="用户导入列表">
+
+	<!--在实际应用中应该加密-->
+	<INPUT TYPE="hidden" name="DataInterface_Sql" value="select gid,code,name from v_usr where EntGid = '<HDPrint Value=#EntGid#>' and atype in ('用户','用户组')">
+	<INPUT TYPE="hidden" name="DataInterface_CountSql" value="select count(*) from v_usr where EntGid = '<HDPrint Value=#EntGid#>'">
+	<INPUT TYPE="hidden" name="DataInterface_OrderSql" value="order by atype desc,code">
+	<!--在实际应用中应该加密-->
+	<INPUT TYPE="hidden" name="DataInterface_UsrGid" value="<HDPrint Value=#UsrGid#>">
+	<INPUT TYPE="hidden" name="DataInterface_AppName" value="##HDNet_AppName##">
+
+
+	<INPUT TYPE="hidden" name="DataInterface_Cols" value="2^用户代码^left^100">
+	<INPUT TYPE="hidden" name="DataInterface_Cols" value="3^用户姓名^left^100">
+
+	<INPUT TYPE="hidden" name="DataInterface_Search" value="code^用户代码^1">
+	<INPUT TYPE="hidden" name="DataInterface_Search" value="name^用户姓名^1">
+	<input type="hidden" name="DataInterface_Search_Sql" value="">
+	<input type="hidden" name="DataInterface_Search_Cols" value="">
+
+	<INPUT TYPE="hidden" name="DataInterface_FieldTo" value="USRGIDEX^UsrNameEx">	
+	<INPUT TYPE="hidden" name="DataInterface_FieldBy" value="1^3">
+	<INPUT TYPE="hidden" name="DataInterface_CallBckFunc" value="">
+	<INPUT TYPE="hidden" name="DataInterface_Close" value="true">
+</form>
+
+<form name="frmQueryEmp" method="POST" action="">
+<HDPageBar>
+<table class="listtb" cellpadding="0" cellspacing="1" id="tab_main">  
+  <tr class=listtr1>
+    <td align="left">
+     <a href="javascript:DataInterface(frmDataInterface_2)">选择用户（用户组）:</a>
+    <INPUT TYPE="text" NAME="UsrNameEx" readonly>
+    </td>
+    <td colspan=1><a href="javascript:DataInterface(frmDataInterface_1)">选择部门<input type="hidden" name="DEPTNAME"><input type="hidden" name="DEPTGID"><input type="hidden" name="USRGIDEX"></a></td>
+  </tr>
+
+</table>
+<table class="listtb" cellpadding="0" cellspacing="0" id="tab_rt">
+  <col width="10%"align="center" style="padding-left:6px;padding-right:4px">
+  <col width="15%"align="center" style="padding-left:6px;padding-right:4px">
+  <col width="15%" align="center" style="padding-left=6px;padding-right:4px">
+  <col width="15%"align="center" style="padding-left:6px;padding-right:4px">
+  <col width="15%" align="center" style="padding-left=6px;padding-right:4px">
+  <col width="15%"align="center" style="padding-left:6px;padding-right:4px">
+  <col width="15%" align="center" style="padding-left=6px;padding-right:4px">
+
+</table>
+<table class="listtb" cellpadding="0" cellspacing="1">
+  <tr class="ListTr1">
+  <td align="center" colspan="9">
+      <input type="hidden" name="Mysql" >
+      <input type="button" class="NormalSbt" value="&nbsp;保存&nbsp;"    onclick="Add()">
+      <input type="button" class="NormalSbt" value=" 返回 " onclick="history.back()">
+     </td>
+  </tr>
+</table>
+</form>
+<script language="JavaScript">
+function Add()
+{ 
+  if (isNull(frmQueryEmp.USRGIDEX,'用户（用户组）'))
+    return false;
+  frmQueryEmp.action='##HDNet_AppName##/__hrmodule?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Input#>&url=HrRtAddSave';
+  frmQueryEmp.submit();
+}
+</script>

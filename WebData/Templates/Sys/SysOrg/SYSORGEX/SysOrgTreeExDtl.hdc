@@ -1,0 +1,42 @@
+[Permission]
+SQL1=select 1 from Org where EntGid = __ENTGID__ and Gid = '^^OrgGid^^'
+Remind1=您所指定的组织信息不存在！<script language="JavaScript">alert('您所指定的组织信息不存在！'); history.back();</script>
+
+[Master]
+;将组织权限关系为包含的所有上级组织找到(为删除组织时用)
+SQL=select Gid UpperGid, LayerCode UpperLayerCode from Org where EntGid = __ENTGID__ and length(LayerCode) < length(##LayerCode##) and ##LayerCode## like LayerCode || '%'
+
+Count=select 1 from dual
+
+[Detail]
+SQLForCondition1=Select Gid OrgGid, Name, Code, Sortid, IsDel, decode(IsUsr, 10, '是', 20, '否') IsUsr, LayerCode, Atype, CHILDCOUNT, PARENTGID, CreateDate, LastUpdDate from Org where EntGid = __ENTGID__ and Gid = ##OrgGid##
+
+SQL1=select Name SortName from ORG_SORT where ID = ##Sortid##
+
+SQL2=select decode(DeptType, 10, '部门', 20, '门店', 30, '地区', 40, '督区', 50, '公司') DeptType, Address, Phone, Faxno, Contactor from ORG_DEPT where EntGid = __ENTGID__ and Gid = ##OrgGid## and SortId = ##Sortid## and ##Sortid## = '2001'
+SQL3=select Memo from ORG_COMMON where EntGid = __ENTGID__ and Gid = ##OrgGid## and SortId = ##Sortid## and ##Sortid## <> '2001'
+
+SQL4=Select SubStr(a.RTID, 1,1) UsrVeiwRT, SubStr(a.RTID, 2,1) UsrSetRT, SubStr(a.RTID, 3,1) OrgSubAddRT, SubStr(a.RTID, 4,1) OrgModRT, SubStr(a.RTID, 5,1) OrgModRTRT from Org_EX a, V_Org_Usr b where a.EntGid = __ENTGID__ and b.EntGid = __ENTGID__ and a.OrgGid = ##OrgGid## and a.UsrGidEx = b.OrgGid and b.UsrGid = __USRGID__
+
+
+[Where]
+1=
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[Title]
+Text1=系统-组织信息明细
+
+PageKind=2
+ChangePage=0
+
+

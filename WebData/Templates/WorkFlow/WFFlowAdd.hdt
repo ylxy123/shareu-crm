@@ -1,0 +1,131 @@
+<SCRIPT LANGUAGE="JavaScript">
+var sClass = '';
+</SCRIPT>
+<form method="post" name="frmDo" action=''>
+<table class="newtb" cellpadding="0" cellspacing="1" border="0" width="100%" align=center  id="tb_Task" >
+  <tr>
+    <td class="newtd1" style="height:40"><B><FONT style="font-size:12pt;">工作流程发起</FONT></B></td>
+  </tr>
+  <tr>
+    <td class="newtd3" align=left>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    <a href="#" sv="全部展开" onclick="opens(this)" style="font-weight:bold"><B>全部展开</B></a>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+    <a href="#" sv="全部合并" onclick="opens(this)" style="font-weight:bold"><B>全部合并</B></a></td>
+  </tr> 
+  <HDLoop>
+      <SCRIPT LANGUAGE="JavaScript">
+      if ('<HDPrint Value=#Classify#>' != sClass) 
+      {
+        var iRow_<HDPrint Value=#Classify#> = 1;
+        if (sClass != '')
+        {
+          document.write("</table></td></tr>");
+        }
+        with(document)
+        {
+          write('<tr style="border:1px solid #ffffff;height:25" >'); 
+          write('<td>'); 
+          write(' <UL><LI><a href="javascript:void(0)" onclick="OutOpen(this)" style="font-weight:normal;width:100%"> <HDPrint Value=#Classify#> </a>'); 
+          write('</td>'); 
+          write('</tr>'); 
+          write('<tr style="display:inline" id="tr_<HDPrint Value=#Classify#>">');
+          write('<td class="" colspan=2 style="width:1200px;">');
+          write('<table class="newtb" cellpadding="" cellspacing="1" border="0" width="100%" style="border-style:dotted;"> <col style="padding-left:4px; width:10%"><col style="padding-left:4px; width:8%"><col style="padding-left:4px; width:70%">');
+          write('<tr>');
+          write('<td>');
+          write('&nbsp;</td>');
+          write('<td style="border:1px solid #D8E4F2;">');
+          write(iRow_<HDPrint Value=#Classify#>);
+          write('</td>');
+          write('<td  style="border:1px solid #D8E4F2;">');
+          write('<A HREF="##HDNet_AppName##/WFFlowPage?UsrGid=<HDPrint Value=#UsrGid#>&Url=<HDPrint Value=#Code#>&ModelGid=<HDPrint Value=#ModelGid#>" target="_blank"><HDPrint Value=#Name#></A>');
+          write('</td>');
+          write('</tr>');
+        }
+        sClass = '<HDPrint Value=#Classify#>';
+      }
+      else
+        with(document)
+        {
+          write('<tr>');
+          write('<td>');
+          write('&nbsp;</td>');
+          write('<td  style="border:1px solid #D8E4F2;">');
+          write(iRow_<HDPrint Value=#Classify#>);
+          write('</td>');
+          write('<td  style="border:1px solid #D8E4F2;"> ');
+          write('<A HREF="##HDNet_AppName##/WFFlowPage?UsrGid=<HDPrint Value=#UsrGid#>&Url=<HDPrint Value=#Code#>&ModelGid=<HDPrint Value=#ModelGid#>" target="_blank"><HDPrint Value=#Name#></A>');
+          write('</td>');
+          write('</tr>');
+        }
+
+        iRow_<HDPrint Value=#Classify#>++;
+       
+      </SCRIPT>
+      
+  </HDLoop>
+</table>
+
+<SCRIPT LANGUAGE="JavaScript">
+<!--
+function 	OutOpen(obj)
+{
+  if (obj.parentNode.parentNode.parentNode.parentNode.nextSibling.style.display == 'inline')
+    obj.parentNode.parentNode.parentNode.parentNode.nextSibling.style.display = 'none';
+  else if (obj.parentNode.parentNode.parentNode.parentNode.nextSibling.style.display = 'none')
+    obj.parentNode.parentNode.parentNode.parentNode.nextSibling.style.display = 'inline';
+}
+
+
+function 	opens(obj)
+{
+if (obj.sv == '全部展开')
+{
+  for (i=0;i< document.all.tb_Task.rows.length ;i++ )
+  {
+    if (document.all.tb_Task.rows[i].style.display == 'none')
+    {
+      document.all.tb_Task.rows[i].style.display = 'inline';
+    }
+  }
+}
+
+else if (obj.sv == '全部合并')
+{
+  for (i=0;i< document.all.tb_Task.rows.length ;i++ )
+  {
+    if (document.all.tb_Task.rows[i].style.display == 'inline')
+    {
+      document.all.tb_Task.rows[i].style.display = 'none';
+    }
+  }
+}
+
+}
+//document.all.tr_Task.nextSibling.nextSibling.nextSibling.style.display = 'none';
+//document.all.tr_Task.nextSibling.nextSibling.nextSibling.nextSibling.nextSibling.style.display = 'none';
+//-->
+</SCRIPT>
+<script>
+function ChangCol()
+{
+    //第一行和最后一行不改变颜色 i from 1 upto sTable.rows.length -1
+  for (var i = 2; i<document.all.tb_Task.rows.length - 1; i ++)
+  {
+    //偶数行赋色
+    if((i)%4 ==0)
+    {
+      document.all.tb_Task.rows[i].style.backgroundColor="#B3C6E5";
+    }
+
+    //奇数行赋色
+    else if((i)%4 !=0 && (i)%2 ==0 )
+    {
+      document.all.tb_Task.rows[i].style.backgroundColor="#DAE3F3";
+    }
+    else if ((i)%2 !=0)
+      document.all.tb_Task.rows[i].style.backgroundColor="#ffffff";
+  }
+}
+ChangCol();
+</script>

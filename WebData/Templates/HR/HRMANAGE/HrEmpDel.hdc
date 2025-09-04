@@ -1,0 +1,66 @@
+[Permission]
+SQL1=select 1 from dual where exists (select e.gid from dept e, hr_rt f, v_org_usr g where e.EntGid = __ENTGID__ and f.EntGid = __ENTGID__ and g.EntGid = __ENTGID__ and f.usrgidex = g.ORGGID and g.usrgid = ##UsrGid## and e.gid = '^^DEPTGID^^' and f.rtid = 2 and ((f.atype = 0 and f.dept = e.Gid) or (f.atype = 1 and f.dept <> e.Gid and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')) or (f.atype = 2 and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')))) and not exists (select e.gid from dept e, hr_rt f, v_org_usr g where e.EntGid = __ENTGID__ and f.EntGid = __ENTGID__ and g.EntGid = __ENTGID__ and f.usrgidex = g.ORGGID and g.usrgid = ##UsrGid## and e.gid = '^^DEPTGID^^' and f.rtid = 0 and ((f.atype = 0 and f.dept = e.Gid) or (f.atype = 1 and f.dept <> e.Gid and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')) or (f.atype = 2 and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%'))))
+Remind1=对不起，您没有删除该员工的权限!<script>alert('对不起，您没有删除该员工的权限!'); window.close();</script>
+
+[Master]
+SQL=
+Count=
+
+[Detail]
+SQLForCondition1=select name, code, UsrGid EmpUsrGid, UsrCode EmpUsrCode from hr_emp where EntGid = __ENTGID__and gid = ##GID##
+
+[Where]
+
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+LoopSQL1=delete from hr_workxp where EntGid=__ENTGID__and gid= ##GID## AND ##%Loop%## = '1'
+LoopSQL2=delete from hr_educationxp where EntGid=__ENTGID__and gid= ##GID## AND ##%Loop%## = '1'
+LoopSQL3=delete from HR_FAMILY where EntGid=__ENTGID__and gid= ##GID## AND ##%Loop%## = '1'
+LoopSQL4=delete from HR_train where EntGid=__ENTGID__and gid= ##GID## AND ##%Loop%## = '1'
+LoopSQL5=delete from HR_vacation where EntGid=__ENTGID__and gid= ##GID## AND ##%Loop%## = '1'
+LoopSQL6=delete from hr_reward where EntGid=__ENTGID__and gid= ##GID## AND ##%Loop%## ='1'
+LoopSQL7=delete from hr_contract where EntGid=__ENTGID__and gid= ##GID## AND ##%Loop%## = '1'
+LoopSQL8=delete from hr_sijin where EntGid=__ENTGID__and gid= ##GID## AND ##%Loop%## = '1'
+LoopSQL9=delete from hr_salary where EntGid=__ENTGID__and gid= ##GID## AND ##%Loop%## = '1'
+LoopSQL10=delete from hr_probation where EntGid=__ENTGID__and gid= ##GID## AND ##%Loop%## = '1'
+SQL1=delete from hr_transfer where EntGid=__ENTGID__and gid= ##GID## 
+
+;若该员工已导出，且登录次数为零，则删除该用户及其相关信息。
+SQL2=delete from Usr where EntGid = __ENTGID__ and Gid = ##EmpUsrGid## and (select logintimes from Usr where EntGid = __ENTGID__ and Gid = ##EmpUsrGid##) = 0
+
+;若该员工已导出，且登录次数大于零，则只修改该用户的状态, 同时删除该用户相关信息。
+SQL3=Update Usr set Code = 'del_' || Code, Stat = 20, LASTUPDDATE = sysdate where EntGid = __ENTGID__ and Gid = ##EmpUsrGid## and (select logintimes from Usr where EntGid = __ENTGID__ and Gid = ##EmpUsrGid##) > 0
+
+SQL4=delete from usr_alias where EntGid = __ENTGID__ and Gid = ##EmpUsrGid##
+SQL5=delete from Org_Usr where EntGid = __ENTGID__ and UsrGid = ##EmpUsrGid##
+SQL6=delete from usr_authmode where EntGid = __ENTGID__ and UsrGid = ##EmpUsrGid##
+SQL7=delete from usr_rt where EntGid = __ENTGID__ and UsrGid = ##EmpUsrGid##
+SQL8=delete from usr_usr where (ENTGidMAIN = __ENTGID__ and UsrGidMAIN = ##EmpUsrGid##) or (ENTGidBY = __ENTGID__ and UsrGidBY = ##EmpUsrGid##)
+SQL9=delete from ssn where UsrGid = ##EmpUsrGid##
+
+
+;员工删除后，将员工信息放到hr_emp_del表中
+SQL10=insert into hr_emp_del (ENTGID, GID, USRGID, USRCODE, CODE, NAME, DEPTGID) values (__ENTGID__, ##GID##, ##EmpUsrGid##, ##EmpUsrCode##, ##code##, ##name##, ##DEPTGID##)
+
+SQL11=delete from Hr_Emp Where EntGid = __ENTGID__ and GID = ##GID##
+
+
+[Title]
+Text1=人力资源管理员工资料删除
+
+log=成功删除员工^^NAME^^[^^CODE^^],Gid:[^^GID^^]资料
+
+ChangePage=0
+PageKind=0
+

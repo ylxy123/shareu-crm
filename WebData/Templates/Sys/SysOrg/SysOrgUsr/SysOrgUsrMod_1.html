@@ -1,0 +1,59 @@
+<SCRIPT LANGUAGE="JavaScript">
+function ReValue()
+{
+	frmSysOrgRtMod.hdAdd.value="";
+	frmSysOrgRtMod.hdDel.value="";
+}
+</SCRIPT>
+
+<form name="frmSysOrgRtMod" method="post" action="##HDNet_AppName##/SysOrgUsrModSave?UsrGid=##param6##" >
+<table cellpadding="0" cellspacing="1" style="width:100%" align="center">
+	<col style="padding-left:4px" width="100">
+	<col style="padding-left:4px">
+	<col style="padding-left:4px" width="100">
+	<col style="padding-left:4px">
+	<TR class="NewTr1">
+		<TD colspan="4">组织对象用户分配</TD>
+	</TR>
+	<tr class="NewTr3">
+		<TD class="NewTd2">对象代码：</td>
+		<TD class="NewTd3">&nbsp;##param2##<input type="hidden" name="hdOrgGid" value="##param1##"></TD>
+		<TD class="NewTd2">对象名称：</TD>
+		<TD class="NewTd3">&nbsp;##param3##&nbsp;</TD>
+	</tr>
+	<tr class="NewTr3">
+		<TD class="NewTd2">对象类型：</td>
+		<TD class="NewTd3">&nbsp;##param4##</TD>
+		<TD class="NewTd2">包含有效用户：</td>
+		<TD class="NewTd3">&nbsp;##param5##</TD>
+	</tr>
+</table>
+<table cellpadding="0" cellspacing="0" style="width:100%" align="center">
+	<tr class="NewTr1">
+		<td width="30%">包含用户</td>
+		<td width="70%" align="right">
+			<input type="checkbox" name="Add" style="background-color:transparent" onclick="frmSysOrgRtMod.hdDel.checked=false">
+			添加所有用户&nbsp;
+			<input type="checkbox" name="Del" style=" background-color:transparent" onclick="frmSysOrgRtMod.hdAdd.checked=false">删除所有用户&nbsp;
+		</td>
+	</tr>
+	<tr height=301>
+		<td colspan="5">
+			<iframe id="Rights" width="100%" height="100%" src="##HDNet_AppName##/SysOrgUsrGetUsr?UsrGid=##param6##&OrgGid=##param1##" frameborder="0" scrolling="yes"></iframe>
+		</td>
+	</tr>
+</table>	
+<table cellpadding="0" cellspacing="0" style="width:100%" align="center">
+	<tr class="NewTr1">
+		<td colspan="2">
+			<input type="submit" value="&nbsp;保存&nbsp;" class="NormalSbt" onclick="frmSysOrgRtMod.hdSql.value=Rights.Sql.value">
+			<input type="reset" value="&nbsp;还原&nbsp;" class="NormalSbt" onclick="ReValue();">
+			<input type="reset" value="&nbsp;返回&nbsp;" class="NormalSbt" onclick="history.back()">
+			<input type="hidden" name="hdAdd" value="">
+			<input type="hidden" name="hdDel" value="">
+			<input type="hidden" name="hdSql" value="">
+		</td>
+	</tr>
+</table>
+</form>
+</html>

@@ -1,0 +1,35 @@
+[Permission]
+SQL1=select 1 from hr_rt where EntGid=__ENTGID__  and UsrGidEx = '^^USRGIDEX^^'
+Remind1=该用户（用户组）信息不存在，不能对其进行操作！<SCRIPT LANGUAGE="JavaScript">alert('该用户（用户组）信息不存在，不能对其进行操作！'); window.close();</SCRIPT>
+
+
+
+[Master]
+
+
+
+[Detail]
+SQLForCondition1=select Name UsrName from V_Usr where EntGid=__ENTGID__ and Gid = ##USRGIDEX##
+
+
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+
+
+[AddtionalSQL]
+SQL1=delete from hr_rt where EntGid = __ENTGID__and usrgidex = ##USRGIDEX##
+
+LoopSQL1=insert into  hr_rt(EntGid, UsrGidEx, Dept, Atype, RTID) values (__ENTGID__, ##USRGIDEX##, ##%DeptGid%##, ##%ATYPE%##, ##%RTID%##)
+
+[Title]
+Text1=人力资源权限管理修改保存
+
+
+log=成功修改用户（组）[^^UsrName^^]人力资源权限
+
+ChangePage=0
+PageKind=0
+

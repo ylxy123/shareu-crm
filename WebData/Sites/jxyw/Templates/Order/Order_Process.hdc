@@ -1,0 +1,55 @@
+[Permission]
+SQL=
+
+[Master]
+;得到过程记录
+SQL=select p.*, case when p.FillUsrGid =__USRGID__ then '' else 'none' end sDisp from RL_Order_Process p where p.EntGid = __ENTGID__ and p.OrderGid = ##OrderGid## and Atype = 10
+Count=select count(1) from RL_Order_Process p where p.EntGid = __ENTGID__ and p.OrderGid = ##OrderGid## and Atype = 10
+
+[Detail]
+;得到客户基本信息
+SQL1=select * from RL_Order a where a.EntGid = ##EntGid## and a.Gid = '^^OrderGid^^'
+
+;得到相应的附件内容
+LoopSQL1=select * from RL_Order_Process_ATTACH where EntGid = __ENTGID__ and OrderGid = ##OrderGid##
+LoopHDT1=Templates\Order\Order_Attach.hdt
+LoopVAR1=Order_Attach
+
+;Attach图片循环显示
+LoopSQL2=select GID,Url AttachUrl, Title AttachTitle, substr(lower(Title), -4, 4) ExeName from RL_Order_Process_ATTACH where EntGid = __ENTGID__ and OrderGid = ##OrderGid##
+LoopHDT2=Templates\Order\Order_Picture.hdt
+LoopVAR2=Order_Picture
+
+[Where]
+1= 
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=CreateDate desc
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+
+[Title]
+Text1=
+Text2=
+Text3=
+Text4=
+Text5=
+
+PageKind=2
+ChangePage=0
+
+
+[Link]
+URL1=order_processsave
+URL2=
+URL3=
+URL4=
+URL5=

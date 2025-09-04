@@ -1,0 +1,252 @@
+<form name="frmUsrListQuery" method="POST" action="">
+<table class=searchtb cellpadding="0" cellspacing="0">
+  <col style="padding-left:6px">
+  <col style="padding-left:6px">
+  <col style="padding-left:6px">
+  <col style="padding-left:6px">
+  <col style="padding-left:6px">
+  <col style="padding-left:6px">
+  <col style="padding-left:6px">
+  <col style="padding-left:6px">
+  <tr class=searchtr2>
+    <td colspan="8">人力资源用户权限设置</td>
+  </tr>
+  <tr>
+    <td>用户代码</td>
+    <td><input name="txtCODE" maxlength=16></td>
+    <td>用户姓名</td>
+    <td><input name="txtNAME" maxlength=16></td>
+    <td>用户类型</td>
+    <td>
+      <select name="USRATYPE" style="width:120">
+        <option value="用户组,用户">全部用户(组)</option>
+        <option value="用户组">用户组</option>
+        <option value="用户">用户</option>
+      </select>
+    </td>
+    <td>排序方式</td>
+    <td>
+      <SELECT NAME="selOrderBy" style="width:120">
+        <option value="b.code, c.code">用户(组)代码顺序</option>
+        <option value="b.code desc, c.code">用户(组)代码逆序</option>
+        <option value="b.name">用户(组)姓名顺序</option>
+        <option value="b.name desc">用户(组)姓名逆序</option>
+      </SELECT>
+    </td>
+  </tr>
+  <tr class=searchtr2>
+    <td colspan="7">&nbsp;</td>
+    <td align=center>
+      <input type="submit" value=" 查询 " class="NormalSbt">
+      <input type="reset" value=" 默认 " class="NormalSbt">
+    </td>
+  </tr>
+</table>
+
+<SCRIPT LANGUAGE="JavaScript">
+  document.all.txtCODE.value = '<HDPrint Value=#txtCODE# Replace=#DBField2Js#>';
+  document.all.txtNAME.value = '<HDPrint Value=#txtNAME# Replace=#DBField2Js#>';
+  if ('<HDPrint Value=#selOrderBy# Replace=#DBField2Js#>' != '')
+    document.all.selOrderBy.value = '<HDPrint Value=#selOrderBy# Replace=#DBField2Js#>';
+  else
+    document.all.selOrderBy.value = 'b.code, c.code';
+
+  if ('<HDPrint Value=#USRATYPE# Replace=#DBField2Js#>' != '')
+    document.all.USRATYPE.value = '<HDPrint Value=#USRATYPE# Replace=#DBField2Js#>';
+
+
+</SCRIPT>
+<br>
+<SCRIPT LANGUAGE="JavaScript">
+var sUsrGidEx = '';
+</SCRIPT>
+
+<table id="tb_Content" class=listtb cellpadding="1" cellspacing="1">
+  <col width=2%>
+  <col width=15% style="padding-left:6px;padding-right:4px" >
+  <col width=20% style="padding-left:6px;padding-right:4px">
+  <col width=25% style="padding-right:4px">
+  <col width=20% align=center style="padding-right:4px">
+  <col width=10% align=center style="padding-right:4px">
+  <tr class=listtr1>
+    <td colspan="2" style="width:150" align=center>用户(组)代码</td>
+    <td>用户(组)姓名</td>
+    <td>部门信息</td>
+    <td>权限范围</td>
+    <td>权限类型</td>
+    <td>操作</td>
+  </tr>
+<HDLoop>
+<SCRIPT LANGUAGE="JavaScript">
+
+
+  if (sUsrGidEx != '<HDPrint Value=#UsrGidEx# Replace=#DBField2Js#>')
+  {
+    document.write ('<tr class="listtr3">'
+                  + '<td class="listtr3" align=center rowspan="<HDPrint Value=#Count#>"><INPUT TYPE="radio" NAME="hdGid" value="<HDPrint Value=#UsrGidEx#>"></td>'
+                  + '<td class="listtr3" rowspan="<HDPrint Value=#Count#>"><HDPrint Value=#UsrCodeEx#></B></td>'
+                  + '<td class="listtr3" rowspan="<HDPrint Value=#Count#>"><HDPrint Value=#NAME#></td>'
+                  + '<td class="listtr3">[<HDPrint Value=#DeptCode#>]<HDPrint Value=#DeptName#></td>'
+                  + '<td class="listtr3"><HDPrint Value=#ATYPE#></td>'
+                  + '<td class="listtr3"><HDIF Equal(<HDPrint Value=#RTID#>, 0)><font color=red>拒绝访问</font></HDIF><HDIF Equal(<HDPrint Value=#RTID#>, 1)>只读</HDIF><HDIF Equal(<HDPrint Value=#RTID#>, 2)><font color=blue>修改</font></HDIF></td>'
+                  + '<td class="listtr3" align=center><A href=# onclick="return CheckIsDel_<HDPrint Value=#Line# Replace=#DBField2Js#>(this)" target="_blank">删除</A></td>'
+                  + '</tr>');
+    sUsrGidEx = '<HDPrint Value=#UsrGidEx# Replace=#DBField2Js#>';
+  }
+  else
+  {
+    document.write ('<tr  class="listtr3">'
+                  + '<td class="listtr3">[<HDPrint Value=#DeptCode#>]<HDPrint Value=#DeptName#></td>'
+                  + '<td class="listtr3"><HDPrint Value=#ATYPE#></td>'
+                  + '<td class="listtr3"><HDIF Equal(<HDPrint Value=#RTID#>, 0)><font color=red>拒绝访问</font></HDIF><HDIF Equal(<HDPrint Value=#RTID#>, 1)>只读</HDIF><HDIF Equal(<HDPrint Value=#RTID#>, 2)><font color=blue>修改</font></HDIF></td>'
+                  + '<td class="listtr3" align=center><A href=# onclick="return CheckIsDel_<HDPrint Value=#Line# Replace=#DBField2Js#>(this)" target="_blank">删除</A></td>'
+                  + '</tr>');
+  }
+
+  function CheckIsDel_<HDPrint Value=#Line# Replace=#DBField2Js#>(obj)
+  { 
+    if (!(confirm('你确定要删除该条权限记录吗？\n删除操作是不能还原的！'))) return false;
+    else
+    {
+      obj.href = '##HDNet_AppName##/__ExplainModule?url=HrRtDel&UsrGid=<HDPrint Value=#UsrGid#>&Gid=<HDPrint Value=#UsrGidEx#>&DeptGid=<HDPrint Value=#DeptGid#>&DeptName=<HDPrint Value=#DeptName#>&Atype=<HDPrint Value=#iAtype#>';
+    }
+  }
+</SCRIPT>
+</HDLoop>
+
+
+
+  <tr class=listtr1>
+    <td align=center colspan=8>
+      <INPUT TYPE="hidden" name="Gid">
+      <HDIF Equal(<HDPrint Value=#chkRtID1# Replace=#None#>, 1)><input type="button" value=" 新增 " class="NormalSbt" onclick="return CheckSubmit('add')"></HDIF>
+      <HDIF Equal(<HDPrint Value=#chkRtID2# Replace=#None#>, 1)><input type="button" value=" 修改 " class="NormalSbt" onclick="return CheckSubmit('mod')"></HDIF>
+      <HDIF Equal(<HDPrint Value=#chkRtID3# Replace=#None#>, 1)><input type="button" value=" 删除 " class="NormalSbt" onclick="return CheckSubmit('del')"></HDIF>
+      <input type="button" value=" 刷新 " class="NormalSbt" onclick="location.reload()">
+    </td>
+  </tr>
+</table>
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+
+function CheckSubmit(s)
+{
+  if(s == 'add')
+  {
+    frmUsrListQuery.action = '##HDNet_AppName##/__ExplainModule?url=HrRtAdd&UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Js#>';
+    frmUsrListQuery.target = '_blank';
+    frmUsrListQuery.submit();
+    frmUsrListQuery.action = '';
+    frmUsrListQuery.target = '_self';
+    return true;
+  }
+
+  if (document.all.tb_Content.rows.length > 2)  //判断只有有记录时，才做修改与删除。
+  {
+    if(s == 'mod')
+    {
+      if (frmUsrListQuery.hdGid.length != null)
+      {
+        for (i = 0; i < frmUsrListQuery.hdGid.length; i++)
+          if (frmUsrListQuery.hdGid[i].checked)
+          {
+            frmUsrListQuery.Gid.value = document.all.hdGid[i].value;
+            frmUsrListQuery.target = '_blank';
+            frmUsrListQuery.action = '##HDNet_AppName##/__ExplainModule?url=HrRtMod&UsrGid=<HDPrint Value=#UsrGid#>';
+            frmUsrListQuery.submit();
+            frmUsrListQuery.target = '_self';
+            frmUsrListQuery.action = '';
+            return true;
+          }
+      }
+      else
+      {
+        if (frmUsrListQuery.hdGid.checked)
+        {
+          frmUsrListQuery.Gid.value = document.all.hdGid.value;
+          frmUsrListQuery.action = '##HDNet_AppName##/__ExplainModule?url=HrRtMod&UsrGid=<HDPrint Value=#UsrGid#>';
+          frmUsrListQuery.target = '_blank';
+          frmUsrListQuery.submit();
+          frmUsrListQuery.target = '_self';
+          frmUsrListQuery.action = '';
+          return true;
+        }
+      }
+      alert('请选择一条记录！');
+      return false;
+    }
+
+    if(s == 'del')
+    {
+      if (frmUsrListQuery.hdGid.length != null)
+      {
+        for (i = 0; i < frmUsrListQuery.hdGid.length; i++)
+          if (frmUsrListQuery.hdGid[i].checked)
+          {
+            frmUsrListQuery.Gid.value = document.all.hdGid[i].value;
+            frmUsrListQuery.target = '_blank';
+            frmUsrListQuery.action = '##HDNet_AppName##/__ExplainModule?url=HrRtDel&UsrGid=<HDPrint Value=#UsrGid#>&Atype=@';
+            if (!(confirm('你确定要删除该用户（组）所管辖的权限吗？\n删除操作是不能还原的！')))
+            {
+              frmUsrListQuery.action = '';
+              frmUsrListQuery.target = '_self';
+              return false;
+            }
+            else
+            {
+              frmUsrListQuery.submit();
+              frmUsrListQuery.action = '';
+              frmUsrListQuery.target = '_self';
+              return true;
+            }
+          }
+      }
+      else
+      {
+        if (frmUsrListQuery.hdGid.checked)
+        {
+          frmUsrListQuery.Gid.value = document.all.hdGid.value;
+          frmUsrListQuery.action = '##HDNet_AppName##/__ExplainModule?Url=HrRtDel&UsrGid=<HDPrint Value=#UsrGid#>&Atype=@';
+          frmUsrListQuery.target = '_blank';
+          if (!(confirm('你确定要删除该用户（组）所管辖的权限吗？\n删除操作是不能还原的！')))
+          {
+            frmUsrListQuery.action = '';
+            frmUsrListQuery.target = '_self';
+            return false;
+          }
+          else
+          {
+            frmUsrListQuery.submit();
+            frmUsrListQuery.action = '';
+            frmUsrListQuery.target = '_self';
+            return true;
+          }
+        }
+      }
+      alert('请选择一条记录！');
+      return false;
+    }
+
+    if (frmUsrListQuery.hdGid.checked) 
+    {
+      frmUsrListQuery.action = '';
+      frmUsrListQuery.target = '_self';
+      return true;
+    }
+
+    for (i=0;i<frmUsrListQuery.hdGid.length;i++)
+      if (frmUsrListQuery.hdGid[i].checked)
+      {
+        frmUsrListQuery.action = '';
+        frmUsrListQuery.target = '_self';
+        return true;
+      }
+      alert('请选择一条记录！');
+      frmUsrListQuery.action = '';
+      frmUsrListQuery.target = '_self';
+      return false;
+  }
+}
+
+</SCRIPT>

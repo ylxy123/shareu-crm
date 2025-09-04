@@ -1,0 +1,133 @@
+<form name="frmDo" method="Post" action="">
+  <table class="Newtb" cellpadding="0" cellspacing="1" align="center" >
+    <col width="15%" style="padding-left:4px">
+    <col width="35%" style="padding-left:4px">
+    <col width="15%" style="padding-left:4px">
+    <col width="35%" style="padding-left:4px">
+    <tr class="NewTr2">
+      <td colspan="6" align="center" ><B>工资明细信息 </B></td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2"> 工资年份</td>
+      <td class="newtd3" ><HDPrint value=#WageYear#></td>
+      <td nowrap class="newtd2"> 工资月份</td>
+      <td class="newtd3" ><HDPrint value=#WageMonth#></td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2"> 应出勤天数</td>
+      <td class="newtd3"><HDPrint value=#DaysOnDuty#></td>
+      <td nowrap class="newtd2"> 状态 </td>
+      <td class="newtd3"> <HDPrint value=#StatName#> </td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2"> 创建用户</td>
+      <td class="newtd3" ><HDPrint value=#CreateUsrName#></td>
+      <td nowrap class="newtd2"> 创建时间</td>
+      <td class="newtd3" ><HDPrint value=#CreateDate#></td>
+    </tr>
+    <tr class="newtd3">
+      <td class="newtd2">备注</td>
+      <td class="newtd3" colspan="3"><HDPrint Value=#Memo# Replace=#DBField2Text#></td>
+    </tr>
+  </table>
+  <br>
+  <table class="listtb" cellspacing="1" cellpadding="0">
+    <col style="padding-left:2px;width:30">
+    <col style="padding-left:2px;width:60">
+    <col style="padding-left:2px;width:60">
+
+    <col style="padding-left:1px;width:55">
+    <col style="padding-left:1px;width:55">
+    <col style="padding-left:1px;width:55">
+    <col style="padding-left:1px;width:55">
+    <col style="padding-left:1px;width:55">
+
+    <col style="padding-left:1px;width:55">
+    <col style="padding-left:1px;width:55">
+    <col style="padding-left:1px;width:55">
+    <col style="padding-left:1px;width:55">
+    <col style="padding-left:1px;width:55">
+    <col style="padding-left:1px;width:55">
+
+    <col style="padding-left:1px;width:55">
+    <col style="padding-left:1px;width:70">
+    <col style="padding-left:1px;width:55">
+    <col style="padding-left:1px;width:55">
+    <col style="padding-left:1px;width:55">
+    <col style="padding-left:1px;width:55">
+
+    <col style="padding-left:2px;width:60">
+    <col style="padding-left:2px;width:120">
+    <col style="padding-left:2px;width:60">
+    <tr class="listtr1">
+      <td nowrap rowspan="2">工号</td>
+      <td nowrap rowspan="2">姓名</td>
+      <td nowrap rowspan="2">部门</td>
+      <td nowrap colspan="5">底薪</td>
+      <td nowrap colspan="6">补贴</td>
+      <td nowrap colspan="6">扣款</td>
+      <td nowrap rowspan="2">实发工资</td>
+      <td nowrap rowspan="2">备注</td>
+      <td nowrap rowspan="2">状态</td>
+    </tr>
+    <tr class="listtr1">
+      <td nowrap>基本工资</td>
+      <td nowrap>全勤奖</td>
+      <td nowrap>工龄奖</td>
+      <td nowrap>岗位补贴</td>
+      <td nowrap>底薪合计</td>
+      <td nowrap>绩效奖</td>
+      <td nowrap>公司预支</td>
+      <td nowrap>电话补贴</td>
+      <td nowrap>加班工资</td>
+      <td nowrap>油费补贴</td>
+      <td nowrap>补贴合计</td>
+      <td nowrap>扣保险</td>
+      <td nowrap>个人所得税</td>
+      <td nowrap>考勤扣款</td>
+      <td nowrap>请假扣款</td>
+      <td nowrap>旷工扣款</td>
+      <td nowrap>扣款合计</td>
+    </tr>
+    <HDLoop>
+    <tr class="listtr3" valign="top">
+      <td><HDPrint Value=#AUsrCode#></td>
+      <td><HDPrint Value=#AUsrName#></td>
+      <td><HDPrint Value=#DeptName#></td>
+      <td align="center"><HDPrint value=#Base1#></td>
+      <td align="center"><HDPrint value=#Base2#></td>
+      <td align="center"><HDPrint value=#Base3#></td>
+      <td align="center"><HDPrint value=#Base4#></td>
+      <td align="center"><HDPrint value=#BaseTotal#></td>
+
+      <td align="center"><HDPrint value=#Subsidy1#></td>
+      <td align="center"><HDPrint value=#Subsidy2#></td>
+      <td align="center"><HDPrint value=#Subsidy3#></td>
+      <td align="center"><HDPrint value=#Subsidy4#></td>
+      <td align="center"><HDPrint value=#Subsidy5#></td>
+      <td align="center"><HDPrint value=#SubsidyTotal#></td>
+
+      <td align="center"><HDPrint value=#Deduction1#></td>
+      <td align="center"><HDPrint value=#Deduction2#></td>
+      <td align="center"><HDPrint value=#Deduction3#></td>
+      <td align="center"><HDPrint value=#Deduction4#></td>
+      <td align="center"><HDPrint value=#Deduction5#></td>
+      <td align="center"><HDPrint value=#DeductionTotal#></td>
+
+      <td align="center"><HDPrint value=#RealWages#></td>
+      <td><HDPrint value=#Remark#></td>
+      <td align="center"><HDPrint value=#DtlStat#></td>
+    </tr>
+    </HDLoop>
+    <tr class="listtr1">
+      <td nowrap colspan="20" align="right">总计：</td>
+      <td nowrap><HDPrint value=#TotalRealWages#></td>
+      <td nowrap colspan="2"></td>
+    </tr>
+    <tr class="listtr1">
+      <td align="center" colspan="23">
+        <INPUT TYPE="button" value=" 关闭 " onclick="window.close();" class="NormalSbt">
+      </td>
+    </tr>
+  </table>
+</FORM>

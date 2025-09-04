@@ -1,0 +1,47 @@
+[Permission]
+SQL1=select 1 from dual where exists (select e.gid from dept e, hr_rt f, v_org_usr g where e.EntGid = __ENTGID__ and f.EntGid = __ENTGID__ and g.EntGid = __ENTGID__ and f.usrgidex = g.ORGGID and g.usrgid = ##UsrGid## and e.gid = '^^DEPTGID^^' and f.rtid = 2 and ((f.atype = 0 and f.dept = e.Gid) or (f.atype = 1 and f.dept <> e.Gid and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')) or (f.atype = 2 and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')))) and not exists (select e.gid from dept e, hr_rt f, v_org_usr g where e.EntGid = __ENTGID__ and f.EntGid = __ENTGID__ and g.EntGid = __ENTGID__ and f.usrgidex = g.ORGGID and g.usrgid = ##UsrGid## and e.gid = '^^DEPTGID^^' and f.rtid = 0 and ((f.atype = 0 and f.dept = e.Gid) or (f.atype = 1 and f.dept <> e.Gid and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')) or (f.atype = 2 and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%'))))
+
+Remind1=对不起，您没有添加该部门员工资料的权限！<SCRIPT LANGUAGE="JavaScript">alert('对不起，您没有添加该部门员工资料的权限！'); window.close();</SCRIPT>
+
+[Master]
+SQL=
+Count=
+
+[Detail]
+SQLForCondition1=select gid deptgid, name deptname from dept where EntGid = __ENTGID__ and gid= ##DEPTGID## 
+
+;得到企业员工总数，给排序赋默认值
+SQL1=select count(1) + 1 iorder from hr_emp where EntGid = __ENTGID__
+
+
+
+[Where]
+
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+
+
+[Title]
+Text1=人力资源员工信息新增
+
+
+ChangePage=0
+PageKind=0
+
+
+[Ajax]
+Detail1=select 1 HAVE from hr_emp where entgid=__ENTGID__ and lower(code) = lower('^^sCode^^') and stat in (0,1)
+
+
+

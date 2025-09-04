@@ -1,0 +1,55 @@
+[Permission]
+
+[Master]
+
+SQL=select Usrgid, a.MUsrCode Usrcode, a.MUsrName UsrName, d.code2 DeptCode, d.Name DeptName, nvl(a.mobilephone,c.mobilephone) Mobilephone, nvl(a.phone,c.phone) Phone, nvl(a.birthday,to_char(c.birthday, 'mm.dd')) Birthday ,nvl(a.Position,c.Position) Position FROM hr_emp c, dept d ,MailUsr a WHERE c.ENTGID = __ENTGID__ and d.ENTGID = __ENTGID__ and a.ENTGID = __ENTGID__ and c.stat not in (2,3,4,5) and d.gid = c.deptgid and a.musrgid = c.usrgid  and a.MOrgGid='^^MOrgGid^^' order by  Deptcode,position,code
+
+Count=select 1 from dual
+
+[Detail]
+SQL1=select Cname OrgName,Gid OrgGid ,Cmemo OrgMemo from MailOrg Where EntGid=__ENTGID__ AND UseUsrGid = __USRGID__ and Gid='^^MOrgGid^^'
+SQL2=select decode(count(*),0,'none','') Dis FROM hr_emp c,MailUsr a WHERE c.ENTGID = __ENTGID__ and a.ENTGID = __ENTGID__ and c.stat not in (2,3,4,5) and a.musrgid = c.usrgid  and a.MOrgGid='^^MOrgGid^^'
+
+[AddtionalSQL]
+
+
+
+[Where]
+5= 
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1= 
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[LoopSQL]
+
+
+[Title]
+ChangePage=0
+ChangePageRow=
+Log=
+PageKind=2
+Text1=新增联系人
+Text2=
+Text3=
+Text4=
+Text5=
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=
+
+[AJAX]
+;AddtionalSQL1=update MailOrg set Cname='^^MOrgName^^',CMemo='^^MOrgMemo^^' where EntGid=__ENTGID__ and UseUsrGid=__USRGID__ and GID='^^MOrgGid^^'
+
+;insert into MailOrg (ENTGID, GID,CREATEDATE,LASTUPDDATE, UseUsrGID, UseCODE, UseNAME, Cname, Cmemo) SELECT __ENTGID__,'^^MOrgGid^^',sysdate,sysdate,__USRGID__,__USRCODE__,__USRNAME__,'^^MOrgName^^','' FROM DUAL

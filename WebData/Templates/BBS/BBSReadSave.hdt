@@ -1,0 +1,4 @@
+<SCRIPT LANGUAGE="JavaScript">
+alert('成功回复论坛文章！');
+location.replace('##HDNet_AppName##/BBSRead?UsrGid=<HDPrint Value=#UsrGid#>&Gid=<HDPrint Value=#DiscussGid#>');
+</SCRIPT>

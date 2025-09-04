@@ -1,0 +1,5 @@
+<script>
+  alert('成功设置用户[<HDPrint Value=#Code# Replace=#DBField2Js#>]可以登录的网段!');
+  location.replace('##HDNet_AppName##/__ExplainModule?Url=SysUsrDtl&UsrGid=<HDPrint Value=#UsrGid#>&Gid=<HDPrint Value=#Gid#>');
+ // if(window.opener != null) opener.location.reload();
+</script>

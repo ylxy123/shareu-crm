@@ -1,0 +1,5 @@
+<SCRIPT LANGUAGE="JavaScript">
+  alert('销售总监审批合同核销单提交成功！');
+  if (window.opener != null) window.opener.location.reload();
+  window.close();
+</SCRIPT>

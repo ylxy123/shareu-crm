@@ -1,0 +1,5 @@
+<SCRIPT LANGUAGE="JavaScript">
+  alert('技术总监审批下单申请单提交成功！');
+  if (window.opener != null) window.opener.location.reload();
+  window.close();
+</SCRIPT>

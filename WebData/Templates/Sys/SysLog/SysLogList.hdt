@@ -1,0 +1,143 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/JSCalendar.js)##"></script>
+
+<form name="frmLogList" method="post">
+<table class="SearchTb" cellpadding="0" cellspacing="0">
+<col style="padding-left: 4px" width="9%" >
+<col style="padding-left: 4px" width="16%">
+<col style="padding-left: 4px" width="9%" >
+<col style="padding-left: 4px" width="16%">
+<col style="padding-left: 4px" width="9%" >
+<col style="padding-left: 4px" width="16%">
+<col style="padding-left: 4px" width="9%" >
+<col style="padding-left: 4px" width="16%">
+<tr class="SearchTr2">
+  <td colspan="8">全部日志</td>
+</tr>
+<tr class="SearchTr3">
+  <td nowrap>用户代码</td>
+  <td><input name="txtUsrCode" style="width:120px" maxlength="32"></td>
+  <td nowrap>用户姓名</td>
+  <td><input name="txtUsrName" style="width:120px" maxlength="16"></td>
+  <td nowrap>IP地址</td>
+  <td><input name="txtIP" style="width:120px" maxlength="16"></td>
+  <td nowrap>日志类型</td>
+  <td>
+    <select style="width:120px;" name="selAType">
+      <option value="">全部</option>
+      <option value="10">应用</option>
+      <option value="20" style="color:green">安全</option>
+      <option value="30" style="color:gray">系统</option>
+      <option value="40" style="color:red">数据交换</option>
+      <!--<option value="50">过滤器</option> -->
+    </select>
+  </td>
+</tr>
+<tr class="SearchTr3">
+  <td nowrap>开始日期</td>
+  <td><input name="txtBDate" maxlength="16" style="width:120px" value="<HDPrint Value=#BDate# Replace=#DBField2Input#>" onclick="showCalender(txtBDate,txtBDate,'');return false;"></td>
+  <td nowrap>结束日期</td>
+  <td><input name="txtEDate" maxlength="16" style="width:120px" onclick="showCalender(txtEDate,txtEDate,'');return false;"></td>
+  <td nowrap>操作内容</td>
+  <td><input name="txtContent" style="width:120px"></td>
+  <td nowrap>排序方式</td>
+  <td>
+    <select style="width:120px;" name="selOrderBy">
+      <option value="CreateDate Desc">创建时间(逆序)</option>
+      <option value="CreateDate">创建时间(顺序)</option>
+      <option value="UsrCode desc, CreateDate Desc">用户代码(逆序)</option>
+      <option value="UsrCode, CreateDate Desc">用户代码(顺序)</option>
+    </select>
+  </td>
+</tr>
+<tr class="SearchTr1">
+  <td colspan="7" align="left">时间格式：YYYY.MM.DD HH24:MI/YYYY.MM.DD</td>
+  <td class="SearchTd">
+    <input type="submit"value=" 查询 " onclick="return chkdatetime()" class="NormalSbt">
+    <input type="reset" value=" 默认 " class="NormalSbt">
+  </td>
+</tr>
+</table>
+<br>
+
+<SCRIPT LANGUAGE="JavaScript">
+  document.all.txtUsrCode.value = '<HDPrint Value=#txtUsrCode# Replace=#DBField2Js#>';
+  document.all.txtUsrName.value = '<HDPrint Value=#txtUsrName# Replace=#DBField2Js#>';
+  document.all.txtIP.value = '<HDPrint Value=#txtIP# Replace=#DBField2Js#>';
+  if('<HDPrint Value=#selAType# Replace=#DBField2Js#>' != '')
+  {
+    document.all.selAType.value = '<HDPrint Value=#selAType# Replace=#DBField2Js#>';
+  }
+  if('<HDPrint Value=#txtBDate# Replace=#DBField2Js#>' != '')
+  document.all.txtBDate.value = '<HDPrint Value=#txtBDate# Replace=#DBField2Js#>';
+  else
+  document.all.txtBDate.value = '<HDPrint Value=#BDate# Replace=#DBField2Js#>';
+
+  document.all.txtEDate.value = '<HDPrint Value=#txtEDate# Replace=#DBField2Js#>';
+  document.all.txtContent.value = '<HDPrint Value=#txtContent# Replace=#DBField2Js#>';
+  if('<HDPrint Value=#selOrderBy# Replace=#DBField2Js#>' != '')
+  {
+    document.all.selOrderBy.value = '<HDPrint Value=#selOrderBy# Replace=#DBField2Js#>';
+  }
+  else
+  {
+    document.all.selOrderBy.value = 'CreateDate Desc';
+  }
+</SCRIPT>
+
+<HDPageBar>
+<table class="ListTb" cellspacing="1" cellpadding="0">
+<col style="padding-left:4px;width:110">
+<col style="padding-left:4px;width:100">
+<col style="padding-left:4px;width:100">
+<col style="padding-left:4px;width:60">
+<col style="padding-left:4px;width:80">
+<col style="padding-left:4px;">
+<tr class="ListTr1">
+  <td>创建时间</td>
+  <td>用户代码</td>
+  <td>用户姓名</td>
+  <td>日志类型</td>
+  <td>IP地址</td>
+  <td>操作内容</td>
+</tr>
+<HDLoop>
+<tr class="ListTr3">
+  <td><HDPrint Value=#CreateDate#></td>
+  <td><HDPrint Value=#UsrCode#></td>
+  <td><HDPrint Value=#UsrName#></td>
+  <td align="center">
+    <HDIF Equal(<HDPrint Value=#ATYPE#>, 10)>应用</HDIF>
+    <HDIF Equal(<HDPrint Value=#ATYPE#>, 20)><font color=green>安全</font></HDIF>
+    <HDIF Equal(<HDPrint Value=#ATYPE#>, 30)><font color=gray>系统</font></HDIF>
+    <HDIF Equal(<HDPrint Value=#ATYPE#>, 40)><font color=red>数据交换</font></HDIF>
+    <HDIF Equal(<HDPrint Value=#ATYPE#>, 50)><font color=pink>过滤器</font></HDIF>
+  </td>
+  <td><HDPrint Value=#IP#></td>
+  <td><HDPrint Value=#ACONTENT#></td>
+</tr>
+</HDLoop>
+</table>
+</form>
+
+
+<SCRIPT LANGUAGE="JavaScript">
+function chkdatetime()
+{
+
+  if (!isValidDateTime(document.all.txtBDate.value))
+  {
+    alert('您填写的开始日期时间格式不正确！');
+    document.all.txtBDate.focus();
+    return false;
+  }
+  if (!isValidDateTime(document.all.txtEDate.value))
+  {
+    alert('您填写的结束日期时间格式不正确！');
+    document.all.txtEDate.focus();
+    return false;
+  }
+  return true;
+}
+</script>
+

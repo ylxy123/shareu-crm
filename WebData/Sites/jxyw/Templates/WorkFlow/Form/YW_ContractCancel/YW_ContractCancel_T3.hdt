@@ -1,0 +1,65 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/JSCalendar.js)##"></script>
+
+<form name="frmDo" method="Post" action="##HDNet_AppName##/WFFlowPage?Url=YW_ContractCancel_T3Save&UsrGid=<HDPrint Value=#UsrGid#>">
+<table class="newtb" cellspacing="1" cellpadding="0">
+  <col style="padding-left:4px;width:15%" valign="top">
+  <col style="padding-left:4px;width:35%" valign="top">
+  <col style="padding-left:4px;width:15%" valign="top">
+  <col style="padding-left:4px;width:35%" valign="top">
+  <tr>
+    <td class="newtd1" colspan="4"><B>合同作废单 - 单号：<HDPrint Value=#Num#> [确认中]</B></td>
+  </tr>
+  <tr>
+    <td class="newtd2">申请人</td>
+    <td class="newtd3">[<HDPrint Value=#FillUsrCode#>]<HDPrint Value=#FillUsrName#></td>
+    <td class="newtd2">合同编号</td>
+    <td class="newtd3"><HDPrint value=#ConCode#><INPUT TYPE="hidden" NAME="ConGid" value="<HDPrint value=#ConGid# Replace=#DBField2Input#>"><INPUT TYPE="hidden" NAME="ConCode" value="<HDPrint value=#ConCode# Replace=#DBField2Input#>"></td>
+  </tr>
+  <tr>
+    <td class="newtd2">备注</td>
+    <td class="newtd3" colspan="3"><HDPrint Value=#FillUsrMemo#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">财务审批信息</td>
+    <td class="newtd3" colspan="3">
+      <table class="newtb" cellspacing="1" cellpadding="0">
+        <col style="padding-left:4px;width:13%" valign="top">
+        <col style="padding-left:4px;width:37%" valign="top">
+        <col style="padding-left:4px;width:13%" valign="top">
+        <col style="padding-left:4px;width:37%" valign="top">
+        <tr>
+          <td class="newtd2">审批人信息</td>
+          <td class="newtd3"><HDPrint Value=#FinName#>&nbsp;</td>
+          <td class="newtd2">审批时间</td>
+          <td class="newtd3"><HDPrint Value=#FinDate#>&nbsp;</td>
+        </tr>
+        <tr>
+          <td class="newtd2">审批结果</td>
+          <td class="newtd3" colspan="3">已<HDPrint Value=#FinOption#>&nbsp;</td>
+        </tr>
+        <tr>
+          <td class="newtd2">备注</td>
+          <td class="newtd3" colspan="3"><HDPrint Value=#FinMemo#>&nbsp;</td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr>
+    <td class= "newtd1" colspan="4">
+      <INPUT TYPE="hidden" name="ModelGid" value="<HDPrint Value=#ModelGid#>">
+      <INPUT TYPE="hidden" name="FlowGid" value="<HDPrint Value=#FlowGid#>">
+      <INPUT TYPE="button" name="btnAddSave" id="btnAddSave" value=" 确认 " class="normalsbt" onclick="return check()">
+    </td>
+  </tr>
+</table>
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+function check()
+{
+  frmDo.submit();
+  document.getElementById('btnAddSave').disabled = true;
+  return true;
+}
+</SCRIPT>

@@ -1,0 +1,40 @@
+[Permission]
+SQL1=select 1 from Org where EntGid = __ENTGID__ and LayerCode = '^^OrgLayerCode^^' and Gid = '^^OrgGid^^'
+Remind1=您所指定的组织信息不存在！<script language="JavaScript">alert('您所指定的组织信息不存在！'); history.back();</script>
+
+DEFAULT1=chkIsDel
+DEFAULTValue1=20
+
+DEFAULT2=chkIsUsr
+DEFAULTValue2=20
+
+[Master]
+SQL=
+Count=
+
+[Detail]
+
+[Where]
+1=
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[AddtionalSQL]
+SQL1=update Org set LastUpdDate = sysdate, name = ##txtName##, IsDel = ##chkIsDel##, IsUsr = ##chkIsUsr## where EntGid = __ENTGID__ and Gid = ##OrgGid##
+
+SQL2=update ORG_DEPT set DeptType = ##selDeptType##, Name = ##txtName##, Address = ##txtAddress##, Phone = ##txtPhone##, Faxno = ##txtFaxNo##, Contactor  = ##txtContactor## where EntGid = __ENTGID__ and Gid = ##OrgGid## and SortId = ##selOrgSort## and ##selOrgSort## = '2001'
+
+SQL3=update ORG_COMMON set Memo = ##txtMemo##, Name = ##txtName##, LastUpdDate = sysdate where EntGid = __ENTGID__ and Gid = ##OrgGid## and SortId = ##selOrgSort## and ##selOrgSort## <> '2001'
+
+
+[Title]
+Text1=系统-根组织信息修改保存
+
+Log=成功修改根组织[^^txtCode^^]^^txtName^^

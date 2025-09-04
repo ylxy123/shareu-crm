@@ -1,0 +1,228 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/DataInterface.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/DateControl.js)##"></script>
+<script language="JavaScript" src="##GetWebRootPath(/Scripts/Ajax/json.js)##"></Script>
+
+<form name="DataInterface_1" method="Post" action="">
+  <INPUT TYPE="hidden" name="DataInterface_Title" value="用户导入">
+
+  <!--在实际应用中应该加密-->
+  <INPUT TYPE="hidden" name="DataInterface_Sql" value="select Gid, Code, Name from usr where EntGid='<HDPrint Value=#EntGid#>'">
+  <INPUT TYPE="hidden" name="DataInterface_CountSql" value="select count(*) from usr where EntGid='<HDPrint Value=#EntGid#>'">
+  <INPUT TYPE="hidden" name="DataInterface_OrderSql" value="order by Name">
+  <!--在实际应用中应该加密-->
+  <INPUT TYPE="hidden" name="DataInterface_UsrGid" value="<HDPrint Value=#UsrGid#>">
+  <INPUT TYPE="hidden" name="DataInterface_AppName" value="##HDNet_AppName##">
+
+  <INPUT TYPE="hidden" name="DataInterface_Cols" value="2^代码^left^100">
+  <INPUT TYPE="hidden" name="DataInterface_Cols" value="3^姓名^left^150">
+
+  <INPUT TYPE="hidden" name="DataInterface_Search" value="Code^代码^1">
+  <INPUT TYPE="hidden" name="DataInterface_Search" value="Name^姓名^1">
+  <input type="hidden" name="DataInterface_Search_Sql" value="">
+  <input type="hidden" name="DataInterface_Search_Cols" value="">
+
+  <INPUT TYPE="hidden" name="DataInterface_FieldTo" value="">
+  <INPUT TYPE="hidden" name="DataInterface_FieldBy" value="1^2^3">
+  <INPUT TYPE="hidden" name="DataInterface_CallBckFunc" value="CallBackFun1">
+  <INPUT TYPE="hidden" name="DataInterface_Close" value="true">
+</form>
+
+<form name="frmDo" method="Post" action="##HDNet_AppName##/__ExplainModule?Url=CustomerModSave&UsrGid=<HDPrint Value=#UsrGid#>">
+  <table class="Newtb" cellpadding="0" cellspacing="1" align="center" >
+    <col width="13%" style="padding-left:4px">
+    <col width="20%" style="padding-left:4px">
+    <col width="13%" style="padding-left:4px">
+    <col width="20%" style="padding-left:4px">
+    <col width="14%" style="padding-left:4px">
+    <col width="20%" style="padding-left:4px">
+    <tr class="NewTr2">
+      <td colspan="6" align="center" ><B> 修改客户信息 </B></td>
+    </tr>
+    <tr><td class="newtd2" colspan="6"><B>基本信息</B></td></tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2"> 客户名称 <FONT color="red">*</FONT></td>
+      <td class="newtd3"><INPUT TYPE="text" NAME="CustName" value="<HDPrint value=#CustName# Replace=#DBField2Input#>" maxlength="32" style="width:100%" onblur="CheckIsExistCustName(this.value)"></td>
+      <td nowrap class="newtd2"> 客户联系人 <FONT color="red">*</FONT></td>
+      <td class="newtd3"><INPUT TYPE="text" NAME="LinkName" value="<HDPrint value=#LinkName# Replace=#DBField2Input#>" maxlength="32" style="width:100%"></td>
+      <td nowrap class="newtd2"> 联系电话 <FONT color="red">*</FONT></td>
+      <td class="newtd3"><INPUT TYPE="text" NAME="Telephone" value="<HDPrint value=#Telephone# Replace=#DBField2Input#>" maxlength="32" style="width:100%"></td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2">地址 <FONT color="red">*</FONT></td>
+      <td class="newtd3">
+        <INPUT TYPE="text" NAME="Address" value="<HDPrint value=#Address# Replace=#DBField2Input#>" maxlength="128" style="width:100%;">
+      </td>
+      <td nowrap class="newtd2">E-mail </td>
+      <td class="newtd3"><INPUT TYPE="text" NAME="Email" value="<HDPrint value=#Email# Replace=#DBField2Input#>" maxlength="64" style="width:100%"></td>
+      <td nowrap class="newtd2">所属行业 </td>
+      <td class="newtd3"><INPUT TYPE="text" NAME="Industry" value="<HDPrint value=#Industry# Replace=#DBField2Input#>" maxlength="64" style="width:100%"></td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2">客户来源 <FONT color="red">*</FONT></td>
+      <td class="newtd3">
+        <select style="width:100%" name="Source">
+          <OPTION value="">-请选择-</OPTION>
+          <OPTION value="百度推广">百度推广</OPTION>
+          <OPTION value="微信软文扫码">微信软文扫码</OPTION>
+          <OPTION value="客户转介绍">客户转介绍</OPTION>
+          <OPTION value="客户扫码转发">客户扫码转发</OPTION>
+          <OPTION value="资料">资料</OPTION>
+          <OPTION value="美团">美团</OPTION>
+          <OPTION value="大众点评">大众点评</OPTION>
+          <OPTION value="口碑">口碑</OPTION>
+          <OPTION value="其他第三方平台">其他第三方平台</OPTION>
+          <OPTION value="陌拜">陌拜</OPTION>
+          <OPTION value="同行介绍">同行介绍</OPTION>
+          <OPTION value="加群好友">加群好友</OPTION>
+        </select>
+      </td>
+      <td nowrap class="newtd2"> 状态</td>
+      <td class="newtd3"><HDPrint value=#StatName#>&nbsp;
+        <select style="width:100%" name="selStat" style="display:none;">
+          <OPTION value="">-请选择-</OPTION>
+          <option value="10">未保护</option>
+          <option value="20">已锁定</option>
+          <option value="30">已保护</option>
+        </select>
+      </td>
+      <td nowrap class="newtd2">客户经理<HDIF Equal(<HDPrint value=#isadmin#>,1)><a href="javascript: DataInterface(DataInterface_1)">【选择】</a> <a href="javascript: Void(0)" onclick="ClearAM()">【清除】</a></HDIF></td>
+      <td class="newtd3">
+        <input type="text" name="AMUsrName" value="<HDPrint value=#AMUsrName# Replace=#DBField2Input#>" style="width:100%" Readonly><input type="hidden" name="AMUsrGid" value="<HDPrint value=#AMUsrGid# Replace=#DBField2Input#>"><input type="hidden" name="AMUsrCode" value="<HDPrint value=#AMUsrCode# Replace=#DBField2Input#>">
+      </td>
+      <td nowrap class="newtd2">&nbsp; </td>
+      <td class="newtd3">&nbsp; </td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2">备注</td>
+      <td class="newtd3" colspan="5">
+        <textarea name="Memo" style="width:100%;height:200px;" maxlength="512"><HDPrint Value=#Memo# Replace=#DBField2InputField#></textarea>
+      </td>
+    </tr>
+    <tr>
+      <td class="searchtr2" align="center" colspan="6">
+        <input type="hidden" name="CustGid" value="<HDPrint value=#Gid# Replace=#DBField2Input#>">
+        <input type="hidden" name="OldStat" value="<HDPrint value=#Stat# Replace=#DBField2Input#>">
+        <INPUT TYPE="button" name="btnSave" value=" 保存 " class="NormalSbt" onclick="return check()">
+        <INPUT TYPE="button" value=" 关闭 " class="NormalSbt" onclick="window.close();">
+      </td>
+    </tr>
+  </table>
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+  //判断客户姓名是否存在
+  function CheckIsExistCustName(str)
+  {
+    http.open('Get', '##HDNet_AppName##/__ExplainAjax?Url=CustomerMod&Detail1=Detail&UsrGid=<HDPrint Value=#UsrGid#>&OpAtype=0&strparam='+str+'&sgid=<HDPrint value=#Gid# Replace=#DBField2Js#>');
+    http.onreadystatechange = function ()
+    {
+      if (http.readyState == 4)
+      {
+        if(http.status == 200)
+        {
+          try
+          {
+            if (http.responseText != '') {
+              alert('该客户名称已存在, 请检查确认!');
+              document.all.CustName.focus();
+              return false;
+            }
+          }
+          catch (e) {
+            return(e);
+          }
+        }
+      }
+    };
+    http.send(null);
+  }
+
+  //判断协议时间格式
+  function checkDate(obj)
+  {
+    if (!isValidDate(obj.value))
+    {
+      alert('请输入正确的日期格式：YYYY.MM.DD');
+      obj.focus();
+      obj.value = '';
+      return false;
+    }
+  }
+
+  //选择客户经理
+  function CallBackFun1(sGid, sCode, sName)
+  {
+    document.all.AMUsrGid.value = sGid;
+    document.all.AMUsrCode.value = sCode;
+    document.all.AMUsrName.value = sName;
+  }
+
+  //清除客户经理
+  function ClearAM()
+  {
+    document.all.AMUsrGid.value = '';
+    document.all.AMUsrCode.value = '';
+    document.all.AMUsrName.value = '';
+  }
+
+  //页面select框值初始化
+  document.all.Source.value = '<HDPrint value=#Source# Replace=#DBField2Js#>';
+  document.all.selStat.value = '<HDPrint value=#Stat# Replace=#DBField2Js#>';
+
+  //提交检查
+  function check()
+  {
+    if (document.all.CustName.value == '')
+    {
+      alert("请填写客户名称！");
+      document.all.CustName.focus();
+      return false;
+    }
+
+    if (document.all.LinkName.value == '')
+    {
+      alert("请填写客户联系人！");
+      document.all.LinkName.focus();
+      return false;
+    }
+
+    if (document.all.Telephone.value == '')
+    {
+      alert("请填写联系电话！");
+      document.all.Telephone.focus();
+      return false;
+    }
+
+    if (document.all.Address.value == '')
+    {
+      alert("请填写地址！");
+      document.all.Address.focus();
+      return false;
+    }
+
+    if (document.all.Source.value == '')
+    {
+      alert("请选择客户来源！");
+      document.all.Source.focus();
+      return false;
+    }
+
+    if (document.all.selStat.value == '')
+    {
+      alert("请选择状态！");
+      document.all.selStat.focus();
+      return false;
+    }
+
+    if (confirm('确定提交？'))
+    {
+      frmDo.submit();
+    }
+
+    frmDo.target='_self';
+    frmDo.action='';
+    document.all.btnSave.disabled = true;
+    return true;
+  }
+</SCRIPT>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     

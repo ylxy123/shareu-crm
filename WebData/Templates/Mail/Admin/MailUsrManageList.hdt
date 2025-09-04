@@ -1,0 +1,164 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/DateControl.js)##"></script>
+<script language="javascript">
+function Check(obj)
+{
+  if (obj.txtTitle.value.length > 120)
+  {
+    alert('标题不能超过120个字');
+    return false;
+  }
+
+  if (!isValidDate(obj.txtBSenderTime.value))
+  {
+    alert('您填写的发送开始时间格式错误！yyyy.mm.dd');
+    obj.txtBSenderTime.focus();
+    return false;
+  }
+  if (!isValidDate(obj.txtESenderTime.value))
+  {
+    alert('您填写的发送结束时间格式错误！yyyy.mm.dd');
+    obj.txtESenderTime.focus();
+    return false;
+  }
+  
+  return true;
+}
+
+function intSelectedNum(object)
+{
+  var num = 0;
+  for(var i=0; i<object.length; i++)
+    if((object(i).type=="radio") && (object(i).checked)) num++;
+  return num;
+}
+
+function btnSubmit(object)
+{  //提交的不同页面
+  if (event.srcElement.name=="btnDel")
+  {
+    if (checkCount(object,object.hdMailID) != 1)
+    {
+      alert("永久删除信件时，必须选择一条要永久删除的信件。");
+      return false;
+    }
+    else
+    {
+      if (!confirm("注意：本项操作不能还原。\n您确定永久删除这 " + checkCount(object,object.hdMailID) + " 条信件吗？")) return false;
+
+      object.hdMailID.value = object.hdMailID.value + ' ';
+      object.method="post";
+      object.target="_self";
+      object.action="##HDNet_AppName##/MailUsrManageDel?UsrGid=<HDPrint Value=#UsrGid#>";
+      object.submit();
+    }
+  }
+}
+
+
+function checkCount(obj1, obj2){
+  var chk=0;
+  var str="";
+  for(var i=0; i<obj1.length; i++)
+    if(obj1(i).checked)
+    {
+      str=str + "," + " '" + obj1(i).value + "'";
+      chk++;
+    }
+  obj2.value=str.substr(1);
+  return chk;
+}
+
+</script>
+<form name="frmMailSendListQuery" method="post" action="">
+<table class=searchtb  cellpadding="0" cellspacing="0">
+  <tr class=searchtr2> 
+    <td colspan="8" >&nbsp用户信件管理列表</td>
+  </tr>
+  <tr>
+    <td nowrap>&nbsp信件标题</td>
+    <td><input type="text" name="txtTitle" size="12" maxlength="120"></td>
+    <td nowrap>&nbsp发件人</td>
+    <td><input type="text" name="txtUsrInfo" size="12" maxlength="120"></td>
+    <td nowrap>&nbsp收件人</td>
+    <td><input type="text" name="txtUsrInfo2" size="12" maxlength="120"></td>
+    <td nowrap>&nbsp级别</td>
+    <td><select name="selAlevel" style="width:86">
+        <option value="">全部</option>
+        <option value="5">普通&nbsp;&nbsp;&nbsp;&nbsp;</option>
+        <option value="10">重要</option>
+      </select>
+    </td>
+  </tr>
+  <tr>
+    <td nowrap>&nbsp发送时间从</td>
+    <td><input type="text" name="txtBSenderTime" size="12" maxlength="10" onclick="GetDate(this,this,'');return false;"></td>
+    <td>&nbsp到</td>
+    <td><input type="text" name="txtESenderTime" size="12" maxlength="10" onclick="GetDate(this,this,'');return false;"></td>
+    <td>&nbsp排序</td>
+    <td><select name="selOrderBy" style="width:88">
+        <option value="a.sendertime desc">发送时间_逆</option>
+        <option value="a.sendertime">发送时间_顺</option>
+        <option value="a.title">标题</option>
+        <option value="b.stat">状态</option>
+      </select>
+    </td>
+  </tr>
+  <tr class=searchtr2> 
+      <td colspan=7></td>
+      <td align="right"><input type="submit" name="sbtChaXun" value="&nbsp;查询&nbsp;" onclick="return Check(this.form)" class="NormalSbt">
+    </td>
+  </tr>
+</table>
+<br>
+<HDPageBar>
+<table class=listtb cellpadding="0" cellspacing="1">
+  <col width=1>
+  <col style="padding-left:4px;">
+  <col style="padding-left:4px;width:70" align=center>
+  <col style="padding-left:4px;width:50" align=center>
+  <col style="padding-left:4px;width:40" align=center>
+  <col style="padding-left:4px;width:60" align=center>
+  <col style="padding-left:4px;width:60" align=center>
+  <col style="padding-left:4px;width:150" align=center>
+  <tr class=listtr1>
+    <td colspan=2>信件标题</td>
+    <td>发送时间</td>
+    <td>状态</td>
+    <td>等级</td>
+    <td>附件数量</td>
+    <td>阅读情况</td>
+    <td>发件人</td>
+  </tr>
+  <HDLoop>
+  <tr class="listtr3"> 
+    <td><input  type="radio" name="chkMailID" value="<HDPrint Value=#gid# Replace=#DBField2Input#>" style="display:;background-color:transparent"></td>
+    <td><a href="##HDNet_AppName##/__ExplainModule?url=MailUsrManageDtl&UsrGid=<HDPrint Value=#UsrGid#>&MailGID=<HDPrint Value=#gid# Replace=#DBField2Input#>&DelType=1" target="_blank"><HDPrint Value=#SignDisplay# Replace=#None#><HDPrint Value=#title# Replace=#DBField2Text#><HDIF EqualMore(<HDPrint Value=#attachcount#>, 0)><img src="##GetWebRootPath(/Images/Attach.gif)##" ALIGN="ABSMIDDLE"></HDIF></a></td>
+    <td><HDPrint Value=#sendertime# Replace=#DBField2Text#></td>
+    <td><HDPrint Value=#StatDisplay# Replace=#None#></td>
+    <td><HDPrint Value=#alevelDisplay# Replace=#None#></td>
+    <td><HDPrint Value=#attachcount#></td>
+    <td><HDPrint Value=#read#>/<HDPrint Value=#object#></td>
+    <td><HDPrint Value=#sendername#>[<HDPrint Value=#sendercode#>]<input type="hidden" name="hdUsrGid" value="<HDPrint Value=#SenderGid# Replace=#DBField2Input#>"></td>
+  </tr>
+  </HDLoop>
+  <tr class=listtr1 height="25" >
+    <td colspan=9>
+      <INPUT TYPE="hidden" name="hdMailID" value="">
+      <INPUT TYPE="button" NAME="btnDel" value="&nbsp;永久删除&nbsp;" class="NormalSbt" onclick="btnSubmit(this.form)" style="display:<HDIF Equal(<HDPrint Value=#chkRtID1#>, 1)>''</HDIF><HDIF Equal(<HDPrint Value=#chkRtID1#>, 0)>'none'</HDIF>">
+      <INPUT TYPE="BUTTON" VALUE="&nbsp;刷新&nbsp;" onclick="location.reload()" class="NormalSbt">
+    </td>
+  </tr>
+</form>
+</table>
+<script>
+frmMailSendListQuery.txtTitle.value="<HDPrint Value=#txtTitle# Replace=#DBField2Input#>";
+frmMailSendListQuery.txtUsrInfo.value="<HDPrint Value=#txtUsrInfo# Replace=#DBField2Input#>";
+frmMailSendListQuery.txtUsrInfo2.value="<HDPrint Value=#txtUsrInfo2# Replace=#DBField2Input#>";
+for (i = 0;i<frmMailSendListQuery.selAlevel.length;i++)
+  if (frmMailSendListQuery.selAlevel(i).value == "<HDPrint Value=#selAlevel# Replace=#None#>") frmMailSendListQuery.selAlevel(i).selected = true;
+frmMailSendListQuery.txtBSenderTime.value="<HDPrint Value=#txtBSenderTime# Replace=#DBField2Input#>";
+frmMailSendListQuery.txtESenderTime.value="<HDPrint Value=#txtESenderTime# Replace=#DBField2Input#>";
+for (i = 0;i<frmMailSendListQuery.selOrderBy.length;i++)
+  if (frmMailSendListQuery.selOrderBy(i).value == "<HDPrint Value=#selOrderBy# Replace=#None#>") frmMailSendListQuery.selOrderBy(i).selected = true;
+</script>

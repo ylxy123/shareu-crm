@@ -1,0 +1,70 @@
+[Permission]
+SQL1=select 1 from BBS a, BBS_Sort B where a.EntGid=##EntGid## and B.EntGid=##EntGid## and a.Gid='^^Gid^^' and a.Stat <> 3 and A.SortGid=B.Gid and B.Gid in (select a.gid from BBS_Sort a, BBS_Group b where a.entgid=##EntGid## and B.EntGid = ##EntGid## and a.Display = 1 and a.Stat = 0 and a.GroupGid = b.Gid union select a.gid from BBS_Sort a, BBS_Group b where a.entgid=##EntGid## and B.EntGid = ##EntGid## and a.Display = 1 and a.Stat = 1 and a.GroupGid = b.Gid and a.Gid in (select SortGid from BBS_RT a, V_Org_Usr b where  a.entgid=##EntGid## and B.EntGid = ##EntGid## and A.UsrGidEx = B.OrgGid and B.UsrGid = __USRGID__ and a.RTID like '1%'))
+Remind1=没有找到您指定的论坛文章。
+
+[Master]
+;显示跟贴
+SQL=select decode(B.Anonymous, 0, '[' || a.UsrCode || '] ' || a.UsrName, 1, '匿名') USRNAME, a.* from BBS a, BBS_Sort b where a.EntGid=##EntGid## and b.EntGid=##EntGid## and a.Discuss=##Gid## and a.Gid <> ##Gid## and a.Stat <> 3 and a.SortGid = b.Gid order by a.Layer
+Count=select count(*) from BBS where EntGid=##EntGid## and Discuss=##Gid## and Gid <> ##Gid##
+
+[Detail]
+;显示主题
+SQL1=select a.Gid, a.UsrGid BBSUsrGid, decode(B.Anonymous, 0, '[' || a.UsrCode || '] ' || a.UsrName, 1, '匿名') USRNAME, a.CreateDate CreateDate, c.GroupName || '--' || b.SortName SortName, a.* from BBS a, BBS_Sort b, BBS_Group c where a.EntGid=##EntGid## and b.EntGid=##EntGid## and c.EntGid=##EntGid## and a.Gid=##Gid## and a.Stat <> 3 and a.SortGid = b.Gid and B.GroupGid = c.Gid
+
+;权限的显示
+SQL2= select Max(RTID3) RTID3, Max(RTID4) RTID4, Max(RTID5) RTID5, Max(RTID6) RTID6, Max(RTID7) RTID7, Max(RTID8) RTID8 from (select substr(RTID, 3, 1) RTID3, substr(RTID, 4, 1) RTID4, substr(RTID, 5, 1) RTID5, substr(RTID, 6, 1) RTID6, substr(RTID, 7, 1) RTID7 , substr(RTID, 8, 1) RTID8 from BBS_RT a, V_Org_Usr b where A.EntGid = ##EntGid## and B.EntGid = ##EntGid## and A.UsrGidEx = B.OrgGid and B.UsrGid = __USRGID__ and SortGid = (select SortGid from BBS where EntGid = ##EntGid## and Gid = ##Gid##) union select '1' RTID3, '0' RTID4, '0' RTID5, '0' RTID6, '0' RTID7 ,'0' RTID8 from BBS_Sort where EntGid = ##EntGid## and Stat = 0 and Gid = (select SortGid from BBS where EntGid = ##EntGid## and Gid = ##Gid##))
+
+
+;显示附件
+SQLAttach= select gid BBSGid, Title, Url, substr(lower(Title), -4, 4) ExeName from BBS_Attach where EntGid=##EntGid## and Gid = '@@GID@@' order by Title
+
+[Where]
+1= 
+2= 
+3= 
+4= 
+5= 
+6= 
+7= 
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+;阅读文章+1
+SQL1=Update BBS set ViewCount = ViewCount + 1 where EntGid = ##EntGid## and Gid = ##Gid##
+
+
+[Title]
+Text1=论坛文章阅读
+Text2=
+Text3=
+Text4=
+Text5=
+
+FileToField1=
+
+ChangePage=0
+ChangePageRow=
+Log=
+PageKind=0
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=
+URL6=
+URL7=
+URL8=
+URL9=
+URL10=

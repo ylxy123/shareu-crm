@@ -1,0 +1,157 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/DataInterface.js)##"></script>
+
+<form name="DataInterface_1">
+  <INPUT TYPE="hidden" name="DataInterface_Title" Value="用户导入列表">
+
+  <!--在实际应用中应该加密-->
+  <INPUT TYPE="hidden" name="DataInterface_Sql" Value="select gid,code,name,atype from v_usr where EntGid = '<HDPrint Value=#EntGid#>'">
+  <INPUT TYPE="hidden" name="DataInterface_CountSql" Value="select count(*) from v_usr where EntGid = '<HDPrint Value=#EntGid#>'">
+  <INPUT TYPE="hidden" name="DataInterface_OrderSql" Value="order by SortID, Atype, code,name">
+  <!--在实际应用中应该加密-->
+  <INPUT TYPE="hidden" name="DataInterface_UsrGid" Value="<HDPrint Value=#UsrGid#>">
+  <INPUT TYPE="hidden" name="DataInterface_AppName" Value="##HDNet_AppName##">
+
+
+  <INPUT TYPE="hidden" name="DataInterface_Cols" Value="2^用户代码^left^100">
+  <INPUT TYPE="hidden" name="DataInterface_Cols" Value="3^用户姓名^left^100">
+  <INPUT TYPE="hidden" name="DataInterface_Cols" Value="4^类型^left^100">
+
+  <INPUT TYPE="hidden" name="DataInterface_Search" Value="code^用户代码^1">
+  <INPUT TYPE="hidden" name="DataInterface_Search" Value="name^用户姓名^1">
+  <input type="hidden" name="DataInterface_Search_Sql" Value="">
+  <input type="hidden" name="DataInterface_Search_Cols" Value="">
+
+  <INPUT TYPE="hidden" name="DataInterface_FieldTo" Value="UsrGidEx^UsrNameEx">
+  <INPUT TYPE="hidden" name="DataInterface_FieldBy" Value="1^3">
+  <INPUT TYPE="hidden" name="DataInterface_CallBckFunc" Value="CallBckFunc">
+  <INPUT TYPE="hidden" name="DataInterface_Close" Value="true">
+</form>
+
+<form name="frmRep" method="Post" action="">
+<table class="newtb" cellspacing="1" cellpadding="0" align="center">
+  <col style="padding-left:4px;width:20%" valign=top>
+  <col style="padding-left:4px;width:80%" valign=top>
+  <tr class="listtr1">
+    <td colspan="2"><B>报表管理——分类权限设置</B></td>
+  </tr>
+
+  <tr>
+    <td class="newtd2">设置对象</td>
+    <td class="newtd3">
+      <input type="hidden" name="UsrGidEx" Value="<HDPrint Value=#UsrGidEx# Replace=#None#>">
+      <INPUT TYPE="text" NAME="UsrNameEx" readonly Value="<HDPrint Value=#UsrNameEx# Replace=#DBField2Input#>">
+      <a href="javascript:DataInterface()">选择对象</A>
+    </td>
+  </tr>
+</table>
+<BR>
+
+<table class="newtb" cellspacing="1" cellpadding="0" align="center">
+  <col style="width:25" valign="top">
+  <col style="padding-left:4px;width:25%" valign="top">
+  <col style="padding-left:4px;width:20%" valign="top">
+  <col style="padding-left:4px;width:15%" valign="top">
+  <col style="padding-left:4px;width:15%" valign="top">
+  <col style="padding-left:4px" valign="top">
+  <tr class="listtr1">
+    <td colspan=2>报表名称</td>
+    <td>报表分类</td>
+    <td>属性</td>
+    <td>使用期限</td>
+    <td>报表备注</td>
+  </tr>
+  <HDLoop>
+    <tr class="listtr3">
+      <td>
+        <input type="checkbox" <HDIF EqualNot(<HDPrint Value=#Have#>, none)> checked</HDIF> onclick="ChangeValue(document.all.Flag_<HDPrint value=#Rownum#>)" <HDPrint value=#IsDisabled#>>
+        <input type="hidden" name="Flag_<HDPrint value=#Rownum#>" value="<HDPrint Value=#InitValue# Replace=#DBField2Input#>">
+        <input type="hidden" name="RepGid_1" Value="<HDPrint Value=#RepGid# Replace=#DBField2Input#>">
+      </td>
+      <td><HDPrint Value=#RepName#></td>
+      <td><HDPrint Value=#RepClassify#></td>
+      <td><HDPrint Value=#RepFlagPrint#><input type="hidden" name="SourceNum_1" value="<HDPrint value=#SourceNum# Replace=#DBField2Input#>"></td>
+      <td><HDPrint Value=#LimitMonthPrint#></td>
+      <td><HDPrint Value=#RepMemo#></td>
+    </tr>
+  </HDLoop>
+  <tr>
+    <td class="listtr1" colspan=10>
+      <INPUT TYPE="button" name="btnCheckAll" Value=" 全选 " onclick="return SelectAll(this.form)" class=normalsbt>
+      <INPUT TYPE="button" name="btnCheckNone" Value=" 全否 " onclick="return SelectNone(this.form)" class=normalsbt>
+      <INPUT TYPE="reset" Value=" 还原 " class=normalsbt>
+      <INPUT TYPE="button" name="btnRTSave" Value=" 保存 " onclick="return check()" class=normalsbt>
+      <INPUT TYPE="button" Value=" 关闭 " class=normalsbt onclick="window.close()">
+    </td>
+  </tr>
+</table>
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+function CallBckFunc()
+{
+  frmRep.submit();
+}
+
+function SelectAll(Obj)
+{
+  for (i = 0; i < Obj.length; i++)
+  {
+    if (Obj[i].type == 'checkbox' && Obj[i].disabled == false)
+    {
+      Obj[i].checked = true;
+      Obj[i+1].value = "1";
+    }
+  }
+}
+
+function SelectNone(Obj)
+{
+  for (i = 0; i < Obj.length; i++)
+  {
+    if (Obj(i).type == 'checkbox' && Obj(i).disabled == false)
+    {
+      Obj(i).checked = false;
+      Obj(i+1).value = "0";
+    }
+  }
+}
+
+function ChangeValue(Obj)
+{
+  if (Obj.value == 0)
+  {
+    Obj.value = 1;
+  }
+  else
+  {
+    Obj.value = 0;
+  }
+}
+
+
+function check()
+{
+
+  if (event.srcElement.name == 'btnRTSave')
+  {
+    if (document.all.UsrGidEx.Value == '')
+    {
+      alert('您还没有选择需要设置的用户（组织）对象');
+      return false;
+    }
+
+    //选中所有复选框
+    //for(i = 0; i < document.all.RepCheck_1.length; i++)
+    //{
+      //document.all.RepCheck_1(i).checked = true;
+    //}
+
+    frmRep.action='##HDNet_AppName##/__ExplainModule?Url=RepRightSave&UsrGid=<HDPrint Value=#UsrGid#>';
+    frmRep.target='_self';
+    frmRep.submit();
+    return true;
+  }
+}
+
+</SCRIPT>

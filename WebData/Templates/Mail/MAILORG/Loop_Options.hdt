@@ -1,0 +1,3 @@
+<HDLoop>
+<option value="<HDPrint Value=#GID#>"><HDPrint Value=#NAME#> <HDPrint Value=#Code#> ¡¾<HDPrint Value=#DeptName#>¡¿</option>
+</HDLoop>

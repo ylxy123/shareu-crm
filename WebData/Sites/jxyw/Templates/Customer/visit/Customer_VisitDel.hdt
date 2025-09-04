@@ -1,0 +1,6 @@
+<SCRIPT LANGUAGE="JavaScript">
+  alert('成功作废客户[<HDPrint Value = #CustName# >]拜访记录!');
+  location.replace('##HDNet_AppName##/__ExplainModule?Url=Customer_VisitMList&UsrGid=<HDPrint Value=#UsrGid#>');
+  if(window.opener != null) 
+    opener.location.reload();
+</SCRIPT>

@@ -1,0 +1,13 @@
+<HDLoop>
+<Script>
+	var iColumns = tab_reward.rows.length;
+	var obj1;
+	add_tr(tab_reward,
+		'<INPUT TYPE="text" NAME="REWARDATIME_'+(iColumns-1)+'" style="width:100%" maxlength="10" value="<HDPrint Value=#REWARDDATE# Replace=#DBField2Input#>" onblur="checkreward(this)">',
+		'<SELECT NAME="REWARDTYPE_'+(iColumns-1)+'" style="width:100%"><option value="">--«Î—°‘Ò--</option><option value="ºŒΩ±">ºŒΩ±</option><option value="≥Õ∑£">≥Õ∑£</option></SELECT>',
+		'<INPUT TYPE="text" NAME="REWARDCOST_'+(iColumns-1)+'" maxlength="10" style="width:100%"value="<HDPrint Value=#COST# Replace=#DBField2Input#>">',
+		'<INPUT TYPE="text" NAME="REWARDMEMO_'+(iColumns-1)+'" maxlength="128" style="width:100%" value="<HDPrint Value=#MEMO# Replace=#DBField2Input#>">');
+	obj1=eval('frmEmp.REWARDTYPE_'+(iColumns-1));
+	obj1.value = "<HDPrint Value=#TYPE# Replace=#DBField2Input#>";
+</script>
+</HDLoop>

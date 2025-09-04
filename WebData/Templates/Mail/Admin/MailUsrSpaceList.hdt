@@ -1,0 +1,86 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<SCRIPT LANGUAGE="JavaScript">
+function ReValue()
+{
+	frmMailUsrSpaceList.hdAdd.value="";
+	frmMailUsrSpaceList.hdDel.value="";
+	frmMailUsrSpaceList.hdOrgGid.value = "";
+	frmMailUsrSpaceList.hdOrgCode.value = "";
+	frmMailUsrSpaceList.hdName.value = "";
+}
+function btnSubmit()
+{
+  if (frmMailUsrSpaceList.uCfgSize.checked == false)
+  {
+    if (frmMailUsrSpaceList.CfgSize.value == '') 
+	  {
+  		alert('您填写的现有空间值不能为空！');
+	  	frmMailUsrSpaceList.CfgSize.focus();
+		  return false
+  	}
+	  if (!isPositiveNumber(frmMailUsrSpaceList.CfgSize,'现有空间')) return false;
+  	if (!isInteger(frmMailUsrSpaceList.CfgSize.value))
+	  {
+  		alert('您填写的现有空间值不为整数！');
+	  	frmMailUsrSpaceList.CfgSize.focus();
+		  return false
+  	}
+	  if (frmMailUsrSpaceList.CfgSize.value < 0 || frmMailUsrSpaceList.CfgSize.value > 100){
+		  alert('您填写的现有空间值超过限制值！');
+  		frmMailUsrSpaceList.CfgSize.focus();
+	  	return false;
+  	}
+  }
+  else
+  {
+    //如果不限制空间大小，则默认为100G
+    frmMailUsrSpaceList.hdcCfgSize.value = 1024 * 100;
+  }
+	
+  if ((frmMailUsrSpaceList.hdAdd.value == '') && (frmMailUsrSpaceList.Add.checked == false))
+  {
+    alert('请选择您要设置空间的用户！');
+    return false;
+  }
+
+  frmMailUsrSpaceList.hdOrgGid.value = Rights.frmMailUsrList.hdOrg.value;
+	frmMailUsrSpaceList.hdOrgCode.value = Rights.frmMailUsrList.txtOrgCode.value;
+	frmMailUsrSpaceList.hdName.value = Rights.frmMailUsrList.txtName.value;
+	frmMailUsrSpaceList.submit();
+	return true;
+}
+</SCRIPT>
+<form name="frmMailUsrSpaceList" action="##HDNet_AppName##/MailUsrSpaceSet?UsrGid=<HDPrint Value=#UsrGid#>" method="post" onsubmit="return btnSubmit()">
+<table cellpadding="0" cellspacing="0" style="width:100%" align="center">
+	<TR class="NewTr1">
+		<TD>用户信件空间设置</TD>
+	</TR>
+	<tr height="371">
+		<td>
+			<iframe id="Rights" width="100%" height="100%" src="##HDNet_AppName##/MailUsrSpaceSetGetUsr?UsrGid=<HDPrint Value=#UsrGid#>" frameborder="0" scrolling="auto"></iframe>
+		</td>
+	</tr>
+</table>
+<table cellpadding="0" cellspacing="0" style="width:100%" align="center" style="display:<HDIF Equal(<HDPrint Value=#chkRtID1#>, 1)>''</HDIF><HDIF Equal(<HDPrint Value=#chkRtID1#>, 0)>'none'</HDIF>">
+	<tr >
+		<td nowrap class=newtd1 width="15%" >设置空间: 
+      <input type="input" name="CfgSize" maxlength="3">&nbsp;&nbsp;M (最大设置100M)&nbsp;&nbsp;&nbsp;&nbsp;
+      <input type="checkbox" name="uCfgSize" style="background-color:transparent" value="1">不限制空间
+	  	<input type="hidden" name="hdcCfgSize" value="">
+    </td>
+	</tr>
+	<tr class="NewTr1">
+		<td>
+			<input type="checkbox" name="Add" style="background-color:transparent" value="1">
+			设置所有用户&nbsp;
+			<INPUT TYPE="button" NAME="btnEDIT" value="&nbsp;设置&nbsp;" class="NormalSbt" onclick="return btnSubmit()" >
+			<input type="hidden" name="hdAdd" value="">
+			<input type="hidden" name="hdDel" value="">
+			<input type="hidden" name="hdName" value="">
+			<input type="hidden" name="hdOrgGid" value="">
+			<input type="hidden" name="hdOrgCode" value="">
+		</td>
+	</tr>
+</table>
+</form>
+</html>

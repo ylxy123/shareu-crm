@@ -1,0 +1,4 @@
+<script>
+alert('公告编辑成功！');
+window.location.replace('##HDNet_AppName##/__ExplainModule?url=DocSendList&UsrGid=<HDPrint Value=#UsrGid#>&DocSortGid=<HDPrint Value=#DocSortGid#>');
+</script>

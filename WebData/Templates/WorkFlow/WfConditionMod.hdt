@@ -1,0 +1,135 @@
+<form name="frmDataInterface_1">
+  <input type="hidden" name="DataInterface_Title" value="用户导入列表">
+  <!--在实际应用中sql语句应该加密-->
+  <input type="hidden" name="DataInterface_Sql" value="select taskdefgid, code, name from wf_task_define where entgid='<HDPrint Value=#EntGid#>' and modelgid='<HDPrint Value=#modelgid#>' and TaskDefGid <> '<HDPrint Value=#taskdefgid#>'">
+
+  <input type="hidden" name="DataInterface_CountSql" value="select count(*) from wf_task_define where entgid='<HDPrint Value=#EntGid#>' and modelgid='<HDPrint Value=#modelgid#>' and TaskDefGid <> '<HDPrint Value=#taskdefgid#>'">
+
+  <input type="hidden" name="DataInterface_OrderSql" value=" order by Code">
+  <input type="hidden" name="DataInterface_UsrGid" value="<HDPrint Value=#UsrGid# Replace=#DBField2Input#>">
+  <input type="hidden" name="DataInterface_AppName" value="##HDNet_AppName##">
+  <!--在实际应用中sql语句应该加密-->
+  <input type="hidden" name="DataInterface_Cols" value="2^任务代码^left^300">
+  <input type="hidden" name="DataInterface_Cols" value="3^任务名称^left^150">
+  <input type="hidden" name="DataInterface_FieldTo" value="">
+  <input type="hidden" name="DataInterface_FieldBy" value="1^2^3">
+  <input type="hidden" name="DataInterface_CallBckFunc" value="CallBackFun">
+  <input type="hidden" name="DataInterface_Close" value="false">
+  <!--查询条件-->
+  <input type="hidden" name="DataInterface_Search" value="code^任务代码^1">
+  <INPUT TYPE="hidden" name="DataInterface_Search" value="name^任务名称^1">
+  <input type="hidden" name="DataInterface_Search_Sql" value="">
+  <input type="hidden" name="DataInterface_Search_Cols" value="">
+</form>
+
+
+<script language="JavaScript" src="##GetWebRootPath(/Scripts/Common.js)##"></Script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/DataInterface.js)##"></script>
+<form method="post" name="frmDo" action=''>
+<table class=newtb cellpadding="0" cellspacing="1" border="0" id="tb_Task">
+  <col width="15%">
+  <col width="35%">
+  <col width="15%">
+  <col width="35%">
+  <tr>
+    <td colspan=8 class=newtd1><B>工作流程任务定义描述<A HREF="javascript:DataInterface();void('')">【选择下一任务】</A></B></td>
+  </tr>
+  <tr>
+    <td class=newtd2>任务代码</td>
+    <td class=newtd3><HDPrint Value=#Code#></td>
+    <td class=newtd2>任务名称</td>
+    <td class=newtd3><HDPrint Value=#Name#></td>
+  </tr>
+  <tr>
+    <td class=newtd2>任务描述</td>
+    <td class=newtd3><HDPrint Value=#Note#></td>
+    <td class=newtd2>任务要求权值</td>
+    <td class=newtd3><HDPrint Value=#OrderValue#></td>
+  </tr>
+ <HDLoop>
+   <tr>
+    <td class=newtd2>下一任务</td>
+    <td class=newtd3>[<HDPrint Value=#Code#>] <HDPrint Value=#Name#></td>
+    <td class=newtd2>任务描述</td>
+    <td class=newtd3><INPUT TYPE="hidden" name="selToTask_1" value=<HDPrint Value=#ToTaskDef#>><INPUT TYPE="text" name="selToMemo_1" maxlength=32 value="<HDPrint Value=#ConditionNote# Replace=#DBField2Input#>" style="width:80%">&nbsp<input Type="button" value=" 删除 " onclick="DelTr(this)" class="NormalSbt">&nbsp;</td>
+  </tr>
+ </HDLoop>
+</table>
+<BR>
+<table class=newtb cellpadding="0" cellspacing="1" border="0">
+	<tr>
+		<td  class=newtd1>
+			<input type="button" class="NormalSbt" value="&nbsp;保存&nbsp;" onClick="return save()">
+			<input type="button" class="NormalSbt" value="&nbsp;关闭&nbsp;" onClick="javaScript:window.close()">		
+		</td>
+	</tr>
+</table>
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+function GetSingle(aNo,obj2)
+{
+	//return true;
+	//保证被选择对象只被选择一次
+	//OBJ1,OBJ2的内容同上
+	var i;
+	for (i=0;i<frmDo.length ;i++ )
+	{
+		if (frmDo(i).value == aNo)
+		{
+			alert('请勿重复选择');
+			return false;
+		}
+	}
+	return true;
+}
+
+function CallBackFun(sFromTaskDefGid, sFromTaskDefCode, sFromTaskDefName)
+{
+	if (GetSingle(sFromTaskDefGid))
+	{
+    var tr,td;
+    tr = tb_Task.insertRow();
+
+    td = tr.insertCell();
+    td.insertAdjacentHTML('afterbegin','下一任务');
+    td.className="newtd2";
+
+    td = tr.insertCell();
+    td.insertAdjacentHTML('afterbegin','['+sFromTaskDefCode+']'+ sFromTaskDefName);
+    td.className="newtd3";
+
+    td = tr.insertCell();
+    td.insertAdjacentHTML('afterbegin','任务描述');
+    td.className="newtd2";
+
+    td = tr.insertCell();
+    td.insertAdjacentHTML('afterbegin','<INPUT TYPE="hidden" name="selToTask_1" value='+sFromTaskDefGid+'><INPUT TYPE="text" name="selToMemo_1" maxlength=32 style="width:80%">&nbsp<input Type="button" value=" 删除 " onclick="DelTr(this)" class="NormalSbt">\n&nbsp;');
+    td.className="newtd3";
+
+	}
+}
+function DelClick(obj)
+{
+	if (obj.selectedIndex >= 0) 
+		obj.remove(obj.selectedIndex);
+}
+
+
+function save()
+{
+
+  frmDo.action='##HDNet_AppName##/__ExplainModule?UsrGid=<HDPrint Value=#UsrGid#>&url=WFConditionModSave&modelgid=<HDPrint Value=#modelgid#>&taskdefgid=<HDPrint Value=#taskdefgid#>';
+  frmDo.target = '';
+  frmDo.submit();
+  frmDo.action = '';
+  return true
+}
+
+
+function DelTr(obj)
+{
+  obj.parentElement.parentElement.removeNode(true);
+}
+
+</script>

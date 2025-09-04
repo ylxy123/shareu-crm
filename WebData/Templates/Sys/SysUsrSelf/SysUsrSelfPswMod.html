@@ -1,0 +1,62 @@
+<script>
+function CheckSubmit()
+{
+	if (document.frmSysUsrInfoPsdMod.psdOld.value=="") 
+	{
+		alert("请填写原始密码！");
+		document.frmSysUsrInfoPsdMod.psdOld.focus();
+		return false;
+	}
+	if (document.frmSysUsrInfoPsdMod.psdNew.value=="") 
+	{
+		alert("请填写新密码！");
+		document.frmSysUsrInfoPsdMod.psdNew.focus();
+		return false;
+	}
+	if (document.frmSysUsrInfoPsdMod.psdConfirm.value=="") 
+	{
+		alert("请填写确认密码！");
+		document.frmSysUsrInfoPsdMod.psdConfirm.focus();
+		return false;
+	}
+	if (document.frmSysUsrInfoPsdMod.psdNew.value.length<6)
+	{
+		alert("密码必须大于6位！");
+		document.frmSysUsrInfoPsdMod.psdNew.select();
+		document.frmSysUsrInfoPsdMod.psdNew.focus();
+		return false;
+	}
+	if (document.frmSysUsrInfoPsdMod.psdNew.value!=document.frmSysUsrInfoPsdMod.psdConfirm.value)
+	{
+		alert("新密码与确认密码不符，请重新填写！");
+		document.frmSysUsrInfoPsdMod.psdConfirm.value="";
+		document.frmSysUsrInfoPsdMod.psdConfirm.focus();
+		return false;
+	}
+}
+</script>
+<form name="frmSysUsrInfoPsdMod" method="post" action="##HDNet_AppName##/SysUsrSelfPswModSave?UsrGid=##param1##">
+<table class="NewTb" align="center" cellpadding="0" cellspacing="1" style="width:400">
+	<tr class="NewTr1">
+		<td colspan="2" >登录密码修改</td>
+	</tr>
+	<tr class="NewTr3">
+		<td class="NewTd2" width="150"><ul>&nbsp;原始密码</td>
+		<td class="NewTd2">&nbsp;<input type="password" name="psdOld" size="32" maxlength="32"> <font color="red">*</font></td>
+	</tr>
+	<tr class="NewTr3">
+		<td class="NewTd2" WIDTH="150"><ul>&nbsp;新密码</td>
+		<td class="NewTd2">&nbsp;<input type="password" name="psdNew" size="32" maxlength="32"> <font color="red">*</font></td>
+	</tr>
+	<tr class="NewTr3">
+		<td class="NewTd2" width="150"><ul>&nbsp;确认密码</td>
+		<td class="NewTd2">&nbsp;<input type="password" name="psdConfirm" size="32" maxlength="32"> <font color="red">*</font></td>
+	</tr>
+	<tr class="NewTr1">
+		<td colspan="2">
+			<input type="submit" name="sbtChangePsd" value="&nbsp;保存&nbsp;" onclick="return CheckSubmit()" class="NormalSbt">&nbsp;&nbsp;
+			<input type="button" name="sbtInMain" class="NormalSbt" value="&nbsp;直接进入&nbsp;" onclick="location.replace('##HDNet_AppName##/Main?UsrGid=##param1##')" style="display:'##param2##'">
+		</td>
+	</tr>
+</table>
+</form>

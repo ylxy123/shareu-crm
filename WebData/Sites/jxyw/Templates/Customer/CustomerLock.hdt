@@ -1,0 +1,6 @@
+<SCRIPT LANGUAGE="JavaScript">
+  alert('成功锁定客户信息[<HDPrint Value = #CustName# >]基本信息!');
+  location.replace('##HDNet_AppName##/__ExplainModule?Url=CustomerDtl&UsrGid=<HDPrint Value=#UsrGid#>&CustGid=<HDPrint Value=#CustGid#>');
+  if(window.opener != null) 
+    opener.location.reload();
+</SCRIPT>

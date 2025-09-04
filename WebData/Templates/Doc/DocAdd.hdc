@@ -1,0 +1,58 @@
+[Permission]
+SQL1=
+Remind1=
+
+
+DEFAULT1=txtExpire
+DEFAULTValue1=[date],30
+DEFAULT2=hdDocID
+DEFAULTValue2=' '
+
+[Master]
+SQL=select url, title from doc_attach where entgid=__ENTGID__ and gid=##hdDocID## and atype=1
+Count=select count(*) from doc_attach where entgid=__ENTGID__ and gid=##hdDocID## and atype=1
+
+[Detail]
+SQL=select gid, nvl(to_char(expiredate,'yyyy.mm.dd'), to_char(sysdate,'yyyy.mm.dd')) expiredate , stat, title, content, alevel, sortgid from doc where entgid=__ENTGID__ and sendergid=__USRGID__ and gid = ##hdDocID## and sortgid in (select gid from doc_sort where entgid=__ENTGID__ and ((gid in (select sortgid from doc_rt where entgid=__ENTGID__ and substr(nvl(rtid,'00'),1,1) = '1' and usrgidex in (select orggid from v_org_usr where usrgid=__USRGID__)) and stat = 1) or stat=0) and display=1)
+SQL21=select title, url from doc_attach where entgid=__ENTGID__ and gid=##hdDocID##
+
+LoopSQL1=select gid, sortname from doc_sort where entgid=__ENTGID__ and ((gid in (select sortgid from doc_rt where entgid=__ENTGID__ and substr(nvl(rtid,'000'),1,1) = '1' and usrgidex in (select orggid from v_org_usr where usrgid=__USRGID__)) and stat = 1)) and display=1
+LoopHDT1=Templates\Doc\Option_Sort.hdt
+LoopVAR1=SortInf
+LoopSQL2=select title from doc_attach where entgid=__ENTGID__ and gid=##hdDocID## and atype=0
+LoopHDT2=Templates\Doc\Option_Attach.hdt
+LoopVAR2=DocAttachList
+
+[Where]
+
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+
+
+[DefaultOrderBy]
+
+
+[GroupBy]
+
+[LoopSQL]
+
+
+[Title]
+ChangePage=1
+Log=
+PageKind=0
+Text1=新增公告信息
+Text2=
+Text3=
+Text4=
+Text5=
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=

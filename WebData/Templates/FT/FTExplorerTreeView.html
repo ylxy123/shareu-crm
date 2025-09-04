@@ -1,0 +1,247 @@
+<style>
+td {
+line-height:normal
+}
+
+img {                                              
+  border-width:0
+}
+
+.filename {
+font-family:tahoma,Verdana, Arial, sans-serif;
+font-size:8pt;
+}
+a.filename:visited {
+color:black;
+text-decoration:none;
+}
+a.filename:link {
+color:black; 
+text-decoration:none;
+}
+a.filename:hover {
+color:blue; 
+text-decoration:underline;
+}
+
+.selectedfilename {
+font-family:tahoma,Verdana, Arial, sans-serif;
+font-size:8pt;
+background-color:navy;
+}
+a.selectedfilename:visited {
+color:white;
+text-decoration:none;
+}
+a.selectedfilename:link {
+color:white;
+text-decoration:none;
+}
+a.selectedfilename:hover {
+color:white;
+text-decoration:none;
+}
+
+.menuitem {
+}
+a.menuitem {
+width:100%;
+height:100%;
+}
+a.menuitem:link {
+color:black;
+text-decoration:none;
+}
+a.menuitem:visited {
+color:black;
+text-decoration:none;
+}
+</style>
+
+
+<script>
+function MyContextMenu()
+{
+var fid, parentid, left, top;
+
+  //确定菜单类型
+  if (event.srcElement.id.substr(0,1) != 'd')
+    if (event.srcElement.id.substr(0,1) == 'i')
+      return false;
+    else
+      return true;
+
+  //计算当前对象的ID和父节点ID
+  fid = event.srcElement.id.substr(1, event.srcElement.id.indexOf('p') - 1);
+  parentid = event.srcElement.id.substr(event.srcElement.id.indexOf('p') + 1, 
+    event.srcElement.id.length - fid.length - 2);
+    
+  //设置菜单项
+  miaOpenFolder.href = event.srcElement.href;
+  miaOpenFolder.target = event.srcElement.target;
+	sSearchFileID = event.srcElement.id;
+	sSearchFileID = sSearchFileID.substring(1, 33);
+	miaSearch.href = 'javascript:window.parent.document.all.frmSearchResult.src="about:blank";window.parent.document.all.Dirid.value="' + sSearchFileID + '"; window.parent.document.all.Dirname.value="' + event.srcElement.innerText + '"; window.parent.divSearch.style.display="";window.parent.document.all.btnSearch.disabled=false;  void(\'\');';
+
+  miaSecurity.href = '##HDNet_AppName##/ftexplorersecurity?UsrGid=##param5##&id=' + fid;
+  miaDelete.href = 'javascript:deleteclick(\'' + fid + '\', \'' + event.srcElement.innerText + '\', \'' + parentid + '\')';
+  miaRename.href = 'javascript:renameclick(\'' + fid + '\', \'' + event.srcElement.innerText + '\')';
+  miaProperty.href = '##HDNet_AppName##/ftexplorerproperty?UsrGid=##param5##&id=' + fid;
+  miaCopy.href = 'javascript:copyclick(\'' + fid + '\')';
+  miaCut.href = 'javascript:cutclick(\'' + fid + '\')';
+  miaPaste.href = 'javascript:pasteclick(\'' + fid + '\')';
+
+  //定位菜单
+  pm.style.left = -100;
+	pm.style.display = 'block';
+	left = event.clientX - 7;
+	if (left + parseInt(pm.style.width) > window.document.body.clientWidth)
+		left = window.document.body.clientWidth - parseInt(pm.style.width);
+	if (left < 0) left = 0;
+	top = window.document.body.scrollTop + event.clientY - 7;
+	if (top + parseInt(pm.clientHeight) > window.document.body.scrollTop + window.document.body.clientHeight)
+	  top = window.document.body.scrollTop + window.document.body.clientHeight - parseInt(pm.clientHeight);
+	pm.style.left = left;
+	pm.style.top = top;
+  return false;
+}
+
+function deleteclick(fid, name, parentid)
+{
+var startindex, endindex, cnode, oldlocation, newlocation;
+
+  if (fid == 'root')
+  {
+    alert('不能删除根节点。');
+    return;
+  }
+  
+  if (confirm('确认删除“' + name + '”吗？'))
+  {
+    oldlocation = window.location.href;
+    startindex = oldlocation.indexOf('cnode=');
+    if (startindex == -1) 
+      cnode = 'root'
+    else
+    {
+      endindex = oldlocation.indexOf('&', startindex);
+      if (endindex == -1) endindex = oldlocation.length;
+      cnode = oldlocation.substring(startindex + 6, endindex);
+    };
+    
+    if (fid == cnode)
+      newlocation = oldlocation.substr(0, startindex) + 'cnode=' + parentid 
+        + oldlocation.substr(endindex, oldlocation.length - endindex);
+    else
+      newlocation = oldlocation;
+
+    window.status = newlocation;  //将当前地址暂存在window.status中
+    window.location = '##HDNet_AppName##/ftexplorerdelete?UsrGid=##param5##&id=' + fid;
+  }
+}
+
+function renameclick(fid, oldname)
+{
+var newname;
+  newname = prompt('新名称：', oldname);
+  if (newname != null)
+  {
+    if (newname == '')
+    {
+      alert('名称不能为空');
+      return;
+    }
+
+    if (newname.indexOf('%') >= 0 || newname.indexOf('&') >= 0 || newname.indexOf('\\') >= 0 || newname.indexOf('/') >= 0 || newname.indexOf(':') >= 0 || newname.indexOf('*') >= 0 || newname.indexOf('?') >= 0 || newname.indexOf('"') >= 0 || newname.indexOf('<') >= 0 || newname.indexOf('>') >= 0 || newname.indexOf('|') >= 0)
+    {
+      alert('名称不能包含非法字符【 % & \\ / : * ? " < > |】');
+      return;
+    }
+    
+    window.status = window.location;  //将当前地址暂存在window.status中
+    window.location = '##HDNet_AppName##/ftexplorerrename?UsrGid=##param5##&id=' + fid + '&newname=' + newname;
+  }
+}
+
+function copyclick(fid)
+{
+  window.clipboardData.setData('Text', 'HDNetExplorer_copy' + fid);
+  pm.style.display = 'none';
+}
+
+function cutclick(fid)
+{
+  window.clipboardData.setData('Text', 'HDNetExplorer_move' + fid);
+  pm.style.display = 'none';
+}
+
+function pasteclick(cnode)
+{
+var s, sourceid;
+  pm.style.display = 'none';
+  s = window.clipboardData.getData('Text');
+	if (s == null) 
+	{
+		alert('没有找到被需要粘贴的文件或者目录！');
+	}
+	else
+	{
+		if (s.substr(0, 14) == 'HDNetExplorer_')
+		{
+			sourceid = s.substr(18, s.length - 18);
+			window.status = window.location;  //将当前地址暂存在window.status中
+			window.location = '##HDNet_AppName##/ftexplorerpaste?UsrGid=##param5##&sourceid=' + sourceid + '&destid=' + cnode 
+				+ '&action=' + s.substr(14, 4);
+		}
+	}
+}
+</script>
+
+
+<div id="pm" style="position:absolute; width:130; display:none" onmouseover="pm.style.display='block'" onmouseout="pm.style.display='none'">
+<table border=0 width=100% cellspacing=0 cellpadding=7>
+<tr><td>
+<table border=0 width=100% cellspacing=1 cellpadding=1 bgcolor=#005ABB>
+<tr><td bgcolor=#a3b6fa>
+<table border=0 width=100% cellspacing=1 cellpadding=0 bgcolor=#005ABB>
+<tr><td>
+<table border=0 bgcolor=#a3b6fa width=100% cellspacing=1 cellpadding=0>
+<tr><td>
+
+<div id="miOpenFolder" class=menuitem onmouseover="miOpenFolder.style.backgroundColor='#005ABB';miaOpenFolder.style.color='white'" onmouseout="miOpenFolder.style.backgroundColor='';miaOpenFolder.style.color='black'"><a class=menuitem id=miaOpenFolder>&nbsp;浏览</a></div>
+<div id="miSearch" class=menuitem onmouseover="miSearch.style.backgroundColor='#005ABB';miaSearch.style.color='white'" onmouseout="miSearch.style.backgroundColor='';miaSearch.style.color='black'"><a class=menuitem id=miaSearch>&nbsp;搜索</a></div>
+<table id=sepline1 border=0 width=100% cellspacing=0 cellpadding=0><tr height=2><td></td></tr><tr height=1 bgcolor=#005ABB><td></td></tr><tr height=2><td></td></tr></table>
+<div id="miRefresh" class=menuitem onmouseover="miRefresh.style.backgroundColor='#005ABB';miaRefresh.style.color='white'" onmouseout="miRefresh.style.backgroundColor='';miaRefresh.style.color='black'"><a class=menuitem id=miaRefresh href="javascript:window.location.reload()">&nbsp;刷新</a></div>
+<table id=sepline2 border=0 width=100% cellspacing=0 cellpadding=0><tr height=2><td></td></tr><tr height=1 bgcolor=#005ABB><td></td></tr><tr height=2><td></td></tr></table>
+<div id="miCut" class=menuitem onmouseover="miCut.style.backgroundColor='#005ABB';miaCut.style.color='white'" onmouseout="miCut.style.backgroundColor='';miaCut.style.color='black'"><a class=menuitem id=miaCut>&nbsp;剪切</a></div>
+<div id="miCopy" class=menuitem onmouseover="miCopy.style.backgroundColor='#005ABB';miaCopy.style.color='white'" onmouseout="miCopy.style.backgroundColor='';miaCopy.style.color='black'"><a class=menuitem id=miaCopy>&nbsp;复制</a></div>
+<div id="miPaste" class=menuitem onmouseover="miPaste.style.backgroundColor='#005ABB';miaPaste.style.color='white'" onmouseout="miPaste.style.backgroundColor='';miaPaste.style.color='black'"><a class=menuitem id=miaPaste>&nbsp;粘贴</a></div>
+<table id=sepline3 border=0 width=100% cellspacing=0 cellpadding=0><tr height=2><td></td></tr><tr height=1 bgcolor=#005ABB><td></td></tr><tr height=2><td></td></tr></table>
+<div id="miDelete" class=menuitem onmouseover="miDelete.style.backgroundColor='#005ABB';miaDelete.style.color='white'" onmouseout="miDelete.style.backgroundColor='';miaDelete.style.color='black'"><a class=menuitem id=miaDelete>&nbsp;删除</a></div>
+<div id="miRename" class=menuitem onmouseover="miRename.style.backgroundColor='#005ABB';miaRename.style.color='white'" onmouseout="miRename.style.backgroundColor='';miaRename.style.color='black'"><a class=menuitem id=miaRename>&nbsp;重命名</a></div>
+<table id=sepline4 border=0 width=100% cellspacing=0 cellpadding=0><tr height=2><td></td></tr><tr height=1 bgcolor=#005ABB><td></td></tr><tr height=2><td></td></tr></table>
+<div id="miProperty" class=menuitem onmouseover="miProperty.style.backgroundColor='#005ABB';miaProperty.style.color='white'" onmouseout="miProperty.style.backgroundColor='';miaProperty.style.color='black'"><a class=menuitem id=miaProperty target=_blank>&nbsp;属性</a></div>
+<div id="miSecurity" class=menuitem onmouseover="miSecurity.style.backgroundColor='#005ABB';miaSecurity.style.color='white'" onmouseout="miSecurity.style.backgroundColor='';miaSecurity.style.color='black'"><a class=menuitem id=miaSecurity target=_blank>&nbsp;安全设置</a></div>
+
+</td></tr>
+</table>
+</td></tr>
+</table>
+</td></tr>
+</table>
+</td></tr>
+</table>
+</div>
+
+
+<table border=0 cellspacing=0 cellpadding=0 oncontextmenu="return MyContextMenu()">
+##param1##
+</table>
+
+<script>
+window.scroll(0, ##param2## * 16 - document.body.clientHeight / 2);
+if (##param3## == 1)
+  window.parent.frames(1).location='##param4##';
+</script>
+
+

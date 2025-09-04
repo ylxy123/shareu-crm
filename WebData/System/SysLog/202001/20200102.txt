@@ -1,0 +1,12 @@
+20:37:38	StartTran: ORA-01033: ORACLE initialization or shutdown in progress
+20:37:46	StartTran: ORA-01033: ORACLE initialization or shutdown in progress
+20:37:50	WriteLogNoCommit错误：ORA-01033: ORACLE initialization or shutdown in progress
+20:37:55	StartTran: ORA-01033: ORACLE initialization or shutdown in progress
+20:37:55	StartTran: ORA-01033: ORACLE initialization or shutdown in progress
+20:37:56	WriteLogNoCommit错误：ORA-01033: ORACLE initialization or shutdown in progress
+21:16:18	系统错误:【ORA-00911: 无效字符】。对应Sql：select 1 from Ent where Gid =##Gid##
+
+21:17:21	系统错误:【ORA-00911: 无效字符;  in ParseDetailSQL;  in ParseDetail】。对应Sql：select decode(##Stat##, 10, '未保护', 20, '已锁定', 30, '已保护', 40, '已签单') initstatname from dual
+
+21:18:35	系统错误:【ORA-00911: 无效字符;  in ParseDetailSQL;  in ParseDetail】。对应Sql：select decode(##Stat##, 10, '未保护', 20, '已锁定', 30, '已保护', 40, '已签单') initstatname from dual
+

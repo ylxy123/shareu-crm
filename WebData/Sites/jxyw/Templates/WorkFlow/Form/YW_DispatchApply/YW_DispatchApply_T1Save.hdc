@@ -1,0 +1,65 @@
+[Permission]
+
+[Master]
+
+[Detail]
+
+[Where]
+1= 
+2= 
+3= 
+4= 
+5= 
+6= 
+7= 
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+;插入主表
+SQL1=insert into WF_YW_DispatchApply(EntGid, FlowGid, Num, CreateDate, LastUpdDate, Stat, CustGid, CustName, LinkName, Telephone, QQ, ConGid, ConCode, Atype, FillUsrGid, FillUsrCode, FillUsrName, FillUsrMemo) select __ENTGID__, ##NewFlowGid##, ##Num##, sysdate, sysdate, 2, ##CustGid##, ##CustName##, ##LinkName##, ##Telephone##, ##QQ##, ##ConGid##, ##ConCode##, ##Atype##, __USRGID__, __USRCODE__, __USRNAME__, ##FillUsrMemo## from dual
+
+SQL2=update WF_YW_DispatchApply set IsSeo = ##IsSeo##, Domain = ##Domain##, Template = ##Template##, ReWeb = ##ReWeb##, KeyWords = ##KeyWords## where EntGid = __ENTGID__ and FlowGid = ##NewFlowGid## and ##Atype## = '网站'
+
+SQL3=update WF_YW_DispatchApply set Wtype = ##Wtype1##, WRequire = ##chkWXID## where EntGid = __ENTGID__ and FlowGid = ##NewFlowGid## and ##Atype## = '微信'
+
+SQL4=update WF_YW_DispatchApply set Wtype = ##Wtype2##, XRequire = ##chkXCXID## where EntGid = __ENTGID__ and FlowGid = ##NewFlowGid## and ##Atype## = '小程序'
+
+SQL5=update WF_YW_DispatchApply set HNum = ##HNum## where EntGid = __ENTGID__ and FlowGid = ##NewFlowGid## and ##Atype## = '红包墙'
+
+[Title]
+Text1=下单申请单
+Text2=
+Text3=
+Text4=
+Text5=
+
+ChangePage=0
+Log=
+PageKind=0
+
+;创建流程
+WF1=WFFlowCreate( |单号：^^Num^^)
+
+WF2=WFFlowRun( YW_DispatchApply_T1 | YW_DispatchApply_T2 | null |  |申请人：__USRNAME__)
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=
+URL6=
+URL7=
+URL8=
+URL9=
+URL10=

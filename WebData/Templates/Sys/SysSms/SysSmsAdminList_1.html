@@ -1,0 +1,106 @@
+<!--  脚本加载  -->
+<script language="javascript" src="##GetWebRootPath(/Scripts/common.js)##"></script>
+<script language="JavaScript">
+function sub(url, paramname,sel)
+{
+  var pvalue = '';
+
+  for(i = 0; i < document.all.length; i++)
+  {
+    if (document.all(i).name == 'hdgid' && document.all(i).checked == true)
+      pvalue = document.all(i).value;
+  }
+  if (pvalue == '' && sel == 'z')
+  {
+    alert('请选择一个用户或组织！');
+    return '';
+  }
+  
+  frmAppList.action = url + paramname + '=' + pvalue;
+  frmAppList.unknown.value = pvalue;
+  frmAppList.unknown.name = paramname;
+  frmAppList.submit();
+}
+</script>
+
+<form name="frmIntfList" method="POST" action="">
+<table class="searchtb" cellpadding="0" cellspacing="0">
+  <col style="padding-left:4px" width="9%">
+  <col style="padding-left:4px" width="16%">
+  <col style="padding-left:4px" width="9%">
+  <col style="padding-left:4px" width="16%">
+  <col style="padding-left:4px" width="9%">
+  <col style="padding-left:4px" width="16%">
+  <col style="padding-left:4px" width="9%">
+  <col style="padding-left:4px" width="16%">
+  <tr class="searchtr2">
+    <td colspan="8">应用设置查询</td>
+  </tr>
+  <tr>
+    <td>代码</td>
+    <td><input name="CODE" maxlength="16" size="12"></td>
+    <td>名称</td>
+    <td><input name="NAME" maxlength="16" size="12"></td>
+    <td>类型</td>
+    <td><select name="ATYPE" style="width:80">
+        <option value="1">用户</option>
+        <option value="0">用户组</option>
+        <option value="2">全部</option>
+      </select>
+    </td>
+    <td>排序方式</td>
+    <td><select name="ORDERBY" style="width:80">
+        <option value="atype desc,code desc">代码(逆序)</option>
+        <option value="atype desc,code">代码(顺序)</option>
+        <option value="atype desc,name desc">名称(逆序)</option>
+        <option value="atype desc,name">名称(顺序)</option>
+      </select>
+    </td>
+  </tr>
+  <tr class="searchtr2">
+    <td colspan="7"></td>
+    <td class="SearchTd">
+      <input type="hidden" name="UsrGid" value="##param8##">
+      <input type="submit" value="&nbsp;查询&nbsp;" class="NormalSbt">
+      <input type="reset" value="&nbsp;默认&nbsp;" class="NormalSbt">
+    </td>
+  </tr>
+</table>
+<br>
+##param1##
+<table class="listtb" cellpadding="0" cellspacing="1">
+  <col width="2%">
+  <col width="21%" style="padding-left:6px;padding-right:4px">
+  <col width="21%" style="padding-left:6px;padding-right:4px">
+  <col width="10%" align="center"  style="padding-left:6px;padding-right:4px">
+  <col width="15%" align="center" style="padding-left=6px;padding-right:4px">
+  <col width="22%" align="center" style="padding-left:6px;padding-right:4px">
+  <tr class="listtr1">
+    <td></td>
+    <td>代码</td>
+    <td>名称</td>
+    <td>类型</td>
+    <td>手机号码</td>
+    <td>使用情况</td>
+  </tr>
+  ##param2##
+</form>
+<form method="POST" action="" name="frmAppList" target="_blank">
+  <tr class="listtr2">
+    <td align="center" colspan="6"><input class="NormalSbt" type="button" value="短信设置" onclick="sub('/bin/hdnet.dll/syssmsmpsetex?UsrGid=##param8##&','hdUsrGid','z')">
+<input class="NormalSbt" type="button" value="栏目设置" onclick="sub('/bin/hdnet.dll/SysSmsServerAdminSet?UsrGid=##param8##&','hdUsrGid','y')"> <input type="button" value=" 刷新 " class="NormalSbt" onclick="location.reload()"></td>
+  </tr>
+  <input type="hidden" name="unknown">
+</form>
+</table>
+
+<script language="JavaScript">
+frmIntfList.CODE.value = '##param4##';
+frmIntfList.NAME.value = '##param5##';
+
+for (i = 0; i < frmIntfList.ATYPE.length; i++)
+  if (frmIntfList.ATYPE(i).value == '##param6##') frmIntfList.ATYPE(i).selected = true;
+
+for (i = 0; i < frmIntfList.ORDERBY.length; i++)
+  if (frmIntfList.ORDERBY(i).value == '##param7##') frmIntfList.ORDERBY(i).selected = true;
+</script>

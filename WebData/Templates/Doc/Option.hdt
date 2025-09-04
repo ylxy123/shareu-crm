@@ -1,0 +1,3 @@
+<HDLoop>
+<option value="<HDPrint Value=#usrgidex#>"><HDPrint Value=#usrnameex# Replace=#DBField2Text#>[<HDPrint Value=#usrcodeex# Replace=#DBField2Text#>]</option>
+</HDLoop>

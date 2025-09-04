@@ -1,0 +1,11 @@
+<HDLoop>
+Qingjia[i] = new Array(
+  '<HDPrint Value=#QingjiaFlowGid# Replace=#None#>',
+  '<HDPrint Value=#QingjiaSTime# Replace=#None#>',
+  '<HDPrint Value=#QingjiaETime# Replace=#None#>',
+  '<HDPrint Value=#QingjiaSort# Replace=#None#>',
+  '<HDPrint Value=#QingjiaDay# Replace=#None#>',
+  '<HDPrint Value=#QingjiaKaoPingUsrAssign# Replace=#None#>'
+);
+i++;
+</HDLoop>

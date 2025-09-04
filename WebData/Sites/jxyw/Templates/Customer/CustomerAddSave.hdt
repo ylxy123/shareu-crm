@@ -1,0 +1,6 @@
+<SCRIPT LANGUAGE="JavaScript">
+  alert('客户信息成功保存！');
+  if(window.opener != null) 
+    opener.location.reload();
+  window.close();
+</SCRIPT>

@@ -1,0 +1,517 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<style>
+input.navibutton {
+  width:42;
+  height:25;
+  font-family:宋体;
+  font-size:10pt;
+  font-weight:bold;
+  line-height:16pt;
+}
+
+a.navibutton2 {
+  border:1 solid #76A7DF;
+  background-color:#E6EDF7;
+  width:38;
+  height:22;
+  text-align:center;
+}
+
+a.navibutton2:hover {
+  background-color:#76A7DF;
+  border:1 solid navy;
+  color:white;
+}
+
+.frame {
+  background-color:#c1d3ea;
+  text-align:center;
+  border:1 solid #76A7DF;
+}
+
+.header {
+  background-color:#E6EDF7;
+  text-align:center;
+  padding:1;
+}
+
+.header_today {
+  background-color:#E6EDF7;
+  text-align:center;
+  padding:1;
+  font-weight:bold;
+  border-left:1 dotted #0080c0;
+  border-right:1 dotted #0080ff;
+}
+
+.header_holiday {
+  background-color:#E6EDF7;
+  color:red;
+  text-align:center;
+  padding:1;
+}
+
+.header_holiday_today {
+  background-color:#E6EDF7;
+  color:red;
+  text-align:center;
+  padding:1;
+  font-weight:bold;
+  border-left:1 dotted #0080c0;
+  border-right:1 dotted #0080ff;
+}
+
+td.header2 {
+  background-color:#E6EDF7;
+  text-align:center;
+  padding:1;
+  color:#808080;
+  line-height:10pt;
+  cursor:hand;
+}
+
+td.header2_hover {
+  background-color:#76A7DF;
+  text-align:center;
+  padding:1;
+  color:white;
+  line-height:10pt;
+  cursor:hand;
+}
+
+td.data {
+  background-color:white;
+  padding-left:1;
+  padding-right:1;
+  padding-top:5;
+  padding-bottom:5;
+  line-height:9pt;
+}
+
+td.data_notjoin {
+  background-color:#e7e7e7;
+  padding-left:1;
+  padding-right:1;
+  padding-top:5;
+  padding-bottom:5;
+  line-height:9pt;
+}
+
+td.data_holiday {
+  background-color:#ccffcc;
+  padding-left:1;
+  padding-right:1;
+  padding-top:5;
+  padding-bottom:5;
+  line-height:9pt;
+}
+
+td.data_qingjia {
+  background-color:#ffffa0;
+  padding-left:1;
+  padding-right:1;
+  padding-top:5;
+  padding-bottom:5;
+  line-height:9pt;
+}
+
+td.data_qingjia_partday {
+  background-color:#ffffdd;
+  padding-left:1;
+  padding-right:1;
+  padding-top:5;
+  padding-bottom:5;
+  line-height:9pt;
+}
+
+td.data_chuchai {
+  background-color:#ccffcc;
+  padding-left:1;
+  padding-right:1;
+  padding-top:5;
+  padding-bottom:5;
+  line-height:9pt;
+}
+
+td.data_chuchai_partday {
+  background-color:#f0fff0;
+  padding-left:1;
+  padding-right:1;
+  padding-top:5;
+  padding-bottom:5;
+  line-height:9pt;
+}
+
+td.data_qingjia_chuchai {
+  background-color:#ccff30;
+  padding-left:1;
+  padding-right:1;
+  padding-top:5;
+  padding-bottom:5;
+  line-height:9pt;
+}
+
+a.data {
+  color:black;
+}
+
+a.data:visited {
+  color:black;
+}
+
+a.data:hover {
+  color:blue;
+}
+
+font.data_time {
+  font-family:tahoma;
+  font-size:8pt;
+  padding-right:1;
+}
+
+font.notapproved {
+  color:red;
+  font-size:11pt;
+}
+
+a.linkbutton {
+  border:1 solid #76A7DF;
+  background-color:#E6EDF7;
+  width:80;
+  height:22;
+  text-align:center;
+}
+
+a.linkbutton:hover {
+  background-color:#76A7DF;
+  border:1 solid navy;
+  color:white;
+}
+
+</style>
+<script>
+//分割部门
+function RepeatString(s, count)
+{
+  var i, result;
+  result = '';
+  for (i = 0; i < count; i++)
+    result += s;
+  return result;
+}
+</script>
+<br>
+<center><div><font size=+1><B>员工假期看板</B></font></div></center>
+<table width=75% height=40 align=center cellpadding=2 cellspacing=0>
+<form name="frmQuery" method="get" action="##HDNet_AppName##/__ExplainModule">
+<input type="hidden" name="url" value="HrEmpHoliday">
+<input type="hidden" name="usrgid" value="<HDPrint Value=#UsrGid#>">
+  <tr>
+    <td>
+      部门查看范围：<B>部门</B>
+      <select name="Dept" onchange="frmQuery.submit()">
+        <script>
+        <HDPrint Value=#DeptList# Replace=#None#>
+        </script>
+      </select>
+      &nbsp;&nbsp;<B>年度</B>
+      <select name="txtYear" onchange="frmQuery.submit()">
+        <script>
+          var CurYear = '<HDPrint Value=#CurYear# Replace=#DBField2Js#>';
+          for (i = 0; i < 5; i++)
+            document.write('<option value=' + (CurYear - i) + '>' + (CurYear - i) + '</option>');
+        </script>
+      </select>
+    </td>
+    <td align=right>
+      <table cellspacing=0 cellpadding=0 >
+        <tr>
+          <td><b>&nbsp;&nbsp;&nbsp;</b></td>
+          <HDIF EqualNot(<HDPrint Value=#HoRt#>, 0 )>
+          <td><a class="linkbutton" href="##HDNet_AppName##/__ExplainModule?Url=HrEmpHolidayYearSet&UsrGid=<HDPrint Value=#UsrGid#>&Type=带薪假期" target="_blank" onclick ="if (!confirm('你确定要进行带薪假期初始化操作?\n 1.重新计算带薪假期，节假日调休，项目休假，病假假期天数。\n 2.累计节假日，学车假，产前检查，哺乳假的有效假期天数。')) return false;">假期<br>年度初始化</a></td>
+          <td></td>
+          </HDIF>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</form>
+</table>
+
+<script>
+//初始化查询面板
+var Dept = '<HDPrint Value=#Dept# Replace=#DBField2Js#>';
+var Year = '<HDPrint Value=#txtYear# Replace=#DBField2Js#>';
+/*
+frmQuery.Dept.value = Dept;
+frmQuery.txtYear.value = Year;
+
+*/
+for (i = 0; i < frmQuery.Dept.options.length; i++)
+  if (frmQuery.Dept.options[i].value == Dept)
+  {
+    frmQuery.Dept.options[i].selected = true;
+    break;
+  }
+
+for (i = 0; i < frmQuery.txtYear.options.length; i++)
+  if (frmQuery.txtYear.options[i].value == Year)
+  {
+    frmQuery.txtYear.options[i].selected = true;
+    break;
+  }
+
+function GetDeptEmpCount(DeptName)
+{
+  var i, iCount;
+  
+  iCount = 0;
+  for (i = 0; i < Emp.length; i++)
+    if (Emp[i][2] == DeptName)
+      iCount++;
+
+  return iCount;
+}
+</script>
+
+<script>
+function dept_click()
+{
+  var currentTR = event.srcElement.parentNode;
+  var currentTable = currentTR.parentNode;
+  
+  if (currentTR.rowIndex > 2)
+  {
+    if (currentTable.rows[currentTR.rowIndex - 1].style.display == 'none')
+      currentTable.rows[currentTR.rowIndex - 1].style.display = '';
+    else
+      currentTable.rows[currentTR.rowIndex - 1].style.display = 'none';
+  }
+}
+
+//员工数据
+var Emp = new Array();
+i = 0;
+<HDLoop>
+Emp[i] = new Array(
+  '<HDPrint Value=#EmpUsrGid# Replace=#None#>',
+  '<HDPrint Value=#EmpName# Replace=#None#>',
+  '<HDPrint Value=#EmpDeptName# Replace=#None#>',
+  '<HDPrint Value=#EmpGid# Replace=#None#>',
+  '<HDPrint Value=#EmpJoinDate# Replace=#None#>',
+  '<HDPrint Value=#Fate1# Replace=#None#>',
+  '<HDPrint Value=#Fate2# Replace=#None#>',
+  '<HDPrint Value=#Fate3# Replace=#None#>',
+  '<HDPrint Value=#Fate4# Replace=#None#>',
+  '<HDPrint Value=#Fate5# Replace=#None#>',
+  '<HDPrint Value=#Fate6# Replace=#None#>',
+  '<HDPrint Value=#Fate7# Replace=#None#>',
+  '<HDPrint Value=#LastDate1# Replace=#None#>',
+  '<HDPrint Value=#LastDate2# Replace=#None#>',
+  '<HDPrint Value=#LastDate3# Replace=#None#>',
+  '<HDPrint Value=#SFate1# Replace=#None#>',
+  '<HDPrint Value=#SFate2# Replace=#None#>',
+  '<HDPrint Value=#SFate3# Replace=#None#>',
+  '<HDPrint Value=#SFate4# Replace=#None#>',
+  '<HDPrint Value=#SFate5# Replace=#None#>',
+  '<HDPrint Value=#SFate6# Replace=#None#>',
+  '<HDPrint Value=#SFate7# Replace=#None#>',
+  '<HDPrint Value=#Fate8# Replace=#None#>',
+  '<HDPrint Value=#Fate9# Replace=#None#>',
+  '<HDPrint Value=#SFate8# Replace=#None#>',
+  '<HDPrint Value=#SFate9# Replace=#None#>'
+
+);
+i++;
+</HDLoop>
+document.write('<table class="frame" align=center width=75% cellpadding=0 cellspacing=1>');
+document.write('<col width="1%">');
+document.write('<col width="10%">');
+document.write('<col width="10%">');
+document.write('<col width="10%">');
+document.write('<col width="10%">');
+document.write('<col width="10%">');
+document.write('<col width="10%">');
+document.write('<col width="10%">');
+document.write('<col width="15%">');
+document.write('<col width="15%">');
+document.write('<col width="15%">');
+document.write('<tr>');
+document.write('<td class="header">&nbsp;</td><td class="header"><B>员工姓名</B></td><td  colspan=13 class="header"><B>假期类别</B></td>');
+document.write('</tr>');
+
+document.write('<tr>');
+document.write('<td class="header">&nbsp;</td><td class="header">&nbsp;</td><td style="background-color:#76A7DF"><B>带薪休假</B></td><td style="background-color:#76A7DF"><B>节假日调休</B><br>有效期至本年</td><td style="background-color:#76A7DF"><B>节假日调休</B><br>有效期至下年</td><td style="background-color:#76A7DF"><B>项目休假</B><br>有效期至本年</td><td style="background-color:#76A7DF"><B>项目休假</B><br>有效期至下年</td><td class="header" style="background-color:#ffe8ff"><B>病假</B></td><td class="header" style="background-color:#ffe8ff"><B>产前检查</B></td></td><td class="header" style="background-color:#ffe8ff"><B>哺乳假</B></td>');
+document.write('</tr>');
+
+var DeptStr, PrevDept = '';
+for (i = 0; i < Emp.length; i++)
+{
+  if (Emp[i][2] != PrevDept)
+  {
+    DeptStr = '<td rowspan=' + GetDeptEmpCount(Emp[i][2]) + ' class="header2" title="显示或隐藏假期标题" '
+      + ' onclick="dept_click()" onmouseover="this.className=\'header2_hover\'" onmouseleave="this.className=\'header2\'">'
+      + Emp[i][2] + '</td>';
+    if (PrevDept != '')
+    {
+      document.write('<tr style="display:none">');
+      document.write('<td class="header">&nbsp;</td><td class="header">&nbsp;</td><td style="background-color:#76A7DF"><B>带薪休假</B></td><td style="background-color:#76A7DF"><B>节假日调休</B><br>有效期至本年</td><td style="background-color:#76A7DF"><B>节假日调休</B><br>有效期至下年</td><td style="background-color:#76A7DF"><B>项目休假</B><br>有效期至本年</td><td style="background-color:#76A7DF"><B>项目休假</B><br>有效期至下年</td><td class="header" style="background-color:#ffe8ff"><B>病假</B></td><td class="header" style="background-color:#ffe8ff"><B>产前检查</B></td><td class="header" style="background-color:#ffe8ff"><B>哺乳假</B></td>');
+      document.write('</tr>');
+    }
+    PrevDept = Emp[i][2];
+  }
+  else
+    DeptStr = '';
+  document.write('<tr>' + DeptStr);
+  document.write('<td class= "header"><a href="##HDNet_AppName##/__ExplainModule?UsrGid=<HDPrint Value=#UsrGid#>&url=HREmpStateHistory&Gid='
+    + Emp[i][0] + '" target=_blank>' + Emp[i][1] + '</a></td><td class = "data" onmouseover="this.className=\'data_holiday\';" ondblclick="ModDateInfo('+ Emp[i][5] +',\''+ Emp[i][1] +'\',\'带薪休假\',\'' + Emp[i][3] +'\',\'Fate1\');" onmouseleave="this.className=\'data\'" >' + Emp[i][15] + '</td><td class = "data" onmouseover="this.className=\'data_holiday\';" ondblclick="ModDateInfo('+ Emp[i][6] +',\''+ Emp[i][1] +'\',\'节假日调休（本年）\',\'' + Emp[i][3] +'\',\'Fate2\');" onmouseleave="this.className=\'data\'" >' + Emp[i][16] + '</td><td class = "data" onmouseover="this.className=\'data_holiday\';" ondblclick="ModDateInfo('+ Emp[i][22] +',\''+ Emp[i][1] +'\',\'节假日调休（下年）\',\'' + Emp[i][3] +'\',\'Fate8\');" onmouseleave="this.className=\'data\'" >' + Emp[i][24] + '</td><td class = "data" onmouseover="this.className=\'data_holiday\';" ondblclick="ModDateInfo('+ Emp[i][7] +',\''+ Emp[i][1] +'\',\'项目休假（本年）\',\'' + Emp[i][3] +'\',\'Fate3\');" onmouseleave="this.className=\'data\'" >' + Emp[i][17] + '</td><td class = "data" onmouseover="this.className=\'data_holiday\';" ondblclick="ModDateInfo('+ Emp[i][23] +',\''+ Emp[i][1] +'\',\'项目休假（下年）\',\'' + Emp[i][3] +'\',\'Fate9\');" onmouseleave="this.className=\'data\'" >' + Emp[i][25] + '</td><td class = "data" onmouseover="this.className=\'data_holiday\';" ondblclick="ModDateInfo('+ Emp[i][8] +',\''+ Emp[i][1] +'\',\'病假\',\'' + Emp[i][3] +'\',\'Fate4\');" onmouseleave="this.className=\'data\'" >' + Emp[i][18] + '</td><td class = "data" onmouseover="this.className=\'data_holiday\';" ondblclick="ModDateInfo('+ Emp[i][10] +',\''+ Emp[i][1] +'\',\'产前检查\',\'' + Emp[i][3] +'\',\'Fate6\');" onmouseleave="this.className=\'data\'" >' + Emp[i][20] + Emp[i][13] + '</td><td class = "data" onmouseover="this.className=\'data_holiday\';" ondblclick="ModDateInfo('+ Emp[i][11] +',\''+ Emp[i][1] +'\',\'哺乳假\',\'' + Emp[i][3] +'\',\'Fate7\');" onmouseleave="this.className=\'data\'" >' + Emp[i][21] + Emp[i][14] +'</td>');
+  document.write('</tr>');
+}
+document.write('</table>');
+</script>
+<br>
+<table width=75% align=center cellspacing=0 cellpadding=0>
+  <tr>
+    <td width=60% align=left>
+      <table cellspacing=0 cellpadding=0>
+        <tr>
+          <td rowspan=3><b>完整的图例:&nbsp;&nbsp;&nbsp;</b></td>
+          <td width=68 align=center style="border:1 solid #c1d3ea;background:#76A7DF">&nbsp;正常假类&nbsp;</td>
+          <td width=10>&nbsp;</td>
+          <td width=68 align=center style="border:1 solid #c1d3ea;background:#ffe8ff">&nbsp;特殊假类&nbsp;</td>
+        </tr>
+      </table>
+    </td>
+    <td width=40% align=right>
+      <table cellspacing=0 cellpadding=0 style="display:none">
+        <tr>
+          <td><b>相关链接:&nbsp;&nbsp;&nbsp;</b></td>
+          <td><a class="linkbutton" href="##HDNet_AppName##/WFFlowPage?UsrGid=<HDPrint Value=#UsrGid#>&Url=HD_Holiday_T1&ModelCode=HD_Holiday" target=_blank>我要申请假期</a></td>
+          <td width=10></td>
+          <td><a class="linkbutton" href="##HDNet_AppName##/WFFlowPage?UsrGid=<HDPrint Value=#UsrGid#>&Url=HD_QingJiaV2_T1&ModelCode=HD_QingJiaV2" target=_blank>我要请假</a></td>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+<br>
+<HDIF EqualNot(<HDPrint Value=#ModRt2#>, 0 )>
+<table name="HolidaySet" class="Frame" align=center width=75% cellpadding=0 cellspacing=1>
+  <tr>
+    <td width=12% align=left class="header">&nbsp;&nbsp;<B>假期设置</B>  </td>
+    <td width=88% align=left class="data">&nbsp;&nbsp;<FONT COLOR="red"><B>>></B></FONT><a href="##HDNet_AppName##/__ExplainModule?Url=HrEmpHolidaySet&UsrGid=<HDPrint Value=#UsrGid#>" target="_blank">&nbsp;假期权限配置</a></td>
+  </tr>
+</table>
+<br>
+</HDIF>
+<script>
+  //显示修改框
+  if ('<HDPrint Value=#ModRt#>' > 0)
+  {
+    document.write("<DIV id=MovedDiv style='right:20px;POSITION:absolute;top:450px;background:#E6EDF7;width:190px;display:none'><a href='#top'>&nbsp;&nbsp;<<返回顶部</a><br><table width=85% align=center cellspacing=0 cellpadding=0><tr><td><div id='ModTitle'>新选择修改内容</div></td></tr><tr><td><INPUT TYPE='text' NAME='ModDate' maxlength=6 style='20px' onkeypress='return Savebox(document.all.ModSave)' ></td></tr><tr><td><B>回车即刻保存</B><INPUT TYPE='button' value='保存' onclick='Save();'>&nbsp;<INPUT TYPE='button' value='关闭' onclick='CloseWin();'><INPUT TYPE='hidden' name ='ModHoUsrGid'><INPUT TYPE='hidden' name ='ModHoType'></td></tr></table></div>");
+    var lastScrollY=0;
+    function backtop()
+    {
+      diffY=document.body.scrollTop;
+      percent=.1*(diffY-lastScrollY);
+      if(percent>0)
+      {
+        percent=Math.ceil(percent);
+      }
+      else
+      {
+        percent=Math.floor(percent);
+      }
+      document.all.MovedDiv.style.pixelTop+=percent;
+      lastScrollY=lastScrollY+percent;
+    }
+    window.setInterval("backtop()",10);
+    
+  }
+
+  //显示修改数据信息
+  function ModDateInfo(HDate,HName,HType,HGid,HTCode)
+  {
+    if ('<HDPrint Value=#ModRt#>' > 0)
+    {
+      document.all.MovedDiv.style.display = '';
+      document.all.ModHoUsrGid.value  = HGid;
+      document.all.ModHoType.value  = HTCode;
+      document.all.ModTitle.innerHTML = '您正在修改<br><b>' + HName + '</b>的<b>' + HType + '</b>信息';
+      document.all.ModDate.value = HDate;
+      document.all.ModDate.focus();
+      document.all.ModDate.select();
+    }
+  }
+
+  //保存需要修改的数据
+  function ModDate()
+  {
+    //保存数据
+    http.open('Get', '##HDNet_AppName##/__ExplainAjax?Url=HrEmpHoliday&UsrGid=<HDPrint Value=#UsrGid#>&OpAtype=2&txtHoUsrGid=' + document.all.ModHoUsrGid.value + '&Fate=' + document.all.ModDate.value + '&FateType=' + document.all.ModHoType.value + '&Year=' + document.all.txtYear.value +'', true);
+    http.onreadystatechange = ReturnInfo;
+    http.send(null);
+  }
+
+
+  //Ajax数据保存
+  function ReturnInfo()
+  {
+    if(http.readyState == 4)
+    {
+      if(http.status == 200)
+      {
+        if(http.responseText != '')
+        {
+		       alert('数据保存成功！');
+           location.reload();
+        }
+      }
+    }
+  }
+
+  //回车操作
+  function Savebox(obj)
+  {
+    if (event.keyCode == 13)
+    {
+      if (!isNumber(document.all.ModDate.value))
+      {
+        alert('填写数值类型数据！');
+        document.all.ModDate.focus();
+        document.all.ModDate.select();
+        return false;
+      }
+      ModDate();
+      document.all.MovedDiv.style.display = 'none';
+      return false;
+    }
+  }
+
+
+  //保存
+  function Save()
+  {
+    if (!isNumber(document.all.ModDate.value))
+    {
+      alert('填写数值类型数据！');
+      document.all.ModDate.focus();
+      document.all.ModDate.select();
+      return false;
+    }
+    ModDate();
+    document.all.MovedDiv.style.display = 'none';
+    return false;
+  }
+
+  //关闭窗口
+  function CloseWin()
+  {
+    document.all.MovedDiv.style.display = 'none';
+  }
+
+
+</script>
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               

@@ -1,0 +1,92 @@
+[Permission]
+SQL1=select 1 from hr_emp where entgid=__ENTGID__ and gid=##GID##
+Remind1=您要修改的员工信息不存在！
+SQL6=select 1 from hr_emp where entgid=__ENTGID__ and gid <> ##GID## and stat in (0,1) and code=##CODE##
+Remind6=您要修改的员工的工号信息已存在，不能修改！
+
+
+LIMIT1=CODE
+LIMITDesc1=not CheckCodeValid
+LIMITRemind1=用户代码仅能包含字母、数字、下划线，请重新填写！
+
+LIMIT2=STATURE
+LIMITDesc2=not isInt
+LIMITRemind2=身高不是整数！
+
+LIMIT3=DEPTGID
+LIMITDesc3=StringSize[,0]
+LIMITRemind3=请选择用户所在部门！
+
+LIMIT4=STAT
+LIMITDesc4=StringSize[,0]
+LIMITRemind4=请选择用户状态！
+
+LIMIT5=EMAIL
+LIMITDesc5=not CheckEmail
+LIMITRemind5=邮件拼写不正确
+
+LIMIT6=GID
+LIMITDesc6=StringSize[,0]
+LIMITRemind6=没有通过正常途径使用本功能！
+
+[Master]
+SQL=
+Count=
+Insert=
+Update=
+
+[Detail]
+SQL1=
+Count=
+Insert=
+Update=
+Delete=
+
+[Where]
+
+
+
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+SQL1=update hr_emp set CODE=##CODE##,NAME=##NAME##,DEPTGID=##DEPTGID##,SEX=##SEX##,POSITIONLEVEL=##POSITIONLEVEL##,POSITION=##POSITION##,WORKADDRESS=##WORKADDRESS##,SHIFT=##SHIFT##,PHONE=##PHONE##,BP=##BP##,MOBILEPHONE=##MOBILEPHONE##,EMAIL=##EMAIL##, STAT=##STAT## where gid=##GID## and entgid=__ENTGID__
+SQL2= update hr_emp set IDCARD=##IDCARD##,DRIVECARD=##DRIVECARD##,PASSPORT=##PASSPORT##,FILECODE=##FILECODE##,DOCADDRESS=##DOCADDRESS##,DOCTIME=to_date(##DOCTIME##,'yyyy.mm.dd') where gid=##GID## and entgid=__ENTGID__
+SQL3= update hr_emp set STATURE=##STATURE##,MARRIEDDATE=to_date(##MARRIEDDATE##,'yyyy.mm.dd'),ENAME=##ENAME##,OLDNAME=##OLDNAME##,HOMETOWN=##HOMETOWN##,HOMEPLACE=##HOMEPLACE##,BIRTHDAY=to_date(##BIRTHDAY##,'yyyy.mm.dd'),HEALTH=##HEALTH##,POLITICAL=##POLITICAL##,RTDAY=to_date(##RTDAY##,'yyyy.mm.dd'),RDDAY=to_date(##RDDAY##,'yyyy.mm.dd'),NATION=##NATION##,LIVEADDRESS=##LIVEADDRESS##,ZIPCODE=##ZIPCODE##,PERSONALTEL=##PERSONALTEL##,DOMICILE=##DOMICILE##,CURHK=##CURHK##,CURHKZIPCODE=##CURHKZIPCODE##,HOBBY=##HOBBY##,ISMARRIED=##ISMARRIED## where gid=##GID## and entgid=__ENTGID__
+SQL4= update hr_emp set EDUCATION=##EDUCATION##,SCHOOL=##SCHOOL##,MAJOR=##MAJOR##,GRDATE=to_date(##GRDATE##,'yyyy.mm.dd'),LANGUAGE=##LANGUAGE##,HOWINLANGUAGE=##HOWINLANGUAGE##,COMPUTER=##COMPUTER##,ZHICHENG=##ZHICHENG##,EVALUATE=##EVALUATE##,EXPECT=##EXPECT##  where gid=##GID## and entgid=__ENTGID__
+SQL5=update hr_emp set OLDORG=##OLDORG##,OLDORGADDRESS=##OLDORGADDRESS##,OLDORGTEL=##OLDORGTEL##,OLDORGDATE=to_date(##OLDORGDATE##,'yyyy.mm.dd'),WORKRELATION=##WORKRELATION##,WORKSTARTDATE=to_date(##WORKSTARTDATE##,'yyyy.mm.dd'),JOINDATE=to_date(##JOINDATE##,'yyyy.mm.dd'),ZHUANZHENGDATE=to_date(##ZHUANZHENGDATE##,'yyyy.mm.dd'),LEAVEDATE=to_date(##LEAVEDATE##,'yyyy.mm.dd'),LEAVEREASON=##LEAVEREASON##,PROBATION=##PROBATION## where gid=##GID## and entgid=__ENTGID__
+SQL6=update hr_emp set SALARYCARD=##SALARYCARD##,HEALTHCARD=##HEALTHCARD##,OLDAGECARD=##OLDAGECARD##,PUBLICCARD=##PUBLICCARD##,ACCOUNTCARD=##ACCOUNTCARD##,SALARY=##SALARY##,CURRENCY=##CURRENCY##,PAYTYPE=##PAYTYPE##,TAX=##TAX##,VACATION=##VACATION##,FULI=##FULI##,FULI_STARTDATE=to_date(##FULI_STARTDATE##,'yyyy.mm.dd'),COMPANY_NAME=##COMPANY_NAME##,COMPANY_SHEBAO=##COMPANY_SHEBAO##,COMPANY_NONGBAO=##COMPANY_NONGBAO##,COMPANY_XUHAO=##COMPANY_XUHAO##,FULI_ENDDATE=to_date(##FULI_ENDDATE##,'yyyy.mm.dd') where gid=##GID## and entgid=__ENTGID__
+SQL7=update hr_emp set JOINMETHOD=##JOINMETHOD##,RCMNAME=##RCMNAME##,RCMTEL=##RCMTEL##,RCMRLT=##RCMRLT##,URGENCY=##URGENCY##,MEMO=##MEMO## where gid=##GID## and entgid=__ENTGID__
+
+AttachSqlDel=update hr_emp set Photo = '' where EntGid=##EntGid## and Gid=##GID##
+AttachSqlAdd1=update hr_emp set Photo = @@FilePath@@ where EntGid=##EntGid## and Gid=##GID##
+
+[Title]
+Text1=
+Text2=
+Text3=
+Text4=
+Text5=
+log=修改用户##NAME##信息成功
+ChangePage=0
+PageKind=0
+showsql=1
+
+AttachCtrl=Photo
+AttachPath=Photo
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=

@@ -1,0 +1,2 @@
+<script>alert("修改扩展资料成功！");</script>
+<script>location.replace("##HDNet_AppName##/__ExplainModule?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Input#>&url=HrList");</script>

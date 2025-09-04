@@ -1,0 +1,5 @@
+<SCRIPT LANGUAGE="JavaScript">
+alert('成功设置文章属性！');
+if (window.opener!=null) window.opener.location.reload();
+window.close();
+</SCRIPT>

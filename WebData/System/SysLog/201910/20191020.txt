@@ -1,0 +1,20 @@
+10:08:16	系统错误:【ORA-00911: 无效字符; in ParseAddtionalSQL; in ParseAddtional】。对应Sql：insert into YW_Customer(EntGid, Gid, CreateDate, CreateUsrGid, CreateUsrCode, CreateUsrName, LastUpdDate, LastUpdUsrGid, LastUpdUsrCode, LastUpdUsrName, Stat, CustName, LinkName, Telephone, Industry, Email, Address, Memo, AMUsrGid, AMUsrCode, AMUsrName, Source) values ('20000000000000000000000000000001', '62F472E9975642E194A0454C4D4F6C1E', sysdate, '2AB4562E76344852956A6AEDEEC4E1AE', 'admin', '管理员', sysdate, '2AB4562E76344852956A6AEDEEC4E1AE', 'admin', '管理员', ##selStat##, '测试', '客户联系人', '18105737301', ##Industry##, ##Email##, ##Address##, ##Memo##, '2AB4562E76344852956A6AEDEEC4E1AE', 'admin', '管理员', ##Source##)
+
+10:14:51	系统错误:【ORA-00911: 无效字符; in ParseAddtionalSQL; in ParseAddtional】。对应Sql：insert into YW_Customer(EntGid, Gid, CreateDate, CreateUsrGid, CreateUsrCode, CreateUsrName, LastUpdDate, LastUpdUsrGid, LastUpdUsrCode, LastUpdUsrName, Stat, CustName, LinkName, Telephone, Industry, Email, Address, Memo, AMUsrGid, AMUsrCode, AMUsrName, Source) values ('20000000000000000000000000000001', 'E8315920DD284B32B57B32DAA23FB6EE', sysdate, '2AB4562E76344852956A6AEDEEC4E1AE', 'admin', '管理员', sysdate, '2AB4562E76344852956A6AEDEEC4E1AE', 'admin', '管理员', ##selStat##, '测试', '客户联系人', '18105737301', ##Industry##, ##Email##, ##Address##, ##Memo##, '2AB4562E76344852956A6AEDEEC4E1AE', 'admin', '管理员', ##Source##)
+
+10:38:25	系统错误:【<script>alert('您没有选择正确的客户信息！')</script><script>history.back();</script>您没有选择正确的客户信息！】。对应Sql：select 1 from YW_Customer where EntGid = '20000000000000000000000000000001' and Gid = '^^CustGid^^'
+
+10:42:52	系统错误:【<script>alert('您没有选择正确的客户信息！')</script><script>history.back();</script>您没有选择正确的客户信息！】。对应Sql：select 1 from YW_Customer where EntGid = '20000000000000000000000000000001' and Gid = '^^CustGid^^'
+
+10:44:47	系统错误:【<script>alert('您没有选择正确的客户信息！')</script><script>history.back();</script>您没有选择正确的客户信息！】。对应Sql：select 1 from YW_Customer where EntGid = '20000000000000000000000000000001' and Gid = '^^CustGid^^'
+
+10:45:04	系统错误:【<script>alert('您没有选择正确的客户信息！')</script><script>history.back();</script>您没有选择正确的客户信息！】。对应Sql：select 1 from YW_Customer where EntGid = '20000000000000000000000000000001' and Gid = '^^CustGid^^'
+
+10:45:37	系统错误:【<script>alert('您没有选择正确的客户拜访记录！')</script><script>history.back();</script>您没有选择正确的客户拜访记录！】。对应Sql：select 1 from YW_Customer_Visit where EntGid = '20000000000000000000000000000001' and Gid = '^^CustGid^^'
+
+11:16:05	系统错误:【<script>alert('您没有选择正确的客户信息！')</script><script>history.back();</script>您没有选择正确的客户信息！】。对应Sql：select 1 from YW_Customer where EntGid = '20000000000000000000000000000001' and Gid = '^^CustGid^^'
+
+11:21:47	系统错误:【<script>alert('无法修改状态为已结束的拜访记录！')</script><script>history.back();</script>无法修改状态为已结束的拜访记录！】。对应Sql：select 1 from YW_Customer_Visit where EntGid = '20000000000000000000000000000001' and Gid = '676B53BE946745CF877B784140B63FC9' and Stat = '已结束'
+
+11:22:22	系统错误:【<script>alert('无法修改状态为已结束的拜访记录！')</script><script>window.close();</script>无法修改状态为已结束的拜访记录！】。对应Sql：select 1 from YW_Customer_Visit where EntGid = '20000000000000000000000000000001' and Gid = '676B53BE946745CF877B784140B63FC9' and Stat = '已结束'
+

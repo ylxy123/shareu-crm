@@ -1,0 +1,54 @@
+[Permission]
+SQL6=select 1 from usr where EntGid = __ENTGID__ and lower(Code) = lower('^^txtUsrCode^^')
+Remind6=该用户代码已被本企业中其他用户使用。<SCRIPT LANGUAGE="JavaScript">alert('该用户代码已被本企业中其他用户使用。'); history.back();</SCRIPT>
+SQL7=select 1 from usr_alias where EntGid = __ENTGID__ and lower(Code) = lower('^^txtUsrCode^^')
+Remind7=该用户代码已被本企业中其他(别名)用户使用。<SCRIPT LANGUAGE="JavaScript">alert('该用户代码已被本企业中其他(别名)用户使用。'); history.back();</SCRIPT>
+
+DEFAULT1=chkStoped
+DEFAULTValue1=20
+
+DEFAULT2=chkLocked
+DEFAULTValue2=20
+
+[Master]
+SQL=
+
+[Detail]
+
+
+[Where]
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+
+[AddtionalSQL]
+;插入用户到用户表
+SQL1=insert into Usr (EntGid, gid, code, name, stat, alevel, phone, email, sessionexpire, password, stoped, locked, limitbdate, limitedate, memo) values(__ENTGID__, ##Gid##, ##txtUsrCode##, ##txtUsrName##, 10, 30, ##txtPhone##, ##txtEmail##, ##txtSessionExpire##*60, Nvl(##psdUsrPassword##, '123456'), ##chkStoped##, ##chkLocked##, to_date(##txtLimitBDate##, 'yyyy.mm.dd hh24:mi:ss'), to_date(##txtLimitEDate##, 'yyyy.mm.dd hh24:mi:ss'), ##txtMemo##)
+SQL2=update usr set stoped = '10' where EntGid = __ENTGID__ and Gid = ##Gid## and ##RemainUsrAdd## < 0
+
+;插入用户到别名表
+SQL3=insert into Usr_Alias (EntGid, Gid, Code, Password) values(__ENTGID__, ##Gid##, ##txtUsrCode##, Nvl(##psdUsrPassword##, '123456'))
+
+;插入用户到用户权限表
+LoopSQL3=insert into Usr_Rt (EntGid, UsrGid, RTID, Atype) select __ENTGID__, ##Gid##, id, 10 from rt where name = ##%chkRT%## and aType = ##%chkRTAType%##
+
+;插入用户到全体用户组
+SQL4=insert into Org_Usr (EntGid, OrgGid, UsrGid) select __ENTGID__, Gid, ##Gid## from org where Atype = 10 and EntGid = __ENTGID__
+
+[Title]
+Text1=系统-用户信息新增保存
+
+Log=^^WriteLog^^
+
+[Link]
+URL1=
+URL2=

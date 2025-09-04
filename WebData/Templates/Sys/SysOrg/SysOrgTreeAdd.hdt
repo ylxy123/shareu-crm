@@ -1,0 +1,144 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/common.js)##"></script>
+
+<form name="frmSysOrgAdd" method="Post">
+  <table cellspacing="1" cellpadding="0" valign="top" class="NewTb" style="width:100%" align="center">
+    <col width="15%">
+    <col width="35%">
+    <col width="15%">
+    <col width="35%">
+    <tr class="NewTr1">
+      <td colspan="4">
+        <B>组织信息新增</B>
+      </td>
+    </tr>
+    <tr class="NewTr3">
+      <td class="NewTd2">上级组织对象</td>
+      <td class="NewTd3" colspan="3">[<HDPrint Value=#OrgCode#>]<HDPrint Value=#OrgName#></td>
+    </tr>
+    <tr class="NewTr3">
+      <td class="NewTd2">组织代码</td>
+      <td class="NewTd3">
+        <input type="text" name="txtCode" style="width:180" maxlength="128" value="">
+        <FONT color="red">*仅能包含字母、数字、下划线</FONT>
+      </td>
+      <td class="NewTd2">组织名称</td>
+      <td class="NewTd3"><input type="text" name="txtName" style="width:180" maxlength="128" value="">
+        <FONT color="red">*</FONT>
+      </td>
+    </tr>
+    <tr class="NewTr3">
+      <td class="NewTd2">是否允许删除</td>
+      <td class="NewTd3"><input type="checkbox" name="chkIsDel" value="10"></td>
+      <td class="NewTd2">是否包含有效用户</td>
+      <td class="NewTd3"><input type="checkbox" name="chkIsUsr" value="10" checked></td>
+    </tr>
+
+    <tr class="NewTr3">
+      <td class="NewTd2">根组织类别</td>
+      <td class="NewTd3">
+        <HDPrint Value=#Name#>
+        <input type="hidden" name="RootGroupSort" value="<HDPrint Value=#ID#>">
+      </td>
+      <td class="NewTd2">组织类别</td>
+      <td class="NewTd3" id="td_OrgSort">
+        <select name="selOrgSort" style="width:180">
+          <option value="">--请选择--</option>
+        </select><font color="red">*</font>
+      </td>
+    </tr>
+    <tr id="dept" style="display:none">
+      <td class="NewTd2">部门性质</td>
+      <td class="NewTd3">
+        <select id="dept" name="selDeptType" style="width:180">
+          <option value="10">总部</option>
+          <option value="20">门店</option>
+          <option value="30">供应商</option>
+          <option value="40">区域</option>
+          <option value="50">公司</option>
+        </select><font color="red">*</font>
+      </td>
+    </tr>
+    <tr id="dept" style="display:none">
+      <td class="NewTd2">地址</td>
+      <td class="NewTd3"><input type="text" name="txtAddress" style="width:180" maxlength="128"></td>
+    </tr>
+    <tr id="dept" style="display:none">
+      <td class="NewTd2">电话</td>
+      <td class="NewTd3"><input type="text" name="txtPhone" style="width:180" maxlength="128"></td>
+    </tr>
+    <tr id="dept" style="display:none">
+      <td class="NewTd2">传真</td>
+      <td class="NewTd3"><input type="text" name="txtFaxNo" style="width:180" maxlength="128"></td>
+    </tr>
+    <tr id="dept" style="display:none">
+      <td class="NewTd2">联系人</td>
+      <td class="NewTd3"><input type="text" name="txtContactor" style="width:180" maxlength="128"></td>
+    </tr>
+    <HDIF EqualNot(<HDPrint Value=#ID#>, 2000)>
+      <tr class="NewTr3" id="common" style="display:none">
+        <td class="NewTd2">备注</td>
+        <td class="NewTd3"><input type="text" name="txtMemo" style="width:180" maxlength="128"></td>
+      </tr>
+    </HDIF>
+    <tr class="NewTr1">
+      <td colspan="4" >
+        <input type="hidden" name="IsEx" value="<HDPrint Value=#IsEx# Replace=#DBField2Input#>">
+        <input type="hidden" name="OrgLayerCode" value="<HDPrint value=#OrgLayerCode#>">
+        <input type="hidden" name="ParentGid" value="<HDPrint Value=#OrgGid#>">
+        <input class="NormalSbt" type="button" value=" 保存 " onclick="return CheckSubmit()">&nbsp;&nbsp;
+        <input class="NormalSbt" type="button" value=" 返回 " onclick="history.back()">
+      </td>
+    </tr>
+  </table>
+</form>
+
+<HDPrint Value=#OrgSort# Replace=#None#>
+
+<script language="JavaScript">
+
+  var sTemp;
+  var obj;
+  var i;
+
+ sTemp = '<select name="selOrgSort" style="width:180">';
+
+  for(i = 0; i < document.all.SysOrgSort.length; i++)
+  {
+    if(document.all.RootGroupSort.value.substr(0,3) == document.all.SysOrgSort.options[i].value.substr(0,3))
+    {
+      sTemp = sTemp + '<option value="' + document.all.SysOrgSort.options[i].value + '">'
+              + document.all.SysOrgSort.options[i].text + '</option>';
+    }
+  }
+  sTemp = sTemp + '</select><font color="red">*</font>';
+  document.all.td_OrgSort.innerHTML = sTemp;
+
+function CheckSubmit()
+{
+  if (frmSysOrgAdd.txtCode.value == '')
+  {
+    alert('组织代码不能为空！');
+    frmSysOrgAdd.txtCode.focus();
+    return false;
+  }
+
+  //if (!isCode(frmSysOrgAdd.txtCode, '组织代码')) return false;
+
+  if (frmSysOrgAdd.txtName.value == '')
+  {
+    alert('请填写组织名称！');
+    frmSysOrgAdd.txtName.focus();
+    return false;
+  }
+
+  if (frmSysOrgAdd.selOrgSort.value == '')
+  {
+    alert('请选择组织类别！');
+    frmSysOrgAdd.selOrgSort.focus();
+    return false;
+  }
+
+  frmSysOrgAdd.action = '##HDNet_AppName##/__ExplainModule?Url=SysOrgTreeAddSave&UsrGid=<HDPrint value=#UsrGid#>';
+  frmSysOrgAdd.submit();
+}
+</script>

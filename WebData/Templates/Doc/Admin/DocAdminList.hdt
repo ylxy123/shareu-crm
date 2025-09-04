@@ -1,0 +1,248 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+
+<form name="frmDoc" method="post" action="">
+<table class=searchtb  cellpadding="0" cellspacing="0">
+	<col style="padding-left:4px;width:10%">
+	<col style="padding-left:4px;width:15%">
+	<col style="padding-left:4px;width:10%">
+	<col style="padding-left:4px;width:15%">
+	<col style="padding-left:4px;width:10%">
+	<col style="padding-left:4px;width:15%">
+	<col style="padding-left:4px;width:10%">
+	<col style="padding-left:4px;width:15%">
+
+	<tr class=searchtr2> 
+		<td colspan="8" >&nbsp;公告系统管理</td>
+	</tr>
+	<tr class="searchtr3">
+		<td nowrap>&nbsp;公告标题</td>
+		<td><input type="text" name="txtTitle" style="width:100" maxlength="120"></td>
+		<td>&nbsp;状态</td>
+		<td><select name="selStat" style="width:100">
+				<option value="">全部</option>
+				<option value=" and a.stat = 2  and to_date(to_char(a.expiredate,'yyyy.mm.dd'),'yyyy.mm.dd') >= to_date(to_char(sysdate,'yyyy.mm.dd'),'yyyy.mm.dd')">已发布&nbsp;&nbsp;&nbsp;&nbsp;</option>
+        <option value=" and a.stat = 2  and to_date(to_char(a.expiredate,'yyyy.mm.dd'),'yyyy.mm.dd') < to_date(to_char(sysdate,'yyyy.mm.dd'),'yyyy.mm.dd')">已过期&nbsp;&nbsp;&nbsp;&nbsp;</option>
+				<option value="and a.stat = 5 ">已作废</option>
+			</select>
+		</td>
+		<td nowrap>&nbsp;发布人</td>
+		<td ><input type="text" name="txtSenderName" style="width:100" maxlength="32"></td>
+		<td nowrap>&nbsp;级别</td>
+		<td><select name="selAlevel" style="width:100">
+				<option value="">全部</option>
+				<option value="5">普通</option>
+				<option value="10">重要</option>
+			</select>
+		</td>
+	</tr>
+	<tr class="searchtr3">
+		<td nowrap>&nbsp;有效日期从</td>
+		<td><input type="text" name="txtBCreateDate" style="width:100" maxlength="10"></td>
+		<td>&nbsp;到</td>
+		<td><input type="text" name="txtECreateDate" style="width:100" maxlength="10"></td>
+		<td>&nbsp;排序</td>
+		<td><select name="selOrderBy" style="width:100">
+				<option value="a.createdate desc">发布日期_逆</option>
+				<option value="a.createdate">发布日期_顺</option>
+				<option value="a.title">标题</option>
+				<option value="a.stat">状态</option>
+			</select>
+		</td>
+		<td>&nbsp;分类</td>
+		<td> 
+			<select name="selSortGid" style="width:100">
+				<option value=""> 全部 </option>
+				<HDPrint Value=#SortOptions# Replace=#None#>
+			</select>
+		</td>
+	</tr>
+	<tr class=searchtr2> 
+			<td colspan=7></td>
+			<td>
+				<input type="submit" name="sbtSearch" value=" 查询 " onclick="return Check(this.form)" class="NormalSbt">
+				<input type="submit" name="reset" value=" 默认 " class="NormalSbt">
+		</td>
+	</tr>
+</table>
+<script>
+	frmDoc.txtTitle.value = '<HDPrint Value=#txtTitle# Replace=#DBField2Js#>';
+	frmDoc.selStat.value = '<HDPrint Value=#selStat# Replace=#DBField2Js#>';
+	frmDoc.txtSenderName.value='<HDPrint Value=#txtSenderName# Replace=#DBField2Js#>';
+	frmDoc.selAlevel.value = '<HDPrint Value=#selAlevel# Replace=#DBField2Js#>';
+	frmDoc.txtBCreateDate.value = '<HDPrint Value=#txtBCreateDate# Replace=#DBField2Js#>';
+	frmDoc.txtECreateDate.value = '<HDPrint Value=#txtECreateDate# Replace=#DBField2Js#>';
+	frmDoc.selSortGid.value = '<HDPrint Value=#selSortGid# Replace=#DBField2Js#>';
+  for (i = 0;i<frmDoc.selOrderBy.length;i++)
+    if (frmDoc.selOrderBy(i).value == "<HDPrint Value=#selOrderBy# Replace=#DBField2Js#>") frmDoc.selOrderBy(i).selected = true;
+</script>
+
+<BR>
+<HDPageBar>
+<table class=listtb cellpadding="0" cellspacing="1">
+	<col style="width:1" valign="top">
+	<col style="padding-left:4px;" valign=top>
+	<col style="padding-left:4px;width:100" align=center valign="top">
+	<col style="padding-left:4px;width:80" align=center valign="top">
+	<col style="padding-left:4px;width:70" align=center valign="top">
+	<col style="padding-left:4px;width:70" align=center valign="top">
+	<col style="padding-left:4px;width:100" align=center valign="top">
+	<tr class=listtr1>
+		<td colspan=2>公告标题</td>
+		<td>公告分类</td>
+		<td>发布人</td>
+		<td>发布日期</td>
+		<td>有效日期</td>
+		<td>状态</td>
+	</tr>
+	<HDLoop>
+	<tr class="listtr3"> 
+	   <td>
+			<input  type="radio" name="hdDocID" value="<HDPrint Value=#gid# Replace=#DBField2Input#>" style="display:;background-color:transparent"></td>	
+		<td>
+			<a href="##HDNet_AppName##/__ExplainModule?url=DocAdminDtl&UsrGid=<HDPrint Value=#UsrGid#>&hdDocID=<HDPrint Value=#gid#>" target="_blank">
+			<HDPrint Value=#title#>
+			</a>
+			<HDIF EqualMore(<HDPrint Value=#attachcount#>, 0)><img src="##GetWebRootPath(/Images/Attach.gif)##" ALIGN="ABSMIDDLE"></HDIF>
+			<HDIF Equal(<HDPrint Value=#alevel#>, 10)><FONT COLOR="red">！</FONT></HDIF>
+			</td>
+		<td><HDPrint Value=#sortname#></td>
+		<td><HDPrint Value=#sendername#></td>
+		<td><HDPrint Value=#createdate#></td>
+		<td><HDPrint Value=#expiredate#></td>
+		<td>
+      <HDIF Equal(<HDPrint Value=#stat#>, 5)><font color="red">已作废</font></HDIF>
+      <HDIF EqualNot(<HDPrint Value=#stat#>, 5)><HDIF EqualLess(<HDPrint Value=#timeout#>, 0)><font color="red">已过期</font></HDIF></HDIF>
+      <HDIF EqualNot(<HDPrint Value=#stat#>, 5)><HDIF EqualLess(0, <HDPrint Value=#timeout#>)><HDIF Equal(<HDPrint Value=#stat#>, 2)>已发布</HDIF></HDIF></HDIF>
+		</td>
+	</tr>
+	</HDLoop>
+
+	<tr class=listtr1>
+		<td colspan=8>
+			<INPUT TYPE="hidden" name="hdDocID" value="">
+
+			<HDIF Equal(<HDPrint Value=#chkRtID1#>, 1)>
+			<INPUT TYPE="button" NAME="btnDel" value=" 作废 " class="NormalSbt" onclick="btnSubmit(this.form)">
+			</HDIF>
+			
+			<HDIF Equal(<HDPrint Value=#chkRtID2#>, 1)>
+			<INPUT TYPE="button" NAME="btnSort" value="分类管理" class="NormalSbt" onclick="btnSubmit(this.form)">
+			</HDIF>
+			<HDIF Equal(<HDPrint Value=#chkRtID3#>, 1)>
+			<INPUT TYPE="button" NAME="btnTran" value="分类转移" class="NormalSbt" onclick="btnSubmit(this.form)">
+			</HDIF>
+			<HDIF Equal(<HDPrint Value=#chkRtID4#>, 1)>
+			<INPUT TYPE="button" NAME="btnRight" value="分类权限" class="NormalSbt" onclick="btnSubmit(this.form)">
+			</HDIF>
+			<INPUT TYPE="BUTTON" VALUE=" 刷新 " onclick="location.reload()" class="NormalSbt">
+		</td>
+	</tr>
+</table>
+</form>
+
+<script language="javascript">
+function Check(obj)
+{
+	if (obj.txtTitle.value.length > 120)
+	{
+		alert('标题不能超过120个字！');
+		return false;
+	}
+
+	if (!isValidDate(obj.txtBCreateDate.value))
+	{
+		alert('您填写的发布日期开始时间格式错误！yyyy.mm.dd');
+		obj.txtBCreateDate.focus();
+		return false;
+	}
+	if (!isValidDate(obj.txtECreateDate.value))
+	{
+		alert('您填写的发布日期结束时间格式错误！yyyy.mm.dd');
+		obj.txtECreateDate.focus();
+		return false;
+	}
+	
+	return true;
+}
+
+function intSelectedNum(object)
+{
+	var num = 0;
+	for(var i=0; i<object.length; i++)
+		if((object(i).type=="checkbox") && (object(i).checked)) num++;
+	return num;
+}
+
+function ChkChecked(){
+	if (frmDoc.hdDocID == null)
+		return false;
+	if (frmDoc.hdDocID.length > 1)
+	{
+		for(var i=0; i < frmDoc.hdDocID.length; i++){
+			if(frmDoc.hdDocID[i].checked){
+				return true;
+			}
+		}
+	}
+	else	if (frmDoc.hdDocID.checked){
+		return true;
+	}
+	return false;
+}
+
+
+function btnSubmit(object)
+{	//提交的不同页面
+	if (event.srcElement.name=="btnDel")
+	{
+		if (! ChkChecked())
+		{
+			alert("作废公告时，至少选择一条要作废的公告。");
+			return false;
+		}
+		else
+		{
+			if (!confirm("注意：本项操作不能还原。您确定作废这条公告吗？")) return false;
+
+			object.method="post";
+			object.target="_self";
+			object.action="##HDNet_AppName##/__ExplainModule?url=DocAdminAbolish&UsrGid=<HDPrint Value=#UsrGid#>";
+			object.submit();
+		}
+	}
+	if (event.srcElement.name=="btnSort")
+	{
+		object.method="post";
+		object.target="_blank";
+		object.action="##HDNet_AppName##/__ExplainModule?url=DocAdminSortList&UsrGid=<HDPrint Value=#UsrGid#>";
+		object.submit();
+	}
+	if (event.srcElement.name=="btnTran")
+	{
+		object.method="post";
+		object.target="_blank";
+		object.action="##HDNet_AppName##/__ExplainModule?url=DocAdminSortTransfer&UsrGid=<HDPrint Value=#UsrGid#>#";
+		object.submit();
+	}
+	if (event.srcElement.name=="btnRight")
+	{
+		object.method="post";
+		object.target="_blank";
+		object.action="##HDNet_AppName##/__ExplainModule?url=DocAdminSortRtSet&UsrGid=<HDPrint Value=#UsrGid#>&hdUsrGid=";
+		object.submit();
+	}
+
+
+}
+function checkCount(obj1, obj2){
+	var chk=0;
+	var str="";
+	for(var i=0; i<obj1.length; i++)
+		if(obj1(i).type=="checkbox" && obj1(i).checked){
+			str=str + "," + " '" + obj1(i).value + "'" ;
+			chk++;
+		}
+	obj2.value=str.substr(1);
+	return chk;
+}
+</script>

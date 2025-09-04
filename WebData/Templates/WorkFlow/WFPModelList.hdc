@@ -1,0 +1,57 @@
+[Permission]
+SQL=
+ 
+[Master]
+SQL=select distinct a.* from wf_model a, WF_RT c, v_Org_Usr d where a.entgid=__ENTGID__ and c.entgid=__ENTGID__ and d.entgid=__ENTGID__ and c.UsrGidEx = d.OrgGid and d.UsrGid = __USRGID__ and substr(c.RTID, 4, 1) = '1' and c.ModelGid = a.ModelGid
+Count=select count(*) from wf_model a, WF_RT c, v_Org_Usr d where a.entgid=__ENTGID__ and c.entgid=__ENTGID__ and d.entgid=__ENTGID__ and c.UsrGidEx = d.OrgGid and d.UsrGid = __USRGID__ and substr(c.RTID, 4, 1) = '1' and c.ModelGid = a.ModelGid
+Insert=
+Update=
+
+[Detail]
+SQL=
+Count=
+Insert=
+Update=
+Delete=
+
+[Where]
+0= and lower(a.code) like lower('%' || ##code## || '%')
+1= and lower(a.name) like lower('%' || ##name## || '%')
+2= and trunc(a.lastupddate) >= to_date(##lastupddate1##, 'yyyy.mm.dd')
+3= and trunc(a.lastupddate) <= to_date(##lastupddate2##, 'yyyy.mm.dd')
+4= and lower(a.classify) like lower('%' || ##classify## || '%')
+
+
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=classify,code,name
+
+
+[DefaultOrderBy]
+DefaultOrderBy=  
+
+[GroupBy]
+
+[AddtionalSQL]
+
+
+[Title]
+Text1=工作流程模型查询
+Text2=
+Text3=
+Text4=
+Text5=
+log=
+ChangePage=1
+PageKind=0
+showsql=
+
+[Link]
+;URL1=HrUsrAdd
+;URL2=HrUsrMod
+;URL3=HrUsrDelete
+URL4=
+URL5=

@@ -1,0 +1,42 @@
+[Permission]
+SQL=
+
+[Master]
+SQL=select a.*, decode(a.stat, 10, '未确认', 20, '已确认') DtlStat from YW_Wage_Dtl a where a.EntGid = __ENTGID__ and a.WageGid = ##WageGid##
+Count=select 1 from dual
+
+[Detail]
+;得到主表相关信息
+SQL1=select a.*, decode(a.stat, 10, '已保存', 20, '已发布', 99, '已作废') StatName from YW_Wage a where a.EntGid = __ENTGID__ and a.Gid = ##WageGid##
+
+
+[Where]
+
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+
+[Title]
+Text1=
+Text2=
+Text3=
+Text4=
+Text5=
+
+PageKind=1
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=

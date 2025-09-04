@@ -1,0 +1,67 @@
+[Permission]
+SQL1=select 1 from BBS_Sort where EntGid = ##EntGid## and Gid = '^^SortGid^^'
+Remind1=您没有指定正确的论坛分类信息。
+
+SQL2=select 1 from BBS_Sort where EntGid = ##EntGid## and Gid = '^^SortGid^^' and Stat = 1 and Display = 1
+Remind2=您指定的论坛分类不需要进行权限分配。
+
+
+
+[Master]
+SQL=select RowNum, b.Gid UsrGid, b.Code UsrCode, b.Name UsrName, SubStr(RTID, 1, 1) RT1, SubStr(RTID, 2, 1) RT2, SubStr(RTID, 3, 1) RT3, SubStr(RTID, 4, 1) RT4, SubStr(RTID, 5, 1) RT5, SubStr(RTID, 6, 1) RT6, SubStr(RTID, 7, 1) RT7, SubStr(RTID, 8, 1) RT8 From BBS_RT a, V_Usr b where A.EntGid = ##EntGid## and b.EntGid = ##EntGid## and A.SortGid = ##SortGid## and a.UsrGidEx = b.Gid
+
+Count=select count(*) From BBS_RT a, V_Usr b where A.EntGid = ##EntGid## and b.EntGid = ##EntGid## and A.SortGid = ##SortGid## and a.UsrGidEx = b.Gid
+
+[Detail]
+SQL=select GroupName, SortName from BBS_Sort a, BBS_Group b where a.EntGid = ##EntGid## and b.EntGid = ##EntGid## and a.Gid = ##SortGid## and a.GroupGid = B.Gid
+
+SQLForCondition1=
+Count=
+Insert=
+Update=
+Delete=
+
+[Where]
+1= 
+2= 
+3= 
+4= 
+5= 
+6= 
+7= 
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy= b.Code
+[GroupBy]
+
+[AddtionalSQL]
+SQL1=delete BBS_RT where EntGid = ##EntGid## and RTID = '00000000'
+
+[Title]
+Text1=论坛管理——分类权限设置
+Text2=
+Text3=
+Text4=
+Text5=
+
+ChangePage=0
+Log=
+PageKind=1
+
+[Link]
+;URL1=BBSAdd
+URL2=
+URL3=
+URL4=
+URL5=
+URL6=
+URL7=
+URL8=
+URL9=
+URL10=

@@ -1,0 +1,5 @@
+<SCRIPT LANGUAGE="JavaScript">
+alert('薪资调整保存成功！');
+location.replace('##HDNet_AppName##/__ExplainModule?Url=HR_Salary_DtlMod&EmpGid=<HDPrint Value=#EmpGid#>&UsrGid=<HDPrint Value=#UsrGid#>')
+//window.close();
+</SCRIPT>

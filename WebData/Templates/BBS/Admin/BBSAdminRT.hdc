@@ -1,0 +1,65 @@
+[Permission]
+SQL1=
+Remind1=
+
+
+[Master]
+SQL=select RowNum, A.Gid SortGid, c.GroupName || '--' || a.SortName SortName, b.UsrGidEx, SubStr(RTID, 1, 1) RT1, SubStr(RTID, 2, 1) RT2, SubStr(RTID, 3, 1) RT3, SubStr(RTID, 4, 1) RT4, SubStr(RTID, 5, 1) RT5, SubStr(RTID, 6, 1) RT6, SubStr(RTID, 7, 1) RT7, SubStr(RTID, 8, 1) RT8 From BBS_Sort a, BBS_RT b, BBS_Group c where A.EntGid = ##EntGid## and B.EntGid(+) = ##EntGid## and C.EntGid = ##EntGid## and A.GroupGid = C.Gid and A.Gid = B.SortGid(+)　and B.UsrGidEx(+) = '^^UsrGidEx^^' and A.Display(+) = 1 and A.Stat(+) =1
+
+Count=select count(1) From BBS_Sort a, BBS_RT b, BBS_Group c where A.EntGid = ##EntGid## and B.EntGid(+) = ##EntGid## and C.EntGid = ##EntGid## and A.GroupGid = C.Gid and A.Gid = B.SortGid(+)　and B.UsrGidEx(+) = '^^UsrGidEx^^' and A.Display(+) = 1 and A.Stat(+)=1
+
+
+[Detail]
+SQL=select Code, Name UsrNameEx from V_Usr where EntGid = ##EntGid## and Gid = '^^UsrGidEx^^'
+SQLForCondition1=
+Count=
+Insert=
+Update=
+Delete=
+
+[Where]
+1= 
+2= 
+3= 
+4= 
+5= 
+6= 
+7= 
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy= c.GroupName, a.SortName
+[GroupBy]
+
+[AddtionalSQL]
+SQL1=delete BBS_RT where EntGid = ##EntGid## and RTID = '00000000'
+
+
+
+[Title]
+Text1=论坛管理——分类权限设置
+Text2=
+Text3=
+Text4=
+Text5=
+
+ChangePage=0
+Log=
+PageKind=1
+
+[Link]
+;URL1=BBSAdd
+URL2=
+URL3=
+URL4=
+URL5=
+URL6=
+URL7=
+URL8=
+URL9=
+URL10=

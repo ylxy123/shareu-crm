@@ -1,0 +1,40 @@
+[Permission]
+SQL=
+
+[Master]
+SQL=select b.entgid entgid,b.reportid reportid,b.createdate createdate,b.reportname reportname,b.description description,a.name creater from usr a,HR_EMPREPORTDEFINE b where a.entgid = __ENTGID__ and b.entgid= __ENTGID__ and b.CREATERGID=a.gid
+Count=select count(*) from usr a,HR_EMPREPORTDEFINE b where a.entgid = __ENTGID__ and b.entgid= __ENTGID__ and b.CREATERGID=a.gid
+
+[Detail]
+SQL=
+Count=
+Insert=
+Update=
+Delete=
+
+[Where]
+1=
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1= ##selOrderBy##
+
+[DefaultOrderBy]
+DefaultOrderBy= REPORTNAME
+
+[GroupBy]
+
+[AddtionalSQL]
+
+[LoopSQL]
+
+
+[Title]
+Text1=人力资源_报表自定义功能
+
+ChangePage=1
+Log=
+PageKind=0
+

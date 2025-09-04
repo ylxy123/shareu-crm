@@ -1,0 +1,4 @@
+<script>
+alert('转移公文分类成功!');
+window.location.replace('##HDNet_AppName##/__ExplainModule?url=DocAdminSortTransfer&UsrGid=<HDPrint Value=#UsrGid#>')
+</script>

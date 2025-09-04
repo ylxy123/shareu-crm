@@ -1,0 +1,259 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<form name="frmRep" method="Post" action="">
+<table class="newtb" cellspacing="1" cellpadding="0" align="center">
+  <col style="padding-left:4px;width:15%" valign="top">
+  <col style="padding-left:4px;width:35%" valign="top">
+  <col style="padding-left:4px;width:15%" valign="top">
+  <col style="padding-left:4px;width:35%" valign="top">
+  <tr class="listtr1">
+    <td colspan="10"><B>报表管理——权限设置</B></td>
+  </tr>
+
+  <tr>
+    <td class="newtd2">报表名称</td>
+    <td class="newtd3">
+      <input type="hidden" name="Gid" value="<HDPrint Value=#Gid# Replace=#None#>">
+      <HDPrint Value=#Name#>
+    </td>
+    <td class="newtd2">报表分类</td>
+    <td class="newtd3"><HDPrint Value=#Classify#></td>
+  </tr>
+  <tr valign="top">
+    <td class="newtd2">报表属性</td>
+    <td class="newtd3"><HDPrint value=#RepFlagPrint#></td>
+    <td class="newtd2">报表备注</td>
+    <td class="newtd3" colspan=3><HDPrint Value=#Memo#></td>
+  </tr>
+</table>
+<BR>
+
+<table class="newtb" cellspacing="1" cellpadding="0" align="center" id="tb_Usr">
+  <col style="padding-left:4px;width:300" valign="top">
+  <col style="padding-left:4px;width:300" valign="top">
+  <col style="padding-left:4px" valign="top">
+  <col style="padding-left:4px;width:80" valign="top" align="center">
+  <tr class="listtr2">
+    <td  colspan="10">有权访问的用户/组织信息　　[ <A HREF="javascript:DataInterface(DataInterface_1)">添加</A> ]</td>
+  </tr>
+  <tr class="listtr2">
+    <td >用户/组织代码</td>
+    <td >用户/组织名称</td>
+    <td >类型</td>
+    <td >操作</td>
+  </tr>
+  <HDPrint value=#RepUserList# Replace=#None#>
+</table>
+<BR>
+
+<table class="newtb" cellspacing="1" cellpadding="0" align="center" id="tb_Usr2">
+  <col style="padding-left:4px;width:300" valign="top">
+  <col style="padding-left:4px;width:300" valign="top">
+  <col style="padding-left:4px" valign="top">
+  <col style="padding-left:4px;width:80" valign="top" align="center">
+  <tr class="listtr2">
+    <td  colspan="10">有权管理的用户/组织信息　　[ <A HREF="javascript:DataInterface(DataInterface2_1)">添加</A> ]</td>
+  </tr>
+  <tr class="listtr2">
+    <td >用户/组织代码</td>
+    <td >用户/组织名称</td>
+    <td >类型</td>
+    <td >操作</td>
+  </tr>
+  <HDPrint value=#RepUserList2# Replace=#None#>
+</table>
+<BR>
+<table class="newtb" cellspacing="1" cellpadding="0" align="center">
+  <tr>
+    <td class="listtr1" colspan="10">
+      <INPUT TYPE="submit" name="btnRTSave" value=" 保存 " onclick="return check()" class="normalsbt">
+      <INPUT TYPE="button" value=" 还原 " class="normalsbt" onclick="location.reload()">
+      <INPUT TYPE="button" value=" 关闭 " class="normalsbt" onclick="window.close()">
+    </td>
+  </tr>
+</table>
+<br>
+<HDIF EqualNot(<HDPrint value=#AppCount#>, 0)>
+<div style="display:<HDPrint value=#Display#>"><HDPageBar></div>
+<table class="newtb" cellspacing="1" cellpadding="0" style="display:<HDPrint value=#Display#>">
+  <col style="padding-left:4px;width:20%">
+  <col style="padding-left:4px;width:20%">
+  <col style="padding-left:4px;width:10%">
+  <col style="padding-left:4px;width:10%">
+  <col style="padding-left:4px;width:40%">
+  <tr class="listtr2">
+    <td colspan="5">
+      用户申请列表
+    </td>
+  </tr>
+  <tr class="listtr2">
+    <td>用户代码</td>
+    <td>用户名称</td>
+    <td>价格</td>
+    <td>期限</td>
+    <td>使用日期</td>
+  </tr>
+  <HDLoop>
+    <tr class="listtr3">
+      <td><HDPrint value=#FillUsrCode#></td>
+      <td><HDPrint value=#FillUsrName#></td>
+      <td><HDPrint value=#UnitPrice#></td>
+      <td><HDPrint value=#LimitMonths#>个月</td>
+      <td><HDPrint value=#Bdate#>~<HDPrint value=#Edate#></td>
+    </tr>
+  </HDLoop>
+</table>
+</HDIF>
+</form>
+
+<script language="javascript" src="##GetWebRootPath(/Scripts/DataInterface.js)##"></script>
+<form name="DataInterface_1">
+  <INPUT TYPE="hidden" name="DataInterface_Title" value="用户导入列表">
+
+  <!--在实际应用中应该加密-->
+  <INPUT TYPE="hidden" name="DataInterface_Sql" value="select gid, code, name, atype from v_usr where EntGid = '<HDPrint Value=#EntGid#>' and gid not in(select UsrGidEx from REP_RT where EntGid = '<HDPrint Value=#EntGid#>' and RepGid = '<HDPrint Value=#Gid#>')">
+  <INPUT TYPE="hidden" name="DataInterface_CountSql" value="select count(*) from v_usr where EntGid = '<HDPrint Value=#EntGid#>' and gid not in(select UsrGidEx from REP_RT where EntGid = '<HDPrint Value=#EntGid#>' and RepGid = '<HDPrint Value=#Gid#>')">
+  <INPUT TYPE="hidden" name="DataInterface_OrderSql" value="order by SortID, Atype, code,name">
+  <!--在实际应用中应该加密-->
+  <INPUT TYPE="hidden" name="DataInterface_UsrGid" value="<HDPrint Value=#UsrGid#>">
+  <INPUT TYPE="hidden" name="DataInterface_AppName" value="##HDNet_AppName##">
+
+
+  <INPUT TYPE="hidden" name="DataInterface_Cols" value="2^用户代码^left^100">
+  <INPUT TYPE="hidden" name="DataInterface_Cols" value="3^用户姓名^left^100">
+  <INPUT TYPE="hidden" name="DataInterface_Cols" value="4^类型^left^100">
+
+  <INPUT TYPE="hidden" name="DataInterface_Search" value="code^用户代码^1">
+  <INPUT TYPE="hidden" name="DataInterface_Search" value="name^用户姓名^1">
+  <input type="hidden" name="DataInterface_Search_Sql" value="">
+  <input type="hidden" name="DataInterface_Search_Cols" value="">
+
+  <INPUT TYPE="hidden" name="DataInterface_FieldTo" value="">
+  <INPUT TYPE="hidden" name="DataInterface_FieldBy" value="1^2^3^4">
+  <INPUT TYPE="hidden" name="DataInterface_CallBckFunc" value="CallBckFunc">
+  <INPUT TYPE="hidden" name="DataInterface_Close" value="false">
+</form>
+<form name="DataInterface2_1">
+  <INPUT TYPE="hidden" name="DataInterface_Title" value="用户导入列表">
+
+  <!--在实际应用中应该加密-->
+  <INPUT TYPE="hidden" name="DataInterface_Sql" value="select gid, code, name, atype from v_usr where EntGid = '<HDPrint Value=#EntGid#>' and gid not in(select UsrGidEx from rep_rt_admin where EntGid = '<HDPrint Value=#EntGid#>' and RepGid = '<HDPrint Value=#Gid#>')">
+  <INPUT TYPE="hidden" name="DataInterface_CountSql" value="select count(*) from v_usr where EntGid = '<HDPrint Value=#EntGid#>' and gid not in(select UsrGidEx from rep_rt_admin where EntGid = '<HDPrint Value=#EntGid#>' and RepGid = '<HDPrint Value=#Gid#>')">
+  <INPUT TYPE="hidden" name="DataInterface_OrderSql" value="order by SortID, Atype, code,name">
+  <!--在实际应用中应该加密-->
+  <INPUT TYPE="hidden" name="DataInterface_UsrGid" value="<HDPrint Value=#UsrGid#>">
+  <INPUT TYPE="hidden" name="DataInterface_AppName" value="##HDNet_AppName##">
+
+
+  <INPUT TYPE="hidden" name="DataInterface_Cols" value="2^用户代码^left^100">
+  <INPUT TYPE="hidden" name="DataInterface_Cols" value="3^用户姓名^left^100">
+  <INPUT TYPE="hidden" name="DataInterface_Cols" value="4^类型^left^100">
+
+  <INPUT TYPE="hidden" name="DataInterface_Search" value="code^用户代码^1">
+  <INPUT TYPE="hidden" name="DataInterface_Search" value="name^用户姓名^1">
+  <input type="hidden" name="DataInterface_Search_Sql" value="">
+  <input type="hidden" name="DataInterface_Search_Cols" value="">
+
+  <INPUT TYPE="hidden" name="DataInterface_FieldTo" value="">
+  <INPUT TYPE="hidden" name="DataInterface_FieldBy" value="1^2^3^4">
+  <INPUT TYPE="hidden" name="DataInterface_CallBckFunc" value="CallBckFunc2">
+  <INPUT TYPE="hidden" name="DataInterface_Close" value="false">
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+function CallBckFunc(sGid, sCode, sName, sAtype)
+{
+  if (document.all.UsrGidEx_1 != null)
+  {
+    if (document.all.UsrGidEx_1.length == null )
+    {
+      if (document.all.UsrGidEx_1.value == sGid) 
+      {
+        alert('您增加的用户/组织信息已经存在，不能重复添加。');
+        return false;
+      }
+    }
+    else
+    {
+      for (i = 0; i < document.all.UsrGidEx_1.length; i++)
+        if (document.all.UsrGidEx_1[i].value == sGid) 
+        {
+          alert('您增加的用户/组织信息已经存在，不能重复添加。');
+          return false;
+        }
+    }
+  }
+
+  var Obj = document.all.tb_Usr;
+  tr = Obj.insertRow();
+  tr.className = "listtr3";
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin', sCode + '<input type="hidden" name="UsrGidEx_1" value="' + sGid +'">');
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin', sName);
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin', sAtype);
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin', '[<A HREF="javascript:void(\'\')" onclick="delTr()">删除</A>]');
+}
+
+function delTr()
+{
+  var Obj;
+  Obj = event.srcElement.parentElement.parentElement;
+  Obj.removeNode(true);
+}
+
+function CallBckFunc2(sGid, sCode, sName, sAtype)
+{
+  if (document.all.UsrGidEx2_1 != null)
+  {
+    if (document.all.UsrGidEx2_1.length == null )
+    {
+      if (document.all.UsrGidEx2_1.value == sGid) 
+      {
+        alert('您增加的用户/组织信息已经存在，不能重复添加。');
+        return false;
+      }
+    }
+    else
+    {
+      for (i = 0; i < document.all.UsrGidEx2_1.length; i++)
+        if (document.all.UsrGidEx2_1[i].value == sGid) 
+        {
+          alert('您增加的用户/组织信息已经存在，不能重复添加。');
+          return false;
+        }
+    }
+  }
+
+  var Obj = document.all.tb_Usr2;
+  tr = Obj.insertRow();
+  tr.className = "listtr3";
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin', sCode + '<input type="hidden" name="UsrGidEx2_1" value="' + sGid +'">');
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin', sName);
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin', sAtype);
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin', '[<A HREF="javascript:void(\'\')" onclick="delTr2()">删除</A>]');
+}
+
+function delTr2()
+{
+  var Obj;
+  Obj = event.srcElement.parentElement.parentElement;
+  Obj.removeNode(true);
+}
+
+function check()
+{
+  if (event.srcElement.name == 'btnRTSave')
+  {
+    frmRep.action='##HDNet_AppName##/__ExplainModule?Url=RepRightSave1&UsrGid=<HDPrint Value=#UsrGid#>';
+    frmRep.target='_self';
+    return true;
+  }
+}
+
+</SCRIPT>

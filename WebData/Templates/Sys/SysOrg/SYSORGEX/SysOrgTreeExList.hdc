@@ -1,0 +1,31 @@
+[Permission]
+SQL1=select 1 from Org where EntGid = __ENTGID__ and Gid = '^^OrgGid^^' and LayerCode = '^^OrgLayerCode^^'
+Remind1=您所指定的组织信息不存在！<script>alert('您所指定的组织信息不存在！');history.back()</script>
+
+[Master]
+SQL=select Gid, Name, LayerCode, ParentGid, ChildCount, isRoot from Org where EntGid = __ENTGID__ and LayerCode like ##OrgLayerCode## || '%'
+Count=select 1 from dual
+
+[Detail]
+SQL1=select decode(RootSortID, 1000, '用户组织', 2000, '部门组织', 3000, '职务组织', 4000, '短信组织', '其他组织') RootSort, Gid, Code, Name, ChildCount, LayerCode, isRoot from Org where EntGid = __ENTGID__ and Gid = ##OrgGid##
+
+[Where]
+1=
+
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=LayerCode
+
+[GroupBy]
+
+[Title]
+Text1=系统-组织结构树扩展列表
+
+ChangePage=0
+PageKind=2

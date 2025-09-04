@@ -1,0 +1,37 @@
+[Permission]
+SQL1=select 1 from usr where EntGid = __ENTGID__ and gid = '^^Gid^^' and Stat = '10'
+Remind1=您所指定的用户信息不存在！<script language="JavaScript"> alert('您所指定的用户信息不存在！'); window.close(); </script>
+
+DEFAULT1=chkStoped
+DEFAULTValue1=20
+
+DEFAULT2=chkLocked
+DEFAULTValue2=20
+
+[Master]
+
+[Detail]
+
+
+[Where]
+0=
+
+[AddtionalSQL]
+SQL1=update usr set sessionexpire = ##txtSessionExpire##*60, name = ##txtName##, phone = ##txtPhone##, email = ##txtEmail##, memo = ##txtMemo##, lastupddate = sysdate, stoped = ##chkStoped##, locked = ##chkLocked## where EntGid = __ENTGID__ and Gid = ##Gid##
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[Title]
+Text1=系统-用户信息修改保存
+
+Log=成功修改用户[^^Code^^]基本信息
+

@@ -1,0 +1,214 @@
+<script language="JavaScript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+
+<center><font size="2"><B>点菜式报表申请单修改</B></font></center>
+<form name="frmRepDemandAppAdd" method="post">
+  <table style="width: 100%" class="newtb" cellSpacing="1" cellPadding="1" align="center">
+    <colgroup>
+      <col style="PADDING-LEFT: 4px; WIDTH: 20">
+      <col style="PADDING-LEFT: 4px; WIDTH: 35%">
+      <col style="PADDING-LEFT: 4px; WIDTH: 35%">
+      <col style="PADDING-LEFT: 4px; WIDTH: 10%">
+      <col style="PADDING-LEFT: 4px" WIDTH: 15%">
+    </colgroup>
+    <tr class="newtd2">
+      <td colspan="2" align="center">报表名称</td>
+      <td align="center">报表说明</td>
+      <td align="center">报表单价</td>
+      <td align="center">使用期限</td>
+    </tr>
+    <HDLoop>
+      <tr class="listtr3">
+        <td class="newtd3"><input type="checkbox" id="<HDPrint Value=#RepGid#>_1" name="chkChecked_1" value="0"></td>
+        <td class="newtd3"><HDPrint Value=#RepName#></td>
+        <td class="newtd3"><HDPrint Value=#RepMemo#></td>
+        <td class="newtd3" align="center"><HDPrint Value=#UnitPrice#> 元/月</td>
+        <td class="newtd3">
+          <input type="hidden" name="chkRepGid_1" value="<HDPrint Value=#RepGid#>">
+          <input type="hidden" id="<HDPrint Value=#RepGid#>_2" name="BDate_1">
+          <input type="hidden" id="<HDPrint Value=#RepGid#>_3" name="EDate_1">
+          <input type="text" id="<HDPrint Value=#RepGid#>" name="LimitMonths_1" style="width:100" maxlength="4" value=""> 个月
+        </td>
+      </tr>
+    </HDLoop>
+    <tr class="newtd1">
+        <td colSpan="5">
+          <input type="hidden" name="Num" value="<HDPrint Value=#Num# Replace=#DBField2Input#>">
+          <input type="hidden" name="RepGid">
+          <input type="hidden" name="IsSubmit">
+          <input class="NormalSbt" type="button" name="btnSave" value=" 保存 " onclick="return SubmitForm(this)">
+          <input class="NormalSbt" type="button" name="btnSubmit" value=" 提交 " onclick="return SubmitForm(this)">
+          <input class="NormalSbt" type="button" value=" 关闭 " onclick="window.close()">
+        </td>
+      </tr>
+  </table>
+</form>
+<select name="selRepInfo" style="display:none">
+  <HDPrint Value=#RepDemandOtherInfo# Replace=#None#>
+</select>
+
+<script language="JavaScript">
+
+  //给每一行赋值
+  for (i =0; i < document.all.selRepInfo.length; i++)
+  {
+    sTemp = document.all.selRepInfo.options[i].RepGid;
+    document.getElementById(sTemp).value = document.all.selRepInfo.options[i].LimitMonths;
+
+    sTemp = sTemp + '_1';
+    document.getElementById(sTemp).checked = true;
+    
+    /**
+     *开始时间
+     *目前仍使用的是新增时候的开始时间。
+     *后期可能会根据客户提出的需求进行修改。
+     */
+    sTemp = document.all.selRepInfo.options[i].RepGid;
+    sTemp = sTemp + '_2';
+    document.getElementById(sTemp).value = document.all.selRepInfo.options[i].BDate;
+    
+    /**
+     *结束时间
+     *目前未使用，保存时会重新计算。
+     */
+    sTemp = document.all.selRepInfo.options[i].RepGid;
+    sTemp = sTemp + '_3';
+    document.getElementById(sTemp).value = document.all.selRepInfo.options[i].EDate;
+  }
+
+  function SubmitForm(obj)
+  {
+    var sDate, sYear, sMonth, sLimitMonths, sAddYear, sAddMonth;
+
+    if (!getCheckBoxSelected(frmRepDemandAppAdd, 'chkChecked_1', '请至少选择一个报表！')) 
+    {
+      return false;
+    }
+
+    if (document.all.chkChecked_1.length != undefined)
+    {
+      //判断对已打钩的报表，要填写使用期限。
+      for (i = 0; i < document.all.chkChecked_1.length; i++)
+      {
+        if (document.all.chkChecked_1(i).checked == true)
+        {
+          document.all.chkChecked_1(i).value = 1;
+
+          if (document.all.LimitMonths_1(i).value == '')
+          {
+            alert('请填写使用期限！');
+            document.all.LimitMonths_1(i).focus();
+            return false;
+          }
+          if (!isInteger(document.all.LimitMonths_1(i).value))
+          {
+            alert('使用期限必须是整数类型！');
+            document.all.LimitMonths_1(i).focus();
+            return false;
+          }
+
+          /**
+           *根据使用期限重新计算结束时间。
+           *规则：开始时间从：当前时间的下一个月：如：2007-10-17，时开始时间为：200711
+           *结束时间 = 开始时间 + 使用期限。
+           */
+
+          sDate = document.all.BDate_1(i).value;
+          sYear = Number(sDate.substr(0, 4));
+          sMonth = Number(sDate.substr(4, 2));
+          sLimitMonths = Number(document.all.LimitMonths_1(i).value);
+          
+          sAddYear = Math.floor(sLimitMonths/12);  //计算出可增加的年数
+          sYear = sYear + sAddYear;
+          sAddMonth = sLimitMonths - sAddYear*12;  //计算出可增加的月份
+          sMonth = sMonth + sAddMonth;
+
+          if (sMonth > 12)
+          {
+            sAddYear = Math.floor(sMonth/12);
+          }
+          else sAddYear = 0;
+
+          sYear = sYear + sAddYear;
+          sMonth = sMonth - sAddYear*12;
+
+          if (sMonth < 10)
+          {
+            sMonth = '0' + String(sMonth);
+          }
+          sDate = String(sYear)+ String(sMonth);
+          document.all.EDate_1(i).value = sDate;
+        }
+      }
+    }
+    else
+    {
+      document.all.chkChecked_1.value = 1;
+      if (document.all.LimitMonths_1.value == '')
+      {
+        alert('请填写使用期限！');
+        document.all.LimitMonths_1.focus();
+        return false;
+      }
+      if (!isInteger(document.all.LimitMonths_1.value))
+      {
+        alert('使用期限必须是整数类型！');
+        document.all.LimitMonths_1.focus();
+        return false;
+      }
+
+      sDate = document.all.BDate_1.value;
+      sYear = Number(sDate.substr(0, 4));
+      sMonth = Number(sDate.substr(4, 2));
+      sLimitMonths = Number(document.all.LimitMonths_1.value);
+      
+      sAddYear = Math.floor(sLimitMonths/12);  //计算出可增加的年数
+      sYear = sYear + sAddYear;
+      sAddMonth = sLimitMonths - sAddYear*12;  //计算出可增加的月份
+      sMonth = sMonth + sAddMonth;
+
+      if (sMonth > 12)
+      {
+        sAddYear = Math.floor(sMonth/12);
+      }
+      else sAddYear = 0;
+
+      sYear = sYear + sAddYear;
+      sMonth = sMonth - sAddYear*12;
+
+      if (sMonth < 10)
+      {
+        sMonth = '0' + String(sMonth);
+      }
+      sDate = String(sYear)+ String(sMonth);
+      document.all.EDate_1.value = sDate;
+
+      document.all.chkChecked_1.checked = true;
+    }
+
+    for (i = 0; i < document.all.chkChecked_1.length; i++)
+    {
+      document.all.chkChecked_1(i).checked = true;
+    }
+
+    if (obj.name == 'btnSave')
+    {
+      document.all.IsSubmit.value = '10';
+      frmRepDemandAppAdd.action = '##HDNet_AppName##/__ExplainModule?URL=RepDemandAppModSave&UsrGid=<HDPrint Value=#UsrGid#>';
+      frmRepDemandAppAdd.target = '_self';
+      frmRepDemandAppAdd.submit();
+      document.all.btnSave.disabled = true;
+    }
+
+    if (obj.name == 'btnSubmit')
+    {
+      if (confirm('确定提交吗?'))
+      {
+        document.all.IsSubmit.value = '20';
+        frmRepDemandAppAdd.action = '##HDNet_AppName##/__ExplainModule?URL=RepDemandAppModSave&UsrGid=<HDPrint Value=#UsrGid#>';
+        frmRepDemandAppAdd.target = '_self';
+        frmRepDemandAppAdd.submit();
+        document.all.btnSubmit.disabled = true;
+      }
+    }
+  }
+</script>

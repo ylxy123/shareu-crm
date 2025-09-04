@@ -1,0 +1,96 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/JSCalendar.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/DataInterface.js)##"></script>
+<script language="JavaScript" src="##GetWebRootPath(/Scripts/Ajax/json.js)##"></Script>
+
+<form name="DataInterface_1" method="Post" action="">
+  <INPUT TYPE="hidden" name="DataInterface_Title" value="协助人导入列表">
+
+  <!--在实际应用中应该加密-->
+  <INPUT TYPE="hidden" name="DataInterface_Sql" value="select gid, code, name from v_usr where entgid = '<HDPrint Value=#EntGid#>' and atype in ('用户组', '用户') and gid <> '<HDPrint Value=#UsrGid#>' ">
+  <INPUT TYPE="hidden" name="DataInterface_CountSql" value="select count(1) from v_usr where entgid = '<HDPrint Value=#EntGid#>' and atype in ('用户组', '用户') and gid <> '<HDPrint Value=#UsrGid#>' ">
+  <INPUT TYPE="hidden" name="DataInterface_OrderSql" value="order by sortid, name">
+
+  <INPUT TYPE="hidden" name="DataInterface_UsrGid" value="<HDPrint Value=#UsrGid#>">
+  <INPUT TYPE="hidden" name="DataInterface_AppName" value="##HDNet_AppName##">
+
+  <INPUT TYPE="hidden" name="DataInterface_Cols" value="2^代码^left^100">
+  <INPUT TYPE="hidden" name="DataInterface_Cols" value="3^姓名^left^100">
+
+  <INPUT TYPE="hidden" name="DataInterface_Search" value="code^代码^1">
+  <INPUT TYPE="hidden" name="DataInterface_Search" value="name^名称^1">
+
+  <input type="hidden" name="DataInterface_Search_Sql" value="">
+  <input type="hidden" name="DataInterface_Search_Cols" value="">
+
+  <INPUT TYPE="hidden" name="DataInterface_FieldTo" value="HandleGid^HandleCode^HandleName">
+  <INPUT TYPE="hidden" name="DataInterface_FieldBy" value="1^2^3">
+  <INPUT TYPE="hidden" name="DataInterface_CallBckFunc" value="">
+  <INPUT TYPE="hidden" name="DataInterface_Close" value="True">
+</form>
+
+<form name="frmDo" method="Post" action="##HDNet_AppName##/WFFlowPage?Url=YW_ContractApply_T1Save&UsrGid=<HDPrint Value=#UsrGid#>">
+<table class="newtb" cellspacing="1" cellpadding="0">
+  <col style="padding-left:4px;width:15%" valign="top">
+  <col style="padding-left:4px;width:35%" valign="top">
+  <col style="padding-left:4px;width:15%" valign="top">
+  <col style="padding-left:4px;width:35%" valign="top">
+  <tr>
+    <td class="newtd1" colspan="4"><B>合同申领单 - 单号：<HDPrint Value=#NewNum#><INPUT TYPE="hidden" NAME="Num" value="<HDPrint Value=#NewNum# Replace=#DBField2Input#>"> [填写中]</B></td>
+  </tr>
+  <tr>
+    <td class="newtd2">申请人</td>
+    <td class="newtd3">[<HDPrint Value=#CurUsrCode#>]<HDPrint Value=#CurUsrName#></td>
+    <td class="newtd2">合同类型 <font color="red">*</font></td>
+    <td class="newtd3">
+      <select style="width:140px" name="ConType" id="ConType">
+        <option value="">请选择</option>
+        <option value="网站">网站</option>
+        <option value="网站优化">网站优化</option>
+        <option value="小程序">小程序</option>
+      </select>
+    </td>
+  </tr>
+  <tr>
+    <td class="newtd2">备注 <BR><FONT COLOR="gray">(500汉字以内)</FONT></td>
+    <td class="newtd3" colspan="3"><TEXTAREA NAME="FillUsrMemo" id="FillUsrMemo" ROWS="5" style="width:100%"></TEXTAREA></td>
+  </tr>
+  <tr>
+    <td class= "newtd1" colspan="4">
+      <INPUT TYPE="hidden" name="ModelGid" value="<HDPrint Value=#ModelGid#>">
+      <INPUT TYPE="hidden" name="FlowGid" value="<HDPrint Value=#FlowGid#>">
+      <INPUT TYPE="hidden" name="Num" value="<HDPrint Value=#NewNum#>">
+      <INPUT TYPE="button" name="btnAddSave" id="btnAddSave" value=" 提交 " class="normalsbt" onclick="return check()">
+    </td>
+  </tr>
+</table>
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+function check()
+{
+  if (document.getElementById('ConType').value == '')
+  {
+    alert('请选择合同类型！');
+    return false;
+  }
+
+  if (document.getElementById('FillUsrMemo').value.length > 500)
+  {
+    alert('备注的内容不能超过500汉字，请检查！');
+    document.getElementById('FillUsrMemo').focus();
+    return false;
+  }
+
+  if (!(confirm('你确定要提交合同申领单吗？')))
+  {
+    return false;
+  }
+  else
+  {
+    frmDo.submit();
+    document.getElementById('btnAddSave').disabled = true;
+    return true;
+  }
+}
+</SCRIPT>

@@ -1,0 +1,51 @@
+[Permission]
+SQL1=select 1 from mail a, mail_in b where a.entgid=b.entgid and a.gid=b.gid and a.entgid=__ENTGID__ and a.gid=^^hdMailID^^ and b.stat in (2,3,5) and b.abolished <> 2
+Remind1=您选择的信件不能回复！
+LIMIT1=hdMailID
+LIMITDesc1=StringSize[,0]
+LIMITRemind1=您没有选择需要转发的信件！
+
+[Master]
+
+[Detail]
+SQL1=select a.gid gid, a.title title, a.alevel alevel, a.content content from mail a, mail_in b where a.entgid=b.entgid and a.entgid=__ENTGID__ and b.usrgid = __USRGID__ and b.stat > 0 and a.gid=b.gid and a.gid=^^hdMailID^^
+SQL21=select title, url from mail_attach where entgid=__ENTGID__ and gid=^^hdMailID^^
+SQL22=select sum(attachsize) from mail_attach where entgid=__ENTGID__ and gid=^^hdMailID^^
+LoopSQL1=select title, url from mail_attach where entgid=__ENTGID__ and gid=^^hdMailID^^
+LoopHDT1=Templates\Mail\Option_Attach.hdt
+LoopVAR1=AttachInf
+
+[Where]
+1=
+2=
+3=
+4=
+5=
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[LoopSQL]
+
+
+[Title]
+ChangePage=1
+Log=
+PageKind=0
+;文件变成字符串显示
+FileToField1=content
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=

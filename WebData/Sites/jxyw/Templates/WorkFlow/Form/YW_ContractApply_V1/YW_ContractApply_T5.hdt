@@ -1,0 +1,93 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+
+<form name="frmDo" method="Post" action="##HDNet_AppName##/WFFlowPage?Url=YW_ContractApply_T5Save&UsrGid=<HDPrint Value=#UsrGid#>">
+<table class="newtb" cellspacing="1" cellpadding="0">
+  <col style="padding-left:4px;width:15%" valign="top">
+  <col style="padding-left:4px;width:35%" valign="top">
+  <col style="padding-left:4px;width:15%" valign="top">
+  <col style="padding-left:4px;width:35%" valign="top">
+  <tr>
+    <td class="newtd1" colspan="4"><B>合同申领单 - 单号：<HDPrint Value=#Num#> [阅读中]</B></td>
+  </tr>
+  <tr>
+    <td class="newtd2">填写人</td>
+    <td class="newtd3">[<HDPrint Value=#FillUsrCode#>]<HDPrint Value=#FillUsrName#></td>
+    <td class="newtd2">合同类型</td>
+    <td class="newtd3"><HDPrint Value=#ConType#>&nbsp;</td>
+  </tr>
+  <tr>
+    <td class="newtd2">备注</td>
+    <td class="newtd3" colspan="3"><HDPrint Value=#FillUsrMemo#>&nbsp;</td>
+  </tr>
+  <tr>
+    <td class="newtd2">合同管理员审批信息</td>
+    <td class="newtd3" colspan="3">
+      <table class="newtb" cellspacing="1" cellpadding="0">
+        <col style="padding-left:4px;width:13%" valign="top">
+        <col style="padding-left:4px;width:37%" valign="top">
+        <col style="padding-left:4px;width:13%" valign="top">
+        <col style="padding-left:4px;width:37%" valign="top">
+        <tr>
+          <td class="newtd2">审批人信息</td>
+          <td class="newtd3"><HDPrint Value=#AdminName#>&nbsp;</td>
+          <td class="newtd2">审批时间</td>
+          <td class="newtd3"><HDPrint Value=#AdminDate#>&nbsp;</td>
+        </tr>
+        <tr>
+          <td class="newtd2">审批结果</td>
+          <td class="newtd3">已<HDPrint Value=#AdminOption#>&nbsp;</td>
+          <td class="newtd2">合同编号</td>
+          <td class="newtd3"><HDPrint Value=#ConCode#>&nbsp;</td>
+        </tr>
+        <tr>
+          <td class="newtd2">备注</td>
+          <td class="newtd3" colspan="3"><HDPrint Value=#AdminMemo#>&nbsp;</td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <HDIF EqualMore(<HDPrint Value=#Stat#>, 20)>
+  <tr>
+    <td class="newtd2">销售总监审批信息</td>
+    <td class="newtd3" colspan="3">
+      <table class="newtb" cellspacing="1" cellpadding="0">
+        <col style="padding-left:4px;width:13%" valign="top">
+        <col style="padding-left:4px;width:37%" valign="top">
+        <col style="padding-left:4px;width:13%" valign="top">
+        <col style="padding-left:4px;width:37%" valign="top">
+        <tr>
+          <td class="newtd2">审批人信息</td>
+          <td class="newtd3"><HDPrint Value=#SaleName#>&nbsp;</td>
+          <td class="newtd2">审批时间</td>
+          <td class="newtd3"><HDPrint Value=#SaleDate#>&nbsp;</td>
+        </tr>
+        <tr>
+          <td class="newtd2">审批结果</td>
+          <td class="newtd3" colspan="3">已<HDPrint Value=#SaleOption#>&nbsp;</td>
+        </tr>
+        <tr>
+          <td class="newtd2">备注</td>
+          <td class="newtd3" colspan="3"><HDPrint Value=#SaleMemo#>&nbsp;</td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  </HDIF>
+  <tr>
+    <td class= "newtd1" colspan="4">
+      <INPUT TYPE="hidden" name="ModelGid" value="<HDPrint Value=#ModelGid#>">
+      <INPUT TYPE="hidden" name="FlowGid" value="<HDPrint Value=#FlowGid#>">
+      <INPUT TYPE="button" name="btnAddSave" id="btnAddSave" value=" 阅读 " class="normalsbt" onclick="return check()">
+    </td>
+  </tr>
+</table>
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+function check()
+{
+  frmDo.submit();
+  document.getElementById('btnAddSave').disabled = true;
+  return true;
+}
+</SCRIPT>

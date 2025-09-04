@@ -1,0 +1,6 @@
+<SCRIPT LANGUAGE="JavaScript">
+  alert('成功修改用户[<HDPrint Value=#UsrName# Replace=#DBField2Js#>]客户权限！');
+  if(window.opener != null)
+  opener.location.reload();
+  window.close();
+</script>

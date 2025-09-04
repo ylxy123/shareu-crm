@@ -1,0 +1,102 @@
+[Permission]
+SQL1=
+Remind1=
+
+[Master]
+SQL=
+Count=
+[Detail]
+;得到当前的流程的创建人，判断是否存在
+SQLForCondition1=select CreaterGid CreaterGid from WF_Flow where EntGid=##EntGid## and ModelGid=##ModelGid## and FlowGid=##FlowGid##
+
+;得到当前的目标任务的Gid，判断是否存在
+SQLForCondition2=select TaskDefGid ToTaskDefGid from WF_Task_Define where EntGid=##EntGid## and ModelGid=##ModelGid## and lower(Code)=lower(##ToTaskCode##)
+
+;得到来源任务的任务定义Gid，判断是否存在
+SQLForCondition3=select TaskDefGid FromTaskDefGid from WF_Task_Define where EntGid=##EntGid## and ModelGid=##ModelGid## and lower(Code)=lower(##FromTaskCode##)
+
+;得到来源任务的任务的状态
+;SQLForCondition4=select Stat from WF_Task where EntGid=##EntGid## and ModelGid=##ModelGid## and FlowGid=##FlowGid## and TaskDefGid=##FROMTASKDEFGID## and ExecGid=##UsrGid##
+
+
+
+;判断任务的执行条件定义中是否存在FromTaskDefGid -> ToTaskDefGid
+SQL1=select 1 from WF_Task_Define_Condition where EntGid=##EntGid## and ModelGid=##ModelGid## and FromTaskDef=##FROMTASKDEFGID## and ToTaskDef=##TOTASKDEFGID##
+
+
+;更新FromTask的状态为3
+SQL2=update WF_Task set Stat = 3, ETime = sysdate where EntGid=##EntGid## and ModelGid=##ModelGid## and FlowGid=##FlowGid## and lower(Code)=lower(##FromTaskCode##)  and ExecGid=##UsrGid## and Stat < 3
+
+;判断所有TaskDefGid=FromTaskDefGid 并且 Stat=3 的任务的OwnerValue之和是否>= ToTask的OrderValue了
+SQL3=select (select sum(OwnerValue) from Wf_Task where EntGid = ##EntGid## and ModelGid = ##ModelGid## and FlowGid = ##FlowGid## and TaskDefGid = ##FROMTASKDEFGID## and Stat = 3) Sum_OwnerValue, decode((select OrderValue from Wf_Task_Define where EntGid = ##EntGid## and ModelGid = ##ModelGid## and TaskDefGid = ##TOTASKDEFGID##), 99, (select sum(OwnerValue) from Wf_Task where EntGid = ##EntGid## and ModelGid = ##ModelGid## and FlowGid = ##FlowGid## and TaskDefGid = ##FROMTASKDEFGID##)) OrderValue from dual
+
+;判断数据条件
+Sql4=select 1 from dual where 1=1 ^^DataConditions^^
+
+;如果已经执行下一步的权值、并且数据条件通过，则其他人的该任务状态变成已停止
+SQL5=update WF_Task set Stat = 4, ETime = sysdate where EntGid=##EntGid## and ModelGid=##ModelGid## and FlowGid=##FlowGid## and lower(Code)=lower(##FromTaskCode##)  and ExecGid <> ##UsrGid## and Stat < 3
+
+[Where]
+1= 
+2= 
+3= 
+4= 
+5= 
+6= 
+7= 
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+;根据Task_Define_Exec的执行人定义，如果ExecGid=**CreateGid**则创建。如果ExecGid=存在的用户组、用户Gid，则创建。
+SQL1=insert into WF_Task (EntGid, ModelGid, FlowGid, TaskDefGid, TaskGid, Code, Name, Note, ExecGid, ExecCode, ExecName, OrderValue, IsMCF) select EntGid, ModelGid, FlowGid, TaskDefGid, sys_guid(), Code, Name, Note, ExecGid, ExecCode, ExecName, OrderValue, IsMCF from  (select distinct ##EntGid## EntGid, ##ModelGid## ModelGid, ##FlowGid## FlowGid, ##TOTASKDEFGID## TaskDefGid, a.Code, a.Name, a.Note, d.Gid ExecGid, d.Code ExecCode, d.Name ExecName, a.OrderValue, a.IsMCF from WF_Task_Define a, WF_Task_Define_Exec b, V_Org_Usr c, V_Usr d where a.EntGid = ##EntGid## and b.EntGid = ##EntGid## and c.EntGid = ##EntGid## and d.EntGid = ##EntGid## and a.ModelGid = ##ModelGid## and a.TaskDefGid = ##TOTASKDEFGID## and b.TaskDefGid = ##TOTASKDEFGID## and decode(b.ExecGidEx, '**CreateGid**', ##CREATERGID##, b.ExecGidEx) = c.OrgGid and c.UsrGid = d.Gid)
+
+;根据Task_Define_Exec的执行人定义，如果ExecGid=**SpecGid**，并且有传入的指定用户信息，则创建。
+SQL2=insert into WF_Task (EntGid, ModelGid, FlowGid, TaskDefGid, TaskGid, Code, Name, Note, ExecGid, ExecCode, ExecName, OrderValue, IsMCF) select EntGid, ModelGid, FlowGid, TaskDefGid, sys_guid(), Code, Name, Note, ExecGid, ExecCode, ExecName, OrderValue, IsMCF from  (select distinct ##EntGid## EntGid, ##ModelGid## ModelGid, ##FlowGid## FlowGid, ##TOTASKDEFGID## TaskDefGid, a.Code, a.Name, a.Note, d.Gid ExecGid, d.Code ExecCode, d.Name ExecName, a.OrderValue, a.IsMCF from WF_Task_Define a, WF_Task_Define_Exec b, V_Org_Usr c, V_Usr d where a.EntGid = ##EntGid## and b.EntGid = ##EntGid## and c.EntGid = ##EntGid## and d.EntGid = ##EntGid## and a.ModelGid = ##ModelGid## and a.TaskDefGid = ##TOTASKDEFGID## and b.TaskDefGid = ##TOTASKDEFGID## and b.ExecGidEx = '**SpecGid**'  and ##%SpecGid%## = c.OrgGid and c.UsrGid = d.Gid)
+
+;如果有FromTaskCode来源任务，更新ToTaskCode的任务的Stat=1
+SQL3=update WF_Task T set T.Stat = 1 where T.EntGid = ##EntGid## and T.ModelGid = ##ModelGid## and T.FlowGid = ##FlowGid## and T.TaskDefGid = ##TOTASKDEFGID## and T.Stat < 3
+
+;设置创建的任务的权值
+SQL4=update WF_Task T set T.OwnerValue = (select nvl(Max(b.OwnerValue), 0) from WF_Task_Define a, WF_Task_Define_Exec b where a.EntGid = ##EntGid## and b.EntGid = ##EntGid## and a.ModelGid = ##ModelGid## and b.ModelGid = ##ModelGid## and a.TaskDefGid = ##TOTASKDEFGID## and b.TaskDefGid = ##TOTASKDEFGID##) where T.EntGid = ##EntGid## and T.ModelGid = ##ModelGid## and T.FlowGid = ##FlowGid## and T.TaskDefGid = ##TOTASKDEFGID## and T.Stat < 3
+
+;如果有TaskDescription，更新ToTaskCode的任务的Note
+SQL5=update WF_Task T set T.Memo = ##TaskDescription## where T.EntGid = ##EntGid## and T.ModelGid = ##ModelGid## and T.FlowGid = ##FlowGid## and T.TaskDefGid = ##TOTASKDEFGID## and T.Stat < 3
+
+;如果有TaskBtime，更新ToTaskCode的任务的Btime
+SQL6=update WF_Task T set T.BTime = to_date(##TaskBtime##, 'yyyy.mm.dd hh24:mi:ss') where T.EntGid = ##EntGid## and T.ModelGid = ##ModelGid## and T.FlowGid = ##FlowGid## and T.TaskDefGid = ##TOTASKDEFGID## and T.Stat < 3
+
+;如果有TaskDeadLine，更新ToTaskCode的任务的TaskDeadLine
+SQL7=update WF_Task T set T.DEADLINE = to_date(##TaskDeadLine##, 'yyyy.mm.dd hh24:mi:ss') where T.EntGid = ##EntGid## and T.ModelGid = ##ModelGid## and T.FlowGid = ##FlowGid## and T.TaskDefGid = ##TOTASKDEFGID## and T.Stat < 3
+
+[Title]
+Text1=
+Text2=
+Text3=
+Text4=
+Text5=
+
+ChangePage=0
+Log=
+PageKind=0
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=
+URL6=
+URL7=
+URL8=
+URL9=
+URL10=

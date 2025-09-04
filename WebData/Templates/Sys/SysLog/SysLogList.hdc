@@ -1,0 +1,39 @@
+[Permission]
+
+[Master]
+SQL=select * from Log where EntGid = __ENTGID__
+Count=select Count(*) from Log where EntGid = __ENTGID__
+
+[Detail]
+SQL1=select to_char(sysdate-1/24, 'yyyy.mm.dd HH24:Mi') BDate from dual
+
+
+[Where]
+1=and UsrCode like '%' || ##txtUsrCode## || '%'
+2=and UsrName like '%' || ##txtUsrName## || '%'
+3=and IP like '%' || ##txtIP## || '%'
+4=and Atype = ##selAType##
+5=and CreateDate > to_date(##txtBDate##, 'yyyy.mm.dd hh24:mi')
+6=and CreateDate < to_date(##txtEDate##, 'yyyy.mm.dd hh24:mi')
+7=and AContent like '%' || ##txtContent## || '%'
+
+
+
+[DefaultWhere]
+DefaultWhere=and CreateDate > sysdate-1/24
+
+[OrderBy]
+1=##selOrderBy##
+
+[DefaultOrderBy]
+DefaultOrderBy=CreateDate Desc
+
+
+
+
+[Title]
+Text1=系统-日志查询
+
+ChangePage=1
+PageKind=0
+

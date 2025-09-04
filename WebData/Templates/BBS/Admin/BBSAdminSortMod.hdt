@@ -1,0 +1,46 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<form name="frmBBS" method="Post" action="##HDNet_AppName##/__ExplainModule?Url=BBSAdminSortModSave&UsrGid=<HDPrint Value=#UsrGid#>">
+<table class=newtb1 cellspacing="1" cellpadding="0" align="center">
+	<col style="padding-left:4px;width:100" valign=top>
+	<col style="padding-left:4px;">
+	<tr>
+		<td class=newtd1>
+			论坛分类名称
+			<input type="hidden" name="SortGid" value="<HDPrint Value=#SortGid# Replace=#DBField2Input#>">
+			<input type="hidden" name="GroupGid" value="<HDPrint Value=#GroupGid# Replace=#DBField2Input#>">
+		</td>
+		<td class=newtd3><INPUT TYPE="text" NAME="SortName" maxlength=32 style="width:100%" value="<HDPrint Value=#SortName# Replace=#DBField2Input#>"></td>
+	</tr>
+	<tr>
+		<td class=newtd1>论坛分类设置</td>
+		<td class=newtd3>
+			<INPUT TYPE="checkbox" NAME="Display" value="1" <HDIF Equal(<HDPrint Value=#Display#>,1)>checked</HDIF>>
+			是否显示　　
+			<INPUT TYPE="checkbox" NAME="Stat" value="1" <HDIF Equal(<HDPrint Value=#Stat#>,1)>checked</HDIF>>
+			权限保护　　
+			<INPUT TYPE="checkbox" NAME="Anonymous" value="1" <HDIF Equal(<HDPrint Value=#Anonymous#>,1)>checked</HDIF>>
+			是否匿名
+		</td>
+	</tr>
+	<tr>
+		<td class= newtd1 colspan=7>
+			<INPUT TYPE="submit" name="btnAddSave" value=" 保存 " onclick="return check()" class=normalsbt>
+			<INPUT TYPE="button" value=" 关闭 " onclick="javascript:window.close();" class=normalsbt>
+		</td>
+	</tr>
+</table>
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+function check()
+{
+	if (Trim(frmBBS.SortName.value) == '')
+	{
+		alert('论坛分类名称必须填写！');
+		frmBBS.SortName.focus();
+		return false;
+	}
+	return true;
+}
+
+</SCRIPT>

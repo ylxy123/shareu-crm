@@ -1,0 +1,67 @@
+[Permission]
+SQL1=select 1 from Org where EntGid = __ENTGID__ and LayerCode = '^^OrgLayerCode^^' and Gid = '^^OrgGid^^'
+Remind1=您所指定的组织信息不存在！<script language="JavaScript">alert('您所指定的组织信息不存在！'); history.back();</script>
+
+SQL2=select 1 from Org where EntGid = __ENTGID__ and Gid = '^^OrgGid^^' and IsUsr <> '10' Union select 1 from Org where EntGid = __ENTGID__ and Gid = '^^OrgGid^^' and LastUpdDate = CreateDate Union select 1 from dual where '^^isHaveUsr^^' = 1 Union select 1 from dual where ##btnAddAll## = 1 and ##btnDelAll## = 0
+Remind2=您所指定的组织必须至少包含一个用户！<script language="JavaScript">alert('您所指定的组织必须至少包含一个用户！'); history.back();</script>
+
+SQL3=select 1 from Org where EntGid = __ENTGID__ and Gid = '^^OrgGid^^' and nvl(Atype, 30) <> 20 Union select 1 from dual where (select Gid from Usr where EntGid = __ENTGID__ and alevel = 20 and rownum < 2) not in ('##'^^sDel^^) Union select 1 from dual where ##btnAddAll## = 1 and ##btnDelAll## = 0
+Remind3=您所指定的组织是管理员组，必须包含管理员！<script language="JavaScript">alert('您所指定的组织是管理员组，必须包含管理员！'); history.back(); </script>
+
+SQL4=select 1 from Org where EntGid = __ENTGID__ and Gid = '^^OrgGid^^' and nvl(Atype, 30) <> 20 Union select 1 from dual where ##btnAddAll## = 0 and ##btnDelAll## = 0 Union select 1 from dual where ##btnAddAll## = 1 and ##btnDelAll## = 0
+Remind4=您所指定的组织是管理员组，必须包含管理员！<script language="JavaScript">alert('您所指定的组织是管理员组，必须包含管理员！'); history.back(); </script>
+
+SQL5=select 1 from dual where ##btnAddAll## = 1 and ##btnDelAll## = 0 Union select 1 from Org where EntGid = __ENTGID__ and Gid = '^^OrgGid^^' and IsUsr <> '10' Union select 1 from dual where ##btnAddAll## = 0 and ##btnDelAll## = 0
+Remind5=您所指定的组织必须至少包含一个用户！<script language="JavaScript">alert('您所指定的组织必须至少包含一个用户！'); history.back();</script>
+
+
+SQL6=select 1 from dual where (select code from Org where gid = '^^OrgGid^^') = 'All_Usr_Grp'
+Remind6=不能修改全体用户组！<script language="JavaScript">alert('不能修改全体用户组！'); history.back();</script>
+
+
+Default1=btnAddAll
+DefaultValue1=0
+Default2=btnDelAll
+DefaultValue2=0
+
+[Master]
+SQL=
+Count=
+
+[Detail]
+SQLForCondition1=select Code OrgCode, Name OrgName from Org where EntGid = __ENTGID__ and Gid = ##OrgGid##
+
+[Where]
+1=
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+SQL1=delete from Org_Usr where EntGid = __ENTGID__ and OrgGid = ##OrgGid## and (UsrGid in ('##'^^sDel^^) or UsrGid in ('##'^^sAdd^^)) and ##btnAddAll## = 0 and ##btnDelAll## = 0
+
+SQL2=insert into Org_Usr(EntGid, OrgGid, UsrGid) select __ENTGID__, ##OrgGid##, Gid from Usr where EntGid = __ENTGID__ and Gid in ('##'^^sAdd^^) and ##btnAddAll## = 0 and ##btnDelAll## = 0
+
+SQL3=delete from Org_Usr where EntGid = __ENTGID__ and OrgGid = ##OrgGid## and ((##btnAddAll## = 1 and ##btnDelAll## = 0) or (##btnAddAll## = 0 and ##btnDelAll## = 1))
+
+SQL4=insert into Org_Usr(EntGid, OrgGid, UsrGid) select __ENTGID__, ##OrgGid##, Gid from Usr where EntGid = __ENTGID__ and Stat <> '20' and ##btnAddAll## = 1 and ##btnDelAll## = 0
+
+SQL5=update Org set LastUpdDate = sysdate where Gid = ##OrgGid##
+
+[Title]
+Text1=系统-组织用户设置保存
+Log=成功设置组织用户[^^OrgCode^^]^^OrgName^^
+PageKind=2
+ChangePage=1
+
+[Interface]
+;组织用户修改时，删除当前企业UsrMenu下的INF文件。
+Name1=DeleteFolder(^^WebDataRoot^^Files\^^EntCode^^\UsrMenu)

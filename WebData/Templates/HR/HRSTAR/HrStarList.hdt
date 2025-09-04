@@ -1,0 +1,158 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+
+<form name="frmDo" method="Post" action="">
+<table class=searchtb cellspacing="0" cellpadding="1">
+  <col style="padding-left:4px;width:12%">
+  <col style="padding-left:4px;width:13%">
+  <col style="padding-left:4px;width:12%">
+  <col style="padding-left:4px;width:13%">
+  <col style="padding-left:4px;width:12%">
+  <col style="padding-left:4px;width:13%">
+  <col style="padding-left:4px;width:12%">
+  <col style="padding-left:4px;width:13%">
+  <tr class=searchtr2>
+    <td colspan=8><b>季度之星管理</b></td>
+  </tr>
+  <tr class="searchtr3">
+    <td>季度之星分类</td>
+    <td><input type="text" name="txtSortName" maxlength=16></td>
+    <td>季度之星姓名</td>
+    <td><input type="text" name="txtGUsrName" maxlength=16></td>
+    <td>创建人信息</td>
+    <td><input type="text" name="txtUsr" maxlength=16></td>
+    <td>最后修改人信息</td>
+    <td><input type="text" name="txtLastUsr" maxlength=16></td>
+  </tr>
+  <tr class="searchtr3">
+    <td>创建时间从</td>
+    <td><input type="text" name="txtBCreateDate"  maxlength=16></td>
+    <td>到</td>
+    <td><input type="text" name="txtECreateDate"  maxlength=16></td>
+    <td>排序</td>
+    <td>
+      <select name="selorderby" style="width:124">
+      <option value="">--请选择--</option>
+      <option value="createdate">创建时间顺序</option>
+      <option value="createdate desc">创建时间逆序</option>
+      </select>
+    </td>
+  <tr class="searchtr2">
+    <td colspan=8 align=right>
+      <INPUT TYPE="submit" name="btnSearch" value=" 查询 " onclick="return check()">
+      <INPUT TYPE="reset" name="btnSearch" value=" 默认 ">
+    </td>
+  </tr>
+</table>
+<SCRIPT LANGUAGE="JavaScript">
+document.all.txtSortName.value = '<HDPrint Value=#txtSortName# Replace=#DBField2Js#>';
+document.all.txtGUsrName.value = '<HDPrint Value=#txtGUsrName# Replace=#DBField2Js#>';
+document.all.txtUsr.value = '<HDPrint Value=#txtUsr# Replace=#DBField2Js#>';
+document.all.txtLastUsr.value = '<HDPrint Value=#txtLastUsr# Replace=#DBField2Js#>';
+document.all.txtBCreateDate.value = '<HDPrint Value=#txtBCreateDate# Replace=#DBField2Js#>';
+document.all.txtECreateDate.value = '<HDPrint Value=#txtECreateDate# Replace=#DBField2Js#>';
+document.all.selorderby.value = '<HDPrint Value=#selorderby# Replace=#DBField2Js#>';
+</SCRIPT>
+<BR>
+<HDPageBar>
+<table class=listtb cellspacing="1" cellpadding="1">
+  <col style="" align="center" valign="top">
+  <col style="padding-left:4px;" valign="top">
+  <col style="padding-left:4px;" valign="top">
+  <col style="padding-left:4px;" valign="top">
+  <col style="padding-left:4px;" valign="top">
+  <col style="padding-left:4px;" valign="top">
+  <col style="padding-left:4px;" valign="top">
+  <tr class="listtr1">
+    <td colspan=2>季度之星</td>
+    <td>季度之星分类</td>
+    <td>显示时间段</td>
+    <td>链接地址</td>
+  </tr>
+  <HDLoop>
+  <tr class="listtr3">
+    <td><INPUT TYPE="radio" NAME="Gid" Value="<HDPrint Value=#Gid# Replace=#None#>"style="background-color:transparent"></td>
+    <td><a href="<HDPrint Value=#link#>"  target="_blank"><HDPrint Value=#GUsrName#></a></td>
+    <td><HDPrint Value=#SortName#></td>
+    <td><HDPrint Value=#BeginDate#> ~ <HDPrint Value=#EndDate#></td>
+    <td><HDPrint Value=#link#></td>
+  </HDLoop>
+  <tr class="listtr1">
+    <td colspan=10>
+      <HDIF Equal(<HDPrint Value=#chkRtID3#>, 1)><INPUT TYPE="button" name="btnAdd" value=" 新增 " class=NormalSbt onclick="return check()"></HDIF>
+      <HDIF Equal(<HDPrint Value=#chkRtID1#>, 1)><INPUT TYPE="button" name="btnMod" value=" 修改 " class=NormalSbt onclick="return check()"></HDIF>
+      <HDIF Equal(<HDPrint Value=#chkRtID2#>, 1)><INPUT TYPE="button" name="btnDel" value=" 删除 " class=NormalSbt onclick="return check()"></HDIF>
+      <INPUT TYPE="button" value=" 刷新 " onclick="location.reload()" class=NormalSbt>
+    </td>
+  </tr>
+</table>
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+function ChkChecked(){
+	if (frmDo.Gid == null)
+		return false;
+	if (frmDo.Gid.length > 1)
+	{
+		for(var i=0; i < frmDo.Gid.length; i++){
+			if(frmDo.Gid[i].checked){
+				return true;
+			}
+		}
+	}
+	else	if (frmDo.Gid.checked){
+		return true;
+	}
+	return false;
+}
+
+
+function check()
+{
+	if (!isValidDate(frmDo.txtBCreateDate.value))
+	{
+		alert("日期格式不正确,请您输入正确的日期形式YYYY.MM.DD");
+		frmDo.txtBCreateDate.focus();
+		return false;
+	}
+	if (!isValidDate(frmDo.txtECreateDate.value))
+	{
+		alert("日期格式不正确,请您输入正确的日期形式YYYY.MM.DD");
+		frmDo.txtECreateDate.focus();
+		return false;
+	}
+
+  if (event.srcElement.name == 'btnAdd')
+  {
+      frmDo.target='_blank';
+      frmDo.action='##HDNet_AppName##/__HrModule?url=HrStarAdd&UsrGid=<HDPrint Value=#UsrGid#>';
+      frmDo.submit();
+      return true;
+  }
+  if (event.srcElement.name == 'btnMod')
+  {
+		if (! ChkChecked())
+		{
+			alert("至少选择一条要修改的季度之星。");
+			return false;
+		}
+      frmDo.target='_blank';
+      frmDo.action='##HDNet_AppName##/__HrModule?url=HrStarMod&UsrGid=<HDPrint Value=#UsrGid#>';
+      frmDo.submit();
+      return true;
+  }
+  if (event.srcElement.name == 'btnDel')
+  {
+		if (! ChkChecked())
+		{
+			alert("至少选择一条要删除的季度之星。");
+			return false;
+		}
+      frmDo.action='##HDNet_AppName##/__HrModule?url=HrStarDel&UsrGid=<HDPrint Value=#UsrGid#>';
+      if (confirm('您确认要删除这条信息吗？')) 
+      frmDo.submit();
+      frmDo.action='';
+      frmDo.target='_self';
+      return true;
+  }
+}
+</SCRIPT>

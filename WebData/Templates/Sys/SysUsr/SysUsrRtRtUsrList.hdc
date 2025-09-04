@@ -1,0 +1,42 @@
+[Permission]
+
+Default1=txtAType
+DefaultValue1=
+
+Default2=txtName
+DefaultValue2=
+
+[Master]
+SQL=select atype RTAtype, name RTName, min(aorder) from RT where ((alevel = 30) or (alevel = 11)) and id in (select rtid from ent_rt where entgid = __ENTGID__) and lower(atype) like '%' || lower('^^txtAType^^') || '%' and lower(Name) like '%' || lower('^^txtName^^') || '%' group by name, atype Order by min(aorder)
+
+Count=select count(*) from (select atype RTAtype, name RTName, min(aorder) from RT where ((alevel = 30) or (alevel = 11)) and id in (select rtid from ent_rt where entgid = __ENTGID__) and lower(atype) like '%' || lower('^^txtAType^^') || '%' and lower(Name) like '%' || lower('^^txtName^^') || '%' group by name, atype Order by min(aorder))
+
+
+
+[Detail]
+
+
+[Where]
+;1= and lower(atype) like '%' || lower(##txtAType##) || '%'
+;2= and lower(Name) like '%' || lower(##txtName##) || '%'
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+GroupBy=
+
+[Title]
+Text1=权限用户查询列表
+
+ChangePage=1
+PageKind=0
+
+[Link]
+URL1=

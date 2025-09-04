@@ -1,0 +1,147 @@
+<style>
+  .hrObjSize
+  {
+    width:100%;
+  }
+</style>
+<script language="JavaScript" src="##GetWebRootPath(/Scripts/Common.js)##"></Script>
+
+<form method="post" name="frmEmp" action="##HDNet_AppName##/HrUsrAddSave">
+<table width="100%" cellpadding="0" cellspacing="0" border="0">
+  <tr class="listtr1" align="center">
+    <td><B>基本资料明细</B></td>
+  </tr>
+</table>
+<table class=newtb cellpadding="0" cellspacing="1" id="part1">
+  <col width="20%">
+  <col width="30%">
+  <col width="20%">
+  <col width="30%">
+  <tr>
+    <td class="newtd2">工号</td>
+    <td class="newtd3"><HDPrint Value=#code#></td>
+    <INPUT TYPE="hidden" name="GID"value="<HDPrint Value=#GID# Replace=#DBField2Input#>">
+    <td class="newtd2" rowspan="7">照片</td>
+    <td class="newtd3" rowspan="7">
+      <img src="" id="empimg" width="90" height="120">
+      <script>
+          if ('<HDPrint Value=#Photo# Replace=#DBField2Js#>' == '')
+            document.all.empimg.src = '##GetWebRootPath(/images/default.gif)##?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Js#>'; 
+          else 
+            document.all.empimg.src = '<HDPrint Value=#Photo# Replace=#DBField2Js#>?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Js#>';
+      </script>
+    <br>
+    </td>
+  </tr>
+  <tr>
+    <td class="newtd2">姓名</td>
+    <td class="newtd3"><HDPrint Value=#NAME# ></td>
+  </tr>
+  <tr>
+    <td class="newtd2">所属部门</td>
+    <td class="newtd3"><HDPrint Value=#DEPTNAME#>
+    <input type="hidden" name="DEPTGID" value="<HDPrint Value=#DEPTGID#>">
+    </td>
+  </tr>
+  <tr>
+    <td class="newtd2">性别</td>
+    <td class="newtd3">&nbsp;<HDIF Equal(<HDPrint Value=#SEX#>,男)>男</HDIF>
+    <HDIF Equal(<HDPrint Value=#SEX#>, 女)>女</HDIF></td>
+  </tr>
+  <tr>
+    <td class="newtd2">职务</td>
+    <td class="newtd3"><HDPrint Value=#POSITION#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">工作地点</td>
+    <td class="newtd3"><HDPrint Value=#WORKADDRESS#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">状态</td>
+    <td class="newtd3">
+    <HDIF Equal(<HDPrint Value=#STAT#>, 0)>未转正</HDIF>
+    <HDIF Equal(<HDPrint Value=#STAT#>, 1)>已转正</HDIF>
+    <HDIF Equal(<HDPrint Value=#STAT#>, 2)>已退休</HDIF>
+    <HDIF Equal(<HDPrint Value=#STAT#>, 3)>已离职</HDIF>
+    <HDIF Equal(<HDPrint Value=#STAT#>, 4)>已辞退</HDIF>
+    <HDIF Equal(<HDPrint Value=#STAT#>, 5)>已死亡</HDIF>
+    <HDIF Equal(<HDPrint Value=#STAT#>, 6)>实习</HDIF>
+    <HDIF Equal(<HDPrint Value=#STAT#>, 7)>学生</HDIF>
+    <HDIF Equal(<HDPrint Value=#STAT#>, 8)>下岗</HDIF>
+    <HDIF Equal(<HDPrint Value=#STAT#>, 9)>其它</HDIF>
+    </td>
+  </tr>
+  <tr>
+    <td class="newtd2">手机号码</td>
+    <td class="newtd3"><HDPrint Value=#MOBILEPHONE#></td>
+    <td class="newtd2">排序</td>
+    <td class="newtd3"><HDPrint value=#iorder#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">出生年月日</td>
+    <td class="newtd3"><HDPrint Value=#BIRTHDAY#></td>
+    <td class="newtd2">身份证号</td>
+    <td class="newtd3"><HDPrint Value=#IDCARD#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">最高学历</td>
+    <td class="newtd3">&nbsp;
+      <HDIF Equal(<HDPrint Value=#EDUCATION#>, 5)>博士</HDIF>
+      <HDIF Equal(<HDPrint Value=#EDUCATION#>, 4)>硕士</HDIF>
+      <HDIF Equal(<HDPrint Value=#EDUCATION#>, 3)>本科</HDIF>
+      <HDIF Equal(<HDPrint Value=#EDUCATION#>, 2)>大专  </HDIF>
+      <HDIF Equal(<HDPrint Value=#EDUCATION#>, 1)>高中/中专  </HDIF>
+      <HDIF Equal(<HDPrint Value=#EDUCATION#>, 0)>初中及初中以下</HDIF>
+    </td>
+    <td class="newtd2">入职日期</td>
+    <td class="newtd3"><HDPrint Value=#JOINDATE#></td>
+  </tr>
+  <tr>
+    <td class="newtd2">离职日期</td>
+    <td class="newtd3" colspan="3"><HDPrint Value=#LEAVEDATE#></td>
+  </tr>
+  <tr>
+	<td class="newtd2">备注</td>
+    <td class="newtd3" colspan="3"><HDPrint Value=#MEMO# Replace=#DBField2Input#>&nbsp;</td>
+  </tr>
+  <tr class="listtr1">
+    <td colspan="4">
+    <HDIF Equal(<HDPrint Value=#chkRtID4#>, 1)>
+    <input type="button" class="NormalSbt" value=" 导出 "    onclick="Input_(frmEmp)">    
+    </HDIF>
+    <HDIF Equal(<HDPrint Value=#chkRtID2#>, 1)>
+    <input type="button" class="NormalSbt" value=" 修改 " onclick="return Edit(frmEmp)" >
+    </HDIF>
+    <HDIF Equal(<HDPrint Value=#chkRtID3#>, 1)>
+    <input type="button" class="NormalSbt" value=" 删除 " onclick="Del(frmEmp)">
+    </HDIF>
+    <input type="button" value=" 关闭 "class="NormalSbt" onClick="window.close()"></td>
+  </tr>
+</table>
+</form>
+
+
+<script>
+  function Edit(object)
+  {
+    frmEmp.action='##HDNet_AppName##/__ExplainModule?Url=HrEmpMod&UsrGid=<HDPrint Value=#UsrGid#>&GID=<HDPrint Value=#GID# Replace=#DBField2Js#>&isClose=0';
+    frmEmp.submit();
+    frmEmp.action = '';
+  }
+
+  function Input_(object)
+  {
+    frmEmp.action='##HDNet_AppName##/__ExplainModule?Url=HrToUsr&UsrGid=<HDPrint Value=#UsrGid#>&GID=<HDPrint Value=#GID# Replace=#DBField2Js#>';
+    frmEmp.submit();
+    frmEmp.target = '_self';
+    frmEmp.action = '';
+  }
+
+  function Del(object)
+  {
+    frmEmp.action='##HDNet_AppName##/__ExplainModule?Url=HrEmpDel&UsrGid=<HDPrint Value=#UsrGid#>&GID=<HDPrint Value=#GID# Replace=#DBField2Js#>';
+    frmEmp.target ='';
+    frmEmp.submit();
+    frmEmp.action = '';
+  }
+</script>

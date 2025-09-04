@@ -1,0 +1,53 @@
+[Permission]
+SQL1=select 1 from dual where exists (select e.gid from dept e, hr_rt f, v_org_usr g where e.EntGid = __ENTGID__ and f.EntGid = __ENTGID__ and g.EntGid = __ENTGID__ and f.usrgidex = g.ORGGID and g.usrgid = ##UsrGid## and e.gid = '^^DEPTGID^^' and f.rtid = 2 and ((f.atype = 0 and f.dept = e.Gid) or (f.atype = 1 and f.dept <> e.Gid and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')) or (f.atype = 2 and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')))) and not exists (select e.gid from dept e, hr_rt f, v_org_usr g where e.EntGid = __ENTGID__ and f.EntGid = __ENTGID__ and g.EntGid = __ENTGID__ and f.usrgidex = g.ORGGID and g.usrgid = ##UsrGid## and e.gid = '^^DEPTGID^^' and f.rtid = 0 and ((f.atype = 0 and f.dept = e.Gid) or (f.atype = 1 and f.dept <> e.Gid and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')) or (f.atype = 2 and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')))) 
+Remind1=对不起，您没有修改该员工部门的权限!<SCRIPT LANGUAGE="JavaScript">alert('对不起，您没有修改该员工部门的权限!'); window.close();</SCRIPT>
+
+SQL6=select 1 from hr_emp where entgid=__ENTGID__ and gid = '^^GID^^' and stat in (2,3,4,5)
+Remind6=当前状态下，不充许修改该员工的部门，若要修改，请联系海鼎系统管理员！<SCRIPT LANGUAGE="JavaScript">alert('当前状态下，不充许修改该员工的部门，若要修改，请联系海鼎系统管理员！'); window.close();</SCRIPT>
+
+LIMIT6=GID
+LIMITDesc6=StringSize[,0]
+LIMITRemind6=没有通过正常途径使用本功能！
+
+[Master]
+
+
+[Detail]
+SQLForCondition1=select name, UsrGid EmpUsrGid from Hr_Emp where EntGid = __ENTGID__ and gid = ##GID##
+
+
+[Where]
+
+
+
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+;修改员工部门信息时，当部门信息发生变化，同时该员工已经导出成用户，则同时修改该用户的部门信息(修改该部门以及所有上级部门的信息)。
+SQL1=delete from Org_Usr where ##EmpUsrGid## is not null and EntGid = __ENTGID__ and UsrGid = ##EmpUsrGid## and OrgGid in (select gid from dept where entgid = __ENTGID__ and length(code1) <= length((select code1 from dept where entgid = __ENTGID__ and gid = ##OldDeptGid##)) and (select code1 from dept where entgid = __ENTGID__ and gid = ##OldDeptGid##) like code1 || '%') and ##OldDeptGid## <> ##NewDeptGid##
+
+SQL2=insert into org_usr (entgid, orggid, usrgid) select __ENTGID__, gid, ##EmpUsrGid## from dept where ##EmpUsrGid## is not null and entgid = __ENTGID__ and length(code1) <= length((select code1 from dept where entgid = __ENTGID__ and gid = ##NewDeptGid##)) and (select code1 from dept where entgid = __ENTGID__ and gid = ##NewDeptGid##) like code1 || '%' and ##OldDeptGid## <> ##NewDeptGid##
+
+SQL3=update hr_emp set DeptGid = ##NewDeptGid## where EntGid = __ENTGID__ and gid = ##GID##
+
+
+
+
+[Title]
+Text1=人力资源员工部门修改保存
+
+log=成功修改员工[^^CODE^^]部门信息.
+
+ChangePage=0
+PageKind=0
+

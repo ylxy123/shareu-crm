@@ -1,0 +1,331 @@
+<script src="##GetWebRootPath(/scripts/Common.js)##"></script>
+<script src="##GetWebRootPath(/scripts/CheckEmail.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/DataInterface.js)##"></script>
+
+<form name="frmSysUsrAdd" method="post" action="##HDNet_AppName##/__ExplainModule?Url=SysUsrAddSave&UsrGid=<HDPrint Value=#UsrGid#>">
+<table class="NewTb" cellpadding="0" cellspacing="1" align="center">
+<col style="padding-left:4px; width:12%">
+<col style="padding-left:4px; width:38%">
+<col style="padding-left:4px; width:12%">
+<col style="padding-left:4px; width:38%">
+<tr class="NewTr2">
+  <td colspan=4 align="center"><B>新增用户</B></td>
+</tr>
+<tr class="NewTr3">
+  <td class="NewTd2">用户代码：</td>
+  <td class="NewTd3"><input type="text" name="txtUsrCode" maxlength="32"> <font color="red">* 用户代码仅能包含字母、数字、下划线</font></td>
+  <td class="NewTd2">用户姓名：</td>
+  <td class="NewTd3"><input type="text" name="txtUsrName" maxlength="128"> <font color="red">*</font></td>
+</tr>
+<tr class="NewTr3">
+  <td class="NewTd2">联系电话：</td>
+  <td class="NewTd3"><input type="text" name="txtPhone" maxlength="16"></td>
+  <td class="NewTd2">电子邮件：</td>
+  <td class="NewTd3"><input type="text" name="txtEmail" maxlength="32"></td>
+</tr>
+<tr class="NewTr3">
+  <td class="NewTd2">用户登录密码：</td>
+  <td class="NewTd3" colspan="3"><input type="password" name="psdUsrPassword" value="123456" maxlength="32"> <font color="red">* 缺省为:123456，长度>=6位</font></td>
+</tr>
+<tr class="NewTr3">
+  <td class="NewTd2">用户是否停用：</td>
+  <td class="NewTd3" colspan=3><input type="checkbox" name="chkStoped"> 打钩表示用户停用，用户无法登录并且在其他应用中也不能使用</td>
+</tr>
+<tr class="NewTr3">
+  <td class="NewTd2">用户是否锁定：</td>
+  <td class="NewTd3" colspan=3><input type="checkbox" name="chkLocked">打钩表示用户锁定，用户在解锁前不能登录系统</td>
+</tr>
+<tr class="NewTr3">
+  <td class="NewTd2">登录起始时间：</td>
+  <td class="NewTd3">
+    <input type="text" name="txtLimitBDate" maxlength="16"> <font color="red">* 时间格式：YYYY.MM.DD/ YYYY.MM.DD HH24:MI</font>
+  </td>
+  <td class="NewTd2">登录截止时间：</td>
+  <td class="NewTd3">
+    <input type="text" name="txtLimitEDate" maxlength="16"> <font color="red">* 时间格式：YYYY.MM.DD/ YYYY.MM.DD HH24:MI</font>
+  </td>
+</tr>
+
+<script language="Javascript">
+if('<HDPrint Value=#LoginBDate# Replace=#DBField2Js#>' != '')
+  document.all.txtLimitBDate.value = '<HDPrint Value=#LoginBDate# Replace=#DBField2Js#>';
+if('<HDPrint Value=#LoginEDate# Replace=#DBField2Js#>' != '')
+  document.all.txtLimitEDate.value = '<HDPrint Value=#LoginEDate# Replace=#DBField2Js#>';
+</script>
+
+<tr class="NewTr3">
+  <td class="NewTd2">会话有效期：</td>
+  <td class="NewTd3" colspan=3>
+    <select name="txtSessionExpire" style="width:120">
+    <option value="0.5">0.5小时</option>
+    <option value="1" selected>1小时</option>
+    <option value="2">2小时</option>
+    <option value="4">4小时</option>
+    <option value="8">8小时</option>
+    <option value="12">12小时</option>
+    <option value="24">24小时</option>
+    </select>
+  </td>
+</tr>
+<tr class="NewTr3">
+  <td class="NewTd2">备注：</td>
+  <td class="NewTd3" colspan=3><input type="text" name="txtMemo" maxlength="128" style="width:35%"></td>
+</tr>
+<tr class="NewTr1">
+  <td colspan="4"  align="center">用户所具有的操作权限</td>
+</TR>
+<tr>
+  <td align="center" colspan="4" style="padding:0;background-color:#ffffff" width="50%" >
+    <div style="BORDER-BOTTOM: 2px inset; BORDER-LEFT: 2px inset; BORDER-RIGHT: 2px inset; BORDER-TOP: 2px inset; HEIGHT: 270px; OVERFLOW-Y: scroll; WIDTH: 100%" id="div_RTInfo">
+    </div>
+  </td>
+</tr>
+<tr class="NewTr1">
+  <td colspan="4">
+    <INPUT TYPE="hidden" name="Gid" value="<HDPrint Value=#NewGid# Replace=#DBField2Input#>">
+    <INPUT TYPE="hidden" name="RemainUsrAdd" Value="<HDPrint Value=#RemainUsrAdd# Replace=#DBField2Input#>">
+    <INPUT TYPE="hidden" name="WriteLog">
+    <input type="button" value="&nbsp;全选&nbsp;" class="NormalSbt" onclick="btnSelectAll(frmSysUsrAdd)">&nbsp;&nbsp;
+    <input type="button" value="&nbsp;全否&nbsp;" class="NormalSbt" onclick="btnSelectNull(frmSysUsrAdd)">&nbsp;&nbsp;
+    <input type="submit" name="sbtUsrAdd" value="&nbsp;保存&nbsp;" class="NormalSbt" onclick="return CheckSubmit()">&nbsp;&nbsp;
+    <input type="reset" name="rstUsrAdd" value="&nbsp;重置&nbsp;" class="NormalSbt">&nbsp;&nbsp;
+    <input TYPE="button" value="&nbsp;关闭&nbsp;" class="NormalSbt" onclick="window.close()">
+  </td>
+</tr>
+</table>
+</form>
+<select name="selRTInfo" style="display:none"> 
+  <HDLoop>
+    <option RTAtype="<HDPrint Value=#Atype# Replace=#DBField2Input#>" RTName="<HDPrint Value=#Name# Replace=#DBField2Input#>">
+    </option>
+  </HDLoop>
+</select>
+
+<script language="Javascript">
+var Atype = '';
+var RTName = '';
+var iRow = 1;
+var sTB = '';
+
+for (i = 0; i < document.all.selRTInfo.length; i++)
+{
+  sRTAtype = document.all.selRTInfo.options[i].getAttribute("RTAtype");
+  sRTName = document.all.selRTInfo.options[i].getAttribute("RTName");
+
+  //显示大类 + 第一个小类
+  if(Atype != sRTAtype)
+  {
+   sTB = sTB 
+     + '<tr>'
+     + '<td><input type="checkbox" id="' + sRTAtype + '" name="chkRTGroup"  value="' + sRTName + '" onclick="GetAllClass()"></td>'
+     +'<td colspan=3 align="left"><b>' + sRTAtype + '</b></td>'
+     +'</tr>';
+    Atype = sRTAtype;
+    iRow = 1;  //当类别不同时，iRow 初始化。
+
+    if(iRow == 1)
+      sTB = sTB + '<tr>' + '<td>&nbsp;</td>';
+    
+    if(iRow != 4)
+      sTB = sTB + '<td><input type="checkbox" id="' + sRTAtype + '" name="chkRT_1" value="' + sRTName + '" onclick="GetClass()">&nbsp;' + sRTName + ''
+      +'</td><input type="checkbox" name="chkRTAType_1" value="' + sRTAtype + '" style="display:none">';
+    iRow++;
+
+    RTName = sRTName;
+  }
+  //显示第一个以后的小类
+  else
+  {
+    if(RTName != sRTName)
+    { 
+      if(iRow == 1)
+        sTB = sTB + '<tr>' + '<td>&nbsp;</td>';
+      
+      if(iRow != 4)
+        sTB = sTB + '<td><input type="checkbox" id="' + sRTAtype + '" name="chkRT_1" value="' + sRTName + '" onclick="GetClass()">&nbsp;' + sRTName + ''
+        +'</td><input type="checkbox" name="chkRTAType_1" value="' + sRTAtype + '" style="display:none">';
+      iRow++;
+      if(iRow == 4)
+      {
+        sTB = sTB + '</tr>';
+        iRow = 1;
+      }
+      RTName = sRTName;
+    }
+  }
+}
+
+document.all.div_RTInfo.innerHTML = '<table class="NewTb" cellpadding="0" cellspacing="0" border="0" width="100%">'
+  + '<col style="padding-left:4px; width=1">'
+  + '<col style="padding-left:4px; width:30%">'
+  + '<col style="padding-left:4px; width:30%">'
+  + '<col style="padding-left:4px; width:39%">'
+  + sTB
+  + '</table>'
+
+
+frmSysUsrAdd.txtUsrCode.select();
+frmSysUsrAdd.txtUsrCode.focus();
+
+//如果该企业的用户数已达到被授权的最大用户数时，只能新增停用用户。
+if(document.all.RemainUsrAdd.value < 0)
+{
+  document.all.chkStoped.checked = true;
+  document.all.chkStoped.disabled = true;
+}
+
+function btnSelectAll(object)
+{
+//选中所有选择框,object=form
+  for(var i = 0; i < object.length; i++)
+    if((object(i).type == "checkbox")&&(object(i).name == "chkRT_1" || object(i).name == "chkRTGroup"))
+      object(i).checked = true;
+  }
+
+  function btnSelectNull(object)
+  {
+  //清除所有选择框,object=form
+    for(var i = 0; i < object.length; i++)
+      if((object(i).type == "checkbox")&&(object(i).name == "chkRT_1" || object(i).name == "chkRTGroup"))
+        object(i).checked=false;
+    }
+
+  function GetAllClass()
+  {
+  if (event.srcElement.checked)
+  {
+    for (i = 0; i < frmSysUsrAdd.chkRT_1.length; i++)
+      if (frmSysUsrAdd.chkRT_1(i).id == event.srcElement.id) 
+       frmSysUsrAdd.chkRT_1(i).checked = true;
+  }
+  else
+  {
+    for (i = 0;i < frmSysUsrAdd.chkRT_1.length; i++)
+      if (frmSysUsrAdd.chkRT_1(i).id == event.srcElement.id)
+       frmSysUsrAdd.chkRT_1(i).checked= false;
+  }
+}
+
+  function GetClass()
+  {
+    if (!event.srcElement.checked)
+      for (i = 0;i < frmSysUsrAdd.chkRTGroup.length; i++)
+        if (frmSysUsrAdd.chkRTGroup(i).id == event.srcElement.id) 
+        {
+          frmSysUsrAdd.chkRTGroup(i).checked = false;
+          break;
+        }
+    if (event.srcElement.checked) 
+    {
+      for (i = 0; i < frmSysUsrAdd.chkRT_1.length; i++)
+      {
+        if (frmSysUsrAdd.chkRT_1(i).id == event.srcElement.id && frmSysUsrAdd.chkRT_1(i).checked == false) return false;
+      }
+      for (i=0;i<frmSysUsrAdd.chkRTGroup.length;i++)
+        if (frmSysUsrAdd.chkRTGroup(i).id == event.srcElement.id) 
+        {
+          frmSysUsrAdd.chkRTGroup(i).checked = true;
+          break;
+        }
+    }
+  }
+
+function CheckSubmit()
+{
+  if(document.all.chkStoped.checked == true)
+    document.all.chkStoped.value = '10';
+
+  if(document.all.chkLocked.checked == true)
+    document.all.chkLocked.value = '10';
+
+      //选中一个名字同时选中其类型。
+  for(i = 0; i < document.all.chkRTAType_1.length; i++)
+  {
+    if(document.all.chkRT_1[i].checked == false)
+    {
+      continue;
+    }
+    else
+    {
+      document.all.chkRTAType_1[i].checked = true;
+    }
+  }
+
+//判断新增一个用户后，是否会超过该企业被授权的最大用户数。(need Modify to Use Interface)
+  if(document.all.RemainUsrAdd.value < 0)
+  {
+    document.all.WriteLog.value = '由于可登陆的用户数已经超过了您的企业被授权的范围，因此该用户不能正常登录系统。';
+  }
+  else
+    document.all.WriteLog.value = '成功新增用户[' + document.all.txtUsrCode.value + ']';
+
+  if(frmSysUsrAdd.txtUsrCode.value == '')
+  {
+    alert('用户代码不能为空!');
+    frmSysUsrAdd.txtUsrCode.focus();
+    return false;
+  }
+
+  if (!isCode(frmSysUsrAdd.txtUsrCode,'用户代码')) return false;
+
+  if(frmSysUsrAdd.txtUsrName.value == '')
+  {
+    alert('用户姓名不能为空!');
+    frmSysUsrAdd.txtUsrName.focus();
+    return false;
+  }
+
+  if (!CheckEMail(frmSysUsrAdd.txtEmail))
+  {
+    alert('您填写的邮件格式不正确！');
+    frmSysUsrAdd.txtEmail.focus();
+    return false;
+  }
+
+  if (frmSysUsrAdd.psdUsrPassword.value != '')
+  {
+    if (frmSysUsrAdd.psdUsrPassword.value.length < 6) 
+    {
+      alert('用户登录密码必须大于等于6位！');
+      frmSysUsrAdd.psdUsrPassword.focus();
+      return false;
+    }
+  }
+
+  if(frmSysUsrAdd.txtLimitBDate.value == '')
+  {
+    alert('登录起始时间不能为空!');
+    frmSysUsrAdd.txtLimitBDate.focus();
+    return false;
+  }
+
+  if (!isValidDateTime(frmSysUsrAdd.txtLimitBDate.value))
+  {
+    alert('登录起始时间格式不正确，时间格式：YYYY.MM.DD/ YYYY.MM.DD HH24:MI！');
+    frmSysUsrAdd.txtLimitBDate.focus();
+    return false;
+  }
+ 
+  if(frmSysUsrAdd.txtLimitEDate.value == '')
+  {
+    alert('登录截止时间不能为空!');
+    frmSysUsrAdd.txtLimitEDate.focus();
+    return false;
+  }
+
+  if (!isValidDateTime(frmSysUsrAdd.txtLimitEDate.value))
+  {
+    alert('登录截止时间格式不正确，时间格式：YYYY.MM.DD/ YYYY.MM.DD HH24:MI！');
+    frmSysUsrAdd.txtLimitEDate.focus();
+    return false;
+  }
+
+  if (DatesCompare(frmSysUsrAdd.txtLimitEDate.value, frmSysUsrAdd.txtLimitBDate.value) <= 0)
+  {
+    alert('您填写的登录起始时间大于登录截止时间！请重新新填写！');
+    frmSysUsrAdd.txtLimitBDate.focus();
+    return false;
+  }
+
+}
+</script>

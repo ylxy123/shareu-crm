@@ -1,0 +1,20 @@
+<form name="frmDo" method="Post" action="">
+  <table class="Newtb" cellpadding="0" cellspacing="1" align="center" >
+    <col width="15%" style="padding-left:4px">
+    <col width="35%" style="padding-left:4px">
+    <col width="15%" style="padding-left:4px">
+    <col width="35%" style="padding-left:4px">
+    <tr class="NewTr2">
+      <td colspan="6" align="center" ><B>基金总额 </B></td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2">当前金额</td>
+      <td class="newtd3" ><HDPrint value=#Amount#>（元）</td>
+    </tr>
+    <tr class="listtr1">
+      <td align="center" colspan="23">
+        <INPUT TYPE="button" value=" 刷新 " onclick="location.reload()" class="NormalSbt">
+      </td>
+    </tr>
+  </table>
+</FORM>

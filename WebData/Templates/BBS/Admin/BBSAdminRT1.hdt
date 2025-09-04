@@ -1,0 +1,198 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/DataInterface.js)##"></script>
+
+
+	<INPUT TYPE="hidden" name="DataInterface_Title" value="用户导入列表">
+
+	<!--在实际应用中应该加密-->
+	<INPUT TYPE="hidden" name="DataInterface_Sql" value="select gid,code,name,atype from v_usr where EntGid = '<HDPrint Value=#EntGid#>'">
+	<INPUT TYPE="hidden" name="DataInterface_CountSql" value="select count(*) from v_usr where EntGid = '<HDPrint Value=#EntGid#>'">
+	<INPUT TYPE="hidden" name="DataInterface_OrderSql" value="order by SortID,code,name">
+	<!--在实际应用中应该加密-->
+	<INPUT TYPE="hidden" name="DataInterface_UsrGid" value="<HDPrint Value=#UsrGid#>">
+	<INPUT TYPE="hidden" name="DataInterface_AppName" value="##HDNet_AppName##">
+
+
+	<INPUT TYPE="hidden" name="DataInterface_Cols" value="2^用户代码^left^100">
+	<INPUT TYPE="hidden" name="DataInterface_Cols" value="3^用户姓名^left^100">
+	<INPUT TYPE="hidden" name="DataInterface_Cols" value="4^类型^left^100">
+
+	<INPUT TYPE="hidden" name="DataInterface_Search" value="code^用户代码^1">
+	<INPUT TYPE="hidden" name="DataInterface_Search" value="name^用户姓名^1">
+	<input type="hidden" name="DataInterface_Search_Sql" value="">
+	<input type="hidden" name="DataInterface_Search_Cols" value="">
+
+	<INPUT TYPE="hidden" name="DataInterface_FieldTo" value="">
+	<INPUT TYPE="hidden" name="DataInterface_FieldBy" value="1^2^3">
+	<INPUT TYPE="hidden" name="DataInterface_CallBckFunc" value="CallBckFunc">
+	<INPUT TYPE="hidden" name="DataInterface_Close" value="false">
+
+<form name="frmBBS" method="Post" action="">
+<table class=newtb cellspacing="1" cellpadding="0" id="tb_RT" align="center">
+	<col style="padding:4px;width:20%" valign=top>
+	<col style="padding:4px;width:80%" valign=top>
+	<tr>
+		<td class=newtd1 colspan=10><B>论坛管理——分类权限设置</B></td>
+	</tr>
+
+	<tr>
+		<td class=newtd2>设置论坛分类</td>
+		<td class=newtd3>
+			<HDPrint Value=#GroupName#>--<HDPrint Value=#SortName#>
+			<input type="hidden" name="SortGid" value="<HDPrint Value=#SortGid#>">
+		</td>
+	</tr>
+	<tr>
+		<td class=newtd2>设置说明</td>
+		<td class=newtd3>
+			本页论坛分类权限的设置功能是以某个可设置论坛分类为主体，设置哪些用户(组织)对这个可设置论坛分类有操作的权限。<BR>
+			可设置论坛分类：网站上需要权限保护的论坛分类。<BR>
+			用户(组织)：网站上有效的用户，以及用户组、部门等组织。<BR>
+		</td>
+	</tr>
+	<tr>
+		<td class=newtd3 colspan=2>&nbsp;</td>
+	</tr>
+
+	<tr>
+		<td class=newtd2>
+			用户/组织信息
+			<a href="javascript:DataInterface()">选择对象</A>
+		</td>
+		<td class=newtd2>权限设置</td>
+	</tr>
+	<HDLoop>
+		<tr id="tr_<HDPrint Value=#UsrGid#>">
+			<td class=newtd2>
+				<input type="hidden" name="UsrGid_<HDPrint Value=#RowNum#>" value="<HDPrint Value=#UsrGid#>">
+				<input type="hidden" name="hd_UsrGid" value="<HDPrint Value=#UsrGid#>">
+				[<HDPrint Value=#UsrCode#>]
+				<HDPrint Value=#UsrName#><BR>
+				<INPUT TYPE="button" value=" 全选 " onclick="return SelectAll(tr_<HDPrint Value=#UsrGid#>)" class=normalsbt>
+				<INPUT TYPE="button" value=" 全否 " onclick="return SelectNone(tr_<HDPrint Value=#UsrGid#>)" class=normalsbt>
+			</td>
+			<td class=newtd3>
+				查看—>&nbsp;&nbsp;
+        <INPUT TYPE="checkbox" NAME="RT1_<HDPrint Value=#RowNum#>" value=1 <HDIF Equal(<HDPrint Value=#RT1#>,1)>checked</HDIF>>论坛列表　　
+				<INPUT TYPE="checkbox" NAME="RT2_<HDPrint Value=#RowNum#>" value=1 <HDIF Equal(<HDPrint Value=#RT2#>,1)>checked</HDIF>>发表文章　　
+				<INPUT TYPE="checkbox" NAME="RT3_<HDPrint Value=#RowNum#>" value=1 <HDIF Equal(<HDPrint Value=#RT3#>,1)>checked</HDIF>>回复文章<BR>
+				设置—>&nbsp;&nbsp;
+        <INPUT TYPE="checkbox" NAME="RT4_<HDPrint Value=#RowNum#>" value=1 <HDIF Equal(<HDPrint Value=#RT4#>,1)>checked</HDIF>>精华文章　　
+				<INPUT TYPE="checkbox" NAME="RT5_<HDPrint Value=#RowNum#>" value=1 <HDIF Equal(<HDPrint Value=#RT5#>,1)>checked</HDIF>>作废文章　　
+				<INPUT TYPE="checkbox" NAME="RT6_<HDPrint Value=#RowNum#>" value=1 <HDIF Equal(<HDPrint Value=#RT6#>,1)>checked</HDIF>>置顶文章　　
+				<INPUT TYPE="checkbox" NAME="RT7_<HDPrint Value=#RowNum#>" value=1 <HDIF Equal(<HDPrint Value=#RT7#>,1)>checked</HDIF>>禁止回复　　
+				<INPUT TYPE="checkbox" NAME="RT8_<HDPrint Value=#RowNum#>" value=1 <HDIF Equal(<HDPrint Value=#RT8#>,1)>checked</HDIF>>分类转移　　
+			</td>
+		</tr>
+	</HDLoop>
+</table>
+<BR>
+<table class=newtb cellspacing="1" cellpadding="0">
+	<tr>
+		<td class= newtd1>
+			<INPUT TYPE="button" name="btnRTSave" value=" 保存 " onclick="return check()" class=normalsbt>
+			<INPUT TYPE="button" value=" 关闭 " class=normalsbt onclick="window.close()">
+			<INPUT TYPE="reset" value=" 还原 " class=normalsbt>
+		</td>
+	</tr>
+</table>
+
+<SCRIPT LANGUAGE="JavaScript">
+var iCount = 10000;
+
+function CallBckFunc(sUsrGid, sUsrCode, sUsrName)
+{
+	var obj, tr, str;
+
+	if (document.all.hd_UsrGid != null)
+	{
+		if (document.all.hd_UsrGid.length == null )
+		{
+			if (document.all.hd_UsrGid.value == sUsrGid) 
+			{
+				alert('您增加的用户/组织信息已经存在，不能重复添加。');
+				return false;
+			}
+		}
+		else
+		{
+			for (i = 0; i < document.all.hd_UsrGid.length; i++)
+				if (document.all.hd_UsrGid[i].value == sUsrGid) 
+				{
+					alert('您增加的用户/组织信息已经存在，不能重复添加。');
+					return false;
+				}
+		}
+	}
+
+	str1 = '<input type="hidden" name="UsrGid_' + iCount + '" value="' + sUsrGid + '">' 
+				+ '<input type="hidden" name="hd_UsrGid" value="' + sUsrGid + '">'
+				+ '[' + sUsrCode + ']\n'
+				+ sUsrName + '<BR>'
+				+ '<INPUT TYPE="button" value=" 全选 " onclick="return SelectAll(tr_' + sUsrGid + ')" class=normalsbt>\n'
+				+ '<INPUT TYPE="button" value=" 全否 " onclick="return SelectNone(tr_' + sUsrGid + ')" class=normalsbt>';
+
+	str2 = '查看—>&nbsp;&nbsp;\n'
+				+ '<INPUT TYPE="checkbox" NAME="RT1_' + iCount + '" value=1>论坛列表　　\n'
+				+ '<INPUT TYPE="checkbox" NAME="RT2_' + iCount + '" value=1>发表文章　　\n'
+				+ '<INPUT TYPE="checkbox" NAME="RT3_' + iCount + '" value=1>回复文章<BR>'
+				+ '设置—>&nbsp;&nbsp;\n'
+				+ '<INPUT TYPE="checkbox" NAME="RT4_' + iCount + '" value=1>精华文章　　\n'
+				+ '<INPUT TYPE="checkbox" NAME="RT5_' + iCount + '" value=1>作废文章　　\n'
+				+ '<INPUT TYPE="checkbox" NAME="RT6_' + iCount + '" value=1>置顶文章　　\n'
+				+ '<INPUT TYPE="checkbox" NAME="RT7_' + iCount + '" value=1>禁止回复　　\n'
+				+ '<INPUT TYPE="checkbox" NAME="RT8_' + iCount + '" value=1>分类转移　　\n<BR>';
+
+
+	obj = document.all.tb_RT;
+	tr = obj.insertRow();
+	td = tr.insertCell();
+	td.insertAdjacentHTML('afterbegin', str1);
+	td.className = 'newtd2';
+	td = tr.insertCell();
+	td.insertAdjacentHTML('afterbegin', str2);
+	td.className = 'newtd3';
+	tr.id = 'tr_' + sUsrGid ;
+	
+
+	iCount++;
+}
+
+function SelectAll(Obj)
+{
+	for (i = 0; i < Obj.all.length; i++)
+		if (Obj.all[i].type == 'checkbox') Obj.all[i].checked = true;
+}
+
+function SelectNone(Obj)
+{
+	for (i = 0; i < Obj.all.length; i++)
+		if (Obj.all[i].type == 'checkbox') Obj.all[i].checked = false;
+}
+
+
+function check()
+{
+	if (event.srcElement.name == 'btnRTSave')
+	{
+
+		for (i = 0; i < document.all.length; i++)
+			if (document.all[i].type == 'checkbox') 
+			{
+				if (!document.all[i].checked)
+				{
+					document.all[i].value = '0';
+					document.all[i].checked = true;
+				}
+			}
+
+		frmBBS.action='##HDNet_AppName##/__ExplainModule?Url=BBSAdminRT1Save&UsrGid=<HDPrint Value=#UsrGid#>';
+		frmBBS.target='_self';
+		frmBBS.submit();
+		frmBBS.action='';
+		frmBBS.target='_self';
+		return true;
+	}
+}
+
+</SCRIPT>

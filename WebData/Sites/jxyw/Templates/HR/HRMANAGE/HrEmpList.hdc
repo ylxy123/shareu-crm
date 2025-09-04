@@ -1,0 +1,60 @@
+[Permission]
+DEFAULT1=selStat
+DEFAULTValue1=0,1,6,7,9
+
+[Master]
+SQL=select distinct a.gid, a.code code, a.name name, decode(a.UsrGid, null, '<font color=red>未导出</font>', '<font color=blue>已导出</font>') ExportToUsr, a.position position, a.mobilephone MOBILEPHONE, a.Phone Phone, a.email EMAIL, a.PERSONALTEL, a.stat, a.IDCard, a.deptgid Dept, b.name deptname, b.code1 layercode, b.code2 code, a.iorder from hr_emp a, dept b where a.EntGid = __ENTGID__ and b.EntGid = __ENTGID__ and a.deptgid = b.gid and a.deptgid in (select e.gid from dept e, hr_rt f, v_org_usr g where e.EntGid = __ENTGID__ and f.EntGid = __ENTGID__ and g.EntGid = __ENTGID__ and f.usrgidex = g.ORGGID and g.usrgid = ##UsrGid## and e.code1 like '^^DEPTLAYERCODE^^' || '%' and f.rtid > 0 and ((f.atype = 0 and f.dept = e.Gid) or (f.atype = 1 and f.dept <> e.Gid and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')) or (f.atype = 2 and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')))) and a.deptgid not in (select e.gid from dept e, hr_rt f, v_org_usr g where e.EntGid = __ENTGID__ and f.EntGid = __ENTGID__ and g.EntGid = __ENTGID__ and f.usrgidex = g.ORGGID and g.usrgid = ##UsrGid## and e.code1 like '^^DEPTLAYERCODE^^' || '%' and f.rtid = 0 and ((f.atype = 0 and f.dept = e.Gid) or (f.atype = 1 and f.dept <> e.Gid and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')) or (f.atype = 2 and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%'))))
+
+Count=select Count(distinct a.gid) from hr_emp a, dept b where a.EntGid = __ENTGID__ and b.EntGid = __ENTGID__ and a.deptgid = b.gid and a.deptgid in (select e.gid from dept e, hr_rt f, v_org_usr g where e.EntGid = __ENTGID__ and f.EntGid = __ENTGID__ and g.EntGid = __ENTGID__ and f.usrgidex = g.ORGGID and g.usrgid = ##UsrGid## and e.code1 like '^^DEPTLAYERCODE^^' || '%' and f.rtid > 0 and ((f.atype = 0 and f.dept = e.Gid) or (f.atype = 1 and f.dept <> e.Gid and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')) or (f.atype = 2 and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')))) and a.deptgid not in (select e.gid from dept e, hr_rt f, v_org_usr g where e.EntGid = __ENTGID__ and f.EntGid = __ENTGID__ and g.EntGid = __ENTGID__ and f.usrgidex = g.ORGGID and g.usrgid = ##UsrGid## and e.code1 like '^^DEPTLAYERCODE^^' || '%' and f.rtid = 0 and ((f.atype = 0 and f.dept = e.Gid) or (f.atype = 1 and f.dept <> e.Gid and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%')) or (f.atype = 2 and e.Gid in (select gid from dept where EntGid = __ENTGID__ and Code1 like (select Code1 from dept where EntGid = __ENTGID__ and Gid = f.dept) || '%'))))
+
+
+
+[Detail]
+SQLForCondition1=select nvl((select code1 from dept a where EntGid = __ENTGID__ and Gid = '^^DEPTGID^^'), '%') DEPTLAYERCODE from dual
+
+SQL1=select name from dept where EntGid = __ENTGID__ and gid = '^^DEPTGID^^'
+
+;取出当前可新增用户数
+SQLForCondition2=select count(gid) TotalUsr from Usr where EntGid = __ENTGID__ and Stoped = 20 and Stat = 10
+SQL2=select (limitcount - ##TotalUsr## - 1) RemainUsrAdd from Ent where Gid = __ENTGID__ and limitcount <> '0'
+SQL3=select 99999 RemainUsrAdd from Ent where Gid = __ENTGID__ and limitcount = '0'
+
+[Where]
+1= and a.name like '%' || ##txtNAME## || '%'
+2= and a.code like '%' || ##txtCODE## || '%'
+3= and b.name like '%' || ##txtDEPT## || '%'
+4= and a.position like '%' || ##txtPOSITION## || '%'
+5= and ^^selExport^^
+6= and a.stat in (^^selStat^^)
+7= and (a.PHONE like '%'||##txtPHONE##||'%' or a.mobilephone like '%'||##txtPHONE##||'%' or a.Email like  '%'||##txtPHONE##||'%')
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=##txtORDERBY##
+
+
+[DefaultOrderBy]
+DefaultOrderBy=a.iorder, b.code1 ,b.code2
+
+[GroupBy]
+
+[AddtionalSQL]
+
+
+[Title]
+Text1=人力资源管理列表
+
+ChangePage=1
+ChangePageRow=10
+PageKind=2
+
+
+
+[Link]
+URL1=HrEmpAdd
+URL2=HrEmpMod
+URL3=HrEmpDel
+URL4=hrtousr
+

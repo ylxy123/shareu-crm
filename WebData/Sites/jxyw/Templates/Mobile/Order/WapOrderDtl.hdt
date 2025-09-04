@@ -1,0 +1,138 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+
+<form name="frmDo" method="Post" action="">
+  <table class="Newtb" cellpadding="0" cellspacing="1" align="center" >
+    <col width="20%" style="padding-left:4px">
+    <col width="30%" style="padding-left:4px">
+    <col width="20%" style="padding-left:4px">
+    <col width="30%" style="padding-left:4px">
+    <tr class="NewTr2">
+      <td colspan="4" align="center" ><B> <HDPrint value=#Ayear#>-<HDPrint value=#Amonth#> 工资明细 </B></td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2">姓名</td>
+      <td class="newtd3"><HDPrint value=#AUsrName#>&nbsp;</td>
+      <td nowrap class="newtd2">部门</td>
+      <td class="newtd3"><HDPrint value=#WorkAddress#>&nbsp;</td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2">岗位</td>
+      <td class="newtd3"><HDPrint value=#Position#>&nbsp;</td>
+      <td nowrap class="newtd2">联系电话</td>
+      <td class="newtd3"><HDPrint value=#AUsrCode#>&nbsp;</td>
+    </tr>
+    <tr><td class="newtd2" colspan="4"><B>基础工资明细</B></td></tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2">基本岗位工资</td>
+      <td class="newtd3"><HDPrint value=#Post_Salary#>&nbsp;</td>
+      <td nowrap class="newtd2">出勤率</td>
+      <td class="newtd3"><HDPrint value=#Attendance#>&nbsp;</td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2">全勤奖</td>
+      <td class="newtd3"><HDPrint value=#Attendance_Bonus#>&nbsp;</td>
+      <td nowrap class="newtd2">加班补贴</td>
+      <td class="newtd3"><HDPrint value=#Overtime_Pay#>&nbsp;</td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2">餐费补贴</td>
+      <td class="newtd3"><HDPrint value=#Meal_Allowance#>&nbsp;</td>
+      <td nowrap class="newtd2">增减款</td>
+      <td class="newtd3"><HDPrint value=#Adjust_Fund#>&nbsp;</td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2">应发工资</td>
+      <td class="newtd3"><HDPrint value=#Total_Pay_Amount#>&nbsp;</td>
+      <td nowrap class="newtd2">代扣</td>
+      <td class="newtd3"><HDPrint value=#Deducted#>&nbsp;</td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2">自付两金</td>
+      <td class="newtd3"><HDPrint value=#PayBySelf1#>&nbsp;</td>
+      <td nowrap class="newtd2">自付公积金</td>
+      <td class="newtd3"><HDPrint value=#PayBySelf2#>&nbsp;</td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2">税前工资</td>
+      <td class="newtd3"><HDPrint value=#Pre_Tax_Amount#>&nbsp;</td>
+      <td nowrap class="newtd2">计税金额</td>
+      <td class="newtd3"><HDPrint value=#Tax_Amount#>&nbsp;</td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2">个人所得税</td>
+      <td class="newtd3"><HDPrint value=#Income_Tax#>&nbsp;</td>
+      <td nowrap class="newtd2">实发工资</td>
+      <td class="newtd3"><HDPrint value=#Final_Paying_Amount#>&nbsp;</td>
+    </tr>
+    <HDIF Equal(<HDPrint Value=#flag1# Replace=#None#>,1)>
+    <tr><td class="newtd2" colspan="4"><B>奖金明细</B></td></tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2">绩效基数</td>
+      <td class="newtd3"><HDPrint value=#Merit_Base#>&nbsp;</td>
+      <td nowrap class="newtd2">绩效分</td>
+      <td class="newtd3"><HDPrint value=#bMerit_Score#>&nbsp;</td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2">出勤率</td>
+      <td class="newtd3"><HDPrint value=#bAttendance#>&nbsp;</td>
+      <td nowrap class="newtd2">绩效奖金</td>
+      <td class="newtd3"><HDPrint value=#Merit_Bonus#>&nbsp;</td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2">行车补贴</td>
+      <td class="newtd3"><HDPrint value=#bDriving_Allowance#>&nbsp;</td>
+      <td nowrap class="newtd2">额外绩效</td>
+      <td class="newtd3"><HDPrint value=#Extra_Merit#>&nbsp;</td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2">网格工资</td>
+      <td class="newtd3"><HDPrint value=#Grid_Wage#>&nbsp;</td>
+      <td nowrap class="newtd2">其它</td>
+      <td class="newtd3"><HDPrint value=#bOther#>&nbsp;</td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2">第二次发放合计</td>
+      <td class="newtd3"><HDPrint value=#Bonus_Amount#>&nbsp;</td>
+    </tr>
+    </HDIF>
+    <HDIF Equal(<HDPrint Value=#flag2# Replace=#None#>,1)>
+    <tr><td class="newtd2" colspan="4"><B>网格工资明细</B></td></tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2">考核前工资</td>
+      <td class="newtd3"><HDPrint value=#Pre_Check_Wage#>&nbsp;</td>
+      <td nowrap class="newtd2">应发基本绩效</td>
+      <td class="newtd3"><HDPrint value=#Pay_Basic_Merit#>&nbsp;</td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2">行车补贴</td>
+      <td class="newtd3"><HDPrint value=#cDriving_Allowance#>&nbsp;</td>
+      <td nowrap class="newtd2">其他</td>
+      <td class="newtd3"><HDPrint value=#cOther#>&nbsp;</td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2">绩效分</td>
+      <td class="newtd3"><HDPrint value=#cMerit_Score#>&nbsp;</td>
+      <td nowrap class="newtd2">出勤率</td>
+      <td class="newtd3"><HDPrint value=#cAttendance#>&nbsp;</td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2">网格系数</td>
+      <td class="newtd3"><HDPrint value=#Grid_Ratio#>&nbsp;</td>
+      <td nowrap class="newtd2">网格绩效</td>
+      <td class="newtd3"><HDPrint value=#Grid_Merit#>&nbsp;</td>
+    </tr>
+    <tr class="newtd3">
+      <td nowrap class="newtd2">考核扣除</td>
+      <td class="newtd3"><HDPrint value=#Check_Deduction#>&nbsp;</td>
+      <td nowrap class="newtd2">网格绩效金额</td>
+      <td class="newtd3"><HDPrint value=#Grid_Amount#>&nbsp;</td>
+    </tr>
+    </HDIF>
+    <tr class="listtr1">
+      <td colspan="6" align="center">
+        <INPUT TYPE="button" name="btnBack" value=" 返回 " class="NormalSbt" onclick="history.back();">
+        <INPUT TYPE="button" value=" 刷新 " onclick="location.reload()" class="NormalSbt">
+      </td>
+    </tr>
+  </table>
+</form>

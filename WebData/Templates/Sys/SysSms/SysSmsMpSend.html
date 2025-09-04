@@ -1,0 +1,122 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/DataInterface.js)##"></script>
+<SCRIPT LANGUAGE="JavaScript">
+function Send2OW(sGid, sName, sMp,sCode) 
+{
+	window.document.frmSmsMpSend.hdSmsUsrGid.value = sGid;
+	window.document.frmSmsMpSend.txtSmsUsrName.value = sName;
+	window.document.frmSmsMpSend.hdSmsUsrCode.value = sCode;
+	window.document.frmSmsMpSend.txtSmsUsrMP.value = sMp;
+}
+
+function GetSingle(aNo,obj2)
+{
+	//return true;
+	//保证被选择对象只被选择一次
+	//OBJ1,OBJ2的内容同上
+	var i;
+	for (i=0;i<obj2.length ;i++ )
+	{
+		if (obj2.options(i).value == aNo)
+		{
+			alert('请勿重复选择！');
+			return false;
+		}
+	}
+	return true;
+}
+	
+function CallBackFun(aNo,aText,sName)
+{
+	if (GetSingle(aNo,frmSmsMpSend.selRelease))
+	{
+		var oOption = document.createElement("OPTION");
+		oOption.text=sName + '[' + aText + ']';
+		oOption.value=aNo;
+		frmSmsMpSend.selRelease.add(oOption);
+	}
+}
+function DelClick(obj)
+{
+	if (obj.selectedIndex >= 0) 
+		obj.remove(obj.selectedIndex);	
+}
+
+function check()      //数据检查
+{
+	if (document.all.selRelease.length < 1) {
+		alert('请选择群发对象！');
+		document.all.selRelease.focus();
+		return false;
+	}
+
+  	if (frmSmsMpSend.txtContent.value == "") 
+	{
+		alert('请填写短信内容！');
+		return false;
+	}
+   
+  if (frmSmsMpSend.txtContent.value.length > 100) 
+	{
+		alert('短信内容不能超过100个字！');
+		return false;
+	}
+    
+
+	for (i = 0; i < document.all.selRelease.length; i++) {
+		document.all.selRelease.options(i).selected = true;
+	}
+	return true;
+}
+</SCRIPT>
+
+<form name="frmDataInterface_1">
+	<input type="hidden" name="DataInterface_Title" value="组织查询">
+	<!--在实际应用中sql语句应该加密-->
+
+	<input type="hidden" name="DataInterface_Sql" value="select usrcode,usrname,usrmp,usrgid from (select v.code usrcode, v.name usrname, sms.mp usrmp, v.gid usrgid from v_usr v, sms_mp sms where v.entgid = '##param2##' and sms.entgid = '##param2##' and v.gid = sms.usrgid and sms.isuse = 10 and sms.isia = 10 union select v.code usrcode, v.name usrname, v.atype usrmp, v.gid usrgid from v_usr v where v.entgid = '##param2##' and v.atype<>'用户' and v.atype='用户组') v where 1=1 ">
+	<input type="hidden" name="DataInterface_CountSql" value="select count(*) from (select v.code usrcode, v.name usrname, sms.mp usrmp, v.gid usrgid from v_usr v, sms_mp sms where v.entgid = '##param2##' and sms.entgid = '##param2##' and v.gid = sms.usrgid and sms.isuse = 10 and sms.isia = 10 union select v.code usrcode, v.name usrname, v.atype usrmp, v.gid usrgid from v_usr v where v.entgid = '##param2##' and v.atype<>'用户' and v.atype='用户组' ) v where 1=1 ">
+	<input type="hidden" name="DataInterface_OrderSql" value="order by  v.usrmp,v.usrname">
+	<input type="hidden" name="DataInterface_UsrGid" value="##param1##">
+	<input type="hidden" name="DataInterface_AppName" value="##HDNet_AppName##">
+	<!--在实际应用中sql语句应该加密-->
+	<input type="hidden" name="DataInterface_Cols" value="1^用户代码^left^100">
+	<input type="hidden" name="DataInterface_Cols" value="2^用户名称^left^100">
+	<input type="hidden" name="DataInterface_Cols" value="3^手机号码^left^100">
+	<input type="hidden" name="DataInterface_FieldTo" value="">
+	<input type="hidden" name="DataInterface_FieldBy" value="4^2^3^1">
+	<input type="hidden" name="DataInterface_CallBckFunc" value="CallBackFun">
+	<input type="hidden" name="DataInterface_Close" value="false">
+	<!--查询条件-->
+	<input type="hidden" name="DataInterface_Search" value="v.usrcode^用户代码^1">
+	<input type="hidden" name="DataInterface_Search" value="v.usrname^用户名称^1">
+	<input type="hidden" name="DataInterface_Search_Sql" value="">
+	<input type="hidden" name="DataInterface_Search_Cols" value="1^2">
+</form>
+
+<BR><BR>
+<form name="frmSmsMpSend" method="post" action="##HDNet_AppName##/SysSmsMpSendSave?UsrGid=##param1##">
+<table class="listtb" align=center cellpadding=0 cellspacing=1 style="width:400">
+	<tr class="listtr1" height="30">
+		<td colspan="2" >编辑短信发送</td>
+	</tr>
+
+	<tr class="newtd1" height="130">
+		<td class=Newtd1 width="100">用户 （<A id="linkSelUsr" HREF="javascript:DataInterface()">选择</A>）</td><td class=newtd3>
+<select name="selRelease" size=8 style="width:98%; height:80" multiple onDblclick="DelClick(frmSmsMpSend.selRelease);" readonly></select>
+		</td></td>
+	</tr>
+	<TR class="listtr1" height="30">
+		<td colspan="2" >短信内容</td>
+	</TR>
+	<TR>
+		<td class=newtd3 colspan=2>
+      <textarea rows=4 name="txtContent" style="width:100%;"></textarea>
+    </td>
+	</TR>
+	<tr class="listtr1" height=30>
+		<TD Colspan=2>
+			<INPUT TYPE="submit" Name="sbtSysSmsMpSend" Value="&nbsp;提交&nbsp;" onclick="return check()" class=submit>
+		</TD>
+	</TR>
+</TABLE>
+</form>

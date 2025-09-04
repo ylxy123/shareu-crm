@@ -1,0 +1,57 @@
+[Permission]
+SQL=
+ 
+[Master]
+SQL=select * from wf_model where entgid=__ENTGID__
+Count=select count(*) from wf_model where entgid=__ENTGID__
+Insert=
+Update=
+
+[Detail]
+SQL=
+Count=
+Insert=
+Update=
+Delete=
+
+[Where]
+0= and lower(code) like lower('%' || ##code## || '%')
+1= and lower(name) like lower('%' || ##name## || '%')
+2= and trunc(lastupddate) >= to_date(##lastupddate1##, 'yyyy.mm.dd')
+3= and trunc(lastupddate) <= to_date(##lastupddate2##, 'yyyy.mm.dd')
+4= and lower(classify) like lower('%' || ##classify## || '%')
+
+
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=classify,code,name
+
+
+[DefaultOrderBy]
+DefaultOrderBy=  
+
+[GroupBy]
+
+[AddtionalSQL]
+
+
+[Title]
+Text1=工作流程模型查询
+Text2=
+Text3=
+Text4=
+Text5=
+log=
+ChangePage=1
+PageKind=0
+showsql=
+
+[Link]
+;URL1=HrUsrAdd
+;URL2=HrUsrMod
+;URL3=HrUsrDelete
+URL4=
+URL5=

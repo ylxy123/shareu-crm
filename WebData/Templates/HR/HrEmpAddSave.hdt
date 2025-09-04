@@ -1,0 +1,2 @@
+<script>alert("新增员工<HDPrint Value=#NAME#Replace=#DBField2Js#>信息成功！");</script>
+<script>location.replace("##HDNet_AppName##/__HrModule?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Js#>&GID=<HDPrint Value=#NewGid# Replace=#DBField2Js#>&url=HrEmpOthersMod");</script>

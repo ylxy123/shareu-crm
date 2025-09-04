@@ -1,0 +1,265 @@
+<script language="JavaScript" src="##GetWebRootPath(/Scripts/Common.js)##"></Script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/DataInterface.js)##"></script>
+<form name="frmDataInterface_1">
+  <input type="hidden" name="DataInterface_Title" value="组织导入列表">
+  <!--在实际应用中sql语句应该加密-->
+  <input type="hidden" name="DataInterface_Sql" value="select entgid,code,name from org_dept where entgid='<HDPrint Value=#EntGid# Replace=#DBField2Input#>'">
+  <input type="hidden" name="DataInterface_CountSql" value="select count(*) from org_dept where entgid='<HDPrint Value=#EntGid# Replace=#DBField2Input#>'">
+  <input type="hidden" name="DataInterface_OrderSql" value="order by code">
+  <input type="hidden" name="DataInterface_UsrGid" value="<HDPrint Value=#UsrGid# Replace=#DBField2Input#>">
+  <input type="hidden" name="DataInterface_AppName" value="##HDNet_AppName##">
+  <!--在实际应用中sql语句应该加密-->
+  <input type="hidden" name="DataInterface_Cols" value="2^组织代码^left^300">
+  <input type="hidden" name="DataInterface_Cols" value="3^组织名称^left^150">
+  <input type="hidden" name="DataInterface_FieldTo" value="ExecGidEx^ExecNameEx">
+  <input type="hidden" name="DataInterface_FieldBy" value="2^3">
+  <input type="hidden" name="DataInterface_CallBckFunc" value="">
+  <input type="hidden" name="DataInterface_Close" value="true">
+  <!--查询条件-->
+  <input type="hidden" name="DataInterface_Search" value="code^组织代码^1">
+  <INPUT TYPE="hidden" name="DataInterface_Search" value="name^组织名称^1">
+  <input type="hidden" name="DataInterface_Search_Sql" value="">
+  <input type="hidden" name="DataInterface_Search_Cols" value="">
+</form>
+
+<form method="post" name="frmDo" action=''>
+<table class="newtb" cellpadding="0" cellspacing="1" border="0" width="100%">
+  <col width="15%">
+  <col width="35%">
+  <col width="15%">
+  <col width="35%">
+  <tr>
+    <td colspan=8 class="newtd1"><B>编辑工作流程模型</B></td>
+  </tr>
+  <tr>
+		<td class="newtd2">代码 <font color="red">*</font></td>
+		<td class="newtd3"><HDPrint Value=#code#></td>
+    <td class="newtd2">名称 <font color="red">*</font></td>
+    <td class="newtd3"><INPUT TYPE="text" name="name" maxlength=64 value="<HDPrint Value=#name# Replace=#DBField2Input#>"></td>
+  </tr>
+  <tr>
+    <td class="newtd2">分类</td>
+    <td class="newtd3"><INPUT TYPE="text" name="classify"  maxlength=64 value="<HDPrint Value=#classify# Replace=#DBField2Input#>"></td>
+    <td class="newtd2">状态</td>
+    <td class="newtd3"><select name="stat" style="width:120">
+        <option value="0">未发布</option>
+        <option value="2">暂停服务</option>
+        <option value="3">服务中</option>
+        <option value="5">已作废</option>
+      </select>
+    </td>
+  </tr>
+  <tr>
+    <td class="newtd2">版本</td>
+    <td class="newtd3" colspan=3><INPUT TYPE="text" name="version" value="<HDPrint Value=#version# Replace=#DBField2Input#>"></td>
+  </tr>
+  <tr>
+  <td colspan=4>
+  <iframe style="width:100%;" height="220" FRAMEBORDER=0 SCROLLING=auto src="##HDNet_AppName##/WorkFlowGraphi?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Input#>&modelgid=<HDPrint Value=#modelgid#>"></iframe> 
+  </td>
+</tr>
+</table>
+<SCRIPT LANGUAGE="JavaScript">
+  document.all.stat.value = '<HDPrint Value=#stat# Replace=#DBField2Js#>';
+</SCRIPT>
+
+<BR>
+<table class="newtb" cellpadding="0" cellspacing="1" border="0" width="100%" id="tb_Task">
+    <col width="13%" align=center>
+    <col width="14%" align=center>
+    <col width="14%" align=center>
+    <col width="8%" align=center>
+    <col width="7%" align=center>
+    <col width="7%" align=center>
+    <col width="7%" align=center>
+    <col width="20%" align=center>
+    <col width="7%" align=center>
+  <tr>
+    <td colspan=10 class="newtd1"><B>工作流程任务</B>
+     <HDIF Equal(<HDPrint Value=#CurUsrCode# Replace=#None#>, heading)>
+      <!-- 2009.05.14 目前只对 heading 用户开放新增权限 -->
+      <A HREF="javascript:AddTr();void('')">【新增任务】</A>
+     </HDIF>
+    </td>
+  </tr>
+  <tr>
+    <td class="newtd2"><B>任务代码</B> <font color="red">*</font></td>
+    <td class="newtd2"><B>任务名称</B> <font color="red">*</font></td>
+    <td class="newtd2"><B>任务描述</B></td>
+   <HDIF Equal(<HDPrint Value=#CurUsrCode# Replace=#None#>, heading)>
+    <!--2009.05.14  目前只对 heading 用户开放新增权限 -->
+    <td class="newtd2"><B>要求权值</B> <font color="red">*</font></td>
+    </HDIF>
+    <td class="newtd2"><B>起始任务</B></td>
+    <td class="newtd2"><B>终止任务</B></td>
+    <td class="newtd2"><B>抄送类型</B></td>
+    <td class="newtd2"><B>操作设置</B></td>
+    <HDIF Equal(<HDPrint Value=#CurUsrCode# Replace=#None#>, heading)>
+    <!--2009.05.14  目前只对 heading 用户开放删除权限 -->
+    <td class="newtd2"><B>操作</B></td>
+    </HDIF>
+  </tr>
+  <HDLoop>
+  <!-- 2009.05.14可以不用。  <H DIF Equal(<HDPrint Value=#IsEnd#>, 1)>
+  </table>
+  <table class="newtb" cellpadding="0" cellspacing="1" border="0" width="100%">
+    <col width="12%" align=center>
+    <col width="17%" align=center>
+    <col width="17%" align=center>
+    <col width="7%" align=center>
+    <col width="7%" align=center>
+    <col width="7%" align=center>
+    <col width="7%" align=center>
+    <col width="20%" align=center>
+    <col width="7%" align=center>
+  </H DIF>
+ --> 
+  <tr>
+    <td class="newtd3" align=left>
+    <INPUT TYPE="hidden" name="TaskDefGid_1" value="<HDPrint Value=#TaskDefGid# Replace=#DBField2Input#>">
+   <HDIF Equal(<HDPrint Value=#CurUsrCode# Replace=#None#>, heading)>
+    <!--2009.05.14  目前只对 heading 用户开放新增权限 -->
+    <INPUT TYPE="text" name="TaskCode_1" value="<HDPrint Value=#Code# Replace=#DBField2Input#>" maxlength=32 style="width:100%;" <HDPrint Value=#IsReadonly# Replace=#None#>>
+   </HDIF>
+   <HDIF EqualNot(<HDPrint Value=#CurUsrCode# Replace=#None#>, heading)>
+    <!--2009.05.14  目前只对 heading 用户开放新增权限 -->
+    <INPUT TYPE="hidden" name="TaskCode_1" value="<HDPrint Value=#Code# Replace=#DBField2Input#>"><HDPrint Value=#Code#>
+   </HDIF>
+    </td>
+    <td class="newtd3"><INPUT TYPE="text" name="TaskName_1" value="<HDPrint Value=#Name# Replace=#DBField2Input#>" maxlength=64 style="width:100%" ></td>
+    <td class="newtd3"><INPUT TYPE="text" name="TaskNote_1" value="<HDPrint Value=#Note# Replace=#DBField2Input#>" maxlength=64 style="width:100%"></td>
+    <td class="newtd3" style="display:<HDIF EqualNot(<HDPrint Value=#CurUsrCode# Replace=#None#>, heading)>none</HDIF>">
+    <!--2009.05.14  目前只对 heading 用户开放新增权限 -->
+    <INPUT TYPE="text" name="TaskOrderValue_1"  value="<HDPrint Value=#OrderValue# Replace=#DBField2Input#>" maxlength=2 style="width:100%;" >
+    
+    </td>
+    <td class="newtd3">
+      <input Type="hidden" name="TaskIsStart_1"  value="<HDPrint Value=#IsStart#>"><HDPrint Value=#IsBold# Replace=#None#><HDPrint Value=#TaskIsStart# Replace=#None#>
+    </td>
+    <td class="newtd3">
+      <input Type="hidden" name="TaskIsEnd_1" value="<HDPrint Value=#IsEnd#>"><HDPrint Value=#IsBold# Replace=#None#><HDPrint Value=#TaskIsEnd# Replace=#None#>
+    </td>
+    <td class="newtd3">
+      <HDIF Equal(<HDPrint Value=#CurUsrCode#>, heading)>
+        <HDIF Equal(<HDPrint Value=#IsStart#><HDPrint Value=#IsEnd#>, 00)>
+        <select name="TaskIsMCF_1" width="100%" readonly>
+          <option value="1" <HDPrint Value=#IsMCFYes# Replace=#None#>>是</option>
+          <option value="0" <HDPrint Value=#IsMCFNo# Replace=#None#>>否</option>
+        </select>
+        </HDIF>
+      </HDIF>
+      <HDIF EqualNot(<HDPrint Value=#CurUsrCode#>, heading)>
+        <HDIF Equal(<HDPrint Value=#IsStart#><HDPrint Value=#IsEnd#>, 00)>
+        <input type="hidden" name="TaskIsMCF_1" value="<HDPrint Value=#IsMcf#>"><HDPrint Value=#IsMcfDis#>
+        </HDIF>
+      </HDIF>
+      <HDIF EqualNot(<HDPrint Value=#IsStart#><HDPrint Value=#IsEnd#>, 00)>
+      <input type="hidden" name="TaskIsMCF_1" value="0">否
+      </HDIF>
+    </td>
+    <td class="newtd3">
+      【<A HREF="##HDNet_AppName##/__ExplainModule?UsrGid=<HDPrint Value=#UsrGid#>&url=WFExecerMod&modelgid=<HDPrint Value=#modelgid#>&taskdefgid=<HDPrint Value=#TaskDefGid#>" target="_blank">执行者设置</A>】
+     <HDIF Equal(<HDPrint Value=#CurUsrCode# Replace=#None#>, heading)>
+    <!--2009.05.14  目前只对 heading 用户开放新增权限 -->
+      【<A HREF="##HDNet_AppName##/__ExplainModule?UsrGid=<HDPrint Value=#UsrGid#>&url=WFConditionMod&modelgid=<HDPrint Value=#modelgid#>&taskdefgid=<HDPrint Value=#TaskDefGid#>" target="_blank">下一任务设置</A>】
+     </HDIF>
+    </td>
+    <HDIF Equal(<HDPrint Value=#CurUsrCode# Replace=#None#>, heading)>
+    <td class="newtd3">
+      <!--2009.05.14  目前只对 heading 用户开放删除权限 -->
+      <HDIF Equal(<HDPrint Value=#IsStart#><HDPrint Value=#IsEnd#>, 00)>
+        <input Type="button"  class="NormalSbt" value=" 删除 " style="width:50px" onclick="DelTr(this)">
+      </HDIF>
+      &nbsp;
+    </td>
+    </HDIF>
+  </tr>
+  </HDLoop>
+</table>
+<BR>
+<table class=newtb cellpadding="0" cellspacing="1" border="0">
+  <tr>
+    <td class=newtd1>
+      <input type="button" class="NormalSbt" value=" 保存 " onClick="return checkSubmit()">
+      <input type="button" class="NormalSbt" value=" 关闭 " onClick="javaScript:window.close()">
+    </td>
+  </tr>
+</table>
+</form>
+
+<SCRIPT LANGUAGE="JavaScript">
+function AddTr()
+{
+  var tr,td;
+  var sNo = document.all.tb_Task.rows.length;
+  //新增任务，在Tend上方新增。
+  tr = tb_Task.insertRow(sNo-1);
+
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin','<INPUT TYPE="hidden" name="TaskDefGid_1"><INPUT TYPE="text" name="TaskCode_1" maxlength=32 style="width:100%">');
+  td.className="newtd3";
+
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin','<INPUT TYPE="text" name="TaskName_1"  maxlength=64 style="width:100%">');
+  td.className="newtd3";
+
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin','<INPUT TYPE="text" name="TaskNote_1"  maxlength=64 style="width:100%">');
+  td.className="newtd3";
+
+  if ('<HDPrint Value=#CurUsrCode# Replace=#DBField2Js#>' == 'heading')
+  {
+    td = tr.insertCell();
+    td.insertAdjacentHTML('afterbegin','<INPUT TYPE="text" name="TaskOrderValue_1" value=1 maxlength=2 style="width:100%">');
+    td.className="newtd3";
+
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin','<input Type="hidden" name="TaskIsStart_1" value="0">否');
+  td.className="newtd3";
+
+  }
+  else 
+  {
+  
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin','<input Type="hidden" name="TaskIsStart_1" value="0">否<INPUT TYPE="hidden" name="TaskOrderValue_1" value=1 maxlength=2 style="width:100%">');
+  td.className="newtd3";
+
+
+  }
+
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin','<input Type="hidden" name="TaskIsEnd_1" value="0">否');
+  td.className="newtd3";
+
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin','<select name="TaskIsMCF_1" width="100%"><option value="1">是</option><option value="0" selected>否</option></select>');
+  td.className="newtd3";
+
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin','保存后才能进行操作');
+  td.className="newtd3";
+
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin','<input Type="button" value=" 删除 " onclick="DelTr(this)" class="NormalSbt">\n&nbsp;');
+  td.className="newtd3";
+}
+
+function DelTr(obj)
+{
+  obj.parentElement.parentElement.removeNode(true);
+}
+
+function checkSubmit()
+{
+  if (document.all.name.value==''){
+    alert('请填写模型名称');
+    return false;
+  }
+  frmDo.action='##HDNet_AppName##/__ExplainModule?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Input#>&url=WFPModelModSave&modelgid=<HDPrint Value=#modelgid# Replace=#DBField2Input#>';
+  frmDo.target = '';
+  frmDo.submit();
+  frmDo.action = '';
+  return true
+}
+</script>

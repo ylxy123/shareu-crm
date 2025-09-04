@@ -1,0 +1,187 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+
+<form name="frmDo" method="Post" action="">
+<table class=searchtb cellspacing="0" cellpadding="1">
+  <col style="padding-left:4px;width:10%">
+  <col style="padding-left:4px;width:20%">
+  <col style="padding-left:4px;width:10%">
+  <col style="padding-left:4px;width:20%">
+  <col style="padding-left:4px;width:10%">
+  <col style="padding-left:4px;width:20%">
+  <col style="padding-left:4px;width:10%">
+  <tr class=searchtr2>
+    <td colspan=10>审批点菜式报表申请</td>
+  </tr>
+  <tr class=searchtr3>
+    <td>报表名称</td>
+    <td><INPUT TYPE="text" NAME="txtName" maxlength=32 style="width:150"></td>
+    <td>应用者</td>
+    <td><INPUT TYPE="text" NAME="txtFillUsrInfo" maxlength=32 style="width:150"></td>
+    <td>状态</td>
+    <td>
+      <select name="RepUseStat" style="width:150">
+        <option value="">全部</option>
+        <option value="10" style="color:blue">未设置</option>
+        <option value="20">已启用</option>
+        <option value="30" style="color:red">已放弃</option>
+      </select>
+    </td>
+    <td align=center>
+      <INPUT TYPE="submit" name="btnSearch" value=" 查询 " onclick="return checkSearch()" class=NormalSbt>
+      <INPUT TYPE="reset" value=" 清除 " class=NormalSbt>
+    </td>
+  </tr>
+</table>
+<br>
+<SCRIPT LANGUAGE="JavaScript">
+document.all.txtName.value = '<HDPrint Value=#txtName# Replace=#DBField2Input#>';
+document.all.txtFillUsrInfo.value = '<HDPrint Value=#txtFillUsrInfo# Replace=#DBField2Input#>';
+document.all.RepUseStat.value = '<HDPrint Value=#RepUseStat# Replace=#DBField2Js#>';
+</SCRIPT>
+<table class="listtb" cellspacing="1" cellpadding="1">
+  <col style="padding-left:4px;width:20%" valign="top">
+  <col style="padding-left:4px;width:25%" valign="top">
+  <col style="padding-left:4px;width:10%" valign="top">
+  <col style="padding-left:4px;width:10%" valign="top">
+  <col style="padding-left:4px;width:10%" valign="top">
+  <col style="padding-left:4px;width:10%" valign="top">
+  <col style="padding-left:4px;width:15%" valign="top">
+  <tr class="listtr1">
+    <td colspan="7">审批点菜式报表申请</td>
+  </tr>
+  <tr class="listtr1">
+    <td>报表名称</td>
+    <td>报表说明</td>
+    <td>应用者</td>
+    <td>状态</td>
+    <td>报表单价</td>
+    <td colspan="2">使用期限</td>
+  </tr>
+  <HDLoop>
+    <tr class="<HDPrint value=#rowcolor#>">
+      <td><HDPrint value=#Name#><input type="hidden" name="Num_1" value="<HDPrint value=#Num# Replace=#DBField2Input#>"><input type="hidden" name="RepGid_1" value="<HDPrint value=#RepGid# Replace=#DBField2Input#>"><input type="hidden" name="FillUsrGid_1" value="<HDPrint value=#FillUsrGid# Replace=#DBField2Input#>"></td>
+      <td><HDPrint value=#Memo#></td>
+      <td><HDPrint value=#FillUsrName#></td>
+      <td>
+        <select style="width:80px;" name="selStat_<HDPrint value=#rownum#>">
+          <option value="10" style="color:blue" <HDIF Equal(<HDPrint Value=#RepUseStat#>, 10)>selected</HDIF>>未设置</option>
+          <option value="20" <HDIF Equal(<HDPrint Value=#RepUseStat#>, 20)>selected</HDIF>>已启用</option>
+          <option value="30" style="color:red" <HDIF Equal(<HDPrint Value=#RepUseStat#>, 30)>selected</HDIF>>已放弃</option>
+        </select>
+      </td>
+      <td><HDPrint value=#UnitPrice#>&nbsp;元/月</td>
+      <td><INPUT TYPE="text" NAME="LimitMonths_1" value="<HDPrint value=#LimitMonths# Replace=#DBField2Input#>" style="width:40px" maxlength="3" onblur="return CheckInt(this)">个月</td>
+      <td nowrap>
+        <INPUT TYPE="text" NAME="Bdate_1" value="<HDPrint value=#Bdate# Replace=#DBField2Input#>" style="width:50px" maxlength="6" onblur="return CheckDate(this)">
+        ~
+        <INPUT TYPE="text" NAME="Edate_1" value="<HDPrint value=#Edate# Replace=#DBField2Input#>" style="width:50px" maxlength="6" onblur="return CheckDate(this)">
+      </td>
+    </tr>
+  </HDLoop>
+
+  <tr class="listtr1">
+    <td colspan="7">
+      <INPUT TYPE="button" name="btnSave" value=" 保存 " class="NormalSbt" onclick="return check()">
+      <INPUT TYPE="button" value=" 刷新 " onclick="location.reload()" class="NormalSbt">
+      <input type="hidden" name="approver" value="<HDPrint value=#CurUsrName# Replace=#DBField2Input#>">
+    </td>
+  </tr>
+</table>
+</form>
+
+<FieldSet style="Font-Family:Tahoma;Font-Size:9pt;">
+  <Legend><font color=red>特别提醒</font></Legend>
+  <li>使用期限格式：<font color=red>YYYYMM</font>。 如：<font color=red>200610 ~ 200710</font></li>
+  <li>报表的状态为“已启用”的，供应商就可以查看该报表，设置期限是为了提醒是否已申请到期。</li>
+  <li>申请即将到期的报表，该行用橙色显示，申请已经到期的报表，该行用粉红色显示，需要进行处理。</li>
+</FieldSet>
+
+<SCRIPT LANGUAGE="JavaScript">
+function CheckInt(obj)
+{
+  if (!isInteger(obj.value))
+  {
+    alert('期限必须为正整数！');
+    obj.focus();
+    return false;
+  }
+
+  if (parseInt(obj.value) <= 0)
+  {
+    alert('期限必须为正整数！');
+    obj.focus();
+    return false;
+  }
+}
+
+function CheckDate(obj)
+{
+  if (obj.value.length != 6)
+  {
+    alert('使用期限格式不正确，格式：YYYYMM！');
+    obj.focus();
+    return false;
+  }
+
+  if (!isInteger(obj.value))
+  {
+    alert('使用期限日期格式不正确，格式：YYYYMM！');
+    obj.focus();
+    return false;
+  }
+
+  if (obj.value.substr(0,1) != 1 && obj.value.substr(0,1) != 2)
+  {
+    alert('使用期限日期格式不正确，格式：YYYYMM！');
+    obj.focus();
+    return false;
+  }
+}
+
+function check()
+{
+  if ('<HDPrint value=#RepCount# Replace=#DBField2Js#>' == 0)
+  {
+    alert('没有相关点菜式报表需要审批！');
+    return false;
+  }
+  for(i = 0; i < frmDo.length; i++)
+  {
+    if (frmDo(i).name == 'LimitMonths_1' && frmDo(i).value == '')
+    {
+      alert('请填写期限！');
+      frmDo(i).focus();
+      return false;
+    }
+    if (frmDo(i).name == 'Bdate_1' && frmDo(i).value == '')
+    {
+      alert('请填写使用期限开始日期！');
+      frmDo(i).focus();
+      return false;
+    }
+    if (frmDo(i).name == 'Edate_1' && frmDo(i).value == '')
+    {
+      alert('请填写使用期限结束日期！');
+      frmDo(i).focus();
+      return false;
+    }
+  }
+
+  frmDo.action='##HDNet_AppName##/__ExplainModule?Url=RepDemandAudSave&UsrGid=<HDPrint Value=#UsrGid#>';
+  frmDo.target='_blank';
+  frmDo.submit();
+}
+
+function checkSearch()
+{
+  if (event.srcElement.name == 'btnSearch')
+  {
+      frmDo.action='##HDNet_AppName##/__ExplainModule?Url=RepDemandAud&UsrGid=<HDPrint Value=#UsrGid#>';
+      frmDo.target='_self';
+      frmDo.submit();
+      frmDo.action='';
+      frmDo.target='_self';
+      return true;
+  }
+}
+</SCRIPT>

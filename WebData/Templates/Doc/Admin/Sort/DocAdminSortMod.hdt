@@ -1,0 +1,87 @@
+<script src="##GetWebRootPath(/Scripts/common.js)##"></script>
+<script>
+function CheckSubmit(){
+	if (frmDocSortAdd.txtSortName.value == '')
+  {
+		alert('请填写分类名称!');
+		frmDocSortAdd.txtSortName.focus();
+		return false;
+	}
+
+if (document.all.chkSmsRemind.checked )
+{
+  if (document.all.SmsReTime.value== '')
+  {
+  alert('请选择短信提醒时间，时间格式  HH24:Mi ');
+  document.all.SmsReTime.focus();
+		return false;
+  }
+  else if (!isValidTime(document.all.SmsReTime.value))
+  {
+  alert('时间格式请按照 HH24:Mi 输入');
+  document.all.SmsReTime.select();
+  document.all.SmsReTime.focus();
+		return false;
+  }
+
+}
+	return true;
+}
+</script>
+<table class="NewTb1"  cellpadding="0" cellspacing="1" align="center">
+<form method="post" name="frmDocSortAdd" action="##HDNet_AppName##/__ExplainModule?UsrGid=<HDPrint Value=#UsrGid#>&url=DocAdminSortModSave">
+<col width="25%">
+<col width="25%">
+<col width="25%">
+<col width="25%">
+	<tr class="NewTr1">
+		<td colspan=4><b>公告分类修改</b></td>
+	</tr>
+	<tr class="NewTr3">
+		<td class="NewTd2">分类名称：</td>
+		<td class="NewTd3" colspan=3><input type="text" NAME="txtSortName" maxlength="32" size=16 value="<HDPrint Value=#sortname# Replace=#DBField2Input#>"><input type="hidden" name="hdGid" value="<HDPrint Value=#sortgid# Replace=#DBField2Input#>">&nbsp;<font color="#FF0000">*</font>&nbsp;</td>
+	</tr>
+	<tr class="NewTr3">
+		<td class="NewTd2">启用：</td>
+		<td class="NewTd3" colspan=3><INPUT TYPE="checkbox" NAME="chkDisplay" value="1" <HDIF Equal(<HDPrint Value=#display#>, 1)>checked</HDIF>></td>
+	</tr>
+	<tr class="NewTr3">
+		<td class="NewTd2">是否需要短信提醒：</td>
+		<td class="NewTd3"><INPUT TYPE="checkbox" NAME="chkSmsRemind" value="1" <HDIF Equal(<HDPrint Value=#smsremind#>, 1)>checked</HDIF>></td>
+		<td class="NewTd2">短信提醒时间：</td>
+    <td class="NewTd3">
+        <SELECT NAME="SmsReTime" style="width:100">
+          <OPTION VALUE="">--请选择--</OPTION>
+          <OPTION VALUE="07:00">7:00</OPTION>
+          <OPTION VALUE="08:00">8:00</OPTION>
+          <OPTION VALUE="09:00">9:00</OPTION>
+          <OPTION VALUE="10:00">10:00</OPTION>
+          <OPTION VALUE="11:00">11:00</OPTION>
+          <OPTION VALUE="12:00">12:00</OPTION>
+          <OPTION VALUE="13:00">13:00</OPTION>
+          <OPTION VALUE="14:00">14:00</OPTION>
+          <OPTION VALUE="15:00">15:00</OPTION>
+          <OPTION VALUE="16:00">16:00</OPTION>
+          <OPTION VALUE="17:00">17:00</OPTION>
+          <OPTION VALUE="18:00">18:00</OPTION>
+          <OPTION VALUE="19:00">19:00</OPTION>
+          <OPTION VALUE="20:00">20:00</OPTION>
+          <OPTION VALUE="21:00">21:00</OPTION>
+          <OPTION VALUE="22:00">22:00</OPTION>
+          <OPTION VALUE="23:00">23:00</OPTION>
+        </SELECT>
+     </td>
+    <SCRIPT LANGUAGE="JavaScript">
+      if document.all.SmsReTime.value != ''
+        document.all.SmsReTime.value="<HDPrint Value=#smsretime# Replace=#DBField2Input#>";
+    </SCRIPT>
+	</tr>
+	<tr class="NewTr1">
+		<td colspan="4">
+			<input type="submit" value="&nbsp;保存&nbsp;" class="NormalSbt" onclick="return CheckSubmit()">
+			<input type="button" value="&nbsp;还原&nbsp;" class="NormalSbt" onclick="window.location.reload()">
+			<input type="button" value="&nbsp;关闭&nbsp;" class="NormalSbt" onclick="window.close();">
+		</td>
+	</tr>
+	</FORM>
+</TABLE>

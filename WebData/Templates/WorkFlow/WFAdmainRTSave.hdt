@@ -1,0 +1,4 @@
+<SCRIPT LANGUAGE="JavaScript">
+	alert('权限设置成功！')
+	location.replace('##HDNet_AppName##/__ExplainModule?Url=WFAdmainRT&modelgid=<HDPrint Value=#modelgid#>&UsrGid=<HDPrint Value=#UsrGid#>')
+</SCRIPT>

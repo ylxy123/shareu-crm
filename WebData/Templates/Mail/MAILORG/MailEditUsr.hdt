@@ -1,0 +1,296 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<script language="JavaScript" src="##GetWebRootPath(/Scripts/Ajax/json.js)##"></Script>
+<script language="javascript">
+  var d = document;
+  var out = d.write;
+  var p=window.parent.d;
+  var pForm=p.all.frmMailOrg;
+</script>
+<style>
+input.navibutton {
+  border:1 solid #B3C6E5;
+  background-color:#E6EDF7;
+  width:32;
+  height:20;
+  text-align:center;
+}
+input.ibutton {
+  border:1px solid #000000;
+  cursor:hand;
+  background-color:#d4d0c8;
+}
+.FirstTD
+{
+  background-color:#B3C6E5;
+  border-top:1px solid #DAE3F3;
+  border-bottom:1px solid #DAE3F3;
+  border-left:1px solid #DAE3F3;
+}
+.CenterTD
+{
+  background-color:#B3C6E5;
+  border-top:1px solid #DAE3F3;
+  border-bottom:1px solid #DAE3F3;
+}
+.EndTD
+{
+  background-color:#B3C6E5;
+  border-top:1px solid #DAE3F3;
+  border-bottom:1px solid #DAE3F3;
+  border-right:1px solid #DAE3F3;
+}
+
+.AllTD
+{
+  background-color:#B3C6E5;
+  border:1px solid #DAE3F3;
+}
+.AllTD1
+{
+  background-color:#DAE3F3;
+  border:1px solid #B3C6E5;
+}
+.AllTD2
+{
+  background-color:#DAE3F3;
+  LINE-HEIGHT: 16pt;
+}
+</style>
+<form name="frmEditUsr" method="post" action="##HDNet_AppName##/__ExplainModule?Url=MailEditUsr&UsrGid=<HDPrint Value=#UsrGid#>">
+<table name="Table" cellpadding="0" cellspacing="1"  style="WIDTH:100%" id="">
+  <colgroup>
+    <col style="padding-left:4px; width:60">
+    <col style="padding-left:4px; width:120">
+    <col style="padding-left:4px; width:60">
+    <col style="padding-left:4px; ">
+  </colgroup>
+  <tr>
+    <td colspan=9>
+    <font style="font-size:10pt"><B>编辑联系组</B></font>&nbsp;&nbsp;<a href="javascript:window.history.back();" onclick="">[返回]</a>
+    </td>
+  </tr>
+  <tr>
+    <td>联系组名：
+    </td>
+    <td><input maxlength="8" style="width:100"  type=text name="MOrgName" value="<HDPrint Value=#OrgName# Replace=#DBField2Input#>"> <FONT  COLOR="red">*</FONT>
+    </td>
+    <td>组备注：
+    </td>
+    <td><input maxlength="15" style="width:300" type=text name="MOrgMemo" value="<HDPrint Value=#OrgMemo# Replace=#DBField2Input#>">
+    </td>
+  </tr>
+</table>
+<BR>
+<table style="width:100%;">
+  <tr>
+    <td>
+      <input type="button" value=" 新增联系人 "  class="ibutton" onclick="javascript:DataInterface()">
+      <input type="button" value=" 保存 "  class="ibutton" onclick="return CKSubmit()">
+      <INPUT TYPE="button" value=" 返回 " class="ibutton" onclick="javascript:window.history.back();">
+      <INPUT TYPE="hidden" name="AllContactGid">
+     </td>
+  </tr>
+  </table>
+  <table cellpadding="0" style="border:1px solid #DAE3F3;display:<HDPrint Value=#Dis#>" cellspacing="1"  style="WIDTH:100%" id="Table_List">
+    <col style="padding-left:4px;width:50" >
+    <col style="padding-left:4px;width:100">
+    <col style="padding-left:4px;width:100">
+    <col style="padding-left:4px;width:80" >
+    <col style="padding-left:4px;width:100">
+    <col style="padding-left:4px;width:70">
+    <col style="padding-left:4px;width:40;text-align:center">
+    <tr>
+      <td class="FirstTD" style="color:blue">已有用户</td>
+      <td class="CenterTD" >所属部门</td>
+      <td class="CenterTD" >职务</td>
+      <td class="CenterTD" >手机</td>
+      <td class="CenterTD" >公司电话</td>
+      <td class="CenterTD" >生日</td>
+      <td class="EndTD">操作</td>
+    </tr>
+  <HDLoop>
+  <tr>
+    <td class="NewTd3">
+      <HDPrint Value=#UsrName#>
+      <input type="hidden" name="MUsrGid_1" value="<HDPrint Value=#UsrGid# Replace=#DBField2Input#>">
+      <input type="hidden" name="MUsrName_1" value="<HDPrint Value=#UsrName# Replace=#DBField2Input#>">
+      <input type="hidden" name="MUsrCode_1" value="<HDPrint Value=#UsrCode# Replace=#DBField2Input#>">
+      <input type="hidden" name="MUsrDeptCode_1" value="<HDPrint Value=#DeptCode# Replace=#DBField2Input#>">
+      <input type="hidden" name="MUsrDeptName_1" value="<HDPrint Value=#DeptName# Replace=#DBField2Input#>">
+    </td>
+    <td class="NewTd3">
+      <HDPrint Value=#DEPTNAME#>
+      <input type="hidden" name="DeptName_1" value="<HDPrint Value=#DeptName# Replace=#DBField2Input#>"> 
+      <input  type="hidden" name="DeptCode_1" value="<HDPrint Value=#DeptCode# Replace=#DBField2Input#>"> 
+
+    </td>
+    <td class="NewTd3">
+      <HDPrint Value=#Position#>
+      <input  type="hidden" name="Position_1" value="<HDPrint Value=#Position# Replace=#DBField2Input#>"> 
+    </td>
+    <td class="NewTd3">
+      <input maxLength="100" style="width:90%"  name="Phone_1" value="<HDPrint Value=#Phone# Replace=#DBField2Input#>"> 
+    </td>
+    <td class="NewTd3">
+      <input maxLength="100" style="width:90%"  name="Mobilephone_1" value="<HDPrint Value=#Mobilephone# Replace=#DBField2Input#>">
+    </td>
+    <td class="NewTd3">
+      <input  maxLength="60" size="4" name="Birthday_1" style="width:90%" value="<HDPrint Value=#Birthday# Replace=#DBField2Input#>">
+    </td>
+    <td class="NewTd3">
+      <a href="javascript:void(0)" onclick="javascript:DelOldUsr(this)">删除</a>
+    </td>
+  </tr>
+  </HDLoop>
+  <SCRIPT LANGUAGE="JavaScript">
+  <!--
+    function DelOldUsr(obj)
+    {
+      obj.parentElement.parentElement.removeNode(true);
+      if (d.all.Table_List.rows.length== 1)
+      {
+        d.all.Table_List.style.display = 'none';
+      }
+    }
+  //-->
+  </SCRIPT>
+</table>
+<table cellpadding="0"  style="border-left:1px solid #DAE3F3;border-right:1px solid #DAE3F3;border-bottom:1px solid #DAE3F3;" cellspacing="1"  style="WIDTH:100%" id="tb_Task">
+    <col style="padding-left:4px;width:50" >
+    <col style="padding-left:4px;width:100">
+    <col style="padding-left:4px;width:100">
+    <col style="padding-left:4px;width:80" >
+    <col style="padding-left:4px;width:100">
+    <col style="padding-left:4px;width:70">
+    <col style="padding-left:4px;width:40;text-align:center">
+    <tr>
+      <td  class="FirstTD" ><a href="javascript:void(0)" style="color:blue" onclick="javascript:DataInterface()"><B><U>新增人</U></B></a></td>
+      <td  class="CenterTD" style="color:blue">所属部门</td>
+      <td  class="CenterTD"  style="color:blue">职务</td>
+      <td style="color:blue" class="CenterTD" >手机</td>
+      <td style="color:blue" class="CenterTD" >公司电话</td>
+      <td style="color:blue" class="CenterTD" >生日</td>
+      <td style="color:blue" class="EndTD">操作</td>
+    </tr>
+</table>
+<table style="width:100%;">
+  <tr>
+    <td>
+      <input type="button" value=" 新增联系人 "  class="ibutton" onclick="javascript:DataInterface()">
+      <input type="button" value=" 保存 "  class="ibutton" onclick="return CKSubmit()">
+      <INPUT TYPE="button" value=" 返回 " class="ibutton" onclick="javascript:window.history.back();">
+     </td>
+  </tr>
+  </table></form>
+<SCRIPT LANGUAGE="JavaScript">
+  <!--
+function GetSingle(sGid,obj2)
+{
+  //保证被选择对象只被选择一次
+  for (i = 0; i < obj2.length; i++ )
+  {
+    if (obj2(i).name == 'MUsrGid_1')
+    {
+      if (obj2(i).value == sGid)
+      {
+        alert('请勿重复选择！');
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
+
+function CallBackFun(sGid,sCode,sName,sDeptCode,sDeptName,sMob,sPhone,sBir,sPosition)
+{
+   var tr,td;
+
+  if (!GetSingle(sGid, frmEditUsr))
+  {
+    return false;
+  }
+  if (d.all.Default)
+  {
+    d.all.Default.removeNode(true);
+  }
+  tr = tb_Task.insertRow();
+
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin', '<font color=blue>'+sName +'</font> <input type="hidden" value="'+ sGid +'" name="MUsrGid_1" ><input type="hidden" value="'+ sName +'" name="MUsrName_1" ><input type="hidden" value="'+ sCode +'" name="MUsrCode_1" ><input type="hidden" value="'+ sDeptCode +'" name="MUsrDeptCode_1" ><input type="hidden" name="MUsrDeptName_1" value="'+ sDeptName +'">');
+  td.className='';
+
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin',sDeptName+'&nbsp;<input type="hidden" value="'+ sDeptCode +'" name="DeptCode_1" ><input type="hidden" value="'+ sDeptName +'" name="DeptName_1" >');
+  td.className='';
+
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin',sPosition+'&nbsp;<input type="hidden" value="'+ sPosition +'" name="Position_1" >');
+  td.className='';
+
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin','<input maxLength="100" value="'+sMob+'" style="width:90"  name="Mobilephone_1" >');
+  td.className='';
+
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin','<input maxLength="100" value="'+sPhone+'"  style="width:90%"  name="Phone_1" > ');
+  td.className='';
+
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin', '<input  maxLength="60" value="'+sBir+'"  size="4" name="Birthday_1" style="width:90%">');
+  td.className='';
+
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin', '<a href="javascript:void(0)" onclick="javascript:this.parentElement.parentElement.removeNode(true);">删除</a>');
+  td.className='';
+
+  tr.vAlign="top";
+}
+
+function CKSubmit()
+{
+  if (d.all.MOrgName.value =='')
+  {
+    alert('请您填写联系组名!');
+    d.all.MOrgName.focus();
+    return false;
+  }
+  var oTable = d.all.tb_Task;
+  d.all.AllContactGid.value='<HDPrint Value=#MOrgGid# Replace=#DBField2Js#>';
+  frmEditUsr.action='##HDNet_AppName##/__ExplainModule?URL=MailIntoOrg&Edit=SQL&UsrGid=<HDPrint Value=#UsrGid#>';
+  frmEditUsr.target="_parent";
+  //pForm.List_Iframe;
+  frmEditUsr.submit();
+  frmEditUsr.action="";
+  frmEditUsr.target="_self";
+  return true;
+}
+
+  //-->
+  </SCRIPT>
+<script language="javascript" src="##GetWebRootPath(/Scripts/DataInterface.js)##"></script>
+<form name="frmDataInterface_1">
+  <input type="hidden" name="DataInterface_Title" value="联系人列表">
+  <!--在实际应用中sql语句应该加密-->
+  <input type="hidden" name="DataInterface_Sql" value="select distinct c.usrGID,c.code, c.name,d.code2, d.name,c.mobilephone,c.phone,to_char(c.birthday,'mm.dd') ,c.position,d.code1 FROM hr_emp c, dept d ,v_org_usr v WHERE c.ENTGID = '<HDPrint Value=#EntGid#>' and d.ENTGID = '<HDPrint Value=#EntGid#>'  and v.ENTGID = '<HDPrint Value=#EntGid#>' and d.gid = c.deptgid and not exists (select 1 from mailUsr a WHERE a.ENTGID = '<HDPrint Value=#EntGid#>' and a.morggid = '<HDPrint Value=#MOrgGid#>' and a.musrgid = c.usrgid) and c.stat not in (2,3,4,5) and c.usrgid = v.usrgid">
+  <input type="hidden" name="DataInterface_CountSql" value="select count(distinct c.usrgid) from hr_emp c, dept d ,v_org_usr  v WHERE c.ENTGID = '<HDPrint Value=#EntGid#>' and d.ENTGID = '<HDPrint Value=#EntGid#>' and v.ENTGID = '<HDPrint Value=#EntGid#>' and d.gid = c.deptgid and not exists (select 1 from mailUsr a WHERE a.ENTGID = '<HDPrint Value=#EntGid#>' and a.morggid = '<HDPrint Value=#MOrgGid#>' and a.musrgid = c.usrgid) and c.stat not in (2,3,4,5) and c.usrgid = v.usrgid">
+  <input type="hidden" name="DataInterface_OrderSql" value="order by d.code1,c.name">
+  <input type="hidden" name="DataInterface_UsrGid" value="<HDPrint Value=#UsrGid#>">
+  <input type="hidden" name="DataInterface_AppName" value="##HDNet_AppName##">
+  <!--在实际应用中sql语句应该加密-->
+  <input type="hidden" name="DataInterface_Cols" value="2^联系人代码^left^100">
+  <input type="hidden" name="DataInterface_Cols" value="3^联系人姓名^left^100">
+  <input type="hidden" name="DataInterface_Cols" value="5^所属部门^left^180">
+  <input type="hidden" name="DataInterface_Cols" value="9^职务^left^180">
+  <input type="hidden" name="DataInterface_FieldTo" value="">
+  <input type="hidden" name="DataInterface_FieldBy" value="1^2^3^4^5^6^7^8^9">
+  <input type="hidden" name="DataInterface_CallBckFunc" value="CallBackFun">
+  <input type="hidden" name="DataInterface_Close" value="false">
+  
+  <input type="hidden" name="DataInterface_Search" value="c.code^代码^1">
+  <input type="hidden" name="DataInterface_Search" value="c.name^姓名^1">
+  <input type="hidden" name="DataInterface_Search" value="v.orggid^部门^2">
+  <input type="hidden" name="DataInterface_Search" value="c.position^职务^1">
+  <input type="hidden" name="DataInterface_Search_Sql" value="select gid, decode(length(code1),12,'　',16,'　　')||name name from dept where  EntGid = '<HDPrint Value=#EntGid#>' order by code1">
+  <input type="hidden" name="DataInterface_Search_Cols" value="1^2">
+</form>

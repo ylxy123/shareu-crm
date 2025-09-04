@@ -1,0 +1,91 @@
+[Permission]
+SQL1=
+Remind1=
+
+;赋默认值，论坛分类Gid
+Default1=SortGid
+DefaultValue1=
+
+LIMIT1=txtCreateDate1
+LIMITDesc1=not isvaliddate
+LIMITRemind1=请填写正确的日期格式：YYYY.MM.DD
+
+LIMIT2=txtCreateDate2
+LIMITDesc2=not isvaliddate
+LIMITRemind2=请填写正确的日期格式：YYYY.MM.DD
+
+LIMIT3=txtLastUpdDate1
+LIMITDesc3=not isvaliddate
+LIMITRemind3=请填写正确的日期格式：YYYY.MM.DD
+
+LIMIT4=txtLastUpdDate2
+LIMITDesc4=not isvaliddate
+LIMITRemind4=请填写正确的日期格式：YYYY.MM.DD
+
+
+[Master]
+SQL=SELECT A.Gid Gid, A.Stat Stat, decode(B.Anonymous, 0, a.UsrName, 1, '匿名') USRNAME, decode(B.Anonymous, 0, a.ReplyName, 1, '匿名') ReplyName, A.*, B.*, C.* FROM BBS A, BBS_SORT B, BBS_Group C WHERE A.EntGid = ##EntGid## and B.EntGid = ##EntGid## and C.EntGid = ##EntGid## and A.Gid = A.DISCUSS AND A.SortGid = B.Gid and B.GroupGid = C.Gid and A.Stat <> 3 and B.Display = 1 and B.Gid in (select a.gid from BBS_Sort a, BBS_Group b where a.entgid=##EntGid## and B.EntGid = ##EntGid## and a.Display = 1 and a.Stat = 0 and a.GroupGid = b.Gid union select a.gid from BBS_Sort a, BBS_Group b where a.entgid=##EntGid## and B.EntGid = ##EntGid## and a.Display = 1 and a.Stat = 1 and a.GroupGid = b.Gid and a.Gid in (select SortGid from BBS_RT a, V_Org_Usr b where  a.entgid=##EntGid## and B.EntGid = ##EntGid## and A.UsrGidEx = B.OrgGid and B.UsrGid = __USRGID__ and a.RTID like '1%'))
+
+Count=SELECT count(1) FROM BBS A, BBS_SORT B, BBS_Group C WHERE A.EntGid = ##EntGid## and B.EntGid = ##EntGid## and C.EntGid = ##EntGid## and A.Gid = A.DISCUSS AND A.SortGid = B.Gid and B.GroupGid = C.Gid and A.Stat <> 3 and B.Display = 1 and B.Gid in (select a.gid from BBS_Sort a, BBS_Group b where a.entgid=##EntGid## and B.EntGid = ##EntGid## and a.Display = 1 and a.Stat = 0 and a.GroupGid = b.Gid union select a.gid from BBS_Sort a, BBS_Group b where a.entgid=##EntGid## and B.EntGid = ##EntGid## and a.Display = 1 and a.Stat = 1 and a.GroupGid = b.Gid and a.Gid in (select SortGid from BBS_RT a, V_Org_Usr b where  a.entgid=##EntGid## and B.EntGid = ##EntGid## and A.UsrGidEx = B.OrgGid and B.UsrGid = __USRGID__ and a.RTID like '1%'))
+
+[Detail]
+SQL=select count(*) count1 from BBS_Sort where EntGid=##EntGid## and Gid = nvl(##SortGid##, Gid) and Display = 1 and (Stat = 0 or (Stat = 1 and Gid in (select SortGid from BBS_RT a, V_Org_Usr b where  a.entgid=##EntGid## and B.EntGid = ##EntGid## and A.UsrGidEx = B.OrgGid and B.UsrGid = __USRGID__ and a.SortGid=nvl(##SortGid##, a.SortGid) and a.RTID like '_1%')))
+
+SQLForCondition1=
+
+;循环显示：LoopSql:查询语句；LoopHDT:调用的页面模板；LoopVar:保存的变量
+LoopSQL1=select SortGid, SortName, GroupGid, GroupName from (select a.gid sortgid, GroupName || ' → ' || SortName sortname, b.gid GroupGid, b.GroupName GroupName from BBS_Sort a, BBS_Group b where a.entgid=##EntGid## and B.EntGid = ##EntGid## and a.Display = 1 and a.Stat = 0 and a.GroupGid = b.Gid union select a.gid sortgid, GroupName || ' → ' || SortName sortname, b.gid GroupGid, b.GroupName GroupName from BBS_Sort a, BBS_Group b where a.entgid=##EntGid## and B.EntGid = ##EntGid## and a.Display = 1 and a.Stat = 1 and a.GroupGid = b.Gid and a.Gid in (select SortGid from BBS_RT a, V_Org_Usr b where  a.entgid=##EntGid## and B.EntGid = ##EntGid## and A.UsrGidEx = B.OrgGid and B.UsrGid = __USRGID__ and a.RTID like '1%')) order by SortName
+
+LoopHDT1=Templates\BBS\BBSList_Sort.hdt
+LoopVAR1=SortOptions
+
+
+[Where]
+10=and B.Gid = ##SortGid##
+11=and C.Gid = ##GroupGid##
+12=and A.Stat = ##Stat##
+
+1= and lower(a.Title) like lower('%' || ##txtTitle## || '%')
+2= and (b.Anonymous <> 1) and (lower(a.UsrCode) like lower('%' || ##txtUsr## || '%') or lower(a.UsrName) like lower('%' || ##txtUsr## || '%'))
+3= and (b.Anonymous <> 1) and a.Gid in (select distinct discuss from BBS where lower(UsrName) like lower('%' || ##txtUsrPar## || '%') or lower(UsrCode) like lower('%' || ##txtUsrPar## || '%'))
+4= and Trunc(a.CreateDate) >= to_date(##txtCreateDate1##, 'YYYY.MM.DD')
+5= and Trunc(a.CreateDate) <= to_date(##txtCreateDate2##, 'YYYY.MM.DD')
+6= and Trunc(a.LastUpdDate) >= to_date(##txtLastUpdDate1##, 'YYYY.MM.DD')
+7= and Trunc(a.LastUpdDate) <= to_date(##txtLastUpdDate2##, 'YYYY.MM.DD')
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy= Upstat desc, a.LastUpdDate desc
+
+[GroupBy]
+
+[LoopSQL]
+
+
+[Title]
+Text1=论坛列表
+Text2=
+Text3=
+Text4=
+Text5=
+
+ChangePage=1
+Log=
+PageKind=0
+
+[Link]
+;URL1=BBSAdd
+URL2=
+URL3=
+URL4=
+URL5=
+URL6=
+URL7=
+URL8=
+URL9=
+URL10=

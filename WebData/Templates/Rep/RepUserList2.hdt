@@ -1,0 +1,8 @@
+<HDLoop>
+  <tr class="listtr3">
+    <td><HDPrint Value=#UsrCodeEx#><input type="hidden" name="UsrGidEx2_1" value="<HDPrint Value=#UsrGidEx#>"></td>
+    <td><HDPrint Value=#UsrNameEx#></td>
+    <td><HDPrint Value=#Atype#></td>
+    <td>[<A HREF="javascript:void('')" onclick="delTr2()">É¾³ý</A>]</td>
+  </tr>
+</HDLoop>

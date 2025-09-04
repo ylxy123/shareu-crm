@@ -1,0 +1,56 @@
+[Permission]
+SQL1=select 1 from mail_receiver where entgid = __ENTGID__ and gid=^^hdMailID^^ 
+Remind1=您还没有选择发送对象，请选择发送对象后再发送！
+SQL6=select 1 from mail a, mail_out b where a.entgid = b.entgid and a.entgid = __ENTGID__ and a.sendergid=__USRGID__ and b.stat <> 0 and a.gid= ^^hdMailID^^ and a.gid=b.gid
+Remind6=您选择发送的信件不是未发送信件，不能发送！
+
+LIMIT1=hdMailID
+LIMITDesc1=StringSize[,0]
+LIMITRemind1=您没有选择您要直接发送的信件！
+
+[Master]
+
+[Detail]
+SQL21=select sum(attachsize) from mail_attach where entgid=__ENTGID__ and gid=^^hdMailID^^
+LoopSQL1=
+LoopHDT1=
+LoopVAR1=
+SQLForCondition1=
+
+[Where]
+1=
+2=
+3=
+4=
+5=
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+SQL1=update mail_out set lastupddate=sysdate, stat =2 where entgid=__ENTGID__ and gid=^^hdMailID^^ 
+
+SQL21=insert into mail_in(entgid, gid, createdate, lastupddate, usrgid, usrcode, usrname, stat, abolished) select __ENTGID__, ^^hdMailID^^, sysdate, sysdate, gid, code, name, 2, 0 from (select distinct gid,code,name, entgid from usr where entgid=__ENTGID__ and gid in (select distinct usrgid from v_org_usr where entgid=__ENTGID__ and orggid in (select usrgidex from mail_receiver where entgid=__ENTGID__ and gid=^^hdMailID^^))) 
+
+SQL22=insert into mail_in(entgid, gid, createdate, lastupddate, usrgid, usrcode, usrname, stat, abolished) select __ENTGID__, ^^hdMailID^^, sysdate, sysdate, gid, code, name, 2, 0 from (select distinct a.gid, a.code, a.name, a.entgid from usr a, mail_config b where a.entgid=b.entgid and a.entgid=__ENTGID__ and a.gid in (select distinct usrgid from v_org_usr where entgid=__ENTGID__ and orggid in (select usrgidex from mail_receiver where entgid=__ENTGID__ and gid=^^hdMailID^^)) and a.gid=b.usrgid and b.cfg_size > b.cur_size + ^^CurAttachSizeCount^^)
+
+SQL23=update mail_config set cur_size=cur_size + ^^CurAttachSizeCount^^ where entgid=__ENTGID__ and  usrgid in (select distinct a.gid from usr a, mail_config b where a.entgid=b.entgid and a.entgid=__ENTGID__ and a.gid in (select distinct usrgid from v_org_usr where entgid=__ENTGID__ and orggid in (select usrgidex from mail_receiver where entgid=__ENTGID__ and gid=^^hdMailID^^)) and a.gid=b.usrgid and b.cfg_size > b.cur_size + ^^CurAttachSizeCount^^)
+[Title]
+ChangePage=1
+Log=成功发送信件[^^hdMailID^^]！
+PageKind=0
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=

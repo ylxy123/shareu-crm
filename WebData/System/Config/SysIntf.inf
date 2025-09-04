@@ -1,0 +1,8 @@
+[SYSINTF]
+;在SysIntflist中出现的功能按钮：1.按钮显示§2.提交链接§3.所传参数名称；中间均用^分隔
+Btn1=论坛分类^##HDNet_AppName##/__ExplainModule?url=BBSAdminRT&##UsrGid##&^UsrGidEx
+Btn2=工作日志^##HDNet_AppName##/__ExplainModule?url=WorkLogRT&##UsrGid##&^FillUsrGidEx
+Btn3=月度考核^##HDNet_AppName##/__ExplainModule?url=KhRt&##UsrGid##&^hdGid
+Btn4=公告分类^##HDNet_AppName##/__ExplainModule?url=DocAdminSortRTSet&##UsrGid##&^hdUsrGid
+Btn5=短信设置^##HDNet_AppName##/syssmsmpsetex?##UsrGid##&^hdUsrGid
+Btn6=报表权限^##HDNet_AppName##/__ExplainModule?url=RepRight&##UsrGid##&^UsrGidEx

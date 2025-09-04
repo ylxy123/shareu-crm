@@ -1,0 +1,63 @@
+[Permission]
+SQLGetGid=select Gid RepGid from Rep_List where EntGid=__ENTGID__ and Name = '^^RepName^^'
+RemindGetGid=您没有指定报表名称，操作不能进行。<script>alert('您没有指定报表名称，操作不能进行。'); window.close()</script>
+RemindGetGid1=您没有指定正确的报表名称，操作不能进行。<script>alert('您没有指定正确的报表名称，操作不能进行。'); window.close()</script>
+
+SQL1=select 1 from Rep_List where EntGid=__ENTGID__ and Gid = ##Gid##
+Remind1=您指定的报表不存在。<script>alert('您指定的报表不存在。'); window.close()</script>
+
+SQL2=select 1 from Rep_RT a, V_Org_Usr b where a.EntGid=__ENTGID__ and b.EntGid=__ENTGID__ and a.RepGid = ##Gid## and a.UsrGidEx = b.OrgGid and b.UsrGid = __USRGID__
+Remind2=您没有访问该报表的权限，请先让系统管理员为您分配报表权限。<script>alert('您没有访问该报表的权限，请先让系统管理员为您分配报表权限。'); window.close()</script>
+
+HDCNotExist=您指定的报表控制配置文件丢失，无法显示。<script>alert('您指定的报表控制配置文件丢失，无法显示。'); window.close()</script>
+HDTNotExist=您指定的报表显示配置文件丢失，无法显示。<script>alert('您指定的报表显示配置文件丢失，无法显示。'); window.close()</script>
+
+[Master]
+SQL=
+Count=
+
+[Detail]
+SQL=select * from Rep_List where EntGid=__ENTGID__ and Gid = ##Gid##
+
+SQL2=
+
+[Where]
+100=
+110=
+
+[DefaultWhere]
+DefaultWhere=
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+SQL1=
+SQL2=
+SQL3=
+SQL4=
+SQL5=
+SQL6=
+SQL7=
+SQL8=
+SQL9=
+
+[Title]
+Text1=报表显示
+Text2=
+Text3=
+Text4=
+Text5=
+
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=

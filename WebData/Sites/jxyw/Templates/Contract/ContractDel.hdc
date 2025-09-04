@@ -1,0 +1,44 @@
+[Permission]
+SQL6=select 1 from YW_Contract where EntGid = ##EntGid## and Gid = ##ConGid## and Stat = '已签单'
+Remind6=<script>alert('由于当前合同状态为已签单，无法作废该合同！')</script><script>history.back();</script>由于当前合同状态为已签单，无法作废该合同！
+
+SQL7=select 1 from YW_Contract where EntGid = ##EntGid## and Gid = ##ConGid## and Stat = '已作废'
+Remind7=<script>alert('由于当前合同状态为已作废，无需再作废该合同！')</script><script>history.back();</script>由于当前合同状态为已作废，无需再作废该合同！
+
+
+[Master]
+
+[Detail]
+SQLForCondition1=select * from YW_Contract where EntGid = ##EntGid## and Gid = ##ConGid##
+
+[Where]
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1=
+
+[DefaultOrderBy]
+DefaultOrderBy=
+
+[GroupBy]
+
+[AddtionalSQL]
+;只做逻辑删除，不做物理删除
+SQL1=update YW_Contract set ConStat = '已作废' where EntGid = ##EntGid## and Gid = ##ConGid##
+
+[Title]
+Text1=作废合同
+Text2=
+Text3=
+Text4=
+Text5=
+Log=成功作废合同：[^^ConCode^^]
+
+PageKind=0
+
+[Link]
+URL1=
+URL2=
+

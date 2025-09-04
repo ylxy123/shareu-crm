@@ -1,0 +1,16 @@
+<vml:roundrect inset='2pt,2pt,2pt,2pt' id='##param1##' table_id='##param2##' flowType='##param3##'  passCount='0' TargetTasks='' flowTitle='##param9##' flowFlag='0'  readOnly='0'  receiverID=''  receiverName='' fillcolor='#00EE00'
+style='LEFT: ##param5##; TOP:##param6##; WIDTH: 100; POSITION: absolute; HEIGHT: 50;vertical-align:middle;CURSOR:hand;TEXT-ALIGN:center;z-index:1' arcsize='10%' coordsize='21600,21600'>
+<vml:shadow on='T' type='single' color='#b3b3b3' offset='3px,3px'/>
+<vml:textbox inset='1pt,3pt,1pt,1pt' Title='##param4##'  onmouseover="ReplaceBR(this)">##param7##</vml:textbox>
+</vml:roundrect>
+##param8##
+<!--
+param1 id 
+param2 table_id
+param3 流程类型 
+param4 流程标题
+param5 left位置
+param6 top位置
+param7 显示文字
+param8 下一任务流程线
+--!>

@@ -1,0 +1,193 @@
+
+<script src="##GetWebRootPath(/Scripts/Common.js)##"></script>
+<SCRIPT LANGUAGE="JavaScript">
+ var iRow = 1;
+</SCRIPT>
+
+<form name="frmSysUsrLoginLimit" method="post" action="##HDNet_AppName##/__ExplainModule?Url=SysUsrLoginLimitSave&UsrGid=<HDPrint Value=#UsrGid#>">
+<table class="NewTb" width="100%" cellpadding="0" cellspacing="1" align="center">
+  <col style="padding-left:4px; width:15%">
+  <col style="padding-left:4px; width:35%">
+  <col style="padding-left:4px; width:15%">
+  <col style="padding-left:4px; width:35%">
+  <tr class="Newtr1">
+    <td colspan=4>网段限制管理</td>
+  </tr>
+  <tr class="Newtr3">
+    <td class="Newtd2">&nbsp;用户代码：</td>
+    <td class="Newtd3">&nbsp;<HDPrint Value=#Code#></td>
+    <td class="Newtd2">&nbsp;用户姓名：</td>
+    <td class="Newtd3">&nbsp;<HDPrint Value=#Name#></td>
+  </tr>
+</table>
+<br>
+
+<table style="width:100%" align="center">
+<tr>
+  <td><B>可登录的网段</B>&nbsp;<a href=# onclick="return Addtr()">[新增]</a></td>
+</tr>
+</table>
+
+<table class=newtb id="tb_Task" cellSpacing=1 cellPadding=1 align=center>
+<col style="PADDING-LEFT: 4px; width: 6%">
+<col style="PADDING-LEFT: 4px; width: 35%">
+<col style="PADDING-LEFT: 4px; width: 35%">
+<col style="PADDING-LEFT: 4px; width: 15%">
+<tr class=listtr1>
+  <td>行号</td>
+  <td>开始网段</td>
+  <td>结束网段</td>
+  <td>操作</td>
+</tr>
+<HDLoop>
+<tr class=listtr3>
+  <td><SCRIPT language=JavaScript>document.write(iRow++);</SCRIPT></td>
+  <td>
+    <INPUT TYPE="text" maxlength=3 name="FirstBSegIP_1" style="width:50" value="<HDPrint Value=#FirstBSegIP# Replace=#DBField2Input#>" onblur="return CheckValue(this)">&nbsp;－&nbsp;<INPUT TYPE="text" maxlength=3 name="SecondBSegIP_1" style="width:50" value="<HDPrint Value=#SecondBSegIP# Replace=#DBField2Input#>" onblur="return CheckValue(this)">&nbsp;－&nbsp;<INPUT TYPE="text" maxlength=3 name="ThirdBSegIP_1" style="width:50" value="<HDPrint Value=#ThirdBSegIP# Replace=#DBField2Input#>" onblur="return CheckValue(this)">&nbsp;－&nbsp;<INPUT TYPE="text" maxlength=3 name="FourthBSegIP_1" style="width:50" value="<HDPrint Value=#FourthBSegIP# Replace=#DBField2Input#>" onblur="return CheckValue(this)">
+  </td>
+  <td>
+    <INPUT TYPE="text" maxlength=3 name="FirstESegIP_1" style="width:50" value="<HDPrint Value=#FirstESegIP# Replace=#DBField2Input#>" onblur="return CheckValue(this)">&nbsp;－&nbsp;<INPUT TYPE="text" maxlength=3 name="SecondESegIP_1" style="width:50" value="<HDPrint Value=#SecondESegIP# Replace=#DBField2Input#>" onblur="return CheckValue(this)">&nbsp;－&nbsp;<INPUT TYPE="text" maxlength=3 name="ThirdESegIP_1" style="width:50" value="<HDPrint Value=#ThirdESegIP# Replace=#DBField2Input#>" onblur="return CheckValue(this)">&nbsp;－&nbsp;<INPUT TYPE="text" maxlength=3 name="FourthESegIP_1" style="width:50" value="<HDPrint Value=#FourthESegIP# Replace=#DBField2Input#>" onblur="return CheckValue(this)">
+  </td>
+  <td align=center><A onclick=Deltr(this) href="#">删除</A>
+  </td>
+</tr>
+</HDLoop>
+</table>
+
+<table class="NewTb" width="100%" cellpadding="0" cellspacing="1" align="center">
+  <tr class="Newtr1">
+    <td colspan="4">
+      <input type="hidden" name="Gid" value="<HDPrint Value=#Gid# Replace=#DBField2Input#>">
+      <INPUT TYPE="hidden" name="Code" Value="<HDPrint Value=#Code# Replace=#DBField2Input#>">
+      <input type="submit" value=" 保存 " class="NormalSbt" onclick="return CheckSubmit()">
+      <input type="reset" value=" 重置 " class="NormalSbt">
+      <HDIF Equal(<HDPrint Value=#IsReturn#>, 1)><input TYPE="button" value=" 返回 " class="NormalSbt" onclick="history.back()"></HDIF>
+      <HDIF Equal(<HDPrint Value=#IsReturn#>, 0)><input TYPE="button" value=" 关闭 " class="NormalSbt" onclick="window.close()"></HDIF>
+    </td>
+  </tr>
+</table>
+</form>
+
+<script language="javascript">
+function Addtr()
+{
+  var tr,td;
+  tr = tb_Task.insertRow();
+
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin', iRow++);
+  td.className="newtd2";
+
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin','<INPUT TYPE="text" maxlength=3 name="FirstBSegIP_1" style="width:50" onblur="return CheckValue(this)">&nbsp;－&nbsp;<INPUT TYPE="text" maxlength=3 name="SecondBSegIP_1" style="width:50" onblur="return CheckValue(this)">&nbsp;－&nbsp;<INPUT TYPE="text" maxlength=3 name="ThirdBSegIP_1" style="width:50" onblur="return CheckValue(this)">&nbsp;－&nbsp;<INPUT TYPE="text" maxlength=3 name="FourthBSegIP_1" style="width:50" onblur="return CheckValue(this)">');
+  td.className="newtd2";
+
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin','<INPUT TYPE="text" maxlength=3 name="FirstESegIP_1" style="width:50" onblur="return CheckValue(this)">&nbsp;－&nbsp;<INPUT TYPE="text" maxlength=3 name="SecondESegIP_1" style="width:50" onblur="return CheckValue(this)">&nbsp;－&nbsp;<INPUT TYPE="text" maxlength=3 name="ThirdESegIP_1" style="width:50" onblur="return CheckValue(this)">&nbsp;－&nbsp;<INPUT TYPE="text" maxlength=3 name="FourthESegIP_1" style="width:50" onblur="return CheckValue(this)">');
+  td.className="newtd2";
+
+  td = tr.insertCell();
+  td.insertAdjacentHTML('afterbegin','<a href="#" onclick="Deltr(this)">删除</a>');
+  td.className="newtd2";
+  td.align="center";
+}
+
+function Deltr(obj)
+{
+  iRow--;
+  obj.parentElement.parentElement.removeNode(true);
+  for(i = 1; i < document.all.tb_Task.rows.length; i++)
+  {
+    document.all.tb_Task.rows[i].cells[0].innerHTML = i;
+  }
+}
+
+
+//检查是否存在相同的分类名称。
+function CheckValue(object)
+{
+  if (!isInteger(object.value))
+  {
+    alert('请输入0-255之间的整数!');
+    object.focus();
+    return false;
+  }
+
+  if (object.value > 255 || object.value < 0)
+  {
+    alert('请输入0-255之间的整数!');
+    object.focus();
+    return false;
+  }
+}
+
+//传入IP的四段，将其格式化成数字
+function FormatIP(sFirSeg, sSecSeg, sThirdSeg, sFourSeg)
+{
+  var sFormatIP;
+  if (sFirSeg.length == 2) sFirSeg = '0' + sFirSeg;
+  if (sFirSeg.length == 1) sFirSeg = '00' + sFirSeg;
+
+  if (sSecSeg.length == 2) sSecSeg = '0' + sSecSeg;
+  if (sSecSeg.length == 1) sSecSeg = '00' + sSecSeg;
+
+  if (sThirdSeg.length == 2) sThirdSeg = '0' + sThirdSeg;
+  if (sThirdSeg.length == 1) sThirdSeg = '00' + sThirdSeg;
+
+  if (sFourSeg.length == 2) sFourSeg = '0' + sFourSeg;
+  if (sFourSeg.length == 1) sFourSeg = '00' + sFourSeg;
+
+  sFormatIP = String(sFirSeg) + String(sSecSeg) + String(sThirdSeg) + String(sFourSeg);
+  return sFormatIP;
+}
+
+function CheckSubmit() {
+  for(i = 0; i < frmSysUsrLoginLimit.length; i++) {
+    if (frmSysUsrLoginLimit(i).type == 'text') {
+      if (frmSysUsrLoginLimit(i).value == '') {
+        alert('设置可登录的网段不能为空！');
+        frmSysUsrLoginLimit(i).focus();
+        return false;
+      }
+    }
+  }
+
+  //判断结束网段不能比开始网段小
+  if (document.all.FirstBSegIP_1 != null)
+  {
+    if (document.all.FirstBSegIP_1.length != undefined)
+    {
+      for (i = 0; i < document.all.FirstBSegIP_1.length; i++)
+      {
+        sNetBSeg = FormatIP(document.all.FirstBSegIP_1(i).value, document.all.SecondBSegIP_1(i).value, document.all.ThirdBSegIP_1(i).value, document.all.FourthBSegIP_1(i).value);
+        sNetESeg = FormatIP(document.all.FirstESegIP_1(i).value, document.all.SecondESegIP_1(i).value, document.all.ThirdESegIP_1(i).value, document.all.FourthESegIP_1(i).value);
+
+        if (sNetBSeg > sNetESeg)
+        {
+          alert('结束网段不能小于开始网段！');
+          document.all.FirstESegIP_1(i).focus();
+          return false;
+        }
+      }
+    }
+    else
+    {
+      sNetBSeg = FormatIP(document.all.FirstBSegIP_1.value, document.all.SecondBSegIP_1.value, document.all.ThirdBSegIP_1.value, document.all.FourthBSegIP_1.value);
+      sNetESeg = FormatIP(document.all.FirstESegIP_1.value, document.all.SecondESegIP_1.value, document.all.ThirdESegIP_1.value, document.all.FourthESegIP_1.value);
+
+      if (sNetBSeg > sNetESeg)
+      {
+        alert('结束网段不能小于开始网段！');
+        document.all.FirstESegIP_1.focus();
+        return false;
+      }
+    }
+  }
+  
+   
+  if (!confirm('你确定要保存当前对该用户可登录网段设置吗？')) {
+  　return false;
+  }
+}
+
+</script>

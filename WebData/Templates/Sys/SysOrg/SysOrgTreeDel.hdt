@@ -1,0 +1,21 @@
+<script>
+//删除根组织 ，返回到上级页面
+  if ((<HDPrint Value=#IsRoot# Replace=#DBField2Js#>) == 10)
+  {
+    alert('成功删除根组织[<HDPrint Value=#OrgCode# Replace=#DBField2Js#>], Name:<HDPrint Value=#OrgName# Replace=#DBField2Js#>!');
+ 
+    if (window.top.opener != null)
+    {
+       window.top.opener.location.reload();
+    }
+   window.parent.close();
+  }
+// 删除非根组织
+  else 
+  {
+    window.parent.OrgTreeList.location.reload();
+    alert('成功删除组织[<HDPrint Value=#OrgCode# Replace=#DBField2Js#>], Name:<HDPrint Value=#OrgName# Replace=#DBField2Js#>!');
+    location.replace('##HDNet_AppName##/__ExplainModule?Url=SysOrgTreeDtl&UsrGid=<HDPrint Value=#UsrGid#>&OrgGid=<HDPrint Value=#ParentOrgGid#>');
+    window.parent.OrgTreeList.Search('<HDPrint Value=#ParentOrgGid#>', '<HDPrint Value=#ParentOrgLayerCode#>');
+  }
+</script>

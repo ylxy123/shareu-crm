@@ -1,0 +1,141 @@
+<script language="JavaScript" src="##GetWebRootPath(Scripts/Common.js)##"></Script>
+<script src="##GetWebRootPath(Scripts/CheckEmail.js)##"></script>
+
+<br>
+<form name="frmSysUsrInfMod" method="post" action="">
+  <table class="NewTb1" cellpadding="0" cellspacing="1" align="center">
+    <col width="20%" style="padding-left:4px">
+    <col width="30%" style="padding-left:4px">
+    <col width="20%" style="padding-left:4px">
+    <col width="30%" style="padding-left:4px">
+    <tr class="NewTr1">
+      <td colspan="4" align="center"><B>个人信息修改</B></td>
+    </tr>
+    <tr class="NewTr3">
+      <td class="NewTd2">用户代码：</td>
+      <td class="NewTd3"><HDPrint Value=#txtUsrCode#><input type="hidden" name="Gid" value="<HDPrint Value=#Gid# Replace=#DBField2Input#>"></td>
+      <td class="NewTd2">用户姓名：</td>
+      <td class="NewTd3"><input type="text" name="txtName" maxlength="16" value="<HDPrint Value=#txtUsrName# Replace=#DBField2Input#>"></td>
+    </tr>
+    <tr class="NewTr3">
+      <td class="NewTd2">联系电话：</td>
+      <td class="NewTd3"><input type="text" name="txtPhone" maxlength="16" value="<HDPrint Value=#txtPhone# Replace=#DBField2Input#>"></td>
+      <td class="NewTd2">电子邮件：</td>
+      <td class="NewTd3"><input type="text" name="txtEmail" maxlength="64" value="<HDPrint Value=#txtEmail# Replace=#DBField2Input#>"></td>
+    </tr>
+    <tr class="NewTr3">
+      <td class="NewTd2">会话有效期：</td>
+      <td class="NewTd3" colspan="3">
+        <select name="txtSessionExpire" style="width:120">
+          <option value="0.5">0.5小时</option>
+          <option value="1">1小时</option>
+          <option value="2">2小时</option>
+          <option value="4">4小时</option>
+          <option value="8">8小时</option>
+          <option value="12">12小时</option>
+          <option value="24">24小时</option>
+        </select>
+      </td>
+    </tr>
+    <tr class="NewTr3">
+      <td class="NewTd2">备注：</td>
+      <td class="NewTd3" colspan="3"><input type="text" name="txtMemo" value="<HDPrint Value=#txtMemo# Replace=#DBField2Input#>" maxlength="64" size="64"></td>
+    </tr>
+    <tr>
+      <td class="newtd2">签名图片 <br><font color="gray">(图片规格：200×80)</font></td>
+      <td class="newtd3" colspan="3">
+        <img src="" id="empimg" width="200" height="80">
+        <script>
+          if ('<HDPrint Value=#SignPicture# Replace=#DBField2Js#>' == '')
+            document.all.empimg.src = "##GetWebRootPath(/images/default.gif)##?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Js#>";
+          else
+            document.all.empimg.src = "<HDPrint Value=#SignPicture# Replace=#DBField2Js#>?UsrGid=<HDPrint Value=#UsrGid# Replace=#DBField2Js#>";
+        </script>
+        <input type="hidden" name="HDTempPath" value="<HDPrint Value=#NewGid# Replace=#DBField2Input#>">
+        <input type="hidden" name="SignPicture" value="<HDPrint Value=#SignPicture# Replace=#DBField2Input#>">
+        <br>
+        <INPUT TYPE="text" NAME="Pt" style="border-style:none;" disabled>
+        <iframe style="width:100%;"id="ifrmPhoto" FRAMEBORDER=0 SCROLLING=NO src="/bin/FileUpload.dll?UploadPath=<HDPrint Value=#NewGid#>&CallBackFun=AddAttach" height=30></iframe>
+      </td>
+    </tr>
+    <tr class="NewTr1">
+      <td colspan="4">
+        <input type="button" name="sbtUsrAdd" value=" 保存 " class="NormalSbt" onclick="return CheckSubmit(this.form)">&nbsp;&nbsp;
+        <input type="Button" name="rstUsrAdd" value=" 重置 " class="NormalSbt" onclick="window.location.reload();"></td>
+    </tr>
+  </table>
+
+<br>
+<br>
+  <table class="NewTb1" cellpadding="0" cellspacing="1" align="center">
+    <col width="14%" style="padding-left:4px">
+    <col width="14%" style="padding-left:4px">
+    <col width="14%" style="padding-left:4px">
+    <col width="14%" style="padding-left:4px">
+    <HDIF Equal(<HDPrint Value=#Sex#>,女)><col width="14%" style="padding-left:4px"></HDIF>
+    <HDIF Equal(<HDPrint Value=#Sex#>,女)><col width="14%" style="padding-left:4px"></HDIF>
+    <tr class="NewTr1">
+      <td colspan="7" align="center"><B>个人剩余假期信息</B></td>
+    </tr>
+    <tr class="NewTr3" align=center>
+      <td class="NewTd2">带薪休假</td>
+      <td class="NewTd2">节假日调休</td>
+      <td class="NewTd2">项目休假</td>
+      <td class="NewTd2">病假</td>
+      <HDIF Equal(<HDPrint Value=#Sex#>,女)><td class="NewTd2">产前检查</td></HDIF>
+      <HDIF Equal(<HDPrint Value=#Sex#>,女)><td class="NewTd2">哺乳假 </td></HDIF>
+    </tr>
+    <tr class="NewTr3" align=center>
+      <td class="NewTd3"><HDPrint Value=#Fate1#>&nbsp;</td>
+      <td class="NewTd3"><HDPrint Value=#Fate2#>&nbsp;</td>
+      <td class="NewTd3"><HDPrint Value=#Fate3#>&nbsp;</td>
+      <td class="NewTd3"><HDPrint Value=#Fate4#>&nbsp;</td>
+      <HDIF Equal(<HDPrint Value=#Sex#>,女)><td class="NewTd3"><HDPrint Value=#Fate6#>&nbsp;</td></HDIF>
+      <HDIF Equal(<HDPrint Value=#Sex#>,女)><td class="NewTd3"><HDPrint Value=#Fate7#>&nbsp;</td></HDIF>
+    </tr>
+  </table>
+
+</form>
+
+
+<script language="JavaScript">
+function AddAttach(sFileName)
+{
+  if (sFileName == '') return false;
+  document.all.SignPicture.value = sFileName;
+  document.all.Pt.value='照片已上传';
+}
+
+  document.all.txtSessionExpire.value ='<HDPrint Value=#sessionexpire# Replace=#DBField2Js#>';
+
+  function CheckSubmit(object)
+  {
+    if (document.all.txtName.value == '') 
+    {
+      alert('请填写您的用户名称！');
+      document.all.txtName.focus();
+      return false;
+    }
+    if (!CheckEMail(frmSysUsrInfMod.txtEmail)) 
+    {
+      alert('电子邮件填写错误！');
+      document.all.txtEmail.focus();
+      return false;
+    }
+
+    object.action = '##HDNet_AppName##/__ExplainModule?Url=SysUsrSelfInfModSave&UsrGid=<HDPrint Value=#UsrGid#>';
+    object.target = '_self';
+    object.submit();
+  }
+
+
+function filename(str)
+{
+  if (str.lastIndexOf('/') < 0) return str;
+  s1 = str.substr(str.lastIndexOf('/') + 1, str.length - str.lastIndexOf('/'));
+  return s1;
+}
+document.all.SignPicture.value = filename('<HDPrint Value=#SignPicture# Replace=#DBField2Input#>');
+
+document.all.ifrmPhoto.src = '/bin/FileUpload.dll?UploadPath=<HDPrint Value=#NewGid#>&CallBackFun=AddAttach';
+</script>

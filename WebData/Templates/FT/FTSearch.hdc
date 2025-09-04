@@ -1,0 +1,59 @@
+[Permission]
+SQL=
+
+[Master]
+SQL=select Gid id, replace(vpath, 'root\', '^^EntCode^^\ft\') down, substr(filename, instr(filename, '.', -1, 1) + 1, 10) ext, vpath, rpath, filename, atype, filesize, LastUpdDate, parent from ft where alevel > 0 and lower(vpath) like lower((select vpath || ##Dirname## from ft where EntGid=##EntGid## and Gid=##Dirid##) || '%') and GID in (select ftGid from FT_RT a, V_Org_Usr b where a.EntGid=##EntGid## and b.EntGid=##EntGid## and sec in (1,2,3) and usrgidEx=OrgGid and UsrGid=__USRGID__)
+
+Count=select count(Gid) from ft where alevel > 0 and lower(vpath) like lower((select vpath || ##Dirname## from ft where EntGid=##EntGid## and Gid=##Dirid##) || '%') and GID in (select ftGid from FT_RT a, V_Org_Usr b where a.EntGid=##EntGid## and b.EntGid=##EntGid## and sec in (1,2,3) and usrgidEx=OrgGid and UsrGid=__USRGID__)
+Insert=
+Update=
+
+[Detail]
+SQL=
+Count=
+Insert=
+Update=
+Delete=
+
+[Where]
+1= and lower(filename) like lower('%' || ##Filename## || '%')
+2= and LastUpdDate >= to_date(##Date1##,'yyyy.mm.dd hh24:mi:ss')
+3= and LastUpdDate < to_date(##Date2##,'yyyy.mm.dd hh24:mi:ss')
+4= and atype = ##Atype##
+5= 
+
+[DefaultWhere]
+DefaultWhere= 
+
+[OrderBy]
+1= 
+
+[DefaultOrderBy]
+DefaultOrderBy=atype, alevel, vpath, filename
+
+[GroupBy]
+
+[AddtionalSQL]
+SQL1=
+SQL2=
+SQL3=
+SQL4=
+SQL5=
+SQL6=
+SQL7=
+SQL8=
+SQL9=
+
+[Title]
+Text1=
+Text2=
+Text3=
+Text4=
+Text5=
+
+[Link]
+URL1=
+URL2=
+URL3=
+URL4=
+URL5=

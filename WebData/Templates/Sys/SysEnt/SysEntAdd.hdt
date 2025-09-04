@@ -1,0 +1,209 @@
+<script language="javascript" src="##GetWebRootPath(/Scripts/common.js)##"></script>
+<script language="javascript" src="##GetWebRootPath(/Scripts/CheckEmail.js)##"></script>
+
+<form name="frmSysEntAdd" method="Post">
+  <table cellspacing="1" cellpadding="0" valign="top" class="NewTb" style="width:100%" align="center">
+    <col width="12%">
+    <col width="40%">
+    <col width="15%">
+    <col width="33%">
+    <tr class="NewTr1">
+      <td colspan=4><B>新增企业信息</B></td>
+    </tr>
+    <tr class="NewTr3">
+      <td class="NewTd2">企业代码:</td>
+      <td class="NewTd3"><input type="text" name="txtCode" style="width:150" maxlength="128">
+        <FONT color="red">* 企业代码仅能包含字母、数字、下划线</FONT></td>
+      <td class="NewTd2">海鼎编码:</td>
+      <td class="NewTd3"><input type="text" name="txtHDCode" style="width:150" maxlength="32"><font color="red">*</font></td>
+    </tr>
+    <tr class="NewTr3">
+      <td class="NewTd2">企业名称:</td>
+      <td class="NewTd3" colspan=3><input type="text" name="txtName" style="width:382" maxlength="128"><font color="red">*</font></td>
+    </tr>
+    <tr class="NewTr3">
+      <td class="NewTd2">企业简称:</td>
+      <td class="NewTd3"><input type="text" name="txtShortName" style="width:150" maxlength="16"></td>
+      <td class="NewTd2">企业密码:</td>
+      <td class="NewTd3"><input type="text" name="txtPassWord" style="width:150" maxlength="32"><font color=
+      "red">* 默认为hd123.com</font></td>
+    </tr>
+    <tr class="NewTr3">
+      <td class="NewTd2">联系电话:</td>
+      <td class="NewTd3"><input type="text" name="txtPhone" style="width:150" maxlength="32"></td>
+      <td class="NewTd2">电子邮件:</td>
+      <td class="NewTd3"><input type="text" name="txtEmail" style="width:150" maxlength="64"></td>
+    </tr>
+    <tr class="NewTr3">
+      <td class="NewTd2">URL:</td>
+      <td class="NewTd3" colspan=3><input type="text" name="txtURL" style="width:382"  maxlength="128"><font color="red"> &nbsp;&nbsp;*如果有多个域名 请用分号（；）隔离</font></td>
+    </tr>
+    <tr class="NewTr3">
+      <td class="NewTd2">登入界面:</td>
+      <td class="NewTd3"><input type="text" name="txtURLLogIn" style="width:150" maxlength="128"></td>
+      <td class="NewTd2">注销URL:</td>
+      <td class="NewTd3"><input type="text" name="txtURLLogOut" style="width:150" maxlength="128"></td>
+    </tr>
+    <tr class="NewTr3">
+      <td class="NewTd2">是否必须使用令牌:</td>
+      <td class="NewTd3"><input type="checkbox" name="txtIsUse" value="10" checked></td>
+      <td class="NewTd2">是否允许令牌重新分配:</td>
+      <td class="NewTd3"><input type="checkbox" name="txtMultiAssign" value="10"></td>
+    </tr>
+    <tr class="NewTr3">
+      <td class="NewTd2">用户密码提醒周期:</td>
+      <td class="NewTd3"><input type="text" name="txtPWDChangeDay" style="width:150" maxlength="3"  value="30">天<font color="red">*</font></td>
+      <td class="NewTd2">用户别名附加代码:</td>
+      <td class="NewTd3"><input type="checkbox" name="txtUseUsrCode" value="10" checked></td>
+    </tr>
+    <tr class="NewTr3">
+      <td class="NewTd2">用户限制数量:</td>
+      <td class="NewTd3"><input type="text" name="txtLimitCount" style="width:150" maxlength="6" value="10"><font color="red">*</font>0 为不限制</td>
+      <td class="NewTd2">可使用空间:</td>
+      <td class="NewTd3"><input type="text" name="txtLimitSpace" style="width:150" maxlength="12" value="2.00">G<font color="red">*</font></td>
+    </tr>
+    <tr class="NewTr3">
+      <td class="NewTd2">开始日期:</td>
+      <td class="NewTd3"><input type="text" name="txtLimitBDate" style="width:150" maxlength="16"  value="<HDPrint Value=#CurDate1#  Replace=#DBField2Input#>"><font color="red">*</font></td>
+      <td class="NewTd2">截止日期:</td>
+      <td class="NewTd3"><input type="text" name="txtLimitEDate" style="width:150" maxlength="16"  value="<HDPrint Value=#CurDate2#  Replace=#DBField2Input#>"><font color="red">*</font></td>
+    </tr>
+    <tr class="NewTr3">
+      <td class="NewTd2">备注:</td>
+      <td class="NewTd3" colspan=3><input type="text" name="txtMemo" style="width:382"  maxlength="512"></td>
+    </tr>
+    <tr class="NewTr3">
+      <td class="NewTd2">EC初始化:</td>
+      <td class="NewTd3" colspan=3><input type="checkbox" name="chktxtEc" value="10"></td>
+    </tr>
+    <tr class="NewTr1">
+      <td colspan="4" >
+        <input class="NormalSbt" type="button" value=" 保存 " onclick="return CheckSubmit()">
+        <input class="NormalSbt" type="reset" value=" 重置 ">
+        <input class="NormalSbt" type="button" value=" 关闭 " onclick="window.close();">
+      </td>
+    </tr>
+  </table>
+</form>
+
+<script language="javascript">
+
+function CheckSubmit()
+{
+  if (frmSysEntAdd.txtCode.value == '')
+  {
+    alert('企业代码不能为空！');
+    frmSysEntAdd.txtCode.focus();
+    return false;
+  }
+
+  if (!isCode(frmSysEntAdd.txtCode,'企业代码')) 
+  {
+   frmSysEntAdd.txtCode.focus();
+   return false;
+  }
+
+  if (frmSysEntAdd.txtHDCode.value == '')
+  {
+    alert('海鼎编码不能为空！');
+    frmSysEntAdd.txtHDCode.focus();
+    return false;
+  }
+  if (frmSysEntAdd.txtName.value == '')
+  {
+    alert('企业名称不能为空！');
+    frmSysEntAdd.txtName.focus();
+    return false;
+  }
+
+  if (frmSysEntAdd.txtEmail.value != '')
+  {
+     if(!CheckEMail(document.all.frmSysEntAdd.txtEmail))
+     {
+      alert('邮件格式不正确');
+      frmSysEntAdd.txtEmail.focus();
+      return false;
+     }
+  }
+
+  if (frmSysEntAdd.txtURL.value == '')
+  {
+    alert('URL不能为空！');
+    frmSysEntAdd.txtURL.focus();
+    return false;
+  }
+
+  if (frmSysEntAdd.txtLimitSpace.value == '')
+  {
+    alert('企业可使用空间不能为空！');
+    frmSysEntAdd.txtLimitSpace.focus();
+    return false;
+  }
+
+  if (!isNumber(frmSysEntAdd.txtLimitSpace.value))
+  {
+    alert('企业可使用空间必须为数值！');
+    frmSysEntAdd.txtLimitSpace.focus();
+    return false;
+  }
+
+    if (frmSysEntAdd.txtPWDChangeDay.value == '')
+  {
+    alert('用户密码提醒周期不能为空！');
+    frmSysEntAdd.txtPWDChangeDay.focus();
+    return false;
+  }
+
+    if (!isNumber(frmSysEntAdd.txtPWDChangeDay.value))
+  {
+    alert('用户密码提醒周期必须为数值！');
+    frmSysEntAdd.txtPWDChangeDay.focus();
+    return false;
+  }
+
+    if (frmSysEntAdd.txtLimitBDate.value == '')
+  {
+    alert('起始时间不能为空！');
+    frmSysEntAdd.txtLimitBDate.focus();
+    return false;
+  }
+
+  if (!isValidDateTime(frmSysEntAdd.txtLimitBDate.value))
+  {
+    alert('起始时间的格式不正确，请使用YYYY.MM.DD HH:NN格式');
+    frmDo.PlanSTime.focus();
+    return false;
+  }
+
+    if (frmSysEntAdd.txtLimitEDate.value == '')
+  {
+    alert('登录截止时间不能为空！');
+    frmSysEntAdd.txtLimitEDate.focus();
+    return false;
+  }
+
+  if (!isValidDateTime(frmSysEntAdd.txtLimitEDate.value))
+  {
+    alert('登录截止时间的格式不正确，请使用YYYY.MM.DD HH:NN格式');
+    frmSysEntAdd.txtLimitEDate.focus();
+    return false;
+  }
+
+  if (frmSysEntAdd.txtLimitCount.value == '')
+  {
+    alert('用户数限制不能为空！');
+    frmSysEntAdd.txtLimitCount.focus();
+    return false;
+  }
+
+    if (!isNumber(frmSysEntAdd.txtLimitCount.value))
+  {
+    alert('用户数限制必须为数值！');
+    frmSysEntAdd.txtLimitCount.focus();
+    return false;
+  }
+
+  frmSysEntAdd.action = '##HDNet_AppName##/__ExplainModule?Url=SysEntAddSave&UsrGid=<HDPrint value=#UsrGid#>';
+  frmSysEntAdd.submit();
+}
+</script>

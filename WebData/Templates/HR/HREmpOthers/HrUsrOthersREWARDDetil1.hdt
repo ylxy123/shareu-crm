@@ -1,0 +1,9 @@
+
+<HDLoop>
+  <tr>
+    <td class=newtd3>&nbsp;<HDPrint Value=#REWARDDATE#></td>
+    <td class=newtd3>&nbsp;<HDPrint Value=#TYPE#></td>
+    <td class=newtd3>&nbsp;<HDPrint Value=#COST#></td>
+    <td class=newtd3>&nbsp;<HDPrint Value=#MEMO#></td>
+  </tr>
+</HDLoop>
